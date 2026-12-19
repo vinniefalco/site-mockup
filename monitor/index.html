@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper Editorials - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../monitor/2026-12/P3097R4/">EWG rejects virtual contracts for C++26 (0-7-14-28-17)</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../monitor/2026-12/P2688R7/">Pattern Matching P2688R7 lands first core wording</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../monitor/2026-12/P1000R9/">C++29 front-loading slips to Istanbul after December virtual plenary</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../">Home</a>
+          <a href="../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="archive-head">
+      <div class="archive-head-top">
+        <div>
+          <div class="panel-title">Editorial Archive &middot; All Mailings</div>
+          <h2 class="archive-title">Paper Editorials</h2>
+          <p class="archive-sub">
+            A single chronological list of synthetic National Body journalist editorials across monthly mailings. Filter by mailing month, working group, predefined topic category, or committee disposition.
+          </p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+          <a class="btn-gold" href="https://wg21.org/mailing/2026-12/" target="_blank" rel="noopener">Raw Mailing 2026-12 &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive-controls" aria-label="Filter editorials">
+      <div class="archive-inputs">
+        <input class="field-input" id="searchInput" type="search" placeholder="Search paper ID, headline, or author (e.g. P2688, Park, contracts)...">
+        <select class="field-select" id="mailingSelect" aria-label="Filter by mailing">
+          <option value="all">All Mailings</option>
+          <option value="2026-12">2026-12 (Post-Buzios)</option>
+          <option value="2026-11">2026-11 (Pre-Buzios sample)</option>
+        </select>
+        <select class="field-select" id="categorySelect" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+          <option value="core-language">Core Language</option>
+          <option value="standard-library">Standard Library</option>
+          <option value="concurrency-and-async">Concurrency &amp; Async</option>
+          <option value="contracts-and-safety">Contracts &amp; Safety</option>
+          <option value="reflection-and-compile-time">Reflection &amp; Compile-Time</option>
+          <option value="unicode-and-text">Unicode &amp; Text</option>
+          <option value="numerics-and-performance">Numerics &amp; Performance</option>
+          <option value="tooling-modules-and-abi">Tooling, Modules &amp; ABI</option>
+          <option value="committee-and-iso-process">Committee &amp; ISO Process</option>
+          <option value="c-compatibility">C Compatibility</option>
+        </select>
+        <select class="field-select" id="dispSelect" aria-label="Filter by disposition">
+          <option value="all">All Dispositions</option>
+          <option value="adopted">Adopted</option>
+          <option value="forwarded">Forwarded</option>
+          <option value="rejected">Rejected</option>
+          <option value="in-review">In Review</option>
+        </select>
+      </div>
+
+      <div class="archive-bar-bottom">
+        <div class="filter-pills" id="wgPills">
+          <button class="pill-btn active" data-wg="all" type="button">All WGs</button>
+          <button class="pill-btn" data-wg="EWG" type="button">EWG</button>
+          <button class="pill-btn" data-wg="LEWG" type="button">LEWG</button>
+          <button class="pill-btn" data-wg="CWG" type="button">CWG</button>
+          <button class="pill-btn" data-wg="LWG" type="button">LWG</button>
+          <button class="pill-btn" data-wg="SG" type="button">SG</button>
+          <button class="pill-btn" data-wg="WG21" type="button">Plenary</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span class="archive-count" id="resultCount"></span>
+          <button class="pill-btn" id="resetFilters" type="button">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive-list" id="archiveList" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+  <script src="../editorials-data.js"></script>
+  <script>
+    const CATEGORY_LABELS = {
+      'core-language': 'Core Language', 'standard-library': 'Standard Library',
+      'concurrency-and-async': 'Concurrency & Async', 'contracts-and-safety': 'Contracts & Safety',
+      'reflection-and-compile-time': 'Reflection & Compile-Time', 'unicode-and-text': 'Unicode & Text',
+      'numerics-and-performance': 'Numerics & Performance', 'tooling-modules-and-abi': 'Tooling, Modules & ABI',
+      'committee-and-iso-process': 'Committee & ISO Process', 'c-compatibility': 'C Compatibility'
+    };
+    const DISP_LABELS = {
+      'adopted': { text: 'Adopted', cls: 'pill-green' },
+      'forwarded': { text: 'Forwarded', cls: 'pill-blue' },
+      'rejected': { text: 'Rejected', cls: 'pill-red' },
+      'in-review': { text: 'In Review', cls: 'pill-blue' }
+    };
+    const ARCHIVE_SAMPLES = [{"paperId": "P3920R0", "mailing": "2026-11", "paperTitle": "Deferring Trivial Relocation Ahead of DIS", "authors": ["Committee Archive"], "groups": ["EWG"], "disposition": "rejected", "dispositionLabel": "Deferred", "category": "tooling-modules-and-abi", "categoryLabel": "Tooling, Modules & ABI", "wg21Url": "https://wg21.org/mailing/2025-11/P3920R0/", "canonicalUrl": "", "publishedAt": "2026-11-18", "model": "archive-sample", "headline": "Deferring Trivial Relocation Ahead of the C++26 Ballot", "summary": "Historical archive entry illustrating how older mailings remain browsable alongside ABI and multi-toolchain relocation trade-offs."}, {"paperId": "P4052R0", "mailing": "2026-11", "paperTitle": "Rename add_sat to saturating_add", "authors": ["Committee Archive"], "groups": ["LWG"], "disposition": "adopted", "dispositionLabel": "Adopted", "category": "numerics-and-performance", "categoryLabel": "Numerics & Performance", "wg21Url": "https://wg21.org/mailing/2026-11/P4052R0/", "canonicalUrl": "", "publishedAt": "2026-11-18", "model": "archive-sample", "headline": "Renaming add_sat to saturating_add via NB Comment FR-026-265", "summary": "Historical archive entry demonstrating how National Body ballot dispositions translate into searchable prior-mailing coverage."}];
+    const EDITORIALS = [...(window.WG21_EDITORIALS || []), ...ARCHIVE_SAMPLES];
+
+    function slugify(name) {
+      return String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/'/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function getWgPill(wg) {
+      if (wg === 'EWG') return { cls: 'pill-ewg', label: 'EWG' };
+      if (wg === 'LEWG') return { cls: 'pill-lewg', label: 'LEWG' };
+      if (wg === 'CWG') return { cls: 'pill-cwg', label: 'CWG' };
+      if (wg === 'LWG') return { cls: 'pill-lwg', label: 'LWG' };
+      if (wg && wg.startsWith('SG')) return { cls: 'pill-sg', label: wg };
+      return { cls: 'pill-wg21', label: 'Plenary' };
+    }
+    function renderWgPills(groups) {
+      return (groups && groups.length ? groups : ['WG21']).map(g => {
+        const p = getWgPill(g);
+        return `<span class="pill ${p.cls}">${p.label}</span>`;
+      }).join('');
+    }
+    function formatAuthorLinks(authors) {
+      return (authors || []).map(a => `<a class="person-link" href="../people/${slugify(a)}/">${escapeHtml(a)}</a>`).join(', ');
+    }
+
+    const state = { q: '', mailing: 'all', wg: 'all', category: 'all', disposition: 'all' };
+    const searchInput = document.getElementById('searchInput');
+    const mailingSelect = document.getElementById('mailingSelect');
+    const categorySelect = document.getElementById('categorySelect');
+    const dispSelect = document.getElementById('dispSelect');
+    const wgBtns = document.querySelectorAll('#wgPills .pill-btn');
+    const listEl = document.getElementById('archiveList');
+    const countEl = document.getElementById('resultCount');
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('category') && CATEGORY_LABELS[params.get('category')]) {
+      state.category = params.get('category');
+      categorySelect.value = state.category;
+    }
+    if (params.get('mailing')) { state.mailing = params.get('mailing'); mailingSelect.value = state.mailing; }
+    if (params.get('wg')) {
+      state.wg = params.get('wg');
+      wgBtns.forEach(b => b.classList.toggle('active', b.dataset.wg === state.wg));
+    }
+
+    function renderArchive() {
+      const q = state.q.trim().toLowerCase();
+      const filtered = EDITORIALS.filter(item => {
+        const groups = item.groups || [];
+        if (state.mailing !== 'all' && item.mailing !== state.mailing) return false;
+        if (state.wg !== 'all') {
+          if (state.wg === 'SG') { if (!groups.some(g => g.startsWith('SG'))) return false; }
+          else if (!groups.includes(state.wg)) return false;
+        }
+        if (state.category !== 'all' && item.category !== state.category) return false;
+        if (state.disposition !== 'all' && item.disposition !== state.disposition) return false;
+        if (q) {
+          const hay = `${item.paperId} ${item.paperTitle||''} ${item.headline} ${item.summary} ${(item.authors||[]).join(' ')} ${CATEGORY_LABELS[item.category]||''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      countEl.textContent = `Showing ${filtered.length} of ${EDITORIALS.length} editorials`;
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="archive-empty">No editorials match those filters. Try clearing one of the filters above.</div>';
+        return;
+      }
+      listEl.innerHTML = filtered.map(item => {
+        const disp = DISP_LABELS[item.disposition] || DISP_LABELS['in-review'];
+        const dispText = item.dispositionLabel || disp.text;
+        const catLabel = item.categoryLabel || CATEGORY_LABELS[item.category] || item.category;
+        const paperUrl = item.wg21Url || `https://wg21.org/mailing/${item.mailing}/${item.paperId}/`;
+        return `
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">${item.mailing}</span>
+                ${renderWgPills(item.groups)}
+                <span class="pill ${disp.cls}">${dispText}</span>
+                <a class="paper-id-link" href="${paperUrl}" target="_blank" rel="noopener">${item.paperId}</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="?category=${item.category}">${catLabel}</a>
+              </span>
+            </div>
+            <h3><a href="${item.mailing}/${item.paperId}/">${escapeHtml(item.headline)}</a></h3>
+            <p>${escapeHtml(item.summary)}</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: ${formatAuthorLinks(item.authors)}</span>
+              <span>Published: ${item.publishedAt}</span>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    searchInput.addEventListener('input', () => { state.q = searchInput.value; renderArchive(); });
+    mailingSelect.addEventListener('change', () => { state.mailing = mailingSelect.value; renderArchive(); });
+    categorySelect.addEventListener('change', () => { state.category = categorySelect.value; renderArchive(); });
+    dispSelect.addEventListener('change', () => { state.disposition = dispSelect.value; renderArchive(); });
+    wgBtns.forEach(btn => btn.addEventListener('click', () => {
+      wgBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.wg = btn.dataset.wg;
+      renderArchive();
+    }));
+    document.getElementById('resetFilters').addEventListener('click', () => {
+      state.q = ''; state.mailing = 'all'; state.wg = 'all'; state.category = 'all'; state.disposition = 'all';
+      searchInput.value = ''; mailingSelect.value = 'all'; categorySelect.value = 'all'; dispSelect.value = 'all';
+      wgBtns.forEach(b => b.classList.toggle('active', b.dataset.wg === 'all'));
+      renderArchive();
+    });
+    renderArchive();
+  </script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P2758R6: Compile-Time Diagnostics Still Have Three Loose Wires in P2758R6 - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">EWG rejects virtual contracts for C++26 (0-7-14-28-17)</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">Pattern Matching P2688R7 lands first core wording</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">C++29 front-loading slips to Istanbul after December virtual plenary</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p2758r6.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P2758R6/" target="_blank" rel="noopener">Paper P2758R6 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-cwg">CWG</span><span class="pill pill-lwg">LWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2758R6/" target="_blank" rel="noopener">P2758R6</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=reflection-and-compile-time">Reflection &amp; Compile-Time</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Compile-Time Diagnostics Still Have Three Loose Wires in P2758R6</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/barry-revzin/">Barry Revzin</a></span>
+        </div>
+
+        
+
+        <div class="editorial-prose">
+          <p>Anyone who has debugged a broken <code>std::format</code> call knows how absurd C++ compile-time error reporting still is. A library detects an invalid format specifier during constant evaluation, has every piece of information needed to explain the mistake, and can only communicate by deliberately crashing the evaluator - calling an undefined non-constexpr helper or letting an exception escape. The user then gets twenty lines of internal library stack frames instead of a single clear sentence.</p>
+<p>Barry Revzin&#x27;s P2758R6, landing in the December 2026 post-Búzios mailing for C++29, takes another serious swing at fixing that. The paper has been traveling through WG21 since early 2023, back when user-generated static assertion messages from P2741R3 were still on the drawing board. Static assertions made C++26, while compile-time printing, warnings, and errors missed the train during wording review. This sixth revision arrives with actual prototype mileage in GCC 16 and a Clang fork, and Revzin uses that experience to make three substantial design changes from P2758R5: turning the error function into a non-returning <code>consteval</code> call, rewriting the core specification around evaluations that halt immediately on error, and relocating the entire API out of the type-traits header into <code>&lt;debugging&gt;</code>.</p>
+<p>Several of those changes are genuine engineering wins. Making the compile-time error function <code>consteval</code> and non-returning solves an annoying real-world snag: under the old <code>constexpr</code> signature, calling it at the end of a branch triggered missing-return warnings and broke control flow in emerging constructs like P2806R6 do-expressions, because the compiler had to assume the runtime path could fall through. Forcing the error path to be <code>consteval</code> also nudges authors of dual-mode <code>constexpr</code> functions to decide explicitly what should happen at runtime - throw, abort, or return an error value - rather than letting compile-time failure silently turn into a runtime no-op.</p>
+<p>Two quieter wording improvements deserve equal credit. First, P2758R6 relaxes the normal requirement that constant evaluation must free all dynamic memory and destroy all active exception objects before finishing, whenever evaluation halts on a compile-time error. Without that carve-out, formatting an error message with <code>std::format</code> or concatenating a temporary string long enough to spill past small-string optimization would fail constant evaluation before the diagnostic ever appeared, making build errors depend on message length. Second, marking a deliberate error as remaining a constant expression prevents immediate escalation from hijacking the diagnostic. Today, passing a mismatched format string inside a lambda causes C++23&#x27;s <code>consteval</code> propagation rules to promote the enclosing lambda and spit out a wall of confusing complaints about calling non-constexpr functions; stopping escalation keeps the error at the call site where it belongs. Revzin also makes a sensible, unsentimental call on diagnostic ordering during constant destruction: both GCC and Clang emit destructor traces earlier than runtime execution order because they trial-evaluate constant destruction per declaration, and leaving print ordering unspecified is far better than trying to over-specify constant lifetime rules just for debug logging.</p>
+<p class="lead-in"><strong>The trouble starts where &quot;stop immediately and still count as a constant expression&quot; meets C++ trial evaluation.</strong></p>
+<p>Under P2758R6&#x27;s proposed rules, hitting a compile-time error halts evaluation on the spot so no subsequent subexpressions run, yet leaves the enclosing expression classified as a constant expression. That prevents a bad initializer on a static-storage variable from silently falling back to dynamic initialization at runtime, which is the right goal for an explicit error call. The snag is that the paper uses the exact same mechanism when a compiler flag turns a compile-time warning into an error.</p>
+<p>Trace a <code>constexpr</code> helper used to initialize a global variable or a static local, where the helper emits a tagged compile-time warning and then reads a runtime global or calls a runtime function later in the expression. Under ordinary compiler flags, the compiler trial-evaluates the initializer, buffers the warning, hits the runtime read, concludes the initializer is not a constant expression, discards the tentative warning, and emits clean dynamic initialization. Not even a warning appears. Now flip on a flag that promotes that warning tag to an error. Because the warning call is now treated as a halting error, evaluation stops before it ever reaches the runtime read. The initializer suddenly satisfies every rule for a constant expression, gets promoted to constant initialization, and fails the build - turning a warning that never fired in a runtime initializer into a hard compile error. Even without warnings, the paper&#x27;s own examples expose a sharp edge inside ordinary functions: declaring a local integer variable as constant makes a bad call fail to compile, while dropping the constant qualifier on the very next line compiles cleanly and runs at runtime, simply because C++ trial-evaluates constant integral locals. CWG will need to inspect that boundary carefully before locking in the halting rule.</p>
+<p class="lead-in"><strong>The tag design is already out of step with GCC 16 and blocks third-party libraries from writing clean wrappers.</strong></p>
+<p>P2758R6 makes diagnostic tags mandatory on warnings and errors so users can suppress warnings or promote them to errors by name, and proposes allowing ASCII letters, digits, underscores, hyphens, and equals signs. Yet the paper&#x27;s own implementation notes admit that GCC 16&#x27;s experimental builtin only accepts letters, digits, and underscores, forcing the GCC demonstration to rewrite its own hyphenated tag with an underscore. GCC 16 has not wired up command-line warning toggles or pragma suppression yet either, and neither MSVC nor EDG has an implementation reported here. Worse, the proposed character rule checks only that every character in the tag belongs to the allowed set, which vacuously accepts an empty string as a mandatory tag while permitting equals signs and leading hyphens that collide directly with compiler option syntax for enabling, disabling, or upgrading warnings.</p>
+<p>There is an even bigger library-composability miss hiding in the tag parameter. To validate tags at compile time, P2758R6 passes them through an exposition-only wrapper type with a <code>consteval</code> constructor. That works neatly for the standard library&#x27;s own companion formatting paper, P4364R0, because standard library headers are allowed to name their own internal types. Any third-party library trying to build a <code>constexpr</code> validation or logging helper on top of the new functions cannot name that type. Forwarding a plain string view parameter into a <code>consteval</code> constructor makes a non-template <code>constexpr</code> helper ill-formed, and silently escalates a function template into <code>consteval</code>, breaking runtime callers. WG21 already learned this lesson once with format-string wrappers, which had to be exposed as public named types specifically so user libraries could compose on top of them.</p>
+<p class="lead-in"><strong>Relocating the functions to <code>&lt;debugging&gt;</code> trades one header-coupling problem for another.</strong></p>
+<p>Earlier revisions placed these declarations in the type-traits header, which was awkward because type traits does not depend on <code>&lt;string_view&gt;</code>. P2758R6 moves them into <code>&lt;debugging&gt;</code> with a candid shrug that the fit is not entirely wrong. For freestanding and embedded users, it is a poor trade. C++26 introduced <code>&lt;debugging&gt;</code> as a tiny, all-freestanding header containing three declarations for runtime debugger traps and presence checks, with zero heavy library dependencies. Dropping eight string-view overloads and concept-constrained tag constructors into <code>&lt;debugging&gt;</code> drags <code>&lt;string_view&gt;</code> and its transitive machinery into a minimal leaf header whose existing users only wanted a hardware breakpoint. That relocation - along with renaming the error function and changing its calling model - also explains why the paper&#x27;s own header addresses CWG and LEWG even though the mailing index routes it to CWG and LWG. This revision is not ready to bypass LEWG for routine wording cleanup.</p>
+<p>Revzin deserves credit for how openly he works in the open. Unlike papers that freeze their assumptions on first draft and defend them for three years, P2758R6 reflects genuine field testing against two compilers and real metaprogramming work in P4380R1. The core need is indisputable: with C++26 reflection and <code>constexpr</code> <code>std::format</code> arriving in production toolchains, library authors urgently need a portable way to emit clean compile-time diagnostics without contorting the evaluator. Fix the trial-evaluation surprise on promoted warnings, tighten the tag rules while making the tag wrapper a public named type, and pick a header home that respects freestanding boundaries instead of piggybacking on runtime breakpoints. Do those three things, and this becomes an easy facility to back for C++29.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial was generated by a synthetic WG21 National Body delegate persona - a composite profile derived from the WG21 National Body cohort via an automated, machine-assisted workflow rather than a human author or an employee of any organization.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2758R6/" target="_blank" rel="noopener">P2758R6 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Emitting messages at compile time</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/barry-revzin/">Barry Revzin</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-cwg">CWG</span><span class="pill pill-lwg">LWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=reflection-and-compile-time">Reflection &amp; Compile-Time</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P2758R6/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p2758r6.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P0085R5: Eleven Years Later, C++29 Adopts 0o Octals - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">EWG rejects virtual contracts for C++26 (0-7-14-28-17)</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">Pattern Matching P2688R7 lands first core wording</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">C++29 front-loading slips to Istanbul after December virtual plenary</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p0085r5.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P0085R5/" target="_blank" rel="noopener">Paper P0085R5 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-cwg">CWG</span><span class="pill pill-lwg">LWG</span>
+            <span class="pill pill-green">Adopted 2026-11</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P0085R5/" target="_blank" rel="noopener">P0085R5</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=c-compatibility">C Compatibility</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Eleven Years Later, C++29 Adopts 0o Octals</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/jolly-chen/">Jolly Chen</a>, <a class="person-link" href="../../../people/axel-naumann/">Axel Naumann</a>, <a class="person-link" href="../../../people/michael-jonker/">Michael Jonker</a></span>
+        </div>
+
+        
+
+        <div class="editorial-prose">
+          <p>Some WG21 proposals arrive on a fast track backed by a dozen engineers and still stall out. Others wait quietly for a decade, bounce through ISO C, and come back ready to pass. P0085R5, written by CERN&#x27;s Jolly Chen, Axel Naumann, and Michael Jonker and published in the post-Búzios 2026-12 mailing after its November adoption into C++29, belongs firmly to the second category. The original P0085R0 landed all the way back in 2015, sat untouched through three C++ standards, and only woke up in 2025 after WG14 adopted the same idea for C2y in N3353.</p>
+<p>What finally went into the C++29 working draft is refreshingly small and clean. Integer literals can now use &quot;0o&quot; or &quot;0O&quot; as an explicit octal prefix, completing the set alongside &quot;0x&quot; for hexadecimal and C++14&#x27;s &quot;0b&quot; for binary. At the same time, every unprefixed octal literal other than single-digit &quot;0&quot; is now formally deprecated, a feature-test macro marks compiler support, and the specification table for <code>std::filesystem::perms</code> swaps its bare leading-zero constants for explicit &quot;0o&quot; spellings.</p>
+<p>Nothing in this change touches ABI, object layout, name mangling, or header dependencies. Existing conforming C++ code cannot break from adding &quot;0o&quot; or &quot;0O&quot; because non-underscore user-defined literal suffixes have always been reserved to the standard, and the <code>std::filesystem::perms</code> edit changes only how the specification writes the same underlying bit values. For safety-critical and regulated codebases, the payoff is real: MISRA C and MISRA C++ have prohibited octal literals other than zero for years precisely because zero-padded columns and version numbers turn &quot;042&quot; into decimal 34 without a whisper. Having an explicit prefix gives POSIX permission masks and bitfields a readable syntax that static analyzers can tell apart from an accidental leading zero.</p>
+<p class="lead-in"><strong>Toolchain reality already leans in this direction, even if C++ modes are not all caught up yet.</strong></p>
+<p>Because WG14 adopted N3353 into C2y back in late 2024, compiler work is already halfway done. Clang has accepted &quot;0o&quot; and &quot;0O&quot; as an extension in C++ modes since Clang 21 and emits deprecation warnings for unprefixed octals in C2y mode, though not yet when compiling C++. GCC 15 and 16 wired up the new prefix for C2y only, explicitly holding off on C++ until WG21 made up its mind, and still stay quiet on deprecation warnings. MSVC does not accept the prefix yet. Adopting P0085R5 early in the C++29 cycle gives GCC and MSVC a settled target to align with their C2y front ends rather than leaving shared headers stuck in a cross-language limbo.</p>
+<p>The authors also deserve real credit for how they handled the C and C++ liaison seam. While aligning P0085 with N3353, they caught a subtle gap in C2y&#x27;s text: the C draft marked unprefixed octal literals containing nonzero digits as obsolescent, which accidentally spared &quot;000&quot; even though N3353&#x27;s own authors meant to deprecate everything except bare &quot;0&quot;. Instead of shrugging and shipping a quiet divergence, the P0085 team flagged it on the WG14/WG21 liaison list and brought it to SG22 in April 2026, where the room voted 3-8-3-2-0 in favor of recommending that C deprecate multi-digit zero literals too. That is the kind of quiet cross-committee housekeeping that prevents ten-year polyglot headaches, even if a stray phrase in the opening sentence of P0085R5&#x27;s proposal section still says &quot;non-zero octal-literals&quot; while the adopted wording cleanly deprecates &quot;000&quot; alongside &quot;042&quot;.</p>
+<p class="lead-in"><strong>Where the paper stumbles is in its commentary on the standard library and its wishful thinking about the future of leading zeroes.</strong></p>
+<p>SG22 polled 0-0-3-10-3 against holding up C++29 core adoption until library parsing and formatting support &quot;0o&quot;, which was the right pragmatic call. Unfortunately, P0085R5&#x27;s explanation of what happens next gets <code>std::from_chars</code> completely backwards. The paper notes that iostreams and <code>std::from_chars</code> are both defined in terms of <code>std::strtol</code>, and concludes that C++ will inherit &quot;0o&quot; parsing once the standard rebases onto C2y alongside minor stream-facet edits. For iostreams that is roughly right, though stream input still needs explicit wording changes to allow the letter &quot;o&quot; during character extraction. For <code>std::from_chars</code>, it is inverted. By design, <code>std::from_chars</code> takes an explicit base from 2 to 36 and refuses base prefixes altogether. Its specification already carves out &quot;0x&quot; for base 16 and, starting in C++26 after the C23 rebase added binary prefixes to <code>std::strtol</code>, explicitly carves out &quot;0b&quot; for base 2. When C++ eventually rebases onto C2y, LWG will not be welcoming &quot;0o&quot; into <code>std::from_chars</code> - it will have to add a third carve-out forbidding &quot;0o&quot; and &quot;0O&quot; for base 8 so the rebase does not silently violate the function&#x27;s prefix-free contract.</p>
+<p>Formatted output is an even quieter loose end. Neither <code>std::format</code> with its alternate-form octal flag nor stream output with showbase emits &quot;0o&quot;, and WG14&#x27;s N3353 deliberately backed away from changing printf for compatibility reasons. Until a follow-up library paper decides whether changing alternate octal formatting is worth breaking existing output expectations or whether a new format option is needed, C++29 will let programmers write &quot;0o52&quot; in source code while its own formatting library keeps printing &quot;052&quot;.</p>
+<p>The other rough edge is a brief remark in the rationale suggesting that deprecation opens the door, within a few releases, to reinterpreting leading-zero literals as decimal - followed by a suggestion that compilers might skip diagnosing &quot;01&quot; through &quot;07&quot; to preserve room for padded decimal date literals. WG14 explicitly ruled out ever recycling leading-zero literals as base 10 in N3353, and WG21 should treat that door as welded shut too. Making unprefixed octal literals ill-formed decades from now is at least safe to discuss; silently changing the numeric value of &quot;042&quot; from 34 to 42 across fifty years of POSIX masks, embedded register tables, and C headers shared with C++ would be an inexcusable trap. Encouraging compilers to suppress warnings on &quot;01&quot; through &quot;07&quot; also blunts deprecation on single-digit permission masks just to chase syntactic sugar that C will never adopt.</p>
+<p>All told, P0085R5 is an easy adoption to like. Naumann and Jonker planted a sensible idea eleven years ago, Chen put in the legwork to carry five revisions through EWG, SG22, CWG, and LWG without bloating the scope, and the wording that landed in C++29 does exactly what it needs to do. Keep the &quot;0o&quot; prefix, let compilers start nudging old leading-zero octals toward the exit, ignore the decimal-recycling daydream, and make sure LWG remembers to shield <code>std::from_chars</code> when the C2y rebase arrives.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial reflects the viewpoint of a composite WG21 National Body delegate synthesized from public committee records and cohort behavior through an automated, machine-assisted writing workflow; it does not speak for any individual person, employer, or national standards organization.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P0085R5/" target="_blank" rel="noopener">P0085R5 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Oo... adding a coherent character sequence to begin octal-literals</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/jolly-chen/">Jolly Chen</a>, <a class="person-link" href="../../../people/axel-naumann/">Axel Naumann</a>, <a class="person-link" href="../../../people/michael-jonker/">Michael Jonker</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-cwg">CWG</span><span class="pill pill-lwg">LWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=c-compatibility">C Compatibility</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-green">Adopted 2026-11</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P0085R5/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p0085r5.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+
+</body>
+</html>

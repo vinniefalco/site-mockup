@@ -29,7 +29,7 @@ Every byline and author reference across the site resolves to a `/people/<slug>/
   - Title: Contributor or desk name (`28px` Georgia serif)
   - Bio: 1-2 grounded factual sentences describing their committee/ecosystem role (or synthetic cohort methodology for `Synthetic NB Desk`).
   - Stat pills: Role badge (`Synthetic Editorial Desk`, `Paper Author`, `Community Blogger`, `Podcast & Video Host`, etc.), Origin/Affiliation badge, Paper/Editorial count, and Wire item count.
-- **Navigation buttons:** `<- Home` (`/`) and `All Editorials` (`/monitor/`).
+- **Navigation buttons:** `<- Home` (`/`) and `Editorials` (`/monitor/`).
 
 ### Content Sections
 

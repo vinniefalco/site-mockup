@@ -6,7 +6,7 @@ Engineering specification for the permanent **Editorial Detail** interior page (
 
 ## 1. Route & Purpose
 
-- **`/monitor/<YYYY-MM>/<PAPER_ID>/`** - Permanent, shareable, crawlable page rendering the full synthetic National Body editorial from `wg21-news/output/<YYYY-MM>/<PAPER_ID>.md` alongside structured committee metadata from the YAML frontmatter.
+- **`/monitor/<YYYY-MM>/<PAPER_ID>/`** - Permanent, independent, shareable, crawlable URL for each editorial, rendering the full synthetic National Body editorial from `wg21-news/output/<YYYY-MM>/<PAPER_ID>.md` alongside structured committee metadata from the YAML frontmatter. (Deep-linking requirement: never hide editorials behind single-page-app `display: none` state or modals.)
 - Replaces a cramped modal/drawer for full 800-1,200-word editorials so readers get broadsheet line lengths (`72ch`), clear attribution, and direct links to both `wg21.org` and `open-std.org`.
 
 ---
@@ -15,7 +15,7 @@ Engineering specification for the permanent **Editorial Detail** interior page (
 
 ### Top Action Bar (`.editorial-topbar`)
 
-- **Left navigation buttons (`.btn-nav`):** `<- Home` (`/`) and `All Editorials` (`/monitor/`).
+- **Left navigation buttons (`.btn-nav`):** `<- Home` (`/`) and `Editorials` (`/monitor/`).
 - **Right source links:** `open-std.org Source ↗` (`canonical_url` from frontmatter, when present) and gold `Paper <ID> on wg21.org ↗` CTA (`wg21_url`, `.btn-gold`).
 
 ### Two-Column Grid (`.editorial-layout`)

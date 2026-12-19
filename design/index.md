@@ -14,7 +14,8 @@ Engineering specification for the `wg21.org` front page (**The WG21 Monitor: _ma
 - **Typography:** Georgia serif for headlines and the lowercase italic masthead subtitle (`machine-assisted analysis of C++ standardization`), system sans for body copy and the independence disclosure, and monospace for paper IDs, dates, working-group pills, and vote tallies.
 - **Working-group pills:** Match `wg21.org`'s existing `shared-vars.css` and `dark-theme.css` tokens (`pill-ewg`, `pill-lewg`, `pill-cwg`, `pill-lwg`, `pill-sg`, `pill-wg21`), scaled slightly smaller (`10px`, `padding: 1px 7px`, `border-radius: 5px`). Full-committee governance papers render as `Plenary` using `pill-wg21` styling rather than repeating `WG21`.
 - **Single-`WG21` rule:** `WG21` appears only once in the visible site chrome (inside `The WG21 Monitor`). Calendar cards (`Next Plenary`, `Istanbul Plenary`), the donors panel (`Top Meeting Donors`), disclosures, and footer copy refer to `ISO`, `the C++ Standards Committee`, or `Plenary`.
-- **Universal linking rules:**
+- **Universal linking & deep-linking requirement:**
+  - **Independent URLs (no SPA view-switching):** Every page, editorial, archive filter state, and contributor profile MUST resolve to its own independent, shareable, crawlable URL (`/`, `/monitor/`, `/monitor/?category=<slug>`, `/monitor/<YYYY-MM>/<PAPER_ID>/`, `/people/<slug>/`) so readers can bookmark and deep-link directly into any piece of content.
   - **Every paper number** anywhere on the page (`P2688R7`, `P2688R5`, `P4688R0`, `P4493R0`, etc.) links to its exact revision landing page: `/mailing/<YYYY-MM>/<PAPER_ID>/` (`target="_blank" rel="noopener"`).
   - **Every author or editorial desk byline** (`Synthetic NB Desk`, paper authors, and `isocpp.org` community writers) links to an interior Contributor Profile page (`/people/<slug>/`, specified in `person.md`).
 
@@ -53,11 +54,11 @@ All secondary cards (Sub-leads, Mailing Desk, The Wire, Community Wire) remain t
 
 - **What it is:** Sticky header establishing publication identity, explicit non-affiliation, cycle telemetry, and site navigation.
 - **Data shown:**
-  - **Masthead lockup:** WG21 gold wreath logo (`wg21-gold-logo.svg`), inline `The WG21 Monitor:` (`19px` serif) followed by italic *`machine-assisted analysis of C++ standardization`* (`14px` serif with `C++` capitalized), and the quiet disclosure line directly beneath (`Independent of ISO & the Committee · Published by The C++ Alliance · No Endorsement, No Control`, with `Independent of ISO & the Committee` at 75% white).
+  - **Masthead lockup:** Framed inside a thinner `1px` double-hairline scooped-corner gold border (`.masthead-wrap` / `.masthead-frame`, matching `wg21.org`'s `slim-banner.css` mask technique at `9px`/`7.5px` corner radii). Contains the WG21 gold wreath logo (`wg21-gold-logo.svg`), inline `The WG21 Monitor:` (`19px` serif) followed by italic *`machine-assisted analysis of C++ standardization`* (`14px` serif with `C++` capitalized), and the quiet disclosure line directly beneath (`Independent of ISO & the Committee · Published by The C++ Alliance · No Endorsement, No Control`, with `Independent of ISO & the Committee` at 75% white and `The C++ Alliance` linked to `https://cppalliance.org` with no underline).
   - **Status & controls:** Current date, active Working Draft (`C++29`), next paper submission cutoff countdown (`JAN 14 CUTOFF (25D 19H)`), sun/moon icon theme toggle, and `Sign In`.
   - **Navigation row (tightened vertical height, `padding: 5px 0`; `.btn-nav` and `.btn-gold` use `inline-flex` with `line-height: 1` for exact vertical centering):** Exact original site tabs plus `All Editorials` (no anchor-scrolling section links):
     - `Home` -> `/`
-    - `All Editorials` -> `/monitor/`
+    - `Editorials` -> `/monitor/`
     - `Papers` -> `/mailing/`
     - `Discussion` -> `https://lists.wg21.org`
     - `Agora` -> `/a/`

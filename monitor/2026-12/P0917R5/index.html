@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P0917R5: Seven Years Later, Overloadable Ternary Finally Compiles - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">EWG rejects virtual contracts for C++26 (0-7-14-28-17)</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">Pattern Matching P2688R7 lands first core wording</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">C++29 front-loading slips to Istanbul after December virtual plenary</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p0917r5.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P0917R5/" target="_blank" rel="noopener">Paper P0917R5 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-ewg">EWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P0917R5/" target="_blank" rel="noopener">P0917R5</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=core-language">Core Language</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Seven Years Later, Overloadable Ternary Finally Compiles</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/matthias-kretz/">Matthias Kretz</a></span>
+        </div>
+
+        
+
+        <div class="editorial-prose">
+          <p>You have to appreciate an author who opens a changelog with &quot;I messed up submission of R4 (submitted the draft), so here&#x27;s a new one.&quot; After seven years on ice, Matthias Kretz brought P0917R5 back to EWG in the December 2026 post-Búzios mailing to tackle the last glaring hole in C++ operator overloading: <code>operator?:</code>. The earlier revision cleared EWG-I back in Belfast in late 2019, then stalled out while Kretz spent years nursing <code>std::simd</code> into C++26 via P1928 and untangling an ugly argument-dependent lookup hazard that threatened to turn overloadable ternary into a silent breaking change. Now he is back for C++29 with a full rewrite, a working GCC trunk branch on Compiler Explorer, and 28 passing test cases.</p>
+<p class="lead-in"><strong>The design splits a thirty-year logjam into two distinct modes instead of waiting for lazy function arguments.</strong></p>
+<p>The reason Bjarne Stroustrup left ternary off the overload list in the first place was short-circuiting. Normal C++ functions evaluate all of their arguments before entry, so a user-defined conditional operator cannot avoid evaluating the untaken branch. Back in 2018 and 2019, committee discussion kept getting tangled up in P0927, an ambitious effort to add general lazy forwarding to the language that never landed. Kretz finally stops waiting for it. For data-parallel blends on <code>std::simd</code> vectors and for expression-template libraries like Boost.YAP, eager evaluation is not a compromise at all. A lane-wise SIMD mask carries mixed true and false elements at once, so both operand expressions have to be computed anyway. Giving users a regular, eager, non-member three-argument <code>operator?:</code> lets generic math code write a single ternary expression instead of falling back to awkward, argument-order-ambiguous helper functions like select.</p>
+<p>The cleverer half of the paper handles the scalar case where lazy evaluation really does matter: user-defined numeric types, physical quantities, bounded integers, chrono durations with incompatible periods, reference wrappers, and pairing a value with nullopt to build an optional. For those, P0917R5 lets a library author declare <code>operator?:</code> as <code>= default</code> with a boolean first parameter and an explicit return type. Rather than emitting a normal function call, the compiler rewrites the conditional expression into the built-in ternary operator, wrapping each branch in a conversion via <code>static_cast</code> to the declared return type. Only the chosen branch runs, moves stay intact, and a single declaration covers both operand orders because overload resolution automatically considers a reversed candidate by applying unary negation to the condition and swapping the branches.</p>
+<p>Even better, Kretz solved the backward-compatibility trap that once looked fatal. In P2600R0 back in 2022, he showed how triggering argument-dependent lookup on an operator can force the compiler to instantiate unrelated class templates wrapping incomplete types, turning valid code into a hard error. P0917R5 sidesteps that completely by giving the built-in conditional operator absolute priority. Whenever the existing C++26 rules can handle an expression, the compiler uses the built-in operator and performs zero name lookup for user-defined overloads. Declaring a concrete overload that shadows an existing built-in case is rejected outright, and colliding template specializations drop out via substitution failure. Existing code does not change behavior, does not instantiate extra templates, and does not pay a compile-time lookup tax.</p>
+<p class="lead-in"><strong>That much is solid engineering, which makes the rough seams in the prototype worth calling out now.</strong></p>
+<p>Kretz explicitly invites readers to poke holes in his GCC branch before anyone writes wording, and four real snags jump off the page once you read past the motivation:</p>
+<ul><li>Allowing code to take the address of a defaulted <code>operator?:</code> forces every vendor - GCC, Clang, MSVC, and EDG alike - to standardize new ABI symbol mangling and silently turns non-inline header declarations into multiple-definition linker failures across translation units, all to hand out a function pointer that quietly abandons lazy evaluation.</li><li>Synthesizing <code>= default</code> by passing each branch through a lambda parameter and applying <code>static_cast</code> quietly punches through explicit conversion guards (the test suite happily narrows floats to 16-bit floats), breaks guaranteed copy elision for immovable prvalues, risks returning dangling references when a by-value parameter exposes a non-ref-qualified conversion operator, and leaves constant-evaluation and exception-specification rules unwritten.</li><li>Rewriting a reversed call with unary negation silently breaks three-valued logic types where negating an indeterminate state does not swap branches, mutates expression-template trees by injecting a negation node, and adds a real mask-inversion instruction on SIMD paths unless the optimizer folds it away.</li><li>The prototype quietly stretches overload resolution to accept explicit boolean conversion operators for a boolean first parameter and even tests GCC&#x27;s non-standard two-operand Elvis extension, yet neither behavior is actually specified in the proposal prose.</li></ul>
+<p>There is also an older loose end hiding in plain sight. When EWG-I forwarded this paper in Belfast seven years ago, the room specifically asked for a real analysis of <code>std::common_type</code> - what its intent is, and whether it should automatically inherit every user-defined conditional operator. P0917R5 adds an implicit convertibility constraint to defaulted templates so non-common pairs fail cleanly inside type traits, which is necessary, but it never answers the broader question. Because <code>std::common_type</code> probes the conditional operator with a boolean condition, a non-defaulted overload returning an expression-template proxy node can leak straight into standard library traits. Meanwhile, a library author following Kretz&#x27;s own chrono duration sketch - which names <code>std::common_type</code> in the return type of a defaulted <code>operator?:</code> - can easily trigger infinite template recursion on any type pair that did not already specialize the trait by hand. Even the catchy optional-and-nullopt overload in the paper has an edge case staring back at it: stripping references without decaying arrays leaves a string literal paired with nullopt ill-formed.</p>
+<p class="lead-in"><strong>None of those flaws sink the core idea, and Kretz has earned the benefit of a serious review.</strong></p>
+<p>Over the last decade, Kretz has been the kind of contributor WG21 needs more of. He does not pitch speculative syntax from a slide deck; he maintains production standard library code in libstdc++, writes the compiler patch himself, publishes the tests, and catches his own ABI and lookup landmines along the way. Watching him live with the compromises of <code>std::simd</code> in C++26 - and watching the committee patch around missing ternary support piecemeal, as P2655R3 had to do for reference wrappers - makes a strong practical case that the missing operator really does leave a dent in generic C++.</p>
+<p>Still, a single-branch GCC prototype with no wording yet is the starting line, not the finish line. EWG should take this up early in the C++29 cycle, drop address-taking for <code>= default</code> overloads so defaulted ternary stays a pure syntactic rewrite with no surprise symbol linkage, nail down value categories, constant evaluation, and contextual boolean rules in actual specification text, and make sure the reversal and <code>std::common_type</code> boundaries are airtight before asking Clang and MSVC to pay the implementation cost. If Kretz trims the cleverness around function pointers and tightens the conversion rules, C++ might finally close a forty-year gap cleanly instead of adding another set of subtle traps to overload resolution.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial was generated by a synthetic WG21 National Body representative - a composite technical delegate modeled from the National Body cohort through an automated, machine-assisted pipeline rather than a real individual or corporate employee.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P0917R5/" target="_blank" rel="noopener">P0917R5 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Making operator?: overloadable</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/matthias-kretz/">Matthias Kretz</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-ewg">EWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=core-language">Core Language</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P0917R5/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p0917r5.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+
+</body>
+</html>

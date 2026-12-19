@@ -198,13 +198,99 @@ code {
   z-index: 30;
 }
 
+.masthead-wrap {
+  position: relative;
+  max-width: 1340px;
+  margin: 0 auto;
+}
+
+.masthead-frame {
+  position: absolute;
+  inset: 5px 10px;
+  --bw: 1px;
+  --r: 9px;
+  --aa: 0.25px;
+  --ov: 1px;
+  background: linear-gradient(90deg, rgba(184, 146, 42, 0.72) 0%, rgba(207, 174, 101, 0.85) 50%, rgba(184, 146, 42, 0.72) 100%);
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-position:
+    50% 0, 50% 100%, 0 50%, 100% 50%, 0 0, 100% 0, 0 100%, 100% 100%;
+          mask-position:
+    50% 0, 50% 100%, 0 50%, 100% 50%, 0 0, 100% 0, 0 100%, 100% 100%;
+  -webkit-mask-size:
+    calc(100% - 2 * var(--r) + 2 * var(--ov)) var(--bw), calc(100% - 2 * var(--r) + 2 * var(--ov)) var(--bw),
+    var(--bw) calc(100% - 2 * var(--r) + 2 * var(--ov)), var(--bw) calc(100% - 2 * var(--r) + 2 * var(--ov)),
+    var(--r) var(--r), var(--r) var(--r), var(--r) var(--r), var(--r) var(--r);
+          mask-size:
+    calc(100% - 2 * var(--r) + 2 * var(--ov)) var(--bw), calc(100% - 2 * var(--r) + 2 * var(--ov)) var(--bw),
+    var(--bw) calc(100% - 2 * var(--r) + 2 * var(--ov)), var(--bw) calc(100% - 2 * var(--r) + 2 * var(--ov)),
+    var(--r) var(--r), var(--r) var(--r), var(--r) var(--r), var(--r) var(--r);
+  -webkit-mask-image:
+    linear-gradient(#000, #000), linear-gradient(#000, #000),
+    linear-gradient(#000, #000), linear-gradient(#000, #000),
+    radial-gradient(circle at 0 0, #0000 calc(var(--r) - var(--bw) - var(--aa)), #000 calc(var(--r) - var(--bw) + var(--aa)) calc(var(--r) - var(--aa)), #0000 var(--r)),
+    radial-gradient(circle at 100% 0, #0000 calc(var(--r) - var(--bw) - var(--aa)), #000 calc(var(--r) - var(--bw) + var(--aa)) calc(var(--r) - var(--aa)), #0000 var(--r)),
+    radial-gradient(circle at 0 100%, #0000 calc(var(--r) - var(--bw) - var(--aa)), #000 calc(var(--r) - var(--bw) + var(--aa)) calc(var(--r) - var(--aa)), #0000 var(--r)),
+    radial-gradient(circle at 100% 100%, #0000 calc(var(--r) - var(--bw) - var(--aa)), #000 calc(var(--r) - var(--bw) + var(--aa)) calc(var(--r) - var(--aa)), #0000 var(--r));
+          mask-image:
+    linear-gradient(#000, #000), linear-gradient(#000, #000),
+    linear-gradient(#000, #000), linear-gradient(#000, #000),
+    radial-gradient(circle at 0 0, #0000 calc(var(--r) - var(--bw) - var(--aa)), #000 calc(var(--r) - var(--bw) + var(--aa)) calc(var(--r) - var(--aa)), #0000 var(--r)),
+    radial-gradient(circle at 100% 0, #0000 calc(var(--r) - var(--bw) - var(--aa)), #000 calc(var(--r) - var(--bw) + var(--aa)) calc(var(--r) - var(--aa)), #0000 var(--r)),
+    radial-gradient(circle at 0 100%, #0000 calc(var(--r) - var(--bw) - var(--aa)), #000 calc(var(--r) - var(--bw) + var(--aa)) calc(var(--r) - var(--aa)), #0000 var(--r)),
+    radial-gradient(circle at 100% 100%, #0000 calc(var(--r) - var(--bw) - var(--aa)), #000 calc(var(--r) - var(--bw) + var(--aa)) calc(var(--r) - var(--aa)), #0000 var(--r));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.masthead-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 8px 13px;
+  --bw: 1px;
+  --r: 7.5px;
+  --aa: 0.2px;
+  --ov: 1px;
+  background: rgba(207, 174, 101, 0.32);
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-position:
+    50% 0, 50% 100%, 0 50%, 100% 50%, 0 0, 100% 0, 0 100%, 100% 100%;
+          mask-position:
+    50% 0, 50% 100%, 0 50%, 100% 50%, 0 0, 100% 0, 0 100%, 100% 100%;
+  -webkit-mask-size:
+    calc(100% - 2 * var(--r) + 2 * var(--ov)) var(--bw), calc(100% - 2 * var(--r) + 2 * var(--ov)) var(--bw),
+    var(--bw) calc(100% - 2 * var(--r) + 2 * var(--ov)), var(--bw) calc(100% - 2 * var(--r) + 2 * var(--ov)),
+    var(--r) var(--r), var(--r) var(--r), var(--r) var(--r), var(--r) var(--r);
+          mask-size:
+    calc(100% - 2 * var(--r) + 2 * var(--ov)) var(--bw), calc(100% - 2 * var(--r) + 2 * var(--ov)) var(--bw),
+    var(--bw) calc(100% - 2 * var(--r) + 2 * var(--ov)), var(--bw) calc(100% - 2 * var(--r) + 2 * var(--ov)),
+    var(--r) var(--r), var(--r) var(--r), var(--r) var(--r), var(--r) var(--r);
+  -webkit-mask-image:
+    linear-gradient(#000, #000), linear-gradient(#000, #000),
+    linear-gradient(#000, #000), linear-gradient(#000, #000),
+    radial-gradient(circle at 0 0, #0000 calc(var(--r) - var(--bw) - var(--aa)), #000 calc(var(--r) - var(--bw) + var(--aa)) calc(var(--r) - var(--aa)), #0000 var(--r)),
+    radial-gradient(circle at 100% 0, #0000 calc(var(--r) - var(--bw) - var(--aa)), #000 calc(var(--r) - var(--bw) + var(--aa)) calc(var(--r) - var(--aa)), #0000 var(--r)),
+    radial-gradient(circle at 0 100%, #0000 calc(var(--r) - var(--bw) - var(--aa)), #000 calc(var(--r) - var(--bw) + var(--aa)) calc(var(--r) - var(--aa)), #0000 var(--r)),
+    radial-gradient(circle at 100% 100%, #0000 calc(var(--r) - var(--bw) - var(--aa)), #000 calc(var(--r) - var(--bw) + var(--aa)) calc(var(--r) - var(--aa)), #0000 var(--r));
+          mask-image:
+    linear-gradient(#000, #000), linear-gradient(#000, #000),
+    linear-gradient(#000, #000), linear-gradient(#000, #000),
+    radial-gradient(circle at 0 0, #0000 calc(var(--r) - var(--bw) - var(--aa)), #000 calc(var(--r) - var(--bw) + var(--aa)) calc(var(--r) - var(--aa)), #0000 var(--r)),
+    radial-gradient(circle at 100% 0, #0000 calc(var(--r) - var(--bw) - var(--aa)), #000 calc(var(--r) - var(--bw) + var(--aa)) calc(var(--r) - var(--aa)), #0000 var(--r)),
+    radial-gradient(circle at 0 100%, #0000 calc(var(--r) - var(--bw) - var(--aa)), #000 calc(var(--r) - var(--bw) + var(--aa)) calc(var(--r) - var(--aa)), #0000 var(--r)),
+    radial-gradient(circle at 100% 100%, #0000 calc(var(--r) - var(--bw) - var(--aa)), #000 calc(var(--r) - var(--bw) + var(--aa)) calc(var(--r) - var(--aa)), #0000 var(--r));
+  pointer-events: none;
+  z-index: 2;
+}
+
 .masthead-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 14px 0 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 15px 6px 14px;
   flex-wrap: wrap;
 }
 
@@ -266,6 +352,16 @@ code {
 .brand-disclosure strong {
   color: rgba(255, 255, 255, 0.75);
   font-weight: 600;
+}
+
+.brand-disclosure a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-disclosure a:hover {
+  color: #c9a456;
+  text-decoration: none;
 }
 
 .masthead-meta {

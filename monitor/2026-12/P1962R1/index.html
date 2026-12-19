@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P1962R1: Seven Years Later, Stroustrup&#x27;s Question Cuts Both Ways - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">EWG rejects virtual contracts for C++26 (0-7-14-28-17)</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">Pattern Matching P2688R7 lands first core wording</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">C++29 front-loading slips to Istanbul after December virtual plenary</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p1962r1.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P1962R1/" target="_blank" rel="noopener">Paper P1962R1 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-wg21">Plenary</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P1962R1/" target="_blank" rel="noopener">P1962R1</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Seven Years Later, Stroustrup&#x27;s Question Cuts Both Ways</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/bjarne-stroustrup/">Bjarne Stroustrup</a></span>
+        </div>
+
+        
+
+        <div class="editorial-prose">
+          <p>Bjarne Stroustrup dated P1962R1 on December 13, 2026, right into the post-Búzios mailing. The timing is impossible to miss. Two months earlier, the C++26 Draft International Standard failed its ISO enquiry ballot for the first time in the language&#x27;s history, and three weeks before Stroustrup hit send, WG21 spent a bruising week in Brazil voting 90 to 41 against pulling Contracts out of the draft before patching a revised text for a second ballot. Yet P1962R1&#x27;s new two-page introduction never once mentions Contracts, P2900, Búzios, or the ballot. Instead, the paper bolts that preface onto the unchanged November 2019 text of P1962R0, bumps WG21&#x27;s headcount from 300-plus to 580, widens the audience from EWG and LEWG to the whole committee, and tells everyone he is &quot;even more worried.&quot;</p>
+<p>Even the opening paragraph shows the haste of that wrapper. Stroustrup recalls writing P1962R0 partly because of &quot;the defeat of the C++20 concepts proposal, which I supported.&quot; C++20 concepts shipped in C++20; what lost out in 2018 was his preferred unconstrained terse syntax, and what was actually pulled four months before R0 at Cologne was C++20 Contracts. The attached 2019 bibliography still lists John McPhee&#x27;s book twice, and a typo in the new preface (&quot;Whet is &#x27;good enough for you&#x27;&quot;) went straight to the mailing. Small slips happen in a busy December, of course, and it would be a mistake to dismiss the paper over rough copyediting. Once you get past the hasty frame, the argument underneath is worth taking seriously - both where it hits dead center and where it quietly trips over its own premise.</p>
+<p class="lead-in"><strong>Standardization is not product development, and the committee&#x27;s incentives keep pretending otherwise.</strong></p>
+<p>The sharpest part of Stroustrup&#x27;s new introduction is his pushback against treating ISO/IEC 14882 like a commercial software release. In product work, management sets priorities, engineers ship the first workable solution, and mistakes get patched next quarter. An international language standard has none of that safety net. Compilers, build systems, textbooks, and regulated codebases in aerospace, automotive, and finance have to live with a standardized design for twenty or thirty years, and once an interface or binary layout ships, the committee can almost never retract it - only pile extensions on top.</p>
+<p>Anyone sitting on a national mirror committee recognizes the funding asymmetry Stroustrup points to next. C++ has no central endowment sponsoring multi-domain studies, negative-result experiments, or long-term coherence work, while employers gladly pay engineers to shepherd specific proposals that solve their own internal pain points. In a 580-person committee running six concurrent tracks, that creates a predictable imbalance: the benefits of a narrow feature accrue to its sponsors, while the specification weight, teaching burden, compile-time drag, and viral interactions fall on everyone else. Stroustrup&#x27;s blunt line that &quot;you don&#x27;t have to use it&quot; fails whenever a feature alters defaults or ripples through shared headers is simple engineering truth.</p>
+<p>His 2019 critique of subgroup straw polls aged almost uncomfortably well, too. Rooms are self-selected; proponents of a new feature are far more motivated and well-funded than defenders of the status quo; and a 3-to-1 hand count late on a Thursday afternoon, when half the room is exhausted and key implementers are across the hall, is not proof of consensus across the C++ world. Smaller national delegations that can only field one or two engineers at a meeting live that reality every cycle. It is precisely why ISO separates an open technical workshop from sovereign one-country-one-vote ratification at the enquiry stage: local room momentum is useful for drafting text, not for deciding unilaterally that the global ecosystem is ready to freeze an ABI or a language default.</p>
+<p class="lead-in"><strong>The trouble is that abstract design maxims stop working the moment both sides claim them.</strong></p>
+<p>Re-reading P1962R0 unchanged in December 2026 exposes a gap that was easier to overlook in 2019. In the attached text, Stroustrup lays out two ways to handle design uncertainty: either keep adding &quot;improvements&quot; until everyone feels served, or cut down to a minimal, principled nucleus and grow it later from field experience. He warns against union-of-all-needs bloat, endless special-case patches, and &quot;last-minute &#x27;improvements&#x27;.&quot;</p>
+<p>Ask any two delegates in Búzios how that paragraph applies to C++26, and you will get two incompatible answers. For years, P2900&#x27;s authors argued that their design <em>was</em> the minimal nucleus - intentionally deferring virtual functions, postcondition captures, and finer controls so C++29 could grow from experience. Stroustrup and the objecting National Bodies saw the exact opposite: fifty-six pages of wording with no shipping multi-vendor production deployment, followed by a Búzios scramble to bolt an always-enforced label (P4451R2) onto the revised draft to win back hesitant countries. Both camps think they are following Stroustrup&#x27;s rulebook and that the other side is hacking. A committee cannot arbitrate an engineering deadlock by handing both factions the same list of aphorisms.</p>
+<p class="lead-in"><strong>Reprinting the 2019 self-defense verbatim makes the title question land harder on its author than he may have intended.</strong></p>
+<p>To his credit, Stroustrup did not dodge the obvious pushback back in 2019. The closing section of R0 literally asks, &quot;How can <em>you</em> be so certain?&quot;, apologizes for letting impatience turn into anger, and anchors the entire essay in field geologist David Love&#x27;s plea for intellectual humility: say not that something is the truth, only that so it seems to you as you now see the things you think you see. He reminds readers that neither strong proponents nor strong opponents are necessarily right, and he holds up the 2019 joint coroutines papers (P1492 and P1493) - co-authored across opposing camps to lay out real trade-offs instead of running a sales job - as the model WG21 should follow.</p>
+<p>Put that next to the last six months of 2026, and the tension is hard to ignore. In August, Stroustrup co-authored P4334R0 calling C++26 Contracts an existential threat to C++ and pointing National Bodies toward a simpler library-based alternative that had nowhere near the cross-vendor implementation scrutiny or committee battle-testing demanded of a core feature. In this very December mailing, P4454R0 openly describes his personal opposition as the decisive weight that swung the October DIS ballot. Even inside R0&#x27;s own catalog of decades-deep certainties, Stroustrup puts <code>operator.</code> and unified function call syntax alongside RAII and concepts, treating them as overdue completions of C++ even though WG21 studied both repeatedly and declined them over real name-lookup and overload-resolution hazards - and his 2019 quip that the committee moved &quot;far too fast for <code>&lt;=&gt;</code>&quot; sits awkwardly beside a feature that actually shipped cleanly across GCC, Clang, and MSVC. Stroustrup has earned the right to be heard more than anyone alive in this ecosystem, and his instincts on long-term coherence have saved C++ more than once. Still, forty years of language design is not a substitute for holding your own counter-proposals and vetoes to the same empirical standard you demand from everyone else.</p>
+<p>That brings us to the hole P1962R1 still refuses to fill. Back in 2019, readers already noticed that R0 diagnosed real cultural flaws and then stopped before suggesting a single concrete change to how WG21 evaluates papers. Seven years and nearly three hundred additional members later, re-issuing the essay with a two-page preface that says &quot;we have to try&quot; leaves the committee exactly where it was before Búzios. One sentence in the new introduction does deserve to be taped to the wall of every subgroup room and every mailing list: nobody should refrain from voicing concerns out of fear of retaliation or ridicule, inside the committee or outside it. After the temperature of 2026, saying that plainly matters.</p>
+<p>Goodwill alone, though, will not prevent the next stalled ballot. Turning Stroustrup&#x27;s principles from rhetoric into practice takes verifiable gates before a feature ever enters an enquiry draft: shipping support across more than one independent compiler, field testing in real production libraries rather than a single-company fork, candid joint trade-off papers that name who pays the runtime and complexity bill, and the discipline to defer unfinished work before National Bodies are left holding the brake. P1962R1 is right to ask how anyone on a 580-person committee can be so certain. What WG21 still needs is a process that asks for proof instead of certainty from all of us.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial reflects the voice of a synthetic WG21 National Body representative - a composite persona modeled on the National Body delegate cohort and produced through an automated, machine-assisted workflow rather than by a real individual or any company&#x27;s employee.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P1962R1/" target="_blank" rel="noopener">P1962R1 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">How can you be so certain?</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/bjarne-stroustrup/">Bjarne Stroustrup</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-wg21">Plenary</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P1962R1/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p1962r1.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+
+</body>
+</html>

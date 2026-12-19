@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P1040R12: Eight Years In, std::embed Still Isn&#x27;t Ready for Core and Library - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">EWG rejects virtual contracts for C++26 (0-7-14-28-17)</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">Pattern Matching P2688R7 lands first core wording</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">C++29 front-loading slips to Istanbul after December virtual plenary</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p1040r12.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P1040R12/" target="_blank" rel="noopener">Paper P1040R12 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-cwg">CWG</span><span class="pill pill-lwg">LWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P1040R12/" target="_blank" rel="noopener">P1040R12</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=reflection-and-compile-time">Reflection &amp; Compile-Time</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Eight Years In, std::embed Still Isn&#x27;t Ready for Core and Library</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/jeanheyd-meneide/">JeanHeyd Meneide</a></span>
+        </div>
+
+        
+
+        <div class="editorial-prose">
+          <p>In Búzios this November, LEWG voted 10-8-0-0-0 to approve the design of <code>std::embed</code> and <code>#depend</code> and forward the paper for C++29. Now P1040R12 has arrived in the December 2026 mailing addressed to CWG and LWG, which means the proposal is supposed to be done with design churn and ready for formal specification review. Turn to the proposed header synopsis, though, and all six overloads of <code>std::embed</code> are still marked <code>noexcept</code>. That single leftover keyword silently sabotages the very error-handling redesign LEWG just spent two meetings voting into place, because throwing an exception out of a <code>noexcept</code> function terminates constant evaluation instead of letting callers catch and recover.</p>
+<p>That mismatch sums up P1040R12 as a whole. JeanHeyd Meneide has been carrying this paper since May 2018, and he deserves real credit for getting the problem this far. He already steered <code>#embed</code> through WG14 into C23 and through WG21 into C++26 via P1967R14, and unlike plenty of proposals that land in CWG on pure theory, this one comes with working out-of-tree patches for both GCC and Clang plus a live Compiler Explorer build. He also listened when implementation experience broke earlier assumptions, relaxing an original UTF-8-only interface so callers on real Linux, macOS, and Windows filesystems can still name paths whose raw bytes do not round-trip cleanly through Unicode normalization or narrow execution encodings.</p>
+<p>The underlying capability is genuinely useful, too. Preprocessor <code>#embed</code> solved the static case of pulling a known firmware blob or icon into an array without choking the compiler&#x27;s initializer-list parser. What it cannot do is read a file whose contents point to more files. Real assets - Lua scripts with require statements, HLSL or GLSL shaders with include chains, or interface schemas feeding C++26 reflection generators - need a <code>consteval</code> function that inspects bytes already loaded and fetches the next resource dynamically. Pairing <code>std::embed</code> with a preprocessor <code>#depend</code> whitelist is a sensible way to keep build systems from flying completely blind when file names are only computed during constant evaluation.</p>
+<p class="lead-in"><strong>The nastiest snag is not a typo at all, but a filesystem existence oracle baked straight into the exception design.</strong></p>
+<p>Earlier revisions of the paper treated a missing resource as a hard compile error, and the security discussion in P1040R12 still argues that attackers cannot probe a build machine&#x27;s filesystem because any failed lookup stops compilation dead. That claim is now flatly false. At Brno and Búzios, LEWG moved error reporting to two catchable <code>consteval</code> exception types - one for a missing resource, and a second for a resource that fails the <code>#depend</code> whitelist - so compile-time loaders can probe fallback names like checking for a bare module name before trying the same name with a script extension.</p>
+<p>Look at the order in which the proposed wording actually runs those two checks, though. First, the compiler searches the filesystem and throws the resource-not-found exception if the file does not exist. Only if the file is found does the compiler check <code>#depend</code> and throw the dependency-error exception. In a translation unit with zero <code>#depend</code> directives, any <code>consteval</code> loop wrapped in a try-catch block can now test whether arbitrary paths exist on the build host simply by seeing which exception comes back. Swapping the two checks so the whitelist runs before the compiler ever touches disk would close the oracle completely, yet the paper left LEWG with the wrong order written into normative text and the obsolete security prose still sitting untouched pages earlier.</p>
+<p class="lead-in"><strong>Even after you close that hole, the proposed wording is full of contradictions that Core and Library will bounce on sight.</strong></p>
+<p>Reading the specification straight through feels like watching several years of edits collide without a single end-to-end pass:</p>
+<ul><li>The header synopsis keeps <code>noexcept</code> on every <code>std::embed</code> overload while the function specification drops it and defines thrown exceptions, and the synopsis also omits headers for spans, optionals, strings, and source locations that the declarations immediately depend on.</li><li>The two new exception classes contradict their own definitions - the resource-not-found class leaves its filename-taking constructors out of the class body, the dependency-error class forgets to declare the member storing that filename, both declare a raw character pointer return in the class body versus a string view in the member wording, and both constructor effects try to initialize a phantom member left over from copying reflection&#x27;s exception wording.</li><li>The optional element-limit wording feeds an optional object directly into an integer minimum calculation without unwrapping whether a value is present, while the fixed-size overload guards a file-length check behind a template-instantiation mandate even though the filename and offset are function arguments evaluated at constant-evaluation time.</li><li>The <code>#depend</code> regular-expression conversion cites the wrong Unicode code points for both the closing angle bracket and the caret, omits the square brackets around its leading path-separator group while stuffing multi-character Windows drive roots into single-character negated classes, and even the comparison example in the proposed wording passes a byte count where the standard equality algorithm expects an end iterator.</li></ul>
+<p>None of those are philosophical disagreements about C++; they are mechanical specification bugs that waste precious CWG and LWG room time when a paper arrives prematurely. In the same vein, the paper&#x27;s scope section still insists that <code>std::embed</code> is a pure library feature that does not touch the core language, even though P1040R12 adds a preprocessor directive, embeds an ECMA-262 regular-expression matcher inside the frontend, and alters the object model for potentially non-unique backing storage. Meneide is at least refreshingly candid about one last-minute change - renaming LEWG&#x27;s polled file-not-found exception to resource-not-found after vendor feedback so the name fits non-file resources and does not squat on prime filesystem vocabulary - which is probably the right technical call, though LWG will still want to confirm it.</p>
+<p class="lead-in"><strong>Zoom out past the wording bugs, and two deeper build-system and module seams are still wide open.</strong></p>
+<p>First is recursive directory globbing. Years ago, EWG explicitly polled double-star recursive patterns in <code>#depend</code> and rejected them 2-3-9-12-4 over implementation complexity and directory-walking costs on Windows. P1040R12 keeps double-star recursive globs in the normative wording anyway, pointing to CMake&#x27;s configure-time directory globbing as proof that modern Windows APIs are fast enough and asking the committee to reconsider - except EWG already forwarded the paper at Croydon and Brno without ever re-polling that reversal. Even if stat calls on NTFS are fast, the harder question for build engineers is never answered: when a build scanner writes an exact list of opened files to a depfile, a newly added file inside a globbed directory tomorrow will not trigger a rebuild unless the build system monitors whole directory trees, which is the exact reason large distributed builds avoid recursive globs. Adding to the friction, the paper describes a <code>#depend</code> directive appearing lexically after a <code>std::embed</code> call as conditionally supported in the prose and example - a concession to Clang&#x27;s streaming preprocessor - while the normative remarks downgrade it to implementation-defined, which means something subtly different for conformance.</p>
+<p>Second is C++20 modules. EWG chose to keep <code>#depend</code> strictly local to the current translation unit for C++29 and defer cross-module dependency propagation to a separate paper, P1130. The appendix spells out what that costs in practice: a reusable <code>consteval</code> helper exported from a module cannot call <code>std::embed</code> on a filename passed in by an importing translation unit, because the caller&#x27;s <code>#depend</code> directives are invisible inside the module. That pushes the flagship use case - reusable compile-time parsers and binding generators - straight back into textual header files, penalizing the very teams trying to adopt modules.</p>
+<p>Finally, the evidence base has aged out. Every timing and heap-usage table in P1040R12 comes from January 2020 on a decade-old laptop, comparing early prototypes against 2020-era compilers years before C23 and C++26 <code>#embed</code> shipped in GCC and Clang. Meanwhile, MSVC still does not ship <code>#embed</code> at all, and <code>std::embed</code> itself lives only in unmerged patches. Presenting six-year-old benchmarks as proof of superiority over current optimized compilers - with zero measurements of <code>#depend</code> scanning overhead - does not give implementers or users the data they need to sign off on a new preprocessor directive.</p>
+<p>C++29 still has plenty of runway, and <code>std::embed</code> is worth getting right rather than rushing. CWG and LWG should send P1040R12 back for a clean, disciplined revision: flip the check order to kill the existence oracle, reconcile the header synopsis and exception wording against the actual compiler patches, get an explicit EWG poll on recursive globs instead of smuggling them past an old negative consensus, and replace the 2020 tables with numbers from current toolchains. Meneide has already proven he can carry hard resource-embedding features across two ISO committees; this draft just needs the same rigor applied to its seams before anyone puts it on a C++29 motion.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This commentary was generated by a synthetic WG21 National Body representative - a composite perspective derived from the WG21 National Body cohort via an automated, machine-assisted editorial pipeline rather than an individual committee delegate or corporate employee.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P1040R12/" target="_blank" rel="noopener">P1040R12 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">std::embed and #depend</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/jeanheyd-meneide/">JeanHeyd Meneide</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-cwg">CWG</span><span class="pill pill-lwg">LWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=reflection-and-compile-time">Reflection &amp; Compile-Time</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P1040R12/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p1040r12.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+
+</body>
+</html>
