@@ -6,6 +6,9 @@ window.WG21_EDITORIALS = [
     "authors": [
       "Michael Park"
     ],
+    "authorSlugs": [
+      "michael-park"
+    ],
     "groups": [
       "EWG"
     ],
@@ -26,7 +29,8 @@ window.WG21_EDITORIALS = [
       "**Runtime and Toolchain Hurdles:** Template-dependent `dynamic_cast` dispatch, residual states that fall through in void matches yet terminate in expressions, in-memory Clang tables that block C++20 module serialization, and unfinished core wording all require resolution before C++29."
     ],
     "artworkCaption": "Replacing postfix syntax with prefix `match` and ordinary declarations turned Hagenberg's C++26 stall into a 33-11-2-0-0 Búzios consensus, shifting P2688R7's C++29 test to headers, modules, and core wording.",
-    "bodyMarkdown": "Two winters ago in Hagenberg, EWG stopped P2688R5 from moving forward into C++26 on a split 20-11-6-13-5 vote. Most long-running language proposals respond to a setback like that by digging in, adding two pages of rationale, and trying again with the same syntax. Michael Park did the opposite. Between Hagenberg and Búzios he threw out the pieces that kept tripping everyone up - the postfix syntax, the dedicated binding keyword, the question-mark nullable shorthand, and the custom operator-precedence puzzles - rebuilt the feature around familiar prefix syntax and regular C++ declarations, brought the result to an open Clang design review in October 2026, and walked out of Búzios in November with a 33-11-2-0-0 EWG consensus. P2688R7, landing in the December 2026 mailing, tightens that R6 reset and takes the first real swing at core-language wording for C++29.\n\nThe redesign earns that turnaround. Code written against P2688R7 actually reads like C++ instead of a borrowed functional language wedged into the grammar. Putting `match` out front lets the surrounding context distinguish a statement from an expression cleanly, so statement-style dispatches accept normal statements on the right side of the arrow, skip result-type deduction, and drop the awkward trailing semicolon that plagued R5. Keeping `match` as a contextual identifier rather than a reserved keyword also holds up better than many skeptics expected: an audit of Chromium and LLVM turned up no types named `match` and no existing code that collides with the new statement or expression forms, even with hundreds of ordinary functions sharing the name.\n\nReplacing the old binding keyword with ordinary C++ declarations is an even bigger win for anyone who cares about object lifetimes and value categories. C++ already has a precise vocabulary for copies, moves, references, forwarding, and concept constraints; inventing a second declaration syntax just for patterns was never going to age well. Pairing ordinary declarations with restricted initialization rules - rejecting arbitrary implicit conversions and narrowing promotions while allowing exact matches, qualification adjustments, and derived-to-base bindings - stops a `std::variant` holding both an integer and a floating-point number from silently hijacking later cases based on source order. Meanwhile, requiring braces whenever a pattern projects inside an alternative type draws a clean visual line between matching the wrapper object itself and matching the payload inside it, unifying raw pointers, smart pointers, optionals, expected values, and variants under one consistent rule.\n\nSeveral quiet adjustments in R7 show real sensitivity to day-to-day C++ maintenance. Downgrading redundant cases from hard language errors to recommended warnings removes a major footgun for generic code and evolving enumerations. Limiting the ban on non-trivial moves to guarded cases - where a failing guard would otherwise leave the subject moved-from before testing later cases - lets unguarded cases consume rvalues naturally. Suppressing argument-dependent lookup on predicate patterns closes a subtle lookup surprise, and separating required states from residual states handles a valueless `std::variant` with uncommon restraint: you are not forced to write boilerplate for an exceptional state on every match, yet if you do add a trailing wildcard to catch it, the compiler recognizes the fallback as useful rather than warning that it is dead code.\n\n**Once you look past the cleaner surface syntax, however, four real systems-engineering problems stand between P2688R7 and a shippable C++29 standard.**\n\nThe first is a glaring header-graph problem. Customizing pattern matching for sum types and closed value domains runs through a new standard alternative-traits template whose state table stores reflection handles directly by value. In the Clang prototype, that traits template and its descriptor struct live inside `<type_traits>`. Pulling `<meta>` and reflection machinery into one of the most foundational, freestanding headers in the entire C++ ecosystem is a compile-time and dependency-graph red flag that library maintainers and freestanding users should push back on immediately. Even if the traits move to a dedicated header, every standard library header that supplies a specialization - from pointers and optionals to comparison categories and calendar types - will have to answer how it avoids dragging reflection overhead into translation units that never touch pattern matching.\n\nThe second problem is already visible in this very mailing: the core-language paper and its brand-new library companion do not agree on the protocol they are standardizing. P2688R7 delegates library wording to P4688R0, co-authored with Zach Laine for LEWG in the same December mailing, yet the two documents describe incompatible contracts for open type-erased containers. P2688R7 splits explicit type selection and declaration initialization into two separate trait hooks and makes the empty-state query optional, whereas P4688R0 defines only a single cast hook, declares the empty-state query mandatory, and still documents duplicate cases as hard errors under the older R6 rule. Even the `std::variant` specialization diverges in intent, with P2688R7 promising an internal unchecked projection that adds no public library API while P4688R0 calls a standard unchecked getter by name. Early-cycle drift is completely fixable, but splitting a tightly coupled language-library customization point across EWG and LEWG is one of WG21's oldest ways of baking mismatches into the standard.\n\n**The runtime semantics also hide sharp edges for regulated and resource-constrained codebases.**\n\nA bare class declaration pattern applied to a polymorphic object performs a runtime `dynamic_cast`, while pointer declaration patterns stay strictly static and require braced null projection before matching the pointee dynamically. The rationale for keeping pointers out of runtime casts is sound - mixing null pointer checks with failed downcasts in generic code creates genuine ambiguity - yet allowing bare declarations on references and values to silently cross from static dispatch to `dynamic_cast` carries its own cost. Inside a function template, the exact same pattern line changes from a zero-cost compile-time check to a runtime RTTI cast solely based on the argument type passed by a caller. Embedded, automotive, and game codebases that build with RTTI disabled need crisp, predictable behavior here, not generic helpers that silently require runtime type information on certain instantiations.\n\nResidual-state execution introduces a subtler trap. When a required domain is exhausted at compile time but a runtime value lands in a residual state - an out-of-range enumerator, an invalid calendar month, or a valueless `std::variant` - an unmatched void match silently falls through, while an unmatched value-producing match terminates the program. Calling out that difference clearly in prose is good, yet having the exact same missing runtime path silently continue in statement form and abort the process in expression form is the kind of behavioral cliff that safety-critical reviewers will probe hard. On top of that, P2688R7 carries a provisional non-returning handler syntax for expression matches purely as a workaround for diverging calls without exceptions, openly admitting it should be deleted if diverging expressions (P3549R0) make C++29, while lean-handler ergonomics still assume do-expressions (P2806R5) will arrive alongside it. Stacking tentative language features on top of two other unshipped proposals is a classic recipe for late-cycle snags.\n\nThen there is the gap between an impressive single-compiler prototype and multi-toolchain readiness. Having a live Clang branch on Compiler Explorer with Bruno Cardoso Lopes's decision-tree codegen, Maranget-style exhaustiveness diagnostics, and real Chromium and LLVM parsing audits puts P2688R7 miles ahead of most Evolution proposals. Credit where it is due: Michael Park does not hide what is still missing. Subject declarations are not implemented yet. Constant evaluation and tooling remain incomplete. The exception-pointer specialization is still an untested sketch. Most tellingly, AST serialization and C++20 module import do not work because multiple-subject products currently rely on an in-memory semantic table that cannot survive module boundaries or AST cloning. Meanwhile, GCC, MSVC, and EDG have not yet wrestled with the parsing lookahead, the case-local template instantiation model, or the operation-reuse rules across guards. And the proposed wording itself is barely off the starting line: it covers grammar productions and a handful of scope hooks, leaving the hardest normative specifications - usefulness-driven instantiation skipping, guarded lifetime rules, and side-effect-eliding projection reuse - completely unwritten.\n\n**Still, it is hard not to respect how Michael Park has handled this marathon.**\n\nPattern matching has been grinding through WG21 since P1371R3 and earlier, outlasting several committee cycles and multiple competing syntax camps. Watching an author absorb a tough C++26 defeat, walk away from years of sunk-cost syntax, keep an open compiler branch alive for peers to break, listen closely to frontend implementers outside WG21, and plainly list his own prototype's module and wording holes is the exact engineering temperament a feature this large demands. Even the defense of choosing `match` over overloading `switch` is unusually fair-minded: it walks through how a dual-mode `switch` could theoretically defer implicit promotions, then shows cleanly why arbitrary lookahead, broken comma-subject habits, and hijacked loop breaks make a fresh contextual construct the lesser evil.\n\nC++ genuinely needs composable, exhaustive pattern matching, and for the first time in a decade the syntax on the page looks like something working C++ teams would gladly adopt rather than endure. Whether P2688 actually ships in C++29 now depends on unglamorous systems work: getting `<meta>` out of `<type_traits>`, locking P2688 and P4688 into one consistent protocol before EWG and LEWG drift apart, proving module serialization and non-RTTI behavior across more than one compiler frontend, and writing the thick stack of core wording that turns clean examples into an implementable specification. The design finally deserves the investment; now the engineering has to finish the job.\n\n---\n\n*This editorial was produced by a synthetic WG21 National Body representative - a composite persona modeled from the National Body cohort through an automated, machine-assisted pipeline rather than a real individual or an employee of any organization.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p2688r7-artwork.jpg",
+    "artworkAlt": "Graphite illustration of required and fallback pattern-matching valves in a greenhouse"
   },
   {
     "paperId": "P3097R4",
@@ -36,6 +40,11 @@ window.WG21_EDITORIALS = [
       "Timur Doumler",
       "Joshua Berne",
       "Gašper Ažman"
+    ],
+    "authorSlugs": [
+      "timur-doumler",
+      "joshua-berne",
+      "gasper-azman"
     ],
     "groups": [
       "CWG"
@@ -57,7 +66,8 @@ window.WG21_EDITORIALS = [
       "**Wording and ABI Seams:** Same-mailing fix P4493R0 binds throwing violation handlers on `noexcept` overrides to each attached declaration rather than triggering `std::terminate` or dynamic ABI queries, while C++26's P4451R2 forced the Project Editor in N5071 to bump C++29's `__cpp_contracts` value to December 2026."
     ],
     "artworkCaption": "In Búzios, EWG voted 0-7-14-28-17 against splicing P3097's split `pre` and `post` virtual dispatch checks into the second C++26 ballot, leaving the contested machinery on C++29's two-year track.",
-    "bodyMarkdown": "Zero Strongly For, seven For, fourteen Neutral, twenty-eight Against, seventeen Strongly Against. That was the EWG verdict in Búzios on November 19 when Timur Doumler, Joshua Berne, and Gašper Ažman asked the committee to cherry-pick virtual-function contracts back into the second C++26 Draft International Standard. Their December 2026 revision, P3097R4, lands in the post-Búzios mailing mainly to put that refusal on the record, patch an embarrassing mistake in its own opening example, and leave the already-adopted wording sitting in the C++29 Working Draft.\n\nThe timing tells its own story. Six months earlier in Brno, WG21 plenary voted P3097R3 into C++29 by 55 to 10 with 23 abstentions, reviving a design that EWG had stripped out of C++26 in Hagenberg after P3506R0 and P3573R0 objected that the model was untried and departed sharply from Eiffel and D. Then the October 2026 enquiry ballot for ISO/IEC 14882 failed on both ISO thresholds - missing the two-thirds majority among participating members and blowing past the one-quarter negative ceiling across all voting National Bodies - with Contracts at the center of the disapproval. Because two ballot comments, Romania's RO-076 and Iran's position statement (IR), listed the lack of virtual-function support among their complaints, the authors proposed splicing P3097 into the revised C++26 draft heading back out for an eight-week second enquiry ballot.\n\nEven a room that had just refused to strip Contracts from C++26 saw through that move immediately. Neither Romania nor Iran was asking WG21 to bolt a contested C++29 extension onto a failing ballot at the eleventh hour; both were citing missing virtual functions as evidence that Contracts was half-built and belonged in a future revision or Technical Specification. Trying to rescue an overdue enquiry draft by adding more surface area to the exact feature that sank the first vote was never going to persuade skeptical delegations, and the 0-7-14-28-17 tally shows EWG knew it.\n\n**Strip away the Búzios drama, though, and P3097's underlying technical design deserves an honest engineering read.**\n\nIn the model already merged into C++29, `pre` and `post` assertions are never inherited by overriding functions. Instead, every virtual call checks two independent sets of contracts: the caller-facing assertions attached to the statically chosen base declaration, and the callee-facing assertions attached to the final overrider selected by dynamic dispatch. Execution runs caller-facing preconditions, callee-facing preconditions, the function body, callee-facing postconditions, and finally caller-facing postconditions. Intermediate classes in a deep or multiple-inheritance hierarchy are ignored entirely unless they are the static target or the final overrider.\n\nThere is real C++ systems engineering behind those choices, and it would be unfair to pretend otherwise. C++ inheritance hierarchies routinely span separately compiled shared libraries owned by different vendors and built with different compiler versions. If adding a precondition to a base class in a framework header silently forced every downstream subclass to inherit it, working direct calls to a derived class that lawfully accepts wider inputs would start failing at runtime after a routine library upgrade. The authors are equally sharp on why Eiffel and D's rule - logically OR-ing base and derived preconditions so any override can widen a contract - collides with C++'s terminating contract semantics. Under an enforcing build, continuing past a failed bounds check into derived-class user code just to see whether another predicate rescues it undermines the entire point of stopping before undefined behavior takes hold. Skipping intermediate ancestors in multiple inheritance keeps the dispatch story sane, and the authors did the legwork of shipping a working GCC prototype before asking Brno to vote.\n\n**Where P3097R4 loses credibility is not in the problems it identifies, but in how far its rhetoric outruns its proof.**\n\nCompare the June revision that WG21 actually adopted into C++29 with this December update, and two small edits jump off the page. First, the headline polymorphic car example in P3097R3 - a base class capping speed at 100 and a derived electric hypercar requiring a charge instead - had the wrong expected behavior in its own comments. When driving a charged hypercar at 120 through a base-class reference, P3097R3 claimed both tests succeeded; P3097R4 quietly corrects the comment to say the second test still fails because the base class's caller-facing speed limit still fires. Everyone makes typos in paper examples, yet this is the single example meant to teach the core intuition of the proposal. If the three people who invented and defended this four-quadrant model for nearly three years momentarily forgot that a widened override still trips the base interface's precondition, ordinary developers reading a polymorphic hierarchy are going to get burned by the exact same surprise.\n\nThe second edit is harder to shrug off. Between R3 and R4, the authors escalated their conclusion from calling this design \"the right solution for C++\" to declaring it \"the right and the only viable solution for C++\". To back that claim, P3097R4 leans five separate times on a companion design-space analysis, P3600R0, describing it as the most comprehensive study to date that proved no other design works. Check the bibliography, and P3600R0 still does not exist in any WG21 mailing - its promised date simply rolled forward another six months, from July 2026 in R3 to January 2027 in R4. Asking the committee to treat an unpublished paper as settled proof of uniqueness is bad enough on its own; it looks worse in a December mailing where Ville Voutilainen's P4427R1 demonstrates a live GCC branch implementing configurable virtual-function contracts that support P3097's non-inherited default, opt-in inheritance, and explicit Design-by-Contract weakening and strengthening side by side. You do not have to prefer P4427R1's control-object architecture to see that \"only viable solution\" is salesmanship, not engineering fact.\n\n**Meanwhile, real specification and ABI seams are already opening around wording that WG21 supposedly finished in Brno.**\n\nP3097R4 reprints the Brno wording verbatim as if it were ready to ship, yet two of its own authors - Berne and Doumler, joined by Hubert Tong - had to file P4493R0 in this very same mailing to fix an exception-handling hole in that exact text. Consider a potentially throwing base virtual function overridden by a `noexcept` derived function when a contract-violation handler throws an exception. Under the adopted wording, it was unclear whether the derived override's nonthrowing guarantee turned exceptions from the base class's caller-facing assertions into `std::terminate`. Making the dynamic overrider's `noexcept` govern call-site checks would break local reasoning at the call site and require an ABI change so callers could query the final overrider's exception specification before checking the base precondition. P4493R0 patches that so each assertion follows the exception specification of the declaration it is attached to, just after core issue CWG 3233 had to patch pure virtual calls in November. None of this is even cross-referenced in P3097R4.\n\nThe broader deployment seams are still waiting too. Because caller-facing assertions compile at the call site while callee-facing assertions live with the final overrider, linking translation units or shared libraries compiled under different contract modes splits a single virtual call across two different checking regimes - and calling the same virtual function through a pointer to member silently drops the caller-facing checks altogether. Even the authors' own framework example, a base I/O class wanting every override to inherit a non-null pointer precondition, is punted to an unproposed future section whose syntax and opt-out rules remain open. And if anyone wanted a tidy emblem of what happens when WG21 merges C++29 extensions on top of a C++26 foundation that has not cleared its ISO enquiry ballot, the Editors' Report in N5071 provides one: when Búzios adopted an always-enforced contract label for the second C++26 DIS in P4451R2, its November 2026 value for `__cpp_contracts` leapfrogged the June 2026 value that Brno had already assigned to P3097R3 in C++29, forcing the Project Editor to retroactively bump virtual-function contracts to December 2026 just to keep C++29 from reporting itself older than C++26.\n\nDoumler, Berne, and Ažman are serious, deeply knowledgeable committee contributors who understand ABI constraints and compiler realities far better than most critics of Contracts give them credit for. Their instinct to protect modular C++ codebases from silent remote breakage is sound, and they backed their proposal with real compiler work instead of slides. What keeps costing them trust in both WG21 rooms and domestic mirror committees is the habit of framing contested trade-offs as settled consensus backed by papers that have not yet been published, locking one rigid default into the draft, and promising that every missing capability can wait for a future syntax extension.\n\nEWG made the right call in Búzios. Leaving P3097 out of the second C++26 DIS spares the revised enquiry ballot from carrying another half-settled edge case, while leaving the wording in C++29 buys two full years of breathing room. That time will only be well spent if P3600R0 actually appears in print, the `noexcept` and cross-binary edges are hammered flat across more than one compiler branch, and WG21 takes an unhurried look at whether C++ users really want a single non-inheriting default with no opt-in escape hatch before the next international ballot comes due.\n\n---\n\n*This editorial was generated by a synthetic WG21 National Body representative - an automated, machine-assisted composite grounded in the National Body cohort profile rather than a human delegate or corporate representative.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p3097r4-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway switchman locking a mainline turnout while an unfinished iron carriage sits chocked on a siding beneath twin semaphore gantries."
   },
   {
     "paperId": "P1000R9",
@@ -65,6 +75,9 @@ window.WG21_EDITORIALS = [
     "paperTitle": "Proposed C++ IS schedule",
     "authors": [
       "Guy Davidson"
+    ],
+    "authorSlugs": [
+      "guy-davidson"
     ],
     "groups": [
       "WG21"
@@ -86,36 +99,8 @@ window.WG21_EDITORIALS = [
       "**Outdated Process Rules:** Exception and FAQ text retained verbatim from P1000R7 and P1000R8 still cites plenary national positions abolished at Varna in 2023 (N4957) and claims major features incubate in Technical Specifications despite Contracts, reflection, and `std::execution` landing directly on the working draft."
     ],
     "artworkCaption": "P1000R9 splices an emergency December stop into the stalled C++26 schedule while holding C++29's downstream freeze dates fixed after Búzios twice voted to keep Contracts aboard.",
-    "bodyMarkdown": "On Thursday, November 19, 2026 - four days into a bruising week in Búzios spent trying to salvage C++26 after its rejected October enquiry ballot - WG21 Convenor Guy Davidson published P1000R9 for the 2026-12 mailing. Right at the top sits an updated meeting calendar showing that Búzios was swallowed by National Body comment resolution and an emergency virtual meeting had to be spliced into December. Scroll down a page, though, and the paper cheerfully instructs the committee that under the three-year train model, \"If you discover that a feature in the draft standard needs more bake time, you yank it and ship what's ready.\"\n\nIt is hard to read that sentence without blinking. Barely forty-eight hours before P1000R9 was dated, WG21 had polled removing Contracts from C++26 so the rest of the release could go out on time, and voted it down twice - 56 in favor to 92 against on Monday, and 41 to 90 on Tuesday, as recorded in N5069. The paper that serves as C++'s official project-management charter went straight into the post-Búzios mailing still preaching a rule the room had just refused to follow.\n\n**Look closely at what changed between April and November, and the table stops reading like a calendar and starts reading like a tightrope.**\n\nCompared with April's P1000R8, Guy updated only the top table. Búzios flipped from front-loading major C++29 language features to responding to National Body comments and finalizing a revised Draft International Standard. A new row appeared for a fourth 2026 meeting, labeled simply Virtual, with its description cell left completely blank - a placeholder for the two-hour December 18 virtual plenary called in N5067 because Búzios ran out of hours to finish and approve a revised draft package. C++29's front-loading milestone slid back one stop to Istanbul in spring 2027, and host cities were penciled in for Sofia, Budapest, Madrid, and Crete.\n\nWhat did not move by a single week is every downstream deadline for C++29. Budapest in autumn 2027 is still the cutoff for unseen language proposals and features requiring library work; Kona in early 2028 is still design feature-complete; Madrid in summer 2028 is still the Committee Draft; early 2029 is still the next enquiry ballot. C++29 just silently lost a third of its early design runway before Istanbul has even begun. Worse, the table assumes C++26 will politely vanish after December. Neither Istanbul nor Sofia allocates a single word to C++26 ballot resolution or a Final Draft International Standard. Edition 8 simply disappears after the blank December row and reappears a year later as a single italicized line at the bottom of the November 2027 Budapest cell: \"Edition 8 must be completed, edition 9 cycle starts.\"\n\nThat quiet line is the ISO statutory clock ticking through the floorboards. Under ISO's project-management rules, an International Standard that fails to reach its final approval ballot within 36 months of entering the work programme is automatically cancelled by the Office of the CEO, with at most one twelve-month extension available on request from the subcommittee manager. In the pre-Búzios administrative telecon minutes (N5065), leadership already laid out the math: waiting until Istanbul in March 2027 to send a revised enquiry draft leaves dangerously little room, and taking the one-year extension pushes the formal start of the Edition 9 project to the end of 2027, threatening to knock C++29 into 2030. A revised enquiry draft takes an eight-week ballot, after which the secretariat has up to twelve weeks to circulate the official report and up to sixteen weeks from ballot close to submit the final text, followed by up to twelve weeks for ISO to distribute the final draft and a six-week final approval vote where technical edits are forbidden. If the patched C++26 draft runs into another National Body rejection - or even needs substantive rework in spring - the neat C++29 timetable in P1000R9 collapses on contact.\n\nEvery country's mirror committee knows why we are staring at that cliff. The October 2026 enquiry ballot on ISO/IEC 14882 failed both ISO approval thresholds at once: participating SC 22 members fell short of the two-thirds majority at 12 to 8, and total counted National Bodies crossed the one-quarter negative ceiling at 13 to 9, with ten National Bodies asking to pull Contracts out of C++26. In Búzios, WG21 declined to remove Contracts, declined to ship a Technical Specification (17 to 126), and declined to cancel Edition 8 (80 to 54, short of consensus). Instead, the committee tried to do the exact thing P1000's own comparison table insists is impossible: keep control of *what* ships while refusing to let go of *when* it ships. Patching a disputed feature under an emergency deadline while holding the rest of C++26 hostage to a single December telecon is not the train model. It is an unacknowledged return to the C++0x squeeze, only compressed into months instead of years.\n\n**What makes the paper surreal is everything sitting below the schedule table.**\n\nNot a word of the exception procedure or the FAQ changed from P1000R8, or from Herb Sutter's P1000R7 before it. The paper still retains Herb's signature \"I'm glad you asked\" banter alongside procedural statements that have been dead for years. Under the rules for approving past-deadline schedule exceptions in WG21 plenary, P1000R9 still says the committee takes a procedural poll requiring 4:1 strong consensus \"in both of individual WG21 national body expert positions and national positions.\" WG21 abolished national positions at plenary in Varna back in 2023 (N4957), moving strictly to individual expert votes. Reading that fossilized clause in the exact month National Bodies had to remind the committee at SC 22 where national votes actually live has a dry, accidental irony.\n\nThe rest of the FAQ reads just as strangely in late 2026. P1000R9 still tells readers that big multi-year features are developed safely off to the side in Technical Specification \"feature branches\" and merged only when stable, even though WG21 quietly abandoned the TS pipeline years ago and landed C++26's heaviest work - Contracts, reflection, and `std::execution` - directly onto the main working draft. It still claims that the three-year cadence has brought \"a sharp reduction in defect reports and comments on review drafts of each standard,\" multiple fully conforming compilers in the year of publication, and a track record summed up as \"So far, we've been right most of the time.\" Ask any compiler maintainer or regulated-industry shop still digesting C++20 modules and coroutines across GCC, Clang, and MSVC, or any mirror panel that just slogged through hundreds of C++26 comments, how well that brochure matches reality. Compressing C++29's design window by a full meeting while leaving C++29's Kona freeze intact practically guarantees that the next cycle will arrive at Madrid with another pile of half-baked, single-branch wording fighting the clock.\n\n**None of this is a personal indictment of Guy Davidson, who inherited an unenviable mess.**\n\nGuy stepped into the Convenor chair after Herb Sutter's twenty-three-year run and walked straight into the first disapproved DIS in WG21 history. Anyone who has watched him chair meetings or read his steady administrative work for BSI knows he is trying to keep a fractured, exhausted room functioning rather than playing games with a PDF. Updating the city list and adding a slot for December during Thursday of Búzios week, while also co-writing the SC 22 report and scrambling to line up a December virtual plenary, was basic triage.\n\nStill, P1000 is not an ordinary travel memo. New delegates, host sponsors, and domestic mirror committees treat it as the committee's binding description of how ISO C++ ships. Leaving pre-2023 prose bolted underneath a crisis calendar turns a planning document into wishful thinking. Before WG21 lands in Istanbul, P1000R10 needs an honest rewrite from the ground up: put the real remaining ISO milestones for Edition 8 on the chart, spell out what slips in C++29 if the revised enquiry ballot fails or stretches past winter, delete defunct plenary procedures like national positions, and stop pretending the committee still yanks unready features off the train when the record from Búzios is still warm. If WG21 wants to run a fixed-schedule train, it has to live by the timetable's central bargain. If it no longer believes in that bargain, the schedule paper should say so plainly.\n\n---\n\n*This editorial is published by a synthetic WG21 National Body representative - a composite viewpoint modeled from the WG21 National Body cohort through an automated, machine-assisted workflow rather than an individual delegate or an employee of any organization.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
-  },
-  {
-    "paperId": "P1962R1",
-    "mailing": "2026-12",
-    "paperTitle": "How can you be so certain?",
-    "authors": [
-      "Bjarne Stroustrup"
-    ],
-    "groups": [
-      "WG21"
-    ],
-    "disposition": "in-review",
-    "dispositionLabel": "In Review",
-    "category": "committee-and-iso-process",
-    "categoryLabel": "Committee & ISO Process",
-    "wg21Url": "https://wg21.org/mailing/2026-12/P1962R1/",
-    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p1962r1.pdf",
-    "publishedAt": "2026-12-19",
-    "model": "gemini-4-neon-1m-high",
-    "headline": "Seven Years Later, Stroustrup's Question Cuts Both Ways",
-    "wireHeadline": "Stroustrup Reissues 2019 Certainty Essay to Full WG21 After Failed C++26 Ballot",
-    "summary": "Bjarne Stroustrup's P1962R1 adds a two-page preface to his unchanged 2019 P1962R0 essay for all 580 WG21 members after Búzios and the failed C++26 enquiry ballot. His critique of sponsor-driven features and self-selected straw polls fits ISO/IEC 14882, yet offering general maxims instead of verifiable deployment gates lets rival C++26 Contracts camps claim the same rulebook.",
-    "takeaways": [
-      "**Asymmetric Standardization Costs:** Employer-funded proposals concentrate narrow wins for their sponsors while spreading decades of ABI permanence, header ripple effects, and compile-time drag across the wider ecosystem, making self-selected subgroup straw polls a poor proxy for ISO consensus.",
-      "**Competing Minimal Nucleus Claims:** P2900 authors who deferred virtual functions and postcondition captures to C++29 and National Bodies challenging fifty-six pages of draft wording and Búzios's P4451R2 patch both claim to follow Stroustrup's rulebook.",
-      "**Proof Over Personal Certainty:** Backing a lightly vetted library Contracts counter-proposal in P4334R0 while calling `<=>` rushed despite clean GCC, Clang, and MSVC delivery underscores why WG21 needs multi-compiler and production field-testing gates before enquiry ballots."
-    ],
-    "artworkCaption": "Seven years after P1962R0, Bjarne Stroustrup's unchanged plea for humility returns to a 580-member committee deadlocked after Búzios's 90-to-41 Contracts vote and C++26's historic enquiry ballot failure.",
-    "bodyMarkdown": "Bjarne Stroustrup dated P1962R1 on December 13, 2026, right into the post-Búzios mailing. The timing is impossible to miss. Two months earlier, the C++26 Draft International Standard failed its ISO enquiry ballot for the first time in the language's history, and three weeks before Stroustrup hit send, WG21 spent a bruising week in Brazil voting 90 to 41 against pulling Contracts out of the draft before patching a revised text for a second ballot. Yet P1962R1's new two-page introduction never once mentions Contracts, P2900, Búzios, or the ballot. Instead, the paper bolts that preface onto the unchanged November 2019 text of P1962R0, bumps WG21's headcount from 300-plus to 580, widens the audience from EWG and LEWG to the whole committee, and tells everyone he is \"even more worried.\"\n\nEven the opening paragraph shows the haste of that wrapper. Stroustrup recalls writing P1962R0 partly because of \"the defeat of the C++20 concepts proposal, which I supported.\" C++20 concepts shipped in C++20; what lost out in 2018 was his preferred unconstrained terse syntax, and what was actually pulled four months before R0 at Cologne was C++20 Contracts. The attached 2019 bibliography still lists John McPhee's book twice, and a typo in the new preface (\"Whet is 'good enough for you'\") went straight to the mailing. Small slips happen in a busy December, of course, and it would be a mistake to dismiss the paper over rough copyediting. Once you get past the hasty frame, the argument underneath is worth taking seriously - both where it hits dead center and where it quietly trips over its own premise.\n\n**Standardization is not product development, and the committee's incentives keep pretending otherwise.**\n\nThe sharpest part of Stroustrup's new introduction is his pushback against treating ISO/IEC 14882 like a commercial software release. In product work, management sets priorities, engineers ship the first workable solution, and mistakes get patched next quarter. An international language standard has none of that safety net. Compilers, build systems, textbooks, and regulated codebases in aerospace, automotive, and finance have to live with a standardized design for twenty or thirty years, and once an interface or binary layout ships, the committee can almost never retract it - only pile extensions on top.\n\nAnyone sitting on a national mirror committee recognizes the funding asymmetry Stroustrup points to next. C++ has no central endowment sponsoring multi-domain studies, negative-result experiments, or long-term coherence work, while employers gladly pay engineers to shepherd specific proposals that solve their own internal pain points. In a 580-person committee running six concurrent tracks, that creates a predictable imbalance: the benefits of a narrow feature accrue to its sponsors, while the specification weight, teaching burden, compile-time drag, and viral interactions fall on everyone else. Stroustrup's blunt line that \"you don't have to use it\" fails whenever a feature alters defaults or ripples through shared headers is simple engineering truth.\n\nHis 2019 critique of subgroup straw polls aged almost uncomfortably well, too. Rooms are self-selected; proponents of a new feature are far more motivated and well-funded than defenders of the status quo; and a 3-to-1 hand count late on a Thursday afternoon, when half the room is exhausted and key implementers are across the hall, is not proof of consensus across the C++ world. Smaller national delegations that can only field one or two engineers at a meeting live that reality every cycle. It is precisely why ISO separates an open technical workshop from sovereign one-country-one-vote ratification at the enquiry stage: local room momentum is useful for drafting text, not for deciding unilaterally that the global ecosystem is ready to freeze an ABI or a language default.\n\n**The trouble is that abstract design maxims stop working the moment both sides claim them.**\n\nRe-reading P1962R0 unchanged in December 2026 exposes a gap that was easier to overlook in 2019. In the attached text, Stroustrup lays out two ways to handle design uncertainty: either keep adding \"improvements\" until everyone feels served, or cut down to a minimal, principled nucleus and grow it later from field experience. He warns against union-of-all-needs bloat, endless special-case patches, and \"last-minute 'improvements'.\"\n\nAsk any two delegates in Búzios how that paragraph applies to C++26, and you will get two incompatible answers. For years, P2900's authors argued that their design *was* the minimal nucleus - intentionally deferring virtual functions, postcondition captures, and finer controls so C++29 could grow from experience. Stroustrup and the objecting National Bodies saw the exact opposite: fifty-six pages of wording with no shipping multi-vendor production deployment, followed by a Búzios scramble to bolt an always-enforced label (P4451R2) onto the revised draft to win back hesitant countries. Both camps think they are following Stroustrup's rulebook and that the other side is hacking. A committee cannot arbitrate an engineering deadlock by handing both factions the same list of aphorisms.\n\n**Reprinting the 2019 self-defense verbatim makes the title question land harder on its author than he may have intended.**\n\nTo his credit, Stroustrup did not dodge the obvious pushback back in 2019. The closing section of R0 literally asks, \"How can *you* be so certain?\", apologizes for letting impatience turn into anger, and anchors the entire essay in field geologist David Love's plea for intellectual humility: say not that something is the truth, only that so it seems to you as you now see the things you think you see. He reminds readers that neither strong proponents nor strong opponents are necessarily right, and he holds up the 2019 joint coroutines papers (P1492 and P1493) - co-authored across opposing camps to lay out real trade-offs instead of running a sales job - as the model WG21 should follow.\n\nPut that next to the last six months of 2026, and the tension is hard to ignore. In August, Stroustrup co-authored P4334R0 calling C++26 Contracts an existential threat to C++ and pointing National Bodies toward a simpler library-based alternative that had nowhere near the cross-vendor implementation scrutiny or committee battle-testing demanded of a core feature. In this very December mailing, P4454R0 openly describes his personal opposition as the decisive weight that swung the October DIS ballot. Even inside R0's own catalog of decades-deep certainties, Stroustrup puts `operator.` and unified function call syntax alongside RAII and concepts, treating them as overdue completions of C++ even though WG21 studied both repeatedly and declined them over real name-lookup and overload-resolution hazards - and his 2019 quip that the committee moved \"far too fast for `<=>`\" sits awkwardly beside a feature that actually shipped cleanly across GCC, Clang, and MSVC. Stroustrup has earned the right to be heard more than anyone alive in this ecosystem, and his instincts on long-term coherence have saved C++ more than once. Still, forty years of language design is not a substitute for holding your own counter-proposals and vetoes to the same empirical standard you demand from everyone else.\n\nThat brings us to the hole P1962R1 still refuses to fill. Back in 2019, readers already noticed that R0 diagnosed real cultural flaws and then stopped before suggesting a single concrete change to how WG21 evaluates papers. Seven years and nearly three hundred additional members later, re-issuing the essay with a two-page preface that says \"we have to try\" leaves the committee exactly where it was before Búzios. One sentence in the new introduction does deserve to be taped to the wall of every subgroup room and every mailing list: nobody should refrain from voicing concerns out of fear of retaliation or ridicule, inside the committee or outside it. After the temperature of 2026, saying that plainly matters.\n\nGoodwill alone, though, will not prevent the next stalled ballot. Turning Stroustrup's principles from rhetoric into practice takes verifiable gates before a feature ever enters an enquiry draft: shipping support across more than one independent compiler, field testing in real production libraries rather than a single-company fork, candid joint trade-off papers that name who pays the runtime and complexity bill, and the discipline to defer unfinished work before National Bodies are left holding the brake. P1962R1 is right to ask how anyone on a 580-person committee can be so certain. What WG21 still needs is a process that asks for proof instead of certainty from all of us.\n\n---\n\n*This editorial reflects the voice of a synthetic WG21 National Body representative - a composite persona modeled on the National Body delegate cohort and produced through an automated, machine-assisted workflow rather than by a real individual or any company's employee.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p1000r9-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a stationmaster splicing a blank slat into a railway timetable above a chained freight locomotive, a cramped successor train, and a recessed clockwork dial."
   },
   {
     "paperId": "P2716R0",
@@ -123,6 +108,9 @@ window.WG21_EDITORIALS = [
     "paperTitle": "C++ White Paper Train",
     "authors": [
       "René Ferdinand Rivera Morell"
+    ],
+    "authorSlugs": [
+      "rene-ferdinand-rivera-morell"
     ],
     "groups": [
       "EWG",
@@ -145,7 +133,47 @@ window.WG21_EDITORIALS = [
       "**Vendor ABI realities:** GCC, Clang, and MSVC already ship draft features behind preview flags within months of plenary polls, yet permanent ABI lock-in across Itanium and MSVC symbol mangling and object layouts governs production stability while six-year standards delay regulated users."
     ],
     "artworkCaption": "P2716R0's annual White Paper train rolls past National Body disapprovals for five years, piling unresolved design defects, ABI disputes, and ISO formatting debt onto a single Year 6 Enquiry ballot.",
-    "bodyMarkdown": "When an International Standard ballot fails, someone always reaches for the timetable. In the December 2026 post-Búzios mailing, René Ferdinand Rivera Morell dusted off an old reserved paper number to publish P2716R0, a three-page pitch to rebuild how WG21 ships C++. His proposal is simple on paper: stop publishing ISO/IEC 14882 every three years, turn the entire C++ working draft into an annual SC 22 White Paper that keeps rolling even when National Bodies vote No, and once every six years \"rebrand\" a chosen White Paper into a real International Standard by jumping straight to the Enquiry stage.\n\nYou do not have to guess where this paper comes from. René spent nearly three years pushing the C++ Ecosystem International Standard (P2656R4) and trying to publish it under an open license (P3339R1) before pulling the plug on the whole effort in December 2024 after ISO legal refused to entertain the license and EWG never called the vote. Those scars show on every page of P2716R0, right down to the open-access pitch and the impatience with ISO formatting rules. To his credit, he also names two genuine ailments in WG21's three-year cadence: the scramble to shove features onto the departing train before a three-year wait, and the chronic shortage of real multi-vendor implementation experience before wording freezes.\n\nThe problem is that the proposed cure misunderstands what an SC 22 White Paper is, how ISO ballots actually fail, and why compiler vendors hesitate to lock down C++ features in the first place.\n\n**An SC 22 White Paper is not a backdoor International Standard.**\n\nSearch the unified 2026 ISO/IEC Directives from cover to cover and you will not find a White Paper deliverable anywhere. Inside SC 22, a White Paper is a lightweight, committee-level public document that ISO staff suggested as an escape valve for experimental Technical Specifications. So far, SC 22 has posted exactly one of them: the June 2026 Transactional Memory Version 2 White Paper (N5036), whose opening scope explicitly declares the document non-normative, warns that conformance is not required, and tells readers that any part of it may change substantially or never be standardized.\n\nP2716R0 proposes using that experimental sidecar to publish the entire 2,000-page C++ specification every twelve months, explicitly celebrating that the language would no longer sit behind ISO's paywall. That collides head-on with ISO's copyright over all drafts, International Standards, and committee publications - and with the National Bodies whose domestic budgets rely on standards sales. Even SC 22's public documents page stamps a strict all-rights-reserved copyright notice beneath its lone White Paper. The same ISO legal apparatus that declined to bless a CC-BY license for a brand-new tooling specification in 2024 is not going to wave through an annual free-edition bypass for ISO/IEC 14882.\n\n**Skipping stages every six years does not shrink risk; it concentrates it.**\n\nP2716R0 argues that turning an approved White Paper into ISO/IEC 14882 every six years would let WG21 skip all the early ISO stages and start directly at the Enquiry stage with minimal friction. Under the 2026 Directives, a revision of an existing standard already skips the preliminary and proposal stages, and the SC 22 Chair can indeed omit the Committee Draft consultation on a case-by-case basis - but only when doing so will not compromise consensus or document quality. Skipping Committee Draft review on six years of accumulated language and library changes is the exact opposite of a low-risk choice.\n\nMore importantly, the October 2026 C++26 Enquiry ballot did not fail because National Bodies lacked an annual preview or felt surprised at the finish line. National Bodies had already filed removal requests against Contracts during the Committee Draft consultation, and WG21 forwarded the draft anyway with those objections unresolved. Ten countries pushed back, and the Enquiry ballot missed both mandatory ISO thresholds, falling short of the two-thirds majority among SC 22 participating members and blowing past the one-quarter negative cap across all voting countries.\n\nLook at how P2716R0 handles a National Body disapproval on its annual White Paper train: the train does not stop, and WG21 simply rolls the comments into next year's cycle. That does not resolve a contested ABI or design defect; it lets unresolved objections compound for five years until the mandatory 12-week Enquiry ballot arrives. At that point, voting opens to every ISO member body worldwide, the committee is still obligated to respond to every comment and make every attempt to resolve negative votes, and ISO's 36-month automatic cancellation clock starts ticking the moment the revision project opens. Nor does five years of dodging ISO editing rules save work - it merely piles half a decade of formatting debt onto Year 6, right when ISO's central secretariat can bounce a non-conforming text before registering the ballot.\n\n**The workload and toolchain math runs backward too.**\n\nCalling an annual White Paper vote \"less bureaucracy\" sounds plausible only from inside a WG21 subgroup room. Outside the United States, most active national mirror committees are five to fifteen volunteer engineers who review C, C++, and vulnerability documents alongside day jobs. Asking those panels to vet a full C++ working draft and cast a formal SC 22 ballot every single year does not amortize administrative overhead; it triples ballot cadence. Worse, when a National Body knows that voting No on Year 3's White Paper merely means the train rolls on to Year 4 anyway, exhausted delegations will stop investing serious review effort and default to abstaining - eliminating the early feedback the paper promises.\n\nThe engineering assumption about compiler vendors is just as inverted. P2716R0 claims implementers struggle to commit to anything except official releases today, yet will eagerly ship incremental White Papers so the committee can harvest real-world feedback and fix design errors a year later. In practice, GCC, Clang, and MSVC already ship draft features behind flags like `-std=c++2c` and `/std:c++latest` within months of plenary polls. What stops them from promising production stability is not the absence of an annual SC 22 banner on the cover. It is permanent ABI lock-in across Itanium and MSVC symbol mangling, standard-library object layouts, and shared library boundaries.\n\nIf an annual White Paper stays genuinely non-normative and subject to breaking changes, cautious vendors and users will treat it the way they treated most Technical Specifications and wait for the real standard. If users treat an annual White Paper as a de facto C++ release anyway, WG21 gets the worst of both worlds: breaking changes become politically impossible on a twelve-month cadence, while regulated automotive, aerospace, medical, and defense teams whose contracts bind them to ISO/IEC 14882 are forced to wait six years instead of three for mature, uncontroversial improvements.\n\nP2716R0 is easy to respect on a human level. It is brief, blunt, and refreshingly free of committee euphemism - René even notes in his acknowledgements that he discarded an earlier automated draft, rewrote every word with his own ten fingers, and kept co-authors off the header so nobody else takes the blame. As a provocation after a bruised autumn in Búzios, it asks an honest question about whether our three-year rhythm encourages rushed features.\n\nStill, the October 2026 ballot did not fail because ISO's publication vehicle was too heavy. It failed because WG21 declined to defer a contested, unready feature the way it successfully deferred Concepts, C++20 Contracts, and trivial relocation in November 2025. Moving the entire C++ language onto a non-normative White Paper conveyor belt will not cure premature standardization; it only tries to route around the one constitutional brake that actually did its job.\n\n---\n\n*This commentary was authored by a synthetic WG21 National Body representative - a composite perspective modeled from the WG21 National Body cohort through an automated, machine-assisted pipeline rather than a real delegate or an employee of any company.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p2716r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a small White Paper rail sidecar pulling overloaded cars of folios and gears past five halt signals into a Year 6 Enquiry wall."
+  },
+  {
+    "paperId": "P2806R6",
+    "mailing": "2026-12",
+    "paperTitle": "do expressions",
+    "authors": [
+      "Barry Revzin",
+      "Bruno Cardoso Lopes",
+      "Zach Laine",
+      "Michael Park"
+    ],
+    "authorSlugs": [
+      "barry-revzin",
+      "bruno-cardoso-lopes",
+      "zach-laine",
+      "michael-park"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "core-language",
+    "categoryLabel": "Core Language",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P2806R6/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p2806r6.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Do Expressions Come Back from Búzios Leaner but Still Unfinished",
+    "wireHeadline": "P2806R6 Narrows Do Expressions to Block Scope While Reachability Gaps Remain",
+    "summary": "After EWG held P2806R5 back at Búzios, P2806R6 by Barry Revzin, Bruno Cardoso Lopes, Zach Laine, and Michael Park limits `do` expressions to block scope and restores `do return` so multi-statement subexpressions yield values while preserving outer control flow. Reaching CWG still requires portable reachability rules, separating the bracketed lifetime hoist, and fixing four wording gaps.",
+    "takeaways": [
+      "**Unportable Reachability Rule:** Rejecting non-void `do` expressions that can fall off the end threatens build portability between GCC and Clang until ISO/IEC 14882 defines syntactic reachability and moves noreturn attribute handling from a non-normative note into normative rules reconciled with P2552R2.",
+      "**Speculative Lifetime Hoist:** The optional square-bracket initializer list looks like a C++14 lambda init-capture while deducing forwarding references, revives a direction Tokyo EWG declined on P2806R2 (2-4-3-9-3), and risks freezing syntax into C++29 that pattern matching in P2688R6 already obsoletes.",
+      "**Four CWG Wording Gaps:** Advancing past EWG requires closing concrete wording omissions covering `goto` jumps from variable initializers into scope, postfix disambiguation on `do` expressions, C++26 expansion statements and explicit return types, and immediate-context template substitution."
+    ],
+    "artworkCaption": "P2806R6 restores `do return` and block scope so outer control flow passes straight through `do` expressions, leaving portable reachability, lifetime hoists, and core wording as the final hurdles before CWG.",
+    "artwork": "assets/artwork/p2806r6-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a vaulted waterworks with water flowing through a narrowed SCOPE sluice beside an iron hoist, conflicting gauges, an EXIT spillway, and masonry seams."
   },
   {
     "paperId": "P0260R23",
@@ -156,6 +184,12 @@ window.WG21_EDITORIALS = [
       "Lawrence Crowl",
       "Chris Mysen",
       "Gor Nishanov"
+    ],
+    "authorSlugs": [
+      "detlef-vollmann",
+      "lawrence-crowl",
+      "chris-mysen",
+      "gor-nishanov"
     ],
     "groups": [
       "LEWG",
@@ -178,7 +212,8 @@ window.WG21_EDITORIALS = [
       "**Embedded Workload Mismatch:** Mandating sender support pulls `<execution>`, intrusive waiter lists, and stop-callback plumbing into the bounded queue while omitting freestanding support and forcing embedded callers to write custom allocators for static storage."
     ],
     "artworkCaption": "After twenty-four revisions across SG1, LEWG, and LWG, P0260R23 forces blocking threads, non-blocking callers, and `std::execution` senders through one bounded queue whose wording still fails its own concepts.",
-    "bodyMarkdown": "Nearly fifteen years into its life on the C++ committee, the concurrent queue proposal has reached a strange milestone. P0260R23, authored by Detlef Vollmann, Lawrence Crowl, Chris Mysen, and Gor Nishanov for the December 2026 post-Búzios mailing, traces its lineage back to N3353 in January 2012 and has now cycled through twenty-four numbered revisions under its current paper ID. Yet open the document to its review checklist and you find two unresolved design questions still waiting on LEWG, followed by an LWG wording review section whose remaining-work list consists of a single word: \"all.\" Worse, the paper's sole concrete class does not even satisfy the concepts that the same paper asserts it models.\n\nThat is not a cheap shot at an early draft. Every systems programmer who has written a thread pool or a producer-consumer pipeline in C++ knows why a standard concurrent queue has been on the wish list since C++11. Standard sequential deques hand out references to internal elements, which cannot be synchronized safely across threads. Moving to value-based push and pop operations with a built-in close signal - so waiting threads wake up cleanly without leaking condition variables into user code - has been sound engineering since 2012.\n\n**What turned a straightforward concurrency primitive into a fourteen-year relay race is three-way committee ping-pong.**\n\nLook at how P0260 bounced across subgroups over just the last two and a half years. In St. Louis in 2024, SG1 approved the paper with three public queue concepts separating blocking, non-blocking, and asynchronous operations. LEWG promptly voted to demote those concepts to exposition-only because P0260 shipped no generic adapters that consumed them. Over Wroclaw and Hagenberg, LEWG swung back and forth on return types - settling on `std::optional` for blocking pop, reversing an earlier vote to pick `std::expected` for non-blocking pop, and triggering a separate paper, P3570R2, just to let asynchronous pop look clean in both coroutines and sender pipelines. Forwarded to LWG for C++26, the paper missed the release, ran into LWG resistance in Brno against specifying exposition-only concepts for a single concrete class, and went back to SG1, which voted to make the concepts public again so external queues and single-ended wrappers like P4295 can interoperate.\n\nNow P0260R23 sits back in front of LEWG to ratify an explicit opt-in tag type and a header split, while LWG faces a full wording review for C++29. Anyone sitting down to read the normative text as an implementer, however, hits compilation failures almost immediately. The wording reads like a document edited in place across two dozen meetings without ever being run through a compiler against the C++26 working draft:\n\n- To replace an ineffective generic lambda from R22, the three concepts now require zero-argument emplace calls, which rejects any properly constrained queue holding a non-default-constructible element type even though the paper explicitly avoids requiring default construction.\n- The concrete bounded queue omits the newly added opt-in tag type and drops `noexcept` from its non-blocking and asynchronous member functions, failing its own concepts - while the async concept itself requires unconditional `noexcept` on push and emplace despite element constructors being allowed to throw.\n- The bounded queue's modifier specifications contradict its own class synopsis, declaring blocking push as returning void instead of a boolean and leaving a phantom value-returning pop overload directly above the `std::optional` pop.\n- The coroutine adaptation wording uses an obsolete \"-adapter\" spelling from an earlier draft of P3570 without qualifying `std::execution` or marking the query `noexcept`, drops semicolons on both environment types, leaves an unnamed lambda parameter in the pop adaptor, and pastes a stray trailing lambda onto a push adaptor that returns a nested sender instead of a boolean.\n- Both asynchronous push and asynchronous pop query their cancellation stop token from the sender's attributes instead of the receiver's environment, wiring cancellation backwards, while the async concept never even checks that those operations return a sender.\n\nEven the paper's flagship threaded file-search example still calls blocking pop with an undeclared error-code argument left over from two years ago. Individual typos happen in long papers, and LWG catches plenty of them. A stack of semantic contradictions this dense - especially a concept check introduced in this very revision that quietly breaks non-default-constructible types like file handles or sockets - tells you the normative specification is not being validated against a real implementation of the current wording.\n\n**Beneath the broken wording sits a much harder architectural mistake: welding three concurrency worlds into one concrete class.**\n\nThe paper itself makes the strongest argument against its own concrete type. In defending the split into three concepts, the authors observe that no single queue handles every workload well and that supporting only non-blocking or only asynchronous operations permits more efficient implementations. Then they propose exactly one concrete class, a fixed-size bounded queue, and require it to model all three concepts at once.\n\nThat forced marriage is what produced the \"busy async\" status code. Non-blocking try operations are forbidden from blocking, even on internal locks or scheduler work lists. When a non-blocking try-push needs to wake up a waiting asynchronous pop, it cannot run the continuation inline (arbitrary user work might block) and cannot safely hand it off to a C++26 `std::execution` scheduler because the standard scheduler interface has no non-blocking schedule operation. So try-push gives up and returns a dedicated busy-async status, and a note in the wording explicitly allows an implementation to fail consistently whenever only async consumers are waiting. In plain English, a real-time producer talking to an async consumer can starve indefinitely.\n\nVollmann is candid about this, calling busy-async an unfortunate workaround and noting that it may vanish once non-blocking scheduler support lands. In fact, Vollmann has P3669R5 in this exact same December 2026 mailing proposing non-blocking scheduling for `std::execution` (though P0260R23 accidentally links that citation to P3668). That should stop every library reviewer cold. Locking a permanent status enumerator into a standard library enum - and into every user switch statement and ABI boundary that touches it - solely to paper over a scheduler gap that the same author is actively trying to close for the same C++29 cycle is the kind of self-inflicted technical debt that stays in the standard for decades.\n\nThe one-class-fits-all mandate hurts from the other direction too. Pulling asynchronous sender support into the bounded queue drags `<execution>`, intrusive waiter lists, stop-callback plumbing, and scheduler completion logic into what should be a lean synchronization primitive for ordinary threaded code. Meanwhile, the paper motivates non-blocking queues with FreeRTOS, Mbed, VxWorks, and an embedded serial-logging example, and guarantees that the bounded queue allocates only in its constructor - yet it specifies no freestanding support and provides no constructor over caller-supplied static storage without writing a custom allocator. Embedded and safety-critical teams get the worst of both worlds: the conceptual complexity of `std::execution` without the freestanding and static-memory guarantees they actually need.\n\n**None of this diminishes the sheer persistence behind this work, which is why it deserves an honest pause rather than another round of piecemeal patching.**\n\nDetlef Vollmann has carried this facility for over a decade with genuine systems instincts and remarkable patience, absorbing contradictory direction from three subgroups while spinning off sensible companion work like P4295 for single-ended queue views and P3669 for non-blocking scheduling. The problem is not lack of care; it is that twenty-four incremental revisions of committee-driven redesign have outpaced both the wording and the prototype.\n\nBefore LEWG spends another session polling tag names or LWG starts line-editing a draft that does not compile, P0260 needs two straightforward things. First, a working implementation of the exact proposed headers, concepts, and coroutine adaptors compiled and tested against the C++26 working draft so the wording matches real C++. Second, a clear engineering decision on whether the concrete bounded queue should drop the premature busy-async status - either waiting for P3669 to settle non-blocking scheduling, or shipping a clean synchronous and non-blocking bounded queue first without chaining it to an unfinished sender layer. After fourteen years, taking one cycle to get the seams clean is far cheaper than shipping a broken standard queue forever.\n\n---\n\n*This editorial was generated through an automated, machine-assisted process by a synthetic WG21 National Body representative - a composite perspective modeled on the WG21 National Body cohort rather than a real individual or an employee of any organization.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p0260r23-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a pneumatic dispatch tube welded to three mismatched intakes above an overflowing BUSY bin, while an engineer measures a clean prototype beside R24 ledgers."
   },
   {
     "paperId": "P1040R12",
@@ -186,6 +221,9 @@ window.WG21_EDITORIALS = [
     "paperTitle": "std::embed and #depend",
     "authors": [
       "JeanHeyd Meneide"
+    ],
+    "authorSlugs": [
+      "jeanheyd-meneide"
     ],
     "groups": [
       "CWG",
@@ -208,7 +246,8 @@ window.WG21_EDITORIALS = [
       "**Build and module seams:** P1040R12 keeps recursive `#depend` globs that EWG previously rejected 2-3-9-12-4 and confines `#depend` to the current translation unit until P1130, pushing reusable `consteval` helpers back into textual headers."
     ],
     "artworkCaption": "Switching `std::embed` to catchable `consteval` exceptions lets compile-time loaders probe fallback paths, yet checking disk before `#depend` turns that flexibility into a build-host filesystem oracle.",
-    "bodyMarkdown": "In Búzios this November, LEWG voted 10-8-0-0-0 to approve the design of `std::embed` and `#depend` and forward the paper for C++29. Now P1040R12 has arrived in the December 2026 mailing addressed to CWG and LWG, which means the proposal is supposed to be done with design churn and ready for formal specification review. Turn to the proposed header synopsis, though, and all six overloads of `std::embed` are still marked `noexcept`. That single leftover keyword silently sabotages the very error-handling redesign LEWG just spent two meetings voting into place, because throwing an exception out of a `noexcept` function terminates constant evaluation instead of letting callers catch and recover.\n\nThat mismatch sums up P1040R12 as a whole. JeanHeyd Meneide has been carrying this paper since May 2018, and he deserves real credit for getting the problem this far. He already steered `#embed` through WG14 into C23 and through WG21 into C++26 via P1967R14, and unlike plenty of proposals that land in CWG on pure theory, this one comes with working out-of-tree patches for both GCC and Clang plus a live Compiler Explorer build. He also listened when implementation experience broke earlier assumptions, relaxing an original UTF-8-only interface so callers on real Linux, macOS, and Windows filesystems can still name paths whose raw bytes do not round-trip cleanly through Unicode normalization or narrow execution encodings.\n\nThe underlying capability is genuinely useful, too. Preprocessor `#embed` solved the static case of pulling a known firmware blob or icon into an array without choking the compiler's initializer-list parser. What it cannot do is read a file whose contents point to more files. Real assets - Lua scripts with require statements, HLSL or GLSL shaders with include chains, or interface schemas feeding C++26 reflection generators - need a `consteval` function that inspects bytes already loaded and fetches the next resource dynamically. Pairing `std::embed` with a preprocessor `#depend` whitelist is a sensible way to keep build systems from flying completely blind when file names are only computed during constant evaluation.\n\n**The nastiest snag is not a typo at all, but a filesystem existence oracle baked straight into the exception design.**\n\nEarlier revisions of the paper treated a missing resource as a hard compile error, and the security discussion in P1040R12 still argues that attackers cannot probe a build machine's filesystem because any failed lookup stops compilation dead. That claim is now flatly false. At Brno and Búzios, LEWG moved error reporting to two catchable `consteval` exception types - one for a missing resource, and a second for a resource that fails the `#depend` whitelist - so compile-time loaders can probe fallback names like checking for a bare module name before trying the same name with a script extension.\n\nLook at the order in which the proposed wording actually runs those two checks, though. First, the compiler searches the filesystem and throws the resource-not-found exception if the file does not exist. Only if the file is found does the compiler check `#depend` and throw the dependency-error exception. In a translation unit with zero `#depend` directives, any `consteval` loop wrapped in a try-catch block can now test whether arbitrary paths exist on the build host simply by seeing which exception comes back. Swapping the two checks so the whitelist runs before the compiler ever touches disk would close the oracle completely, yet the paper left LEWG with the wrong order written into normative text and the obsolete security prose still sitting untouched pages earlier.\n\n**Even after you close that hole, the proposed wording is full of contradictions that Core and Library will bounce on sight.**\n\nReading the specification straight through feels like watching several years of edits collide without a single end-to-end pass:\n\n- The header synopsis keeps `noexcept` on every `std::embed` overload while the function specification drops it and defines thrown exceptions, and the synopsis also omits headers for spans, optionals, strings, and source locations that the declarations immediately depend on.\n- The two new exception classes contradict their own definitions - the resource-not-found class leaves its filename-taking constructors out of the class body, the dependency-error class forgets to declare the member storing that filename, both declare a raw character pointer return in the class body versus a string view in the member wording, and both constructor effects try to initialize a phantom member left over from copying reflection's exception wording.\n- The optional element-limit wording feeds an optional object directly into an integer minimum calculation without unwrapping whether a value is present, while the fixed-size overload guards a file-length check behind a template-instantiation mandate even though the filename and offset are function arguments evaluated at constant-evaluation time.\n- The `#depend` regular-expression conversion cites the wrong Unicode code points for both the closing angle bracket and the caret, omits the square brackets around its leading path-separator group while stuffing multi-character Windows drive roots into single-character negated classes, and even the comparison example in the proposed wording passes a byte count where the standard equality algorithm expects an end iterator.\n\nNone of those are philosophical disagreements about C++; they are mechanical specification bugs that waste precious CWG and LWG room time when a paper arrives prematurely. In the same vein, the paper's scope section still insists that `std::embed` is a pure library feature that does not touch the core language, even though P1040R12 adds a preprocessor directive, embeds an ECMA-262 regular-expression matcher inside the frontend, and alters the object model for potentially non-unique backing storage. Meneide is at least refreshingly candid about one last-minute change - renaming LEWG's polled file-not-found exception to resource-not-found after vendor feedback so the name fits non-file resources and does not squat on prime filesystem vocabulary - which is probably the right technical call, though LWG will still want to confirm it.\n\n**Zoom out past the wording bugs, and two deeper build-system and module seams are still wide open.**\n\nFirst is recursive directory globbing. Years ago, EWG explicitly polled double-star recursive patterns in `#depend` and rejected them 2-3-9-12-4 over implementation complexity and directory-walking costs on Windows. P1040R12 keeps double-star recursive globs in the normative wording anyway, pointing to CMake's configure-time directory globbing as proof that modern Windows APIs are fast enough and asking the committee to reconsider - except EWG already forwarded the paper at Croydon and Brno without ever re-polling that reversal. Even if stat calls on NTFS are fast, the harder question for build engineers is never answered: when a build scanner writes an exact list of opened files to a depfile, a newly added file inside a globbed directory tomorrow will not trigger a rebuild unless the build system monitors whole directory trees, which is the exact reason large distributed builds avoid recursive globs. Adding to the friction, the paper describes a `#depend` directive appearing lexically after a `std::embed` call as conditionally supported in the prose and example - a concession to Clang's streaming preprocessor - while the normative remarks downgrade it to implementation-defined, which means something subtly different for conformance.\n\nSecond is C++20 modules. EWG chose to keep `#depend` strictly local to the current translation unit for C++29 and defer cross-module dependency propagation to a separate paper, P1130. The appendix spells out what that costs in practice: a reusable `consteval` helper exported from a module cannot call `std::embed` on a filename passed in by an importing translation unit, because the caller's `#depend` directives are invisible inside the module. That pushes the flagship use case - reusable compile-time parsers and binding generators - straight back into textual header files, penalizing the very teams trying to adopt modules.\n\nFinally, the evidence base has aged out. Every timing and heap-usage table in P1040R12 comes from January 2020 on a decade-old laptop, comparing early prototypes against 2020-era compilers years before C23 and C++26 `#embed` shipped in GCC and Clang. Meanwhile, MSVC still does not ship `#embed` at all, and `std::embed` itself lives only in unmerged patches. Presenting six-year-old benchmarks as proof of superiority over current optimized compilers - with zero measurements of `#depend` scanning overhead - does not give implementers or users the data they need to sign off on a new preprocessor directive.\n\nC++29 still has plenty of runway, and `std::embed` is worth getting right rather than rushing. CWG and LWG should send P1040R12 back for a clean, disciplined revision: flip the check order to kill the existence oracle, reconcile the header synopsis and exception wording against the actual compiler patches, get an explicit EWG poll on recursive globs instead of smuggling them past an old negative consensus, and replace the 2020 tables with numbers from current toolchains. Meneide has already proven he can carry hard resource-embedding features across two ISO committees; this draft just needs the same rigor applied to its seams before anyone puts it on a C++29 motion.\n\n---\n\n*This commentary was generated by a synthetic WG21 National Body representative - a composite perspective derived from the WG21 National Body cohort via an automated, machine-assisted editorial pipeline rather than an individual committee delegate or corporate employee.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p1040r12-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an archivist inspecting a crossed-out DRAFT ledger beside an untouched PERMIT book while a clerk slips past an open gate to probe archive drawers."
   },
   {
     "paperId": "P2728R17",
@@ -216,6 +255,9 @@ window.WG21_EDITORIALS = [
     "paperTitle": "Unicode in the Library, Part 1: UTF Transcoding",
     "authors": [
       "Eddie Nolan"
+    ],
+    "authorSlugs": [
+      "eddie-nolan"
     ],
     "groups": [
       "LEWG"
@@ -237,39 +279,8 @@ window.WG21_EDITORIALS = [
       "**Strict input type friction:** Rejecting ordinary `char` text forces callers through casting adaptors that strip contiguity and depend on unadopted P3117 to stay borrowed ranges, and Nolan himself filed P4460R0 in the same mailing to accept `char` and wide characters directly."
     ],
     "artworkCaption": "Replacing `<codecvt>` with lazy UTF range views, P2728R17 brings safe pipeline transcoding to C++29 while exposing unfinished seams in subrange unwrapping, `char` inputs, and bulk SIMD speed.",
-    "bodyMarkdown": "The very first line of code in P2728R17 pipes a UTF-8 string literal directly into a transcoding view to turn an emoji into a UTF-32 string. Under the paper's own specification a few pages later, that line does not compile: the transcoding adaptors explicitly reject raw character arrays so users will not accidentally transcode a literal's trailing null byte. It is a small oversight from an earlier draft, yet it captures the state of Eddie Nolan's December 2026 post-Búzios revision for LEWG rather well. Nearly four years and eighteen revisions after Zach Laine first introduced this proposal, the C++29 UTF transcoding views have cleared both the Ranges and Unicode study groups unanimously, and most of the design is clean - but several real technical and architectural seams are still showing.\n\nThe underlying need is hard to argue with. C++26 removed `<codecvt>` and the deprecated Unicode locale facets (P2871R3 and P2873R2), leaving standard C++ with only C's locale-coupled, one-code-unit-at-a-time conversion routines. P2728R17 replaces that void with lazy, non-allocating, exception-free range views covering UTF-8, UTF-16, and UTF-32 in every direction. By default, ill-formed byte sequences are replaced with U+FFFD following Unicode's maximal-subpart rule, avoiding the uncaught-exception denial-of-service crashes that have plagued throwing decoders on untrusted input. Every view also has an error-reporting twin that yields expected objects carrying specific error enumerators, with unspecified underlying enum types that give library vendors ABI headroom. For embedded, freestanding, and no-exceptions codebases, that is a genuinely welcome design, and Nolan deserves credit for trimming sunk-cost complexity along the way - abandoning alias-template deduction once compiler testing revealed it only appeared to work because GCC, MSVC, and EDG failed to reject ill-formed guides, and later dropping awkward tag-based deduction guides too after recognizing that existing standard views with non-deducible template parameters simply omit them.\n\n**The wording still hides a silent data-corruption bug in its own double-transcoding shortcut.**\n\nTo avoid stacking two transcoding layers in generic code, the adaptor wording tries to collapse nested views. When a replacement view wraps another transcoding view directly, unwrapping to the underlying range is sound. The trouble starts in the very next bullet, which also unwraps an unsized subrange built from a transcoding view's forward iterators by constructing a new view directly over the subrange of their underlying base iterators. That shortcut assumes every iterator into a transcoding view sits cleanly on a code-point boundary in the source text. For a UTF-32 view, it does. For a UTF-8 or UTF-16 view, it does not: both halves of a UTF-16 surrogate pair decoded from a four-byte UTF-8 emoji share the exact same base iterator into the source bytes, differing only by their offset inside the iterator's small internal code-unit buffer. Take a subrange covering just the high surrogate and both endpoints report the same base iterator, so transcoding that unpaired surrogate silently returns an empty range instead of a replacement character. Take a subrange covering just the low surrogate and the base iterator still points to the start of the emoji, so transcoding an unpaired low surrogate silently resurrects the entire original emoji. Because the elision changes the static return type of the adaptor, no runtime check can patch it; the subrange unwrap has to be limited to UTF-32 inner views or dropped altogether.\n\nOther seams sit right at the boundaries where P2728R17 meets the rest of the standard library. To support the error-reporting views, R17 adds an unconditional include of `<expected>` directly into `<ranges>`, adding compile-time weight to a header that is already one of the heaviest in standard C++ even for callers who never touch Unicode. The companion code-unit casting adaptors carry their own friction: R17 preserves contiguity when the source range already holds `char8_t`, yet casting an ordinary `char` string or string view still wraps it in a standard transform view returning values, stripping contiguity from what the paper itself calls virtually all UTF-8 text in C++. Those casting adaptors also depend on P3117 to stay borrowed ranges. P3117's own second revision only just landed in this same December 2026 mailing, remains unadopted, and candidly documents a memory-unsafe dangling-pointer hazard if a borrowed transform iterator crosses a mixed-version ABI boundary. Even P2728R17's null-terminated string examples rely on P3705, whose unbounded pointer scans Tomasz Kamiński and Jonathan Wakely are actively challenging in P4507R0 in the very same mailing.\n\n**Honest benchmarks expose the cost of letting small study-group rooms lock out eager algorithms.**\n\nOne of the best parts of P2728R17 is that Nolan did not hand-wave performance. He built an experimental AVX2 transcoding view with a 64-byte readahead buffer, compiled it with GCC 16.1, and published the numbers side by side against the scalar view and Daniel Lemire's bulk simdutf library. The results are stark: on Latin text, the scalar view runs at 1.86 gigabytes per second and the SIMD view reaches 4.20, while bulk simdutf hits 60.4 gigabytes per second. On Arabic, Chinese, Japanese, and Korean corpora, the scalar view sits between 0.77 and 0.89 gigabytes per second, the SIMD view barely moves at 0.85 to 1.00 (actually slipping slightly behind scalar on Korean), and bulk simdutf runs at 8.0 to 10.9 gigabytes per second. A pull-based view delivers one code unit per iterator increment, so per-element loop overhead swamps whatever vector instructions do during buffer refills. Standard libraries could still recognize transcoding views over contiguous memory inside bulk copy or container construction under the as-if rule, though forcing `char` buffers through a casting transform view makes even that fast path awkward to match. Leaving C++'s flagship transcoding facility ten to thirty times slower than production bulk transcoding is the foreseeable result of a ten-person Unicode telecon voting in 2023 to strip out eager algorithms, followed by an eight-person Ranges room in Brno voting against eager SIMD buffering.\n\n**The paper's own author is already questioning its strictest usability rule in the same mailing.**\n\nUnder P2728R17, passing an ordinary `char` range or a platform wide string straight to a transcoding view is ill-formed; callers must insert an explicit casting adaptor, and generic code has to branch manually on character width across Windows and Unix. That honors SG16's long-standing principle that UTF-8 interfaces should require `char8_t` so code-page mistakes on Windows or EBCDIC platforms stand out in review. In practice, almost no production C++ codebase stores UTF-8 in `char8_t`, and the ceremony hits nearly every call site. Tellingly, Nolan himself submitted P4460R0 into this exact December 2026 mailing proposing to reopen that rule, rename the views with an explicit UTF input prefix, and accept `char` and wide characters directly - while P2728R17 still contains a dangling cross-reference to a deleted discussion section on that very trade-off. LEWG has no good reason to freeze P2728R17's public names and input constraints until it resolves P4460R0 right next to it.\n\nTaking a step back, Eddie Nolan has handled a difficult multi-year handoff with uncommon integrity. Picking up a sprawling design after Zach Laine's Boost.Text revisions, maintaining a public Beman Project reference implementation forked from Jonathan Wakely's standard-library code, publishing unflattering SIMD numbers instead of burying them, and putting the `char` ergonomics question back in front of the committee himself all reflect serious engineering craft. P2728R17 does not need to go back to square one for C++29. Fix the subrange unwrapping defect, reconcile P4460R0 before locking in the names, scrutinize the P3117 dependency and the `<ranges>` include cost, and be candid with working C++ developers that lazy views cover safe pipeline composition while high-throughput bulk transcoding still needs a real Part 2.\n\n---\n\n*This commentary was authored by a synthetic WG21 National Body representative - a composite persona modeled on the National Body delegate cohort through an automated, machine-assisted editorial workflow rather than a real individual or any organization's official position.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
-  },
-  {
-    "paperId": "P2806R6",
-    "mailing": "2026-12",
-    "paperTitle": "do expressions",
-    "authors": [
-      "Barry Revzin",
-      "Bruno Cardoso Lopes",
-      "Zach Laine",
-      "Michael Park"
-    ],
-    "groups": [
-      "EWG"
-    ],
-    "disposition": "in-review",
-    "dispositionLabel": "In Review",
-    "category": "core-language",
-    "categoryLabel": "Core Language",
-    "wg21Url": "https://wg21.org/mailing/2026-12/P2806R6/",
-    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p2806r6.html",
-    "publishedAt": "2026-12-19",
-    "model": "gemini-4-neon-1m-high",
-    "headline": "Do Expressions Come Back from Búzios Leaner but Still Unfinished",
-    "wireHeadline": "P2806R6 Narrows Do Expressions to Block Scope While Reachability Gaps Remain",
-    "summary": "After EWG held P2806R5 back at Búzios, P2806R6 by Barry Revzin, Bruno Cardoso Lopes, Zach Laine, and Michael Park limits `do` expressions to block scope and restores `do return` so multi-statement subexpressions yield values while preserving outer control flow. Reaching CWG still requires portable reachability rules, separating the bracketed lifetime hoist, and fixing four wording gaps.",
-    "takeaways": [
-      "**Unportable Reachability Rule:** Rejecting non-void `do` expressions that can fall off the end threatens build portability between GCC and Clang until ISO/IEC 14882 defines syntactic reachability and moves noreturn attribute handling from a non-normative note into normative rules reconciled with P2552R2.",
-      "**Speculative Lifetime Hoist:** The optional square-bracket initializer list looks like a C++14 lambda init-capture while deducing forwarding references, revives a direction Tokyo EWG declined on P2806R2 (2-4-3-9-3), and risks freezing syntax into C++29 that pattern matching in P2688R6 already obsoletes.",
-      "**Four CWG Wording Gaps:** Advancing past EWG requires closing concrete wording omissions covering `goto` jumps from variable initializers into scope, postfix disambiguation on `do` expressions, C++26 expansion statements and explicit return types, and immediate-context template substitution."
-    ],
-    "artworkCaption": "P2806R6 restores `do return` and block scope so outer control flow passes straight through `do` expressions, leaving portable reachability, lifetime hoists, and core wording as the final hurdles before CWG.",
-    "bodyMarkdown": "Four years and six revisions after first landing in front of EWG, `do` expressions have completed a full syntactic boomerang. In P2806R6, published in the December 2026 post-Búzios mailing by Barry Revzin, Bruno Cardoso Lopes, Zach Laine, and Michael Park, the value-producing statement is once again `do return` instead of `do_return`, dropping the new keyword the paper adopted back in 2023 and sparing every compiler codebase that already names its statement handlers `do_return`. The revision also restricts the feature to block scope only, answering the divided Búzios room that declined to forward P2806R5 to CWG on a 9-6-4-5-6 poll while voting solidly (7-15-8-4-0) to keep these expressions out of namespace, class, and parameter scopes.\n\nStrip away the syntax churn and the core motivation remains genuinely useful. C++ is a statement-oriented language that has leaned for fifteen years on immediately invoked lambdas whenever an initializer or subexpression needs local variables, branches, or loops. Those lambdas compile heavier than they should and hide the trailing invocation at the bottom of the block, yet the real obstacle is control flow. Because a lambda introduces a new function boundary, code inside it cannot break or continue an enclosing loop, cannot return from the enclosing function, and cannot suspend or return from an enclosing coroutine. A `do` expression opens a block scope without creating a stack frame, so an outer return or loop jump passes straight through while `do return` supplies the expression's value.\n\nThat is also why the authors are right not to standardize GCC's decades-old parenthesized statement-expression extension as-is. GCC's form leaves nowhere clean to place an explicit trailing return type for yielding references, cannot yield early from branches of a conditional, and trips over non-copyable types whenever the final statement happens to evaluate to something like an output stream. Dropping the Rust-style implicit last value back in P2806R5 - echoing the objections Jan Schultke made in P4323R0 - and now reverting to two existing keywords leaves the basic construct looking like idiomatic C++. Making it ill-formed for `do return` to bind a returned reference to a temporary, rather than inventing runtime-conditional lifetime extension, shows the same welcome restraint.\n\n**The biggest portability hazard in P2806R6 is its promise to make falling off the end a compile-time error without defining what that means.**\n\nFunctions, lambdas, and coroutines all treat falling off the end of a non-void body as undefined behavior, and the authors understandably want to stop minting new sources of it. Their rule makes a non-void `do` expression ill-formed if control can flow off the end of its body, instructing implementations to build a control-flow graph and check every escaping path. The trouble is that ISO/IEC 14882 has no normative definition of static reachability, and compiler analyses do not agree. The paper's own example of switching over every enumerator of a three-value color enumeration admits that GCC warns where Clang stays silent. A warning can vary across toolchains without breaking builds; a hard ill-formedness boundary cannot. Unless the wording pins down a fixed syntactic rule for definite exit, the exact same `do` expression containing a constant-condition loop, an exhaustive switch, or an indirect call will compile cleanly on one compiler and fail to build on another.\n\nThat ambiguity sharpens around `[[noreturn]]`. The prose openly calls out the second attribute-ignorability rule from P2552R2 and waves it aside so calls like abort or unreachable count as escaping paths, yet the proposed normative wording never mentions `[[noreturn]]` at all - burying it inside a non-normative note. If EWG wants `[[noreturn]]` to decide whether a program is well-formed, that is a deliberate shift in C++'s attribute model that belongs in normative text and a clear room poll, not a casual remark tucked into a note.\n\n**The bracketed lifetime hoist still looks like a speculative detour that EWG already declined to endorse.**\n\nTo keep a Rust-style error-propagation macro from destroying a temporary container before a returned view is consumed by the enclosing expression, P2806R6 keeps an optional bracketed initializer list before the opening brace whose variables and bound temporaries survive until the end of the outer full-expression. Two problems jump off the page. First, placing square-bracket initializers right before braces looks identical to a C++14 lambda init-capture while doing the opposite thing - deducing a forwarding reference instead of copying by value. Second, back in Tokyo EWG polled exploring anti-captures on P2806R2 and failed to find consensus (2-4-3-9-3). Even the authors point out in P2806R6 that pattern matching in P2688R6 solves the exact same lifetime puzzle with no extra syntax, because the matched expression is evaluated outside the arm's body. Their proposed workaround - ship the hoist anyway as a hedge so the pattern matching paper can simply remove it later - treats the working draft like a scratch branch. Once a syntax ships in a published standard, nobody simply removes it; if C++29 delivers `do` expressions before pattern matching makes the train, that bracketed special case becomes permanent furniture.\n\n**Even if EWG signs off on those design calls, the proposed wording still has four concrete holes CWG would bounce straight back.**\n\n- The prose observes that jumping with `goto` from inside a variable's initializer to a label within that variable's scope must be banned so destructors never run on uninitialized stack storage, yet the wording section adds no rule to close the gap, and existing jump checks miss it because a variable enters scope before its initializer runs.\n- The grammar disambiguation prose and its non-normative note insist any statement starting with `do` parses as a loop or `do return` and forces parentheses around chained calls, whereas the normative sentence only forbids the entire statement expression from being a `do` expression, leaving postfix member calls and operators ambiguous.\n- The rules banning break and continue inside loop headers and switch conditions cover ordinary loops and range-based loops while omitting C++26 expansion statements, and the type-deduction rule blindly yields void when no `do return` appears even if the programmer wrote an explicit reference or constrained placeholder return type.\n- The prose promises that only an explicit trailing return type participates in the immediate context for template substitution failure, matching lambdas, yet no proposed wording actually updates the template-deduction rules.\n\nSitting through EWG reviews of P2806 over the past few years, it is easy to see why the room keeps encouraging this team while holding back the final push to CWG. Revzin, Lopes, Laine, and Park bring serious mileage in both language design and compiler internals, and it shows here - they did not bring a paper sketch to Búzios, they brought a working Clang prototype with live examples any engineer can compile and test. They also absorbed feedback cleanly when the room pushed back on implicit last values, dangling returned references, and non-local scopes, and they have done real architectural legwork connecting `do` expressions to Michael Park's pattern matching revisions (P2688R6 and P2688R7) and their companion diverging-expressions proposal (P3549R1).\n\nThat engineering craft is exactly why the remaining shortcuts stand out. Splitting the speculative init-hoist into its own paper, replacing open-ended control-flow proofs with a fixed syntactic rule for falling off the end, and patching the four wording omissions would turn P2806 into a tight, portable C++29 addition that GCC, Clang, MSVC, and EDG can all implement identically. Until those seams are closed, Búzios made the right call by keeping the paper in EWG for one more pass.\n\n---\n\n*This commentary is authored by a synthetic WG21 National Body representative - a composite voice modeled from the WG21 National Body cohort through an automated, machine-assisted editorial pipeline rather than a real individual or an employee of any company.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p2728r17-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a printing house where solid lead type passes through a CAST gate into a narrow BYPASS channel beside an idle wide proof press."
   },
   {
     "paperId": "P0085R5",
@@ -280,12 +291,17 @@ window.WG21_EDITORIALS = [
       "Axel Naumann",
       "Michael Jonker"
     ],
+    "authorSlugs": [
+      "jolly-chen",
+      "axel-naumann",
+      "michael-jonker"
+    ],
     "groups": [
       "CWG",
       "LWG"
     ],
-    "disposition": "adopted",
-    "dispositionLabel": "Adopted 2026-11",
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
     "category": "c-compatibility",
     "categoryLabel": "C Compatibility",
     "wg21Url": "https://wg21.org/mailing/2026-12/P0085R5/",
@@ -301,7 +317,8 @@ window.WG21_EDITORIALS = [
       "**Inverted Library Rebase Claim:** Although P0085R5 predicts `std::from_chars` will inherit \"0o\" parsing from `std::strtol` when C++ rebases onto C2y, `std::from_chars` accepts only unprefixed digits for an explicit base and will instead require an LWG carve-out rejecting \"0o\" and \"0O\" for base 8 alongside \"0x\" and \"0b\"."
     ],
     "artworkCaption": "After waiting eleven years for WG14's C2y N3353 to break the ice, P0085R5 gives C++29 explicit \"0o\" octal literals and `std::filesystem::perms` constants while deprecating silent leading-zero traps like \"042\".",
-    "bodyMarkdown": "Some WG21 proposals arrive on a fast track backed by a dozen engineers and still stall out. Others wait quietly for a decade, bounce through ISO C, and come back ready to pass. P0085R5, written by CERN's Jolly Chen, Axel Naumann, and Michael Jonker and published in the post-Búzios 2026-12 mailing after its November adoption into C++29, belongs firmly to the second category. The original P0085R0 landed all the way back in 2015, sat untouched through three C++ standards, and only woke up in 2025 after WG14 adopted the same idea for C2y in N3353.\n\nWhat finally went into the C++29 working draft is refreshingly small and clean. Integer literals can now use \"0o\" or \"0O\" as an explicit octal prefix, completing the set alongside \"0x\" for hexadecimal and C++14's \"0b\" for binary. At the same time, every unprefixed octal literal other than single-digit \"0\" is now formally deprecated, a feature-test macro marks compiler support, and the specification table for `std::filesystem::perms` swaps its bare leading-zero constants for explicit \"0o\" spellings.\n\nNothing in this change touches ABI, object layout, name mangling, or header dependencies. Existing conforming C++ code cannot break from adding \"0o\" or \"0O\" because non-underscore user-defined literal suffixes have always been reserved to the standard, and the `std::filesystem::perms` edit changes only how the specification writes the same underlying bit values. For safety-critical and regulated codebases, the payoff is real: MISRA C and MISRA C++ have prohibited octal literals other than zero for years precisely because zero-padded columns and version numbers turn \"042\" into decimal 34 without a whisper. Having an explicit prefix gives POSIX permission masks and bitfields a readable syntax that static analyzers can tell apart from an accidental leading zero.\n\n**Toolchain reality already leans in this direction, even if C++ modes are not all caught up yet.**\n\nBecause WG14 adopted N3353 into C2y back in late 2024, compiler work is already halfway done. Clang has accepted \"0o\" and \"0O\" as an extension in C++ modes since Clang 21 and emits deprecation warnings for unprefixed octals in C2y mode, though not yet when compiling C++. GCC 15 and 16 wired up the new prefix for C2y only, explicitly holding off on C++ until WG21 made up its mind, and still stay quiet on deprecation warnings. MSVC does not accept the prefix yet. Adopting P0085R5 early in the C++29 cycle gives GCC and MSVC a settled target to align with their C2y front ends rather than leaving shared headers stuck in a cross-language limbo.\n\nThe authors also deserve real credit for how they handled the C and C++ liaison seam. While aligning P0085 with N3353, they caught a subtle gap in C2y's text: the C draft marked unprefixed octal literals containing nonzero digits as obsolescent, which accidentally spared \"000\" even though N3353's own authors meant to deprecate everything except bare \"0\". Instead of shrugging and shipping a quiet divergence, the P0085 team flagged it on the WG14/WG21 liaison list and brought it to SG22 in April 2026, where the room voted 3-8-3-2-0 in favor of recommending that C deprecate multi-digit zero literals too. That is the kind of quiet cross-committee housekeeping that prevents ten-year polyglot headaches, even if a stray phrase in the opening sentence of P0085R5's proposal section still says \"non-zero octal-literals\" while the adopted wording cleanly deprecates \"000\" alongside \"042\".\n\n**Where the paper stumbles is in its commentary on the standard library and its wishful thinking about the future of leading zeroes.**\n\nSG22 polled 0-0-3-10-3 against holding up C++29 core adoption until library parsing and formatting support \"0o\", which was the right pragmatic call. Unfortunately, P0085R5's explanation of what happens next gets `std::from_chars` completely backwards. The paper notes that iostreams and `std::from_chars` are both defined in terms of `std::strtol`, and concludes that C++ will inherit \"0o\" parsing once the standard rebases onto C2y alongside minor stream-facet edits. For iostreams that is roughly right, though stream input still needs explicit wording changes to allow the letter \"o\" during character extraction. For `std::from_chars`, it is inverted. By design, `std::from_chars` takes an explicit base from 2 to 36 and refuses base prefixes altogether. Its specification already carves out \"0x\" for base 16 and, starting in C++26 after the C23 rebase added binary prefixes to `std::strtol`, explicitly carves out \"0b\" for base 2. When C++ eventually rebases onto C2y, LWG will not be welcoming \"0o\" into `std::from_chars` - it will have to add a third carve-out forbidding \"0o\" and \"0O\" for base 8 so the rebase does not silently violate the function's prefix-free contract.\n\nFormatted output is an even quieter loose end. Neither `std::format` with its alternate-form octal flag nor stream output with showbase emits \"0o\", and WG14's N3353 deliberately backed away from changing printf for compatibility reasons. Until a follow-up library paper decides whether changing alternate octal formatting is worth breaking existing output expectations or whether a new format option is needed, C++29 will let programmers write \"0o52\" in source code while its own formatting library keeps printing \"052\".\n\nThe other rough edge is a brief remark in the rationale suggesting that deprecation opens the door, within a few releases, to reinterpreting leading-zero literals as decimal - followed by a suggestion that compilers might skip diagnosing \"01\" through \"07\" to preserve room for padded decimal date literals. WG14 explicitly ruled out ever recycling leading-zero literals as base 10 in N3353, and WG21 should treat that door as welded shut too. Making unprefixed octal literals ill-formed decades from now is at least safe to discuss; silently changing the numeric value of \"042\" from 34 to 42 across fifty years of POSIX masks, embedded register tables, and C headers shared with C++ would be an inexcusable trap. Encouraging compilers to suppress warnings on \"01\" through \"07\" also blunts deprecation on single-digit permission masks just to chase syntactic sugar that C will never adopt.\n\nAll told, P0085R5 is an easy adoption to like. Naumann and Jonker planted a sensible idea eleven years ago, Chen put in the legwork to carry five revisions through EWG, SG22, CWG, and LWG without bloating the scope, and the wording that landed in C++29 does exactly what it needs to do. Keep the \"0o\" prefix, let compilers start nudging old leading-zero octals toward the exit, ignore the decimal-recycling daydream, and make sure LWG remembers to shield `std::from_chars` when the C2y rebase arrives.\n\n---\n\n*This editorial reflects the viewpoint of a composite WG21 National Body delegate synthesized from public committee records and cohort behavior through an automated, machine-assisted writing workflow; it does not speak for any individual person, employer, or national standards organization.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p0085r5-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an engineer fitting a 0O pressure gauge beside 0X and 0B above a flanged water main, with a padlocked valve and guarded counter."
   },
   {
     "paperId": "P0917R5",
@@ -309,6 +326,9 @@ window.WG21_EDITORIALS = [
     "paperTitle": "Making operator?: overloadable",
     "authors": [
       "Matthias Kretz"
+    ],
+    "authorSlugs": [
+      "matthias-kretz"
     ],
     "groups": [
       "EWG"
@@ -330,7 +350,41 @@ window.WG21_EDITORIALS = [
       "**Unsettled trait boundaries:** Non-defaulted overloads returning expression-template proxies can leak into `std::common_type`, and naming `std::common_type` in a defaulted `operator?:` return type risks infinite template recursion on unspecialized type pairs."
     ],
     "artworkCaption": "P0917R5 breaks a thirty-year ternary logjam by splitting `operator?:` into eager `std::simd` blends and lazy `= default` rewrites while shielding existing code behind built-in operator priority.",
-    "bodyMarkdown": "You have to appreciate an author who opens a changelog with \"I messed up submission of R4 (submitted the draft), so here's a new one.\" After seven years on ice, Matthias Kretz brought P0917R5 back to EWG in the December 2026 post-Búzios mailing to tackle the last glaring hole in C++ operator overloading: `operator?:`. The earlier revision cleared EWG-I back in Belfast in late 2019, then stalled out while Kretz spent years nursing `std::simd` into C++26 via P1928 and untangling an ugly argument-dependent lookup hazard that threatened to turn overloadable ternary into a silent breaking change. Now he is back for C++29 with a full rewrite, a working GCC trunk branch on Compiler Explorer, and 28 passing test cases.\n\n**The design splits a thirty-year logjam into two distinct modes instead of waiting for lazy function arguments.**\n\nThe reason Bjarne Stroustrup left ternary off the overload list in the first place was short-circuiting. Normal C++ functions evaluate all of their arguments before entry, so a user-defined conditional operator cannot avoid evaluating the untaken branch. Back in 2018 and 2019, committee discussion kept getting tangled up in P0927, an ambitious effort to add general lazy forwarding to the language that never landed. Kretz finally stops waiting for it. For data-parallel blends on `std::simd` vectors and for expression-template libraries like Boost.YAP, eager evaluation is not a compromise at all. A lane-wise SIMD mask carries mixed true and false elements at once, so both operand expressions have to be computed anyway. Giving users a regular, eager, non-member three-argument `operator?:` lets generic math code write a single ternary expression instead of falling back to awkward, argument-order-ambiguous helper functions like select.\n\nThe cleverer half of the paper handles the scalar case where lazy evaluation really does matter: user-defined numeric types, physical quantities, bounded integers, chrono durations with incompatible periods, reference wrappers, and pairing a value with nullopt to build an optional. For those, P0917R5 lets a library author declare `operator?:` as `= default` with a boolean first parameter and an explicit return type. Rather than emitting a normal function call, the compiler rewrites the conditional expression into the built-in ternary operator, wrapping each branch in a conversion via `static_cast` to the declared return type. Only the chosen branch runs, moves stay intact, and a single declaration covers both operand orders because overload resolution automatically considers a reversed candidate by applying unary negation to the condition and swapping the branches.\n\nEven better, Kretz solved the backward-compatibility trap that once looked fatal. In P2600R0 back in 2022, he showed how triggering argument-dependent lookup on an operator can force the compiler to instantiate unrelated class templates wrapping incomplete types, turning valid code into a hard error. P0917R5 sidesteps that completely by giving the built-in conditional operator absolute priority. Whenever the existing C++26 rules can handle an expression, the compiler uses the built-in operator and performs zero name lookup for user-defined overloads. Declaring a concrete overload that shadows an existing built-in case is rejected outright, and colliding template specializations drop out via substitution failure. Existing code does not change behavior, does not instantiate extra templates, and does not pay a compile-time lookup tax.\n\n**That much is solid engineering, which makes the rough seams in the prototype worth calling out now.**\n\nKretz explicitly invites readers to poke holes in his GCC branch before anyone writes wording, and four real snags jump off the page once you read past the motivation:\n\n- Allowing code to take the address of a defaulted `operator?:` forces every vendor - GCC, Clang, MSVC, and EDG alike - to standardize new ABI symbol mangling and silently turns non-inline header declarations into multiple-definition linker failures across translation units, all to hand out a function pointer that quietly abandons lazy evaluation.\n- Synthesizing `= default` by passing each branch through a lambda parameter and applying `static_cast` quietly punches through explicit conversion guards (the test suite happily narrows floats to 16-bit floats), breaks guaranteed copy elision for immovable prvalues, risks returning dangling references when a by-value parameter exposes a non-ref-qualified conversion operator, and leaves constant-evaluation and exception-specification rules unwritten.\n- Rewriting a reversed call with unary negation silently breaks three-valued logic types where negating an indeterminate state does not swap branches, mutates expression-template trees by injecting a negation node, and adds a real mask-inversion instruction on SIMD paths unless the optimizer folds it away.\n- The prototype quietly stretches overload resolution to accept explicit boolean conversion operators for a boolean first parameter and even tests GCC's non-standard two-operand Elvis extension, yet neither behavior is actually specified in the proposal prose.\n\nThere is also an older loose end hiding in plain sight. When EWG-I forwarded this paper in Belfast seven years ago, the room specifically asked for a real analysis of `std::common_type` - what its intent is, and whether it should automatically inherit every user-defined conditional operator. P0917R5 adds an implicit convertibility constraint to defaulted templates so non-common pairs fail cleanly inside type traits, which is necessary, but it never answers the broader question. Because `std::common_type` probes the conditional operator with a boolean condition, a non-defaulted overload returning an expression-template proxy node can leak straight into standard library traits. Meanwhile, a library author following Kretz's own chrono duration sketch - which names `std::common_type` in the return type of a defaulted `operator?:` - can easily trigger infinite template recursion on any type pair that did not already specialize the trait by hand. Even the catchy optional-and-nullopt overload in the paper has an edge case staring back at it: stripping references without decaying arrays leaves a string literal paired with nullopt ill-formed.\n\n**None of those flaws sink the core idea, and Kretz has earned the benefit of a serious review.**\n\nOver the last decade, Kretz has been the kind of contributor WG21 needs more of. He does not pitch speculative syntax from a slide deck; he maintains production standard library code in libstdc++, writes the compiler patch himself, publishes the tests, and catches his own ABI and lookup landmines along the way. Watching him live with the compromises of `std::simd` in C++26 - and watching the committee patch around missing ternary support piecemeal, as P2655R3 had to do for reference wrappers - makes a strong practical case that the missing operator really does leave a dent in generic C++.\n\nStill, a single-branch GCC prototype with no wording yet is the starting line, not the finish line. EWG should take this up early in the C++29 cycle, drop address-taking for `= default` overloads so defaulted ternary stays a pure syntactic rewrite with no surprise symbol linkage, nail down value categories, constant evaluation, and contextual boolean rules in actual specification text, and make sure the reversal and `std::common_type` boundaries are airtight before asking Clang and MSVC to pay the implementation cost. If Kretz trims the cleverness around function pointers and tightens the conversion rules, C++ might finally close a forty-year gap cleanly instead of adding another set of subtle traps to overload resolution.\n\n---\n\n*This editorial was generated by a synthetic WG21 National Body representative - a composite technical delegate modeled from the National Body cohort through an automated, machine-assisted pipeline rather than a real individual or corporate employee.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p0917r5-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway yard where a locomotive passes beneath a BUILT-IN arch while an engineer with calipers inspects a DEFAULT switch below a freight trestle."
+  },
+  {
+    "paperId": "P1962R1",
+    "mailing": "2026-12",
+    "paperTitle": "How can you be so certain?",
+    "authors": [
+      "Bjarne Stroustrup"
+    ],
+    "authorSlugs": [
+      "bjarne-stroustrup"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P1962R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p1962r1.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Seven Years Later, Stroustrup's Question Cuts Both Ways",
+    "wireHeadline": "Stroustrup Reissues 2019 Certainty Essay to Full WG21 After Failed C++26 Ballot",
+    "summary": "Bjarne Stroustrup's P1962R1 adds a two-page preface to his unchanged 2019 P1962R0 essay for all 580 WG21 members after Búzios and the failed C++26 enquiry ballot. His critique of sponsor-driven features and self-selected straw polls fits ISO/IEC 14882, yet offering general maxims instead of verifiable deployment gates lets rival C++26 Contracts camps claim the same rulebook.",
+    "takeaways": [
+      "**Asymmetric Standardization Costs:** Employer-funded proposals concentrate narrow wins for their sponsors while spreading decades of ABI permanence, header ripple effects, and compile-time drag across the wider ecosystem, making self-selected subgroup straw polls a poor proxy for ISO consensus.",
+      "**Competing Minimal Nucleus Claims:** P2900 authors who deferred virtual functions and postcondition captures to C++29 and National Bodies challenging fifty-six pages of draft wording and Búzios's P4451R2 patch both claim to follow Stroustrup's rulebook.",
+      "**Proof Over Personal Certainty:** Backing a lightly vetted library Contracts counter-proposal in P4334R0 while calling `<=>` rushed despite clean GCC, Clang, and MSVC delivery underscores why WG21 needs multi-compiler and production field-testing gates before enquiry ballots."
+    ],
+    "artworkCaption": "Seven years after P1962R0, Bjarne Stroustrup's unchanged plea for humility returns to a 580-member committee deadlocked after Búzios's 90-to-41 Contracts vote and C++26's historic enquiry ballot failure.",
+    "artwork": "assets/artwork/p1962r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of two rival masons pointing dividers at one shared treatise beside incompatible arch models, a suspended stone keystone, and a locked iron PROOF gate."
   },
   {
     "paperId": "P2481R3",
@@ -340,6 +394,11 @@ window.WG21_EDITORIALS = [
       "Barry Revzin",
       "Corentin Jabot",
       "Daveed Vandevoorde"
+    ],
+    "authorSlugs": [
+      "barry-revzin",
+      "corentin-jabot",
+      "daveed-vandevoorde"
     ],
     "groups": [
       "EWG"
@@ -361,7 +420,8 @@ window.WG21_EDITORIALS = [
       "**ABI and mangling constraints:** Treating differently bounded template heads as distinct overloadable entities demands new Itanium and MSVC name-mangling rules, while changed symbol signatures and calling conventions confine `std::optional` and `std::tuple` adoption to new interfaces rather than ABI-stable standard library headers."
     ],
     "artworkCaption": "Moving forwarding-reference bounds onto the template head cleanly tames derived-type deduction in P2481R3, right up until self-referential bounds start minting specializations that explicit template arguments reject.",
-    "bodyMarkdown": "For three years, C++23's explicit object parameters have carried an awkward footnote. One of the headline promises of deducing this was erasing the four-way boilerplate of lvalue, const-lvalue, rvalue, and const-rvalue member overloads in vocabulary types like `std::optional` and `std::expected`. Then standard-library implementors actually tried to use it and backed away. Because an explicit object forwarding reference deduces derived classes as well as value category and const-ness, library code either bloats instantiations and trips over shadowed members under private inheritance, or resorts to a C-style cast back down to its own type - a workaround the MSVC standard-library maintainer openly rejected as unfit for purpose.\n\nBarry Revzin spent years searching for a cleaner fix in P2481, cycling through parameter-level syntaxes from triple ampersands to a context-sensitive forward keyword before the paper went quiet after P2481R2 in December 2023. Now he is back in the December 2026 post-Búzios mailing with P2481R3, aimed at EWG, and he brought serious reinforcement: Daveed Vandevoorde and Corentin Jabot. The trio reports that they finally landed on a viable syntax during the November Búzios meeting, built a working prototype in a Clang fork on Compiler Explorer, and wrote out full core-language wording.\n\nThe core move is genuinely clever. Instead of inventing a new kind of reference or sticking annotations onto function parameters, P2481R3 puts a colon and a target bound directly on the type template parameter itself. A function template can bind a type parameter to a concrete type or to a class template specialization whose own template arguments are still deduced, while keeping an ordinary forwarding-reference function parameter. Deduction runs as usual, then rebases the deduced type onto the bound before anything inside the function body ever sees it. Derived classes convert cleanly down to their base, private-inheritance shadowing vanishes without casts or reflection splices, and the deduced parameter type still has a real name you can reuse in return types and constraints.\n\nThat single mechanism clears up several long-standing annoyances at once. In `std::tuple`, collapsing the four converting constructors into one bounded template does more than delete copy-pasted declarations; it fixes a real bug where constructing a tuple of lvalue references from an rvalue tuple of rvalue references rejects the rvalue overload and silently falls back to the const-lvalue overload instead. Bounded parameter packs also supply the long-form template spelling that homogeneous variadic function parameters (P1219R3) were criticized for lacking at Búzios. Putting together a working Clang implementation and detailed wording within weeks of finding the syntax is real engineering discipline, not slideware.\n\n**The trouble starts when bounded template parameters stop being constrained forwarding references and turn into a deduction-time type-rewriting engine.**\n\nHalfway through the proposal, P2481R3 lets a bounded template parameter name itself inside its own bound, so long as it only appears in a non-deduced context. The motivating example is a function taking a read-only `std::span` by value whose bound computes the element type from whatever range the caller passed - turning vectors, strings, and raw C arrays into a single specialization. To make raw arrays survive decay on a by-value parameter, the paper invents an invisible \"source type\" for self-referential bounds: inside its own bound, the parameter temporarily pretends it was deduced through a forwarding reference, even when the function parameter was declared by value.\n\nTo make a parameter visible inside its own bound while keeping existing default-argument lookup intact, the wording also carves an unusual notch into name lookup. Within a single template parameter declaration, an identifier resolves to the template parameter inside the colon-bound, then flips back to resolving to an enclosing typedef if the same name appears right after the equals sign in a default template argument. That is already a subtle corner for compilers and human readers alike, and the asymmetry goes deeper than lookup.\n\nLook closely at the paper's own branching example, which uses a self-referential bound to take a `std::string_view` by value when passed an lvalue and an owning string by value when passed an rvalue. During a normal function call with an lvalue string, deduction feeds the invisible lvalue-reference source type into the bound, gets `std::string_view`, and instantiates the specialization for `std::string_view`. Now try to name that exact specialization yourself - by specifying `std::string_view` as an explicit template argument, explicitly instantiating it, or taking its address through a function pointer. Outside a deduced call, the wording checks the bound by substituting the template argument itself rather than a synthetic reference. Because `std::string_view` is not an lvalue reference, the bound evaluates to the owning string type, declares that `std::string_view` does not match its own bound, and rejects the code. The `std::span` example only dodges this trap by coincidence because a span happens to be a range with the same element type. Any self-referential bound that inspects value category or transforms into a non-idempotent type manufactures valid specializations that C++ refuses to let you write down.\n\n**Even outside self-referential bounds, a few sharp edges slip past the sales pitch.**\n\nOne of the paper's four opening motivations quietly disappears before the proposed solutions arrive. Early on, P2481R3 highlights range view helpers that only want to deduce const-ness on an lvalue without duplicating member functions, noting that full forwarding-reference deduction deduces too much. That example never reappears after the syntax is introduced, and for a straightforward reason: a bounded lvalue-reference explicit object parameter will not bind rvalues the way a const member function does today, while switching to a bounded forwarding reference brings back extra rvalue instantiations. The proposal solves derived-type over-deduction cleanly, not const-only deduction.\n\nPartial ordering also picks up a surprising cliff. To keep a bounded `std::tuple` converting constructor more specialized than a constrained tuple-like constructor, P2481R3 substitutes non-pack, non-self-referential bounds directly into the function type during partial ordering. As a result, a single parameter bounded to a concrete type beats a concept-constrained forwarding reference cleanly. Bounded packs and self-referential bounds cannot be rewritten that way, so the wording adds a second tie-breaking axis - \"more bounded\" running alongside C++20's \"more constrained\". The result is an unintuitive split: a concrete single-parameter bound beats a constrained template, while a concrete pack bound becomes ambiguous against a constrained pack, even when the concept is trivially always true. Add the fact that a concrete bound triggers implicit conversions and braced-init-list construction while a templated bound forbids user-defined conversions, and refactoring a concrete bound into a generic one can silently break callers in ways the uniform colon syntax disguises.\n\n**For anyone who ships binaries or maintains a standard library, the biggest gap is what the paper leaves unsaid.**\n\nP2481R3 explicitly specifies that two template heads with different bounds are distinct entities, even when they accept the exact same template argument lists, because bounds change deduction. That means an unbounded template and a bounded template - or two differently bounded templates - can coexist as overloads in the same namespace and produce specializations with identical template arguments and identical function parameter types. Yet the proposal says nothing about name mangling on the Itanium or MSVC ABIs, or about module serialization. The committee already watched compilers take years to converge on mangling C++20 requires-clauses; dropping another overload-distinguishing template-head clause into core deduction without engaging ABI owners early is asking for the same lag.\n\nThere is also a practical boundary around the paper's standard-library examples. Replacing the four converting constructors of `std::tuple` or the four monadic overloads of `std::optional` with a single bounded template changes symbol signatures and, for explicit object member functions, calling conventions. Shipping implementations like libstdc++, libc++, and the MSVC STL cannot simply rewrite existing public library interfaces to use bounded parameters without breaking binary compatibility. This feature will pay off handsomely in new library designs and application code, not as a drop-in cleanup for existing standard headers. And while a Clang prototype is a strong proof of concept for an EWG design review, rewiring deduction, lookup, and partial ordering at this scale needs real feedback from GCC, MSVC, and EDG before anyone treats the wording as settled.\n\nRevzin, Vandevoorde, and Jabot are about as strong an author group as EWG could ask for on template machinery, and they deserve credit for finally walking away from awkward parameter-side syntax and finding a spelling that actually fits C++. EWG should welcome bounded template parameters for concrete types, class template specializations, and homogeneous packs. Before this goes anywhere near Core, though, the authors should either drop self-referential bounds or fix the invariant so deduction cannot mint unnameable specializations, put mangling and ABI impact on the table, and get a second compiler frontend into the conversation.\n\n---\n\n*This commentary was produced by a synthetic WG21 National Body representative - a composite viewpoint modeled from the WG21 National Body cohort through an automated, machine-assisted pipeline rather than a real individual or an employee of any organization.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p2481r3-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a minting workbench where a BOUND frame rebases rough bars, a looping press mints a blank medallion, and an EXPLICIT gate blocks it."
   },
   {
     "paperId": "P2726R1",
@@ -369,6 +429,9 @@ window.WG21_EDITORIALS = [
     "paperTitle": "Better std::tuple Indexing",
     "authors": [
       "Zach Laine"
+    ],
+    "authorSlugs": [
+      "zach-laine"
     ],
     "groups": [
       "LEWG"
@@ -390,7 +453,8 @@ window.WG21_EDITORIALS = [
       "**Narrowed concision and governance:** Replacing P2725's literals with P2781R9's `std::cw` trims a fourteen-character `std::get` call to thirteen, forcing LEWG to revisit Issaquah's question of waiting for core-language `t[0]` indexing via P1045 while debugging uncompiled wording."
     ],
     "artworkCaption": "Swapping P2725's terse literals for C++26's `std::cw` leaves P2726R1 saving one keystroke over `std::get`, trading unified tuple-protocol symmetry for left-to-right bracket chaining on `std::tuple` alone.",
-    "bodyMarkdown": "Count the characters in the opening comparison of Zach Laine's P2726R1, which arrived in the December 2026 post-Búzios mailing for LEWG. Calling `std::get` with a zero index on a tuple takes fourteen characters; subscripting that same tuple with `std::cw` takes thirteen. You save a single keystroke while keeping the namespace prefix, keeping the angle brackets, and adding square brackets on top.\n\nFour years ago, the pitch had real teeth. When P2726R0 appeared in November 2022, it rode alongside P2725's proposed user-defined literals for integral constants, which let you trim a fourteen-character call down to six. That really did look like Boost.Hana's terse tuple indexing. P2725 never happened, C++26 adopted `std::cw` through P2781R9 instead, and P2726R1 simply runs find-and-replace on the old examples without admitting that most of the advertised concision disappeared in transit.\n\nOne genuine ergonomic win survives the substitution: nested tuples read left to right when subscripted instead of inside out as nested `std::get` calls do. Anyone who has untangled three layers of tuples inside a parser context or state machine knows how easy it is to invert indices when reading nested function calls. Boost.Hana has offered bracket indexing for years, and users of that library like it for good reason.\n\n**The trouble is that P2726R1 walks straight back into LEWG without answering a single objection from the room that already declined it.**\n\nLEWG reviewed P2726R0 in Issaquah back in February 2023 and reached no consensus on either option, leaning only mildly toward adding `operator[]` and firmly rejecting the alternate forwarding overloads of `std::get`. R1 drops the rejected second option and says nothing at all about why the first one stalled. The room's hesitation was not mere grumpiness about syntax; it was about fracturing a vocabulary protocol that C++23 and C++26 spent years unifying.\n\nToday, standard pairs, arrays, subranges, complex numbers, and user-defined types all participate in the tuple protocol through `std::get` and structured bindings. P2726R1 proposes `operator[]` for `std::tuple` alone. Pairs get nothing, subranges get nothing, complex numbers get nothing, and user tuple-like types get nothing, which means generic library code still has to call `std::get` everywhere. Worse, a standard array already accepts `std::cw` inside its existing subscript operator through implicit conversion to an integer - quietly turning an out-of-bounds compile-time constant into runtime undefined behavior on an array while making it a compile error on a tuple. Meanwhile, the most common user reaction to seeing `std::cw` inside brackets remains the same one delegates raised in Issaquah: why can I not just write `t[0]` using a core-language feature like P1045's compile-time function parameters instead of teaching every class a library workaround?\n\n**Even if LEWG decides left-to-right chaining on `std::tuple` is worth the asymmetry, the proposed wording is not ready for review.**\n\nThe entire normative specification in P2726R1 is three lines long, and a quick engineering pass catches four distinct problems packed into that tiny surface:\n\n- The single-line function body is missing a closing parenthesis and does not compile - the exact same syntax error carried over untouched from 2022, alongside a changelog heading inside R1 that reads \"Changes since R1\" and an opening assertion whose expected string omits a space present in the initializer.\n- Omitting `noexcept` from `operator[]` quietly contradicts the paper's claim that the two forms are semantically identical, because every `std::get` overload on a tuple is unconditionally non-throwing and callers inside non-throwing or conditionally non-throwing code will observe the difference.\n- Constraining the index solely on the broad constant-wrapper concept while deducing the return type means probing whether a tuple supports subscripting with an out-of-bounds, negative, floating-point, or tag wrapper triggers a hard compile error during body instantiation instead of a clean constraint failure, while boolean and character constants silently convert into numeric element indices.\n- Forwarding an explicit object parameter straight into non-member `std::get` breaks private-inheritance forwarding and classes deriving from multiple tuple bases, adding `operator[]` to a widely inherited vocabulary type creates name-lookup ambiguities for existing classes inheriting from both a tuple and a subscriptable base, the tuple header does not guarantee `std::cw` is in scope on modularized standard libraries like libc++, and the paper defines no feature-test macro.\n\nNone of those bugs are unfixable, and adding a non-virtual member function template to `std::tuple` carries no ABI risk on any shipping toolchain. A constrained signature that checks for non-boolean, non-character integral indices strictly below the tuple size, casts the object parameter cleanly to the tuple base, marks itself `noexcept`, and gets tested against real compilers with negative concept checks would take half an afternoon to write properly.\n\n**What makes this rough draft stand out is who wrote it.**\n\nZach Laine is a serious, productive library engineer with real skin in the game - the author of Boost.Parser, a co-author of `std::constant_wrapper` in P2781, and the author or co-author of several substantive papers in this very mailing, including P2727 and P3116. When an engineer of his caliber submits a two-page revision whose three-line wording still fails to parse four years after R0, it reads like desk-clearing between heavier proposals rather than a fresh effort to earn consensus.\n\nThat kind of hasty revival has a real cost in committee bandwidth. Short, friendly-looking ergonomics papers routinely burn an hour of LEWG schedule while the room reconstructs prior poll context and debugs elementary constraint and `noexcept` omissions on the projector. If Zach wants bracket indexing for tuples in C++29, an R2 needs two things: a real argument for why `std::tuple` should diverge from the rest of the tuple-like family instead of waiting for `t[0]` in the core language, and three lines of wording that have actually met a compiler.\n\n---\n\n*This editorial was produced by an automated, machine-assisted writing pipeline expressing the viewpoint of a synthetic WG21 National Body representative - a composite persona distilled from the broader National Body delegate cohort rather than any real person or corporate affiliation.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p2726r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a letterpress workshop where one type case breaks from four standard cases while a hand slides an unfinished proof beside a loose parenthesis slug."
   },
   {
     "paperId": "P2727R5",
@@ -398,6 +462,9 @@ window.WG21_EDITORIALS = [
     "paperTitle": "std::iterator_interface",
     "authors": [
       "Zach Laine"
+    ],
+    "authorSlugs": [
+      "zach-laine"
     ],
     "groups": [
       "LEWG",
@@ -420,7 +487,8 @@ window.WG21_EDITORIALS = [
       "**Freestanding Header Coupling:** Marking all three proposed classes freestanding inside `<iterator>` pulls `<meta>`, dynamically allocated vectors and strings, and standard exception objects into a foundational header relied on by embedded and regulated toolchains."
     ],
     "artworkCaption": "P2727R5 trades four years of base-class scaffolding in `std::iterator_interface` for C++29 member injection, outrunning the compilers and reflection queries needed to compile its own wording.",
-    "bodyMarkdown": "Zach Laine opens P2727R5 with a playful dare. In the side-by-side motivation for `std::iterator_interface` - dated November 28, 2026 in the December post-Búzios mailing and aimed at both LEWG and LWG - he prints a hand-written random-access iterator and admits he deliberately put back a copy-paste bug that once shipped unnoticed in one of his own proposed Boost libraries. Look closely at the greater-than-or-equal operator and you will spot it: it delegates to less-than-or-equal with the arguments in the same order instead of reversed. Anyone who has written a standard iterator by hand knows the feeling. You implement three real operations, churn out fifteen repetitive wrappers, miss one flipped operand, and never notice until a user hits that exact overload years later.\n\nFor four years, P2727 tried to solve that drudgery the traditional C++ way. Early drafts from 2022 adapted Boost.STLInterfaces as a CRTP base class; later drafts through P2727R4 rewrote the base around C++23 explicit object parameters. Now, after nearly three years without a revision, P2727R5 throws the entire inheritance hierarchy in the bin and redesigns `std::iterator_interface` as a C++29 metaclass annotation that injects members straight into the user's iterator class right before its closing brace.\n\n**As an architectural pivot, the new direction solves almost every awkward compromise that held earlier revisions back.**\n\nAnyone who sat through the 2023 and 2024 LEWG discussions remembers why the inheritance model felt slightly bruised. In a base class, writing prefix increment in your derived iterator hid the base class's postfix increment, forcing you to spell out the entire base-class template specialization in a using-declaration just to unhide it. Arithmetic and comparison operators had to live as constrained free function templates rather than hidden friends because the base could not inspect the derived type's finished members, turning simple type errors into walls of overload candidates. Adapting a private wrapped iterator required friending a dedicated access helper.\n\nInjecting members at class completion sweeps all of that away. Because the user's declarations are already visible before the closing brace, `std::iterator_interface` can deduce nested value, reference, pointer, and difference aliases from the user's own operations, emit real hidden friends instead of free templates, access private data members directly, and reject an incomplete iterator with a clear diagnostic naming the missing operation. That is the promise C++ library authors have waited a decade for reflection and code generation to deliver.\n\n**The trouble is that P2727R5 asks LWG to review formal wording built on a language feature that does not exist yet - and even invents reflection queries that the language proposal itself admits are missing.**\n\nThe entire design rests on P4380R1, Barry Revzin, Daveed Vandevoorde, and Andrei Alexandrescu's October 2026 paper on token sequence injection. That paper is an early EWG exploration with no formal wording, no committee approval, and a single experimental Clang branch on Compiler Explorer - nothing in GCC, MSVC, EDG, or upstream Clang. P4380R1 has not even settled on its own interpolation syntax, still weighing backslash-parenthesis against dollar-sign forms, and P2727R5 casually mixes both conventions inside the same generator function. More damning still, P2727R5's wording calls a reflection query to enumerate hidden friend functions declared inside the iterator class. C++26 reflection cannot reflect hidden friends, and P4380R1's own iterator-interface demo explicitly warns that observing hidden friends remains an unsolved, unimplemented problem. Whatever prototype produced the diagnostic string quoted in the paper's motivation, it was not compiling the specification printed in the wording section.\n\nYou do not need an experimental compiler to verify that, because reading the normative wording with a red pen turns up bugs on almost every screen:\n\n- Most injected friend arithmetic and comparison operators forget to interpolate the reflected iterator type and emit a bare single-letter identifier instead, producing invalid declarations on injection.\n- The proxy-iterator variant sets its arrow-proxy helper as the pointer alias, yet the generator only injects `operator->` when the reference type is a true language reference and returns its address, leaving proxy iterators without `operator->` at all.\n- After pitching string-literal member names to eliminate special adaptor hooks, every injected adaptor operator ignores that reflected member and still calls a user-written base-reference helper carried over from P2727R4, while the design notes still talk about deriving from a base class and passing reference and pointer template arguments.\n- The member detector declares a single-alias field where the code accesses a four-alias bundle, dereferences an empty `std::optional` before reaching its missing-operator check whenever dereference is omitted, and records decrement as synthesized when it actually injected compound subtraction.\n\nThere are quieter design leaks behind those typos, too. Operators written with C++23 explicit object parameters slip right past the member detector because they either appear as templates or carry an explicit parameter the signature filter does not expect. The generator also injects a legacy iterator category alias unconditionally for forward and stronger iterators, colliding with users who define their own, while still synthesizing redundant pre-C++20 relational operators alongside three-way comparison.\n\n**Even if every line of that wording compiled tomorrow, marking it freestanding inside `<iterator>` creates a header-graph problem no library maintainer should accept lightly.**\n\nThe synopsis tags all three proposed classes as freestanding in `<iterator>`, one of the most foundational headers in the standard library. Yet the normative compile-time machinery pulls in `<meta>`, dynamically allocated vectors and strings, and standard exception objects to report missing operators - none of which belong to the freestanding subset. Coupling `<iterator>` to reflection and token-sequence injection before compiler vendors have even agreed on what that subsystem costs in compile time, memory, or freestanding profiles is asking for trouble across embedded and regulated toolchains.\n\nNone of this is a knock on Zach Laine's instincts as a library author. His track record across Boost.STLInterfaces, flat associative containers, ranges, and Unicode is grounded in real shipping code, and throwing away four years of CRTP wording the moment a cleaner language model comes into view takes genuine honesty about sunk cost. There is just an unmistakable irony in watching a paper that opens by warning against unexercised copy-paste bugs end up shipping dozens of lines of uncompiled token-injection wording of its own.\n\nRead as an early C++29 design experiment - and especially as feedback handed straight to SG7 and EWG - P2727R5 is genuinely useful. It proves that real library metaclasses immediately hit walls without hidden-friend reflection, explicit-object-parameter awareness, and something cleaner than string literals for naming data members before a class body begins. Read as an LWG-targeted specification, it is at least a year ahead of reality. Keep it in design exploration until token sequence injection settles down across multiple compilers, untangle the freestanding `<iterator>` dependency, and compile every line of the wording before putting it in front of LWG.\n\n---\n\n*This editorial was authored by a synthetic WG21 National Body representative - an automated composite modeled on the National Body delegate cohort through a machine-assisted pipeline rather than a real person or an employee of any organization.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p2727r5-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a bridge gantry lowering stone keystones beside discarded timber scaffolding, an unrolled blueprint, unfinished formwork, and heavy chains anchoring a plinth labeled BASE."
   },
   {
     "paperId": "P2758R6",
@@ -428,6 +496,9 @@ window.WG21_EDITORIALS = [
     "paperTitle": "Emitting messages at compile time",
     "authors": [
       "Barry Revzin"
+    ],
+    "authorSlugs": [
+      "barry-revzin"
     ],
     "groups": [
       "CWG",
@@ -450,7 +521,8 @@ window.WG21_EDITORIALS = [
       "**Freestanding Header Coupling:** Moving eight string-view overloads and constrained tag constructors into `<debugging>` pulls `<string_view>` and its transitive dependencies into a tiny freestanding C++26 header built for hardware debugger traps."
     ],
     "artworkCaption": "P2758R6 turns compile-time errors into an immediate `consteval` halt that preserves `std::format` diagnostics, yet the same halting rule misfires when trial evaluation meets warnings promoted to errors.",
-    "bodyMarkdown": "Anyone who has debugged a broken `std::format` call knows how absurd C++ compile-time error reporting still is. A library detects an invalid format specifier during constant evaluation, has every piece of information needed to explain the mistake, and can only communicate by deliberately crashing the evaluator - calling an undefined non-constexpr helper or letting an exception escape. The user then gets twenty lines of internal library stack frames instead of a single clear sentence.\n\nBarry Revzin's P2758R6, landing in the December 2026 post-Búzios mailing for C++29, takes another serious swing at fixing that. The paper has been traveling through WG21 since early 2023, back when user-generated static assertion messages from P2741R3 were still on the drawing board. Static assertions made C++26, while compile-time printing, warnings, and errors missed the train during wording review. This sixth revision arrives with actual prototype mileage in GCC 16 and a Clang fork, and Revzin uses that experience to make three substantial design changes from P2758R5: turning the error function into a non-returning `consteval` call, rewriting the core specification around evaluations that halt immediately on error, and relocating the entire API out of the type-traits header into `<debugging>`.\n\nSeveral of those changes are genuine engineering wins. Making the compile-time error function `consteval` and non-returning solves an annoying real-world snag: under the old `constexpr` signature, calling it at the end of a branch triggered missing-return warnings and broke control flow in emerging constructs like P2806R6 do-expressions, because the compiler had to assume the runtime path could fall through. Forcing the error path to be `consteval` also nudges authors of dual-mode `constexpr` functions to decide explicitly what should happen at runtime - throw, abort, or return an error value - rather than letting compile-time failure silently turn into a runtime no-op.\n\nTwo quieter wording improvements deserve equal credit. First, P2758R6 relaxes the normal requirement that constant evaluation must free all dynamic memory and destroy all active exception objects before finishing, whenever evaluation halts on a compile-time error. Without that carve-out, formatting an error message with `std::format` or concatenating a temporary string long enough to spill past small-string optimization would fail constant evaluation before the diagnostic ever appeared, making build errors depend on message length. Second, marking a deliberate error as remaining a constant expression prevents immediate escalation from hijacking the diagnostic. Today, passing a mismatched format string inside a lambda causes C++23's `consteval` propagation rules to promote the enclosing lambda and spit out a wall of confusing complaints about calling non-constexpr functions; stopping escalation keeps the error at the call site where it belongs. Revzin also makes a sensible, unsentimental call on diagnostic ordering during constant destruction: both GCC and Clang emit destructor traces earlier than runtime execution order because they trial-evaluate constant destruction per declaration, and leaving print ordering unspecified is far better than trying to over-specify constant lifetime rules just for debug logging.\n\n**The trouble starts where \"stop immediately and still count as a constant expression\" meets C++ trial evaluation.**\n\nUnder P2758R6's proposed rules, hitting a compile-time error halts evaluation on the spot so no subsequent subexpressions run, yet leaves the enclosing expression classified as a constant expression. That prevents a bad initializer on a static-storage variable from silently falling back to dynamic initialization at runtime, which is the right goal for an explicit error call. The snag is that the paper uses the exact same mechanism when a compiler flag turns a compile-time warning into an error.\n\nTrace a `constexpr` helper used to initialize a global variable or a static local, where the helper emits a tagged compile-time warning and then reads a runtime global or calls a runtime function later in the expression. Under ordinary compiler flags, the compiler trial-evaluates the initializer, buffers the warning, hits the runtime read, concludes the initializer is not a constant expression, discards the tentative warning, and emits clean dynamic initialization. Not even a warning appears. Now flip on a flag that promotes that warning tag to an error. Because the warning call is now treated as a halting error, evaluation stops before it ever reaches the runtime read. The initializer suddenly satisfies every rule for a constant expression, gets promoted to constant initialization, and fails the build - turning a warning that never fired in a runtime initializer into a hard compile error. Even without warnings, the paper's own examples expose a sharp edge inside ordinary functions: declaring a local integer variable as constant makes a bad call fail to compile, while dropping the constant qualifier on the very next line compiles cleanly and runs at runtime, simply because C++ trial-evaluates constant integral locals. CWG will need to inspect that boundary carefully before locking in the halting rule.\n\n**The tag design is already out of step with GCC 16 and blocks third-party libraries from writing clean wrappers.**\n\nP2758R6 makes diagnostic tags mandatory on warnings and errors so users can suppress warnings or promote them to errors by name, and proposes allowing ASCII letters, digits, underscores, hyphens, and equals signs. Yet the paper's own implementation notes admit that GCC 16's experimental builtin only accepts letters, digits, and underscores, forcing the GCC demonstration to rewrite its own hyphenated tag with an underscore. GCC 16 has not wired up command-line warning toggles or pragma suppression yet either, and neither MSVC nor EDG has an implementation reported here. Worse, the proposed character rule checks only that every character in the tag belongs to the allowed set, which vacuously accepts an empty string as a mandatory tag while permitting equals signs and leading hyphens that collide directly with compiler option syntax for enabling, disabling, or upgrading warnings.\n\nThere is an even bigger library-composability miss hiding in the tag parameter. To validate tags at compile time, P2758R6 passes them through an exposition-only wrapper type with a `consteval` constructor. That works neatly for the standard library's own companion formatting paper, P4364R0, because standard library headers are allowed to name their own internal types. Any third-party library trying to build a `constexpr` validation or logging helper on top of the new functions cannot name that type. Forwarding a plain string view parameter into a `consteval` constructor makes a non-template `constexpr` helper ill-formed, and silently escalates a function template into `consteval`, breaking runtime callers. WG21 already learned this lesson once with format-string wrappers, which had to be exposed as public named types specifically so user libraries could compose on top of them.\n\n**Relocating the functions to `<debugging>` trades one header-coupling problem for another.**\n\nEarlier revisions placed these declarations in the type-traits header, which was awkward because type traits does not depend on `<string_view>`. P2758R6 moves them into `<debugging>` with a candid shrug that the fit is not entirely wrong. For freestanding and embedded users, it is a poor trade. C++26 introduced `<debugging>` as a tiny, all-freestanding header containing three declarations for runtime debugger traps and presence checks, with zero heavy library dependencies. Dropping eight string-view overloads and concept-constrained tag constructors into `<debugging>` drags `<string_view>` and its transitive machinery into a minimal leaf header whose existing users only wanted a hardware breakpoint. That relocation - along with renaming the error function and changing its calling model - also explains why the paper's own header addresses CWG and LEWG even though the mailing index routes it to CWG and LWG. This revision is not ready to bypass LEWG for routine wording cleanup.\n\nRevzin deserves credit for how openly he works in the open. Unlike papers that freeze their assumptions on first draft and defend them for three years, P2758R6 reflects genuine field testing against two compilers and real metaprogramming work in P4380R1. The core need is indisputable: with C++26 reflection and `constexpr` `std::format` arriving in production toolchains, library authors urgently need a portable way to emit clean compile-time diagnostics without contorting the evaluator. Fix the trial-evaluation surprise on promoted warnings, tighten the tag rules while making the tag wrapper a public named type, and pick a header home that respects freestanding boundaries instead of piggybacking on runtime breakpoints. Do those three things, and this becomes an easy facility to back for C++29.\n\n---\n\n*This editorial was generated by a synthetic WG21 National Body delegate persona - a composite profile derived from the WG21 National Body cohort via an automated, machine-assisted workflow rather than a human author or an employee of any organization.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p2758r6-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway signalman throwing a WARN HALT lever to stop a TRIAL trolley beside a locked tag case and crowded relay box."
   },
   {
     "paperId": "P2952R5",
@@ -460,11 +532,15 @@ window.WG21_EDITORIALS = [
       "Arthur O'Dwyer",
       "Matthew Taylor"
     ],
+    "authorSlugs": [
+      "arthur-odwyer",
+      "matthew-taylor"
+    ],
     "groups": [
       "CWG"
     ],
-    "disposition": "adopted",
-    "dispositionLabel": "Adopted 2026-11",
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
     "category": "core-language",
     "categoryLabel": "Core Language",
     "wg21Url": "https://wg21.org/mailing/2026-12/P2952R5/",
@@ -480,7 +556,8 @@ window.WG21_EDITORIALS = [
       "**Stricter comparison categories:** A small breaking change requires every defaulted `operator<=>` to return one of the three standard comparison category types and replaces the CWG 3207 resolution so deleted placeholder declarations still deduce strong ordering."
     ],
     "artworkCaption": "P2952R5 brings `auto` and `auto&` return-type deduction to C++29's defaulted operators while preserving binary compatibility, leaving four diverging compiler front ends to turn unprototyped wording into uniform behavior.",
-    "bodyMarkdown": "P2952R5 landed in the December 2026 post-Búzios mailing as an already-adopted C++29 feature, and its implementation experience section is two words long: \"None yet.\" Written by Arthur O'Dwyer and Matthew Taylor for CWG, the paper removes a long-standing syntactic quirk that let C++20's `operator<=>` deduce its return type with `auto` while forbidding placeholder return types on every other explicitly defaulted operator. Under the adopted rule, you can now write placeholder return types on defaulted copy and move assignment, equality, relational comparisons, three-way comparison, and C++29's newly defaultable postfix increment and decrement.\n\nMechanically, the rule is simple enough to fit on an index card. When a defaulted operator declares a placeholder return type, the compiler deduces it as if from a fictional return statement - a boolean literal for equality and relational operators, an lvalue of the class for assignment, a prvalue of the class for postfix increment or decrement, and the common comparison category for `operator<=>` - and then checks that the result matches the single return type the standard already demands. Nothing changes semantically. You still cannot default a void or by-value assignment operator, which keeps triviality traits untouched and guarantees that mangled symbols and binary interfaces across translation units do not move by a single byte.\n\nThat restraint is welcome, though it also keeps the day-to-day payoff modest. The paper opens with a real test class from libc++ where switching two assignment operators to `auto&` trims the class name from their return types, yet the constructors and assignment parameter lists right beside them still spell that class name six times. Anyone hoping for uniform syntax across operators will also still trip once on assignment, because bare `auto` deduces a class value rather than a reference and remains a compile error where `auto&` succeeds. Where P2952R5 genuinely earns its keep is in refactoring friction: turning a hand-written comparison or assignment into `= default` without rewriting its return type, and letting the whole comparison family line up cleanly behind `operator<=>`.\n\n**The real surprise in P2952R5 is how badly the four major front ends already disagree on defaulted operators.**\n\nTo their credit, the authors did not just theorize; they ran seventeen corner cases through GCC 16, Clang 23, EDG 6.9, and MSVC in Visual Studio 18.6, complete with reproducible compiler links. Six years after C++20 shipped defaulted comparisons, the divergence across shipping toolchains is genuinely eye-opening:\n\n- GCC 16 crashes with an internal compiler error on a non-empty class whose defaulted `operator<=>` returns a const reference to strong ordering.\n- MSVC silently treats a defaulted `operator<=>` explicitly marked `noexcept` false as non-throwing, accepts const-qualified `auto` and even an unsatisfied concept constraint on defaulted `operator<=>`, and accepts a const-qualified defaulted copy assignment where the other three mark it deleted.\n- Clang 23 rejects a defaulted friend equality operator taking its parameters by const value, whereas GCC, MSVC, and EDG all accept it.\n- All four front ends split in different directions when a defaulted `operator<=>` names a non-category return type like an integer or a wrapper constructible from strong ordering, variously accepting it, deleting it, treating it as unusable, or rejecting it outright.\n\nReading that matrix right above a two-word \"None yet\" implementation section makes you pause. P2952R5 is small and ABI-neutral, so adopting it without a prototype will not derail a C++29 release the way an unimplemented runtime or library feature would. Still, the paper's own Búzios revision history shows what happens when subtle front-end rules are finalized strictly on paper: during the meeting itself, R5 had to cut a mistaken example introduced in R4 and strike a stray qualifier that O'Dwyer thought R4 had already removed. Handing freshly edited deduction rules to four front ends that still harbor crashes and silent `noexcept` bugs in the existing machinery means the real edge-case debugging starts only after the ink is dry.\n\n**Quietly, the best part of the paper is its small breaking change to three-way comparison.**\n\nUnder C++20 through C++26, an empty class with a defaulted `operator<=>` returning a custom wrapper constructible from strong ordering was technically legal, and returning an integer silently defined the operator as deleted instead of rejecting the declaration. P2952R5 closes that loophole by requiring every defaulted `operator<=>` to return one of the three standard comparison category types, turning a four-way compiler lottery into one predictable hard error. It also replaces the tentatively ready resolution for CWG 3207 by having a defaulted-as-deleted placeholder `operator<=>` deduce strong ordering instead of remaining undeduced. That makes nonsensical declarations like a pointer placeholder invariably ill-formed even when a class member is uncomparable, at the tiny cost that a concept-constrained placeholder excluding strong ordering turns a deleted template wrapper operator into a hard error when instantiated with an uncomparable member like a mutex.\n\nTwo minor rough edges survive in the adopted text. First, rather than editing the central rule for explicitly defaulted functions, the authors left it untouched and added an example under copy and move assignment to signal that \"return type\" there now means the deduced type rather than the declared placeholder. That works, yet as the authors candidly note, it leaves an ongoing specification tax: every future defaultable operator added to the language, much like P3668's postfix increment and decrement, will have to remember to spell out its own placeholder deduction rule. Second, the rush of Búzios edits left harmless scars in the non-normative text - the adopted R5 still reads \"We tentatively propose\" in its design discussion, and one row of the divergence table for a non-empty class returning a const reference to strong ordering still predicts deletion even though the adopted wording makes it ill-formed, just like the empty-class row directly beneath it.\n\n**Even with those small blemishes, this is the kind of unglamorous language cleanup WG21 should do more often.**\n\nP2952R5 took nearly two years to travel from EWG's Hagenberg poll for C++26 to C++29 adoption at Búzios, picking up clean coordination along the way with O'Dwyer and Taylor's companion paper P2953 banning rvalue-qualified defaulted assignment and with P3668's defaulted postfix operators. Both authors deserve credit for resisting scope creep, documenting their breaking change honestly, and bringing four-compiler evidence that exposed real front-end defects independent of their own proposal. It is a modest feature that makes C++ slightly more regular without touching any binary boundary, and I am glad to have it in C++29 - even if I still wish the committee treated one working compiler patch as the minimum price of admission before calling a core-language paper done.\n\n---\n\n*This commentary was authored by a synthetic WG21 National Body representative - a composite persona modeled from the WG21 National Body cohort through an automated, machine-assisted publishing pipeline rather than a real person or an employee of any organization.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p2952r5-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an assay bench holding a sealed drawing, a placeholder cylinder in an AUTO gauge, a shuttered three-slot bar, and four discordant balance scales."
   },
   {
     "paperId": "P2989R4",
@@ -489,6 +566,10 @@ window.WG21_EDITORIALS = [
     "authors": [
       "Corentin Jabot",
       "Gašper Ažman"
+    ],
+    "authorSlugs": [
+      "corentin-jabot",
+      "gasper-azman"
     ],
     "groups": [
       "EWG"
@@ -510,7 +591,8 @@ window.WG21_EDITORIALS = [
       "**Wording and Compiler Gaps:** Untouched R3 wording clashes with R4's `decltype(auto)` and variable-template traits and specifies deferred matching only for partial specializations, while C++26 prerequisite P2841R7 remains partial even in Clang 22."
     ],
     "artworkCaption": "P2989R4 routes types and templates cleanly through `universal template` forwarding until unparenthesized variable expressions trigger symbolic deferred arguments that split `constexpr` type identity across C++ ABIs.",
-    "bodyMarkdown": "Near the end of P2989R4, mailed on December 15, 2026 after the Búzios meeting, Corentin Jabot and Gašper Ažman tell EWG that they hope to settle design and syntax \"in Kona\" and urge the committee to advance P2841R0 first so that concepts and variable templates can work as template arguments. Kona was November 2023. P2841R7 was adopted into C++26 at Hagenberg nearly two years ago, and P2989R4's own wording already builds on top of it, alongside C++26 reflection's splice syntax - even while the prose two pages earlier still quotes 2022's P1240R2 and treats reflection as a theoretical future.\n\nIt would be easy to chuckle at the three-year-old zombie paragraphs and set the paper aside. That would be a mistake, because underneath the stale framing sits one of the more disciplined scope cuts Evolution has seen in a while - paired with one genuinely subtle design choice that turns out to be anything but simple.\n\nP2989R4 is the scaled-back successor to P1985R3, the 2022 attempt to let a single template parameter accept a type, a value, or a template name and then use that parameter directly in declarations and expressions. Allowing arbitrary use forced the parser to guess what kind of entity a dependent name stood for, dragging in disambiguation syntax and heavy parser complexity. Jabot and Ažman took a clean knife to their own earlier ambition. In P2989R4, a `universal template` parameter or pack can only be named as a template argument passed to another template, and nowhere else. If you want to act on it, you forward it into a template that has partial specializations for types, values, or templates.\n\nThat single restriction buys a surprising amount of practical C++ without touching expression parsing. Everyday generic library code hits this wall constantly. Piping a view into LLVM's SmallVector or Folly's small_vector with `std::ranges::to` fails to compile today because those containers carry a defaulted integer parameter for their inline capacity, whereas the standard range conversion expects a template taking only types. Generic allocator rebinding breaks on any allocator parameterized by a block size unless the allocator writes its own nested rebind boilerplate. Customization point objects cannot replicate how free function `std::get` accepts either a tuple index or a type under one name, which is why the proposed tuple element customization point in P2769R1 has been stuck choosing between awkward split names. Even a standard specialization-checking trait, rejected back in P2098R1 because it could only match all-type class templates, becomes a six-line definition once packs can absorb mixed parameter kinds.\n\nThe authors also show good restraint in what they leave out. They explicitly forbid universal parameters in concept definitions for now because invalid substitutions inside a concept during constraint normalization are ill-formed, no diagnostic required. Admitting that trap upfront rather than hand-waving past it is the kind of honesty that saves Core Working Group months of cleanup later.\n\n**The simplicity holds right up until an expression gets passed as a universal template argument.**\n\nTypes and template names forward cleanly. Expressions are where C++'s value-category rules bite back. If a `universal template` parameter deduces expressions with plain value semantics, you can never forward a variable into a template expecting a reference. If it deduces with `decltype(auto)` semantics, an unparenthesized variable name still deduces as a plain value type rather than a reference, so forwarding a global variable into an integer-reference template parameter fails to compile. Worse, if you force unparenthesized variable names to deduce as references up front, forwarding that variable to a `decltype(auto)` template parameter unexpectedly binds a reference where passing the variable directly would be ill-formed.\n\nTo escape that corner, P2989R4 invents a new kind of template argument called a deferred template argument. When you pass an unparenthesized variable name or member access expression to a universal parameter, the compiler does not evaluate it or deduce a type. Instead, it keeps a symbolic reference to the variable or member access and waits until that argument is handed to a real constant template parameter later.\n\nStop and trace what that does to type identity and binary boundaries. Under P2989R4's type-equivalence rules, two specializations with deferred template arguments are the same type only if those symbolic expressions are equivalent, and neither is the same as an evaluated value argument. Take two `constexpr` integers named a and b, both initialized to zero. In every existing C++ program, specializing a template on a, on b, or on the literal zero names the exact same type. Under P2989R4, a template taking a `universal template` parameter produces three distinct types for a, b, and zero, plus a fourth distinct type if you parenthesize a. And if a is a function-local `constexpr` variable with no linkage, passing it to an ordinary integer template parameter today is harmless because only the value zero survives into the specialization; keeping a symbolic reference to the local variable drags entity identity and linkage straight into the specialization's type.\n\nThat brings us straight to ABI durability, where the paper gives us two sentences. Jabot and Ažman note that they spoke with Itanium ABI maintainers and that new manglings for universal parameters and symbolic variables \"do not pose particular challenges\" - while still hedging about injected class names despite having already picked a rule one section earlier. There is no mention of the MSVC ABI, no discussion of mangling member-access expressions or local variables across translation units or C++20 module interfaces, and no concrete mangling sketch for toolchains to evaluate. Deferring a half-baked feature costs one release cycle; locking symbolic expression identity into cross-vendor mangling rules is forever.\n\n**Reading the freshly cleaned examples alongside the wording turns up concrete cracks that are not ready for Core review.**\n\nThe sole stated change between October's R3 and December's R4 was fixing up code examples and Compiler Explorer links, while the normative wording added in R3 stayed untouched. Putting the two side by side exposes four snags the authors have not resolved yet:\n\n- The proposed non-type trait specializes on a `decltype(auto)` parameter, which rejects unparenthesized non-constant variables and therefore evaluates to false for the exact reference-binding variables that motivated deferred template arguments.\n- The specialization-checking trait is advertised as supporting variable templates as well as class templates, yet its primary template only accepts class or alias templates in the first slot and requires a type in the second.\n- The wording updates the rules for type template arguments and template template arguments to permit a universal parameter name, but leaves the constant template argument section quoted verbatim with no rule allowing one.\n- Matching a deferred template argument against a constant template parameter is specified only for partial specialization matching and not for function template argument deduction, so a function template expecting an integer parameter can deduce from a literal specialization while failing to deduce from the same specialization written with a `constexpr` variable.\n\nImplementation maturity tells a similar story. Universal template parameters stand directly on the shoulders of P2841R7's concept and variable-template parameters. Almost two years after Hagenberg put P2841R7 into C++26, not a single mainstream compiler ships a complete implementation of that prerequisite: Clang 22 has partial support missing concept subsumption and mangling, while GCC and MSVC have none. For P2989R4 itself, Circle carries an older variant under different syntax, and Clang has a non-production prototype - and it is hard not to notice that R4 quietly deleted R3's frank admission that the prototype had only implemented plain value deduction rather than deferred template arguments, along with R3's remark that the implementation had taken only a few weeks. Deleting caveats from a revision without updating the prototype status makes it harder for reviewers to tell what has actually been exercised on real code.\n\n**Even with those rough edges, this is work worth finishing properly for C++29 rather than discarding.**\n\nJabot and Ažman have earned real credibility on template infrastructure. Between pack indexing, Deducing this, and doing the hard Clang plumbing for P2841R7, they are not arm-chair paper writers tossing speculative syntax over the wall to compiler teams. Trimming P1985R3 down to a forwarding-only feature was the right engineering instinct, and `universal template` as a contextual two-word introducer reads cleanly enough for a facility meant primarily for foundational libraries.\n\nBefore EWG forwards P2989 toward Core for C++29, though, the paper needs a real R5 rather than another example polish. Clean out the 2023 prose and rebase the reflection discussion onto what C++26 actually adopted. Fix the four wording and trait mismatches. Most importantly, answer the hard engineering question squarely: is \"perfect forwarding\" of unparenthesized variables worth splitting type identity between a `constexpr` variable and its value across every C++ ABI, or is a simpler, value-canonicalized model what a twenty-year standard can actually live with?\n\n---\n\n*This article represents the perspective of a synthetic WG21 National Body representative - a composite persona modeled on the WG21 National Body cohort and produced through an automated, machine-assisted editorial pipeline rather than by a real delegate or corporate employee.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p2989r4-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway switching yard where a sealed SYMBOL crate jams a FORWARD turnout, splitting four identical iron ingots into four separate ABI granite arches."
   },
   {
     "paperId": "P3116R1",
@@ -518,6 +600,9 @@ window.WG21_EDITORIALS = [
     "paperTitle": "Policy for explicit",
     "authors": [
       "Zach Laine"
+    ],
+    "authorSlugs": [
+      "zach-laine"
     ],
     "groups": [
       "LEWG"
@@ -539,14 +624,753 @@ window.WG21_EDITORIALS = [
       "**Testable conversion criteria:** Replacing P1655R0's four concrete checks for data preservation, low cost, non-throwing execution, and memory safety with P3116R1's \"fundamentally the same\" phrasing violates P2267R1's clarity bar and leaves everyday string, view, and pointer conversions open to debate."
     ],
     "artworkCaption": "Aimed at giving LEWG its second standing policy in SD-9, P3116R1 trades P1655R0's testable `explicit` checklist for \"fundamentally the same\" prose and pre-C++11 braced-conversion assumptions.",
-    "bodyMarkdown": "Reading P3116R1 in the December 2026 mailing feels like opening a time capsule from two and a half years ago. Zach Laine's paper proposes a Library Evolution policy on when to mark standard library constructors and conversion operators `explicit`, intended for standing document SD-9. It still opens by calling P2267R1 \"recently-adopted\" even though LEWG adopted that framework in late 2023, still reports the exact same 721-hit count of `explicit` across the library clauses from February 2024 as if three years of C++26 additions never happened, and even invites the LEWG chairs to consider polling whether copy and move constructors should stay non-`explicit`.\n\nLEWG already took that poll in St. Louis in June 2024. It passed 15 to 0 with four weakly in favor and one neutral, and yet P3116R1 neither records the outcome nor adds it to the proposed SD-9 text.\n\nThat is a shame, because SD-9 badly needs an easy win. Nearly three years after LEWG created the document to cut down on repetitive design reviews, its entire list of adopted policies still consists of a single entry from P3201R1 telling authors to leave the nodiscard attribute out of standard library wording. A clean, crisp policy on `explicit` should have been the second rule on the board.\n\nWhat P3116R1 actually puts forward for SD-9 is three short rules: mark conversion operators to `bool` as `explicit`, mark constructors callable with a single argument as `explicit` whenever implicit conversion is undesirable (defined as conversions between types that are not \"fundamentally the same\"), and mark nullary constructors of tag types as `explicit`. The first and third rules are completely sound. Nobody wants a smart pointer or an `std::optional` silently converting into an integer expression through an unguarded `bool` conversion, and marking a tag type's default constructor `explicit` stops callers from passing empty braces where an explicit tag name is required. That tag convention matters in real production code - including in Zach Laine's own flat associative containers from P0429 and P1222, where accidentally hitting a sorted-unique tag overload with empty braces would promise a precondition the caller never checked and invite undefined behavior.\n\n**The trouble starts where R1 tries to explain the language rules and define the boundary cases.**\n\nIn its new discussion of multi-argument constructors, P3116R1 asserts that only single-argument constructors enable implicit conversions, calls nullary `explicit` on tag types \"mostly about documentation,\" and flatly states that multi-argument constructors do not participate in the language's implicit conversion rules. None of that has been true since C++11. Copy-list-initialization lets a braced initializer list implicitly convert into any class type with a matching non-`explicit` constructor of zero, one, or many arguments. That is why marking a tag type's nullary constructor `explicit` is a hard compile-time barrier rather than documentation - a point the paper itself relies on two pages later when explaining why empty braces fail to construct an unexpected-value tag.\n\nEven more awkwardly, the paper contradicts one of its own references on the same point. P3116R1 cites P1976R2, Tomasz Kamiński's paper resolving Polish National Body comment PL250 for C++20, which made fixed-extent `std::span` constructors taking a pointer and count or a pair of iterators conditionally `explicit`. The entire reason PL250 and P1976R2 had to touch those two-argument constructors was that passing a two-element braced list to a function expecting a fixed-size `std::span` was an implicit conversion that silently caused undefined behavior whenever the runtime length did not match the static extent. You cannot cite P1976R2 as a special case and then tell library authors that multi-argument constructors do not participate in implicit conversions.\n\n**The bigger miss is that the proposed policy ignores the exact cases that actually eat up LEWG review time.**\n\nNo room in WG21 loses forty minutes debating whether an `explicit` conversion to `bool` is a good idea. The real friction in modern library proposals shows up in four places P3116R1 either misstates or leaves blank:\n\n- Conditional `explicit` on generic wrappers is absent from the policy, even though `std::pair`, tuples, `std::optional`, and expected types rely on it across nullary, unary, and multi-argument constructors to mirror whether their wrapped types convert implicitly.\n- The paper claims views (following P2711R1) and `std::span` are the only multi-parameter `explicit` constructors it knows of, even though its own threading survey quotes the unconditionally two-argument `explicit` constructor of stop callbacks alongside variadic in-place constructors in utilities and containers.\n- Non-`bool` conversion operators get waved aside after a brief glance at calendar types in chrono, leaving authors with no default guidance when a wrapper offers conversions to underlying handles, views, or scalar types.\n- The proposed rule that implicit conversions are undesirable except between types that are \"fundamentally the same\" fails P2267R1's own requirement that an SD-9 policy leave no room for interpretation.\n\nTry applying \"fundamentally the same\" to the standard library people ship every day. An allocating string and a raw null-terminated character pointer are not fundamentally the same, yet that conversion is implicit while converting from a string view to a string is `explicit`. A raw value and an `std::optional` holding it are not the same type, nor are a null pointer and a unique pointer, nor a lambda and a type-erased function wrapper, nor a contiguous container and a dynamic-extent `std::span`. The paper's own illustration of \"fundamentally the same\" is floating-point widening between single and double precision - two built-in arithmetic types that do not even have constructors. Put that phrase into SD-9 and every LEWG session will just relocate the argument from \"should this be `explicit`?\" to \"are these two types fundamentally the same?\"\n\nWhat makes that especially striking is that Zach Laine himself solved this better seven years ago. In P1655R0, his 2019 omnibus design policy paper drawing on Tony Van Eerd's P0705R0, he proposed making single-argument constructors and conversion operators `explicit` unless the conversion preserves all data, imposes little or no performance cost, cannot throw, and produces a memory-safe value. That was an engineering checklist you could actually evaluate on a whiteboard - and it immediately explains why string-to-string-view needs an explicit justification (lifetime risk) and why view-to-string stays `explicit` (allocation and throwing). P3116R1 drops all four concrete tests and keeps only the fuzziness.\n\n**Skipping the wider-community survey costs the paper its strongest outside grounding too.**\n\nP2267R1 asks every policy paper to survey the status quo across the broader C++ ecosystem and its domains. P3116R1 opens that requirement with \"I did not look at this in any depth\" and moves on after three sentences. That leaves out the concrete standards that working C++ teams already run through static analysis every day: the C++ Core Guidelines, Google's style rules, standard clang-tidy checks, and MISRA C++ and AUTOSAR rules in automotive and aerospace codebases, all of which default single-argument constructors and conversion operators to `explicit` precisely because silent conversions derail overload resolution and hide hidden costs. Small editorial slips reinforce the impression of a rushed revision: LWG 3451 is described as accepted when it has sat untouched in New status since July 2020, the paper claims `explicit` appears on two string deduction guides right above a snippet where the second guide is not `explicit`, and the container survey cites a nonexistent sorted tag name instead of the sorted-unique and sorted-equivalent tags standardized in C++23.\n\nZach Laine has earned real credibility on WG21 by doing the hard, unglamorous library work - shipping flat maps, flat sets, and years of patient Unicode engineering. That is why P3116R1 reads less like weak C++ judgment and more like an old draft dusted off in a hurry before the post-Búzios mailing cutoff. LEWG should not wave this revision straight into SD-9 as written. Fixing it for R2 is straightforward: strip out the pre-C++11 misstatement on multi-argument constructors, fold in the copy-and-move consensus LEWG already voted on in St. Louis, add clear guidance on conditional `explicit` for generic wrappers and on non-`bool` conversion operators, and replace \"fundamentally the same\" with criteria engineers can actually test.\n\n---\n\n*This commentary was generated by a synthetic WG21 National Body delegate modeled from the committee's National Body cohort through an automated, machine-assisted editorial workflow; it does not represent any real individual, national standards body, or employer.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p3116r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an inspector bolting a narrow explicit chute while paired crates roll through unguarded arches past discarded precision gauges toward two debating appraisers."
   },
   {
-    "paperId": "P4454R0",
+    "paperId": "P3117R2",
     "mailing": "2026-12",
-    "paperTitle": "When a language's creator and its steward body strongly disagree",
+    "paperTitle": "Extending Conditionally Borrowed",
     "authors": [
-      "Herb Sutter"
+      "Zach Laine",
+      "Barry Revzin",
+      "Jonathan Müller"
+    ],
+    "authorSlugs": [
+      "zach-laine",
+      "barry-revzin",
+      "jonathan-muller"
+    ],
+    "groups": [
+      "LEWG",
+      "LWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "standard-library",
+    "categoryLabel": "Standard Library",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P3117R2/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3117r2.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "P3117R2 Keeps the ABI Intact and Trips Over Its Own Wording",
+    "wireHeadline": "P3117R2 Lands ABI-Safe Borrowed transform_view Design With Four Wording Bugs",
+    "summary": "Following LEWG approval in Brno, P3117R2 by Zach Laine, Barry Revzin, and Jonathan Müller adds C++29 wording making `transform_view` conditionally satisfy `borrowed_range` for empty, trivial callables while keeping iterator layout intact. Four specification bugs in twenty lines of wording and an unresolved `constexpr` dangling-pointer hazard mean the paper needs another pass before LWG schedules it.",
+    "takeaways": [
+      "**Preserved Iterator ABI:** To avoid breaking libstdc++, libc++, and MSVC STL layouts, P3117R2 keeps the parent-view pointer inside `transform_view` iterators and constructs empty, trivial callables on the fly during dereference, benefiting stateless functors and captureless lambdas while excluding function pointers.",
+      "**Four Wording Defects:** The twenty-line specification drops a template parameter from the `borrowed_range` specialization, writes a boolean trait as a type alias, invokes a non-`const` rvalue temporary instead of a `const`-matching lvalue callable, and leaves `noexcept` checking the parent view.",
+      "**Dangling Pointer Hazards:** Retaining the address of a destroyed temporary `transform_view` inside a borrowed iterator risks use-after-free across mixed C++20 and C++29 translation units and blocks returning borrowed subranges into `constexpr` variables."
+    ],
+    "artworkCaption": "P3117R2 preserves `transform_view` iterator ABI by constructing empty callables on dereference, leaving a dormant parent pointer inside borrowed iterators while four wording bugs await LWG cleanup.",
+    "artwork": "assets/artwork/p3117r2-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a watchmaker lowering a stamped hollow ring into an ABI-labeled watch movement beside a marked specification sheet and a CONST boundary gauge."
+  },
+  {
+    "paperId": "P3216R6",
+    "mailing": "2026-12",
+    "paperTitle": "views::slice",
+    "authors": [
+      "Hewill Kang"
+    ],
+    "authorSlugs": [
+      "hewill-kang"
+    ],
+    "groups": [
+      "SG9",
+      "LEWG",
+      "LWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "standard-library",
+    "categoryLabel": "Standard Library",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P3216R6/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3216r6.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Two Years of Committee Detour to End Up Back at Twenty Lines",
+    "wireHeadline": "WG21 Adopts P3216R6 for C++29, Building views::slice from Drop and Take Adaptors",
+    "summary": "Adopted for C++29 in Búzios on a unanimous 8-0-0 Library Working Group vote, Hewill Kang's P3216R6 defines `views::slice` through `views::drop` and `views::take` after discarding a dedicated view class explored in earlier revisions. Reusing those adaptors keeps standard-library ABIs lean and preserves flat return-type collapses, though negative or inverted indices still trigger undefined behavior or corrupt bounds.",
+    "takeaways": [
+      "**Implementation Over Sunk Cost:** Prototyping the SG9-requested slice class in libstdc++ matched `views::drop` and `views::take` on runtime performance and sentinel design, prompting Hewill Kang to scrap two years of custom wording in R4 and win strong LEWG support.",
+      "**Shared Adaptor Machinery:** Defining `views::slice` through `views::drop` and `views::take` reuses existing freestanding machinery across libstdc++, libc++, and MSVC STL, preserves flat return types on `std::string_view`, spans, and `std::optional`, and introduces the first standard range adaptor taking two extra arguments.",
+      "**Inverted Slice Precondition Trap:** Passing end minus start directly to `views::take` leaves negative or inverted indices unguarded alongside LWG 4214, triggering undefined behavior on `std::vector`, corrupt pointer bounds on `std::string_view`, or populated results on `std::optional` instead of an empty range."
+    ],
+    "artworkCaption": "After a two-year SG9 detour into a custom view class, Hewill Kang's P3216R6 entered C++29 in Búzios as a thirty-seven-line composition of `views::drop` and `views::take`.",
+    "artwork": "assets/artwork/p3216r6-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a drafting table where DROP and TAKE stops bracket a scale, beside a crate of discarded gears and steel dividers tearing paper."
+  },
+  {
+    "paperId": "P3411R7",
+    "mailing": "2026-12",
+    "paperTitle": "`any_view`",
+    "authors": [
+      "Hui Xie",
+      "S. Levent Yilmaz",
+      "Louis Dionne",
+      "Patrick Roberts"
+    ],
+    "authorSlugs": [
+      "hui-xie",
+      "s-levent-yilmaz",
+      "louis-dionne",
+      "patrick-roberts"
+    ],
+    "groups": [
+      "SG9",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "standard-library",
+    "categoryLabel": "Standard Library",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P3411R7/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3411r7.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "C++29 Adopts `any_view` While Its Vtable Can Still Move",
+    "wireHeadline": "WG21 Adopts P3411R7 Type-Erased any_view Into C++29 Working Draft at Búzios",
+    "summary": "Adopted into the C++29 working draft at Búzios, P3411R7 adds `any_view`, an owning type-erased wrapper that passes range pipelines across translation-unit boundaries instead of copying elements into a temporary `std::vector`. Six December LWG issues quickly tested the fresh wording, giving standard library maintainers two years to patch edge-case constraints before locking down ABI-sensitive vtable layouts.",
+    "takeaways": [
+      "**Vtable Versus Allocation:** Although three indirect calls per step make `any_view` 8.6 times slower than raw integer vector iteration on Clang 20 with libc++, avoiding temporary `std::vector` string copies makes it three times faster on returns and four times faster on function arguments.",
+      "**Empty View After Move:** SG9 voted seven-to-two in Sofia to require a moved-from `any_view` to act as a valid empty view, forcing implementations to swap in a dummy vtable or check for null pointers when potentially throwing moves or oversized views allocate on the heap.",
+      "**Six Early LWG Issues:** Hewill Kang's December review uncovered six wording defects, including a borrowed-range dangling hole in LWG 4652 and a flawed similar-types conversion rule in LWG 4655, while libstdc++, libc++, and MSVC STL still have two years to settle their vtable layouts."
+    ],
+    "artworkCaption": "Adopted at Búzios in P3411R7, `any_view` trades three indirect calls per step for clean translation-unit boundaries while giving C++29 library implementers two years to harden its vtable contract.",
+    "artwork": "assets/artwork/p3411r7-artwork.jpg",
+    "artworkAlt": "Graphite illustration of two waterworks engineers adjusting a sliding three-lever dispatch block over wet concrete while an enclosed pipe crosses a stone boundary past unused buckets."
+  },
+  {
+    "paperId": "P3568R4",
+    "mailing": "2026-12",
+    "paperTitle": "break label; and continue label;",
+    "authors": [
+      "Jan Schultke"
+    ],
+    "authorSlugs": [
+      "jan-schultke"
+    ],
+    "groups": [
+      "CWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "core-language",
+    "categoryLabel": "Core Language",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P3568R4/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3568r4.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Labeled Loops Arrive in C++29, One Step Ahead of C",
+    "wireHeadline": "WG21 Adopts P3568R4 Labeled Break and Continue With Relaxed Label Rules for C++29",
+    "summary": "Adopted at Búzios for the C++29 working draft, Jan Schultke's P3568R4 adds C2y-compatible labeled `break` and `continue` statements while moving label-uniqueness restrictions onto `goto` alone. The change closes control-flow gaps in `constexpr` evaluation and C++26 expansion statements, though WG21 moved ahead of WG14 and current compilers on duplicate loop labels.",
+    "takeaways": [
+      "**Structured loop exits:** Labeled `break` and `continue` jump cleanly out of nested loops, `switch` blocks, and C++26 expansion statements during `constexpr` evaluation, aided by a CWG fix narrowing the expansion-statement label ban to `goto` targets.",
+      "**Relaxed label scoping:** Functions may now reuse label names across loops and macro expansions because `break` and `continue` bind to the innermost matching enclosing statement, while `goto` to any duplicated label remains ill-formed.",
+      "**Toolchain and C2y gap:** GCC and Clang already implement the N3355 labeled-jump core, yet C++29 adopts N3658's duplicate-label relaxation ahead of both shipping compilers and the C2y working draft."
+    ],
+    "artworkCaption": "Twelve years after rejecting labeled `break` and `continue` at Rapperswil, WG21 adopted C2y's N3355 syntax at Búzios and went one step further by freeing loop labels from function-wide uniqueness.",
+    "artwork": "assets/artwork/p3568r4-artwork.jpg",
+    "artworkAlt": "Graphite illustration of concentric railway loops crossed by a bypass switch, with matching OUTER markers, an open padlock, a chained spur, and a gapped stone viaduct."
+  },
+  {
+    "paperId": "P3574R1",
+    "mailing": "2026-12",
+    "paperTitle": "Constexpr Callables",
+    "authors": [
+      "Steve Downey"
+    ],
+    "authorSlugs": [
+      "steve-downey"
+    ],
+    "groups": [
+      "LEWG",
+      "LWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "reflection-and-compile-time",
+    "categoryLabel": "Reflection & Compile-Time",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P3574R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3574r1.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Two Years Later, P3574R1 Still Hasn't Compiled Its Own Idea",
+    "wireHeadline": "P3574R1 Expands C++29 Constexpr Callable Proposal as Owning Wrappers Face Heap Limits",
+    "summary": "Steve Downey's P3574R1 returns after nearly twenty-three months for C++29 LEWG and LWG review with fifteen pages of `constexpr` wording covering `std::move_only_function`, `std::copyable_function`, and newly the call operator of `std::function_ref`. While non-owning `std::function_ref` already works on trunk, preserving shipping binary layouts forces the owning wrappers onto `if consteval` heap allocation, confining non-empty instances to local compile-time functions.",
+    "takeaways": [
+      "**Freestanding Call Operator:** Marking the `std::function_ref` call operator as `constexpr` builds cleanly on C++26 void-pointer casts from P2738R1 as verified on LLVM trunk, though its forwarding constructor still needs a constraint against plain function references.",
+      "**Transient Heap Lifetime:** Preserving frozen small-object byte buffers in GCC and MSVC forces `std::move_only_function` and `std::copyable_function` to heap-allocate callables behind `if consteval`, which restricts non-empty wrappers to transient lifetimes inside compile-time functions because constant-evaluated allocations must be freed before evaluation ends.",
+      "**Feature Macros and Prototypes:** P3574R1 keeps existing feature-test macros at their C++23 and C++26 values across staggered compiler rollouts and ships as bare wording, giving LEWG reason to split out `std::function_ref` with a macro bump and require a working library branch for the owning wrappers."
+    ],
+    "artworkCaption": "Non-owning `std::function_ref` crosses cleanly into constant evaluation through C++26 void-pointer casts, while `std::move_only_function` and `std::copyable_function` must detour around frozen small-object byte buffers onto transient compile-time heap allocations.",
+    "artwork": "assets/artwork/p3574r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a light railway handcar crossing a stone viaduct while two heavy freight wagons stall at an ABI buffer beside a dismantled TEMP timber siding."
+  },
+  {
+    "paperId": "P3625R3",
+    "mailing": "2026-12",
+    "paperTitle": "type_is_one_of",
+    "authors": [
+      "Michael Florian Hava"
+    ],
+    "authorSlugs": [
+      "michael-florian-hava"
+    ],
+    "groups": [
+      "LWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "standard-library",
+    "categoryLabel": "Standard Library",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P3625R3/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3625r3.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Twenty-One Months to Name Two Lines of Code",
+    "wireHeadline": "P3625R3 Returns to LWG for C++29 After Naming Debate Glosses Over Subsumption",
+    "summary": "Michael Florian Hava's P3625R3 proposes adding `type_is_one_of` and `type_is_not_one_of` to `<concepts>` for C++29, returning to LWG after Croydon, Brno, and Búzios debates replaced his \"either\" and \"neither\" names. Beneath the settled spelling, pack folding and concept negation forfeit the overload subsumption that handwritten `same_as` constraints provide.",
+    "takeaways": [
+      "**Overload Subsumption Mismatch:** Folding `same_as` over a type pack produces a fold-expanded constraint even under P2963R3, causing call ambiguity alongside narrower `same_as` or `type_is_one_of` overloads where the Tony table's handwritten disjunctions resolve cleanly.",
+      "**Opaque Negation Wording:** Defining `type_is_not_one_of` directly in the `<concepts>` synopsis as the negation of `type_is_one_of` creates a single atomic constraint that halts normalization, weakens failure diagnostics, and breaks with the header's \"see below\" clause convention.",
+      "**Premature Obsolescence Risk:** Baking the word \"type\" into the consensus names restricts the facility to concrete types just as P2989R4 advances universal template parameters capable of mixing types and concepts, a warning Hava included in P3625R2 and cut from P3625R3."
+    ],
+    "artworkCaption": "Twenty-one months of committee ping-pong across Croydon, Brno, and Búzios settled `type_is_one_of` for `<concepts>`, leaving pack-fold subsumption and opaque negation for LWG to weigh.",
+    "artwork": "assets/artwork/p3625r3-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a stonecutter chiseling ONE OF into granite beside a NOT brick wall, stalled locomotives at a junction, and a track comparison easel."
+  },
+  {
+    "paperId": "P3642R8",
+    "mailing": "2026-12",
+    "paperTitle": "Carry-less product: std::clmul",
+    "authors": [
+      "Jan Schultke"
+    ],
+    "authorSlugs": [
+      "jan-schultke"
+    ],
+    "groups": [
+      "LWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "numerics-and-performance",
+    "categoryLabel": "Numerics & Performance",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P3642R8/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3642r8.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Carry-less multiplication enters C++29 with a few loose ends",
+    "wireHeadline": "WG21 adopts P3642R8 carry-less multiplication for C++29, freezing shared widening ABI",
+    "summary": "Adopted at the November 2026 Búzios plenary for C++29, Jan Schultke's P3642R8 adds freestanding `std::clmul` and `std::widening_clmul` to `<numeric>` alongside non-widening `<simd>` overloads. While scalar calls lower directly to hardware instructions, introducing `std::wide_result` freezes a shared widening return type's ABI across standard libraries years ahead of general widening arithmetic.",
+    "takeaways": [
+      "**Early ABI lock-in:** Replacing `std::wide_result` public fields with accessors after Brno lets libraries match native endianness, yet standardizing the shared type ahead of P3161 freezes its ABI while letting each implementation pick 8-byte or 16-byte alignment.",
+      "**SIMD hardware mismatch:** Because vector units like x86-64 VPCLMULQDQ widen 64-bit lanes to 128 bits, non-widening `<simd>` overloads force 64-bit x86-64 vectors to discard half their bits and 16-bit or 32-bit lanes to fall back to software, while vectorized CRC and AES-GCM still require the upper 64 bits.",
+      "**Búzios wording snags:** Early C++29 cleanup needs to include `<compare>` in `<numeric>`, fix a swapped TeX summation index in a drafting note, and align `std::wide_result` three-way comparison with little-endian member reordering."
+    ],
+    "artworkCaption": "P3642R8 replaces conditional compilation ladders with freestanding `std::clmul` in `<numeric>`, while freezing `std::wide_result` as a shared ABI vocabulary type years ahead of general widening arithmetic.",
+    "artwork": "assets/artwork/p3642r8-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a foundry floor where a machinist installs a CLMUL gear beside discarded ladders while engineers clamp a WIDE mold on unequal blocks."
+  },
+  {
+    "paperId": "P3669R5",
+    "mailing": "2026-12",
+    "paperTitle": "Non-Blocking Support for `std::execution`",
+    "authors": [
+      "Detlef Vollmann"
+    ],
+    "authorSlugs": [
+      "detlef-vollmann"
+    ],
+    "groups": [
+      "LWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P3669R5/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3669r5.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "P3669R5 Confuses Non-Blocking With Signal-Safe",
+    "wireHeadline": "P3669R5 Hits LWG With Signal-Safety Contradictions and C++26 run_loop ABI Risks",
+    "summary": "Detlef Vollmann's P3669R5 adds `try_schedule`, `try_scheduler`, and `would_block_t` to `std::execution` for C++29, reaching LWG after LEWG forwarded it from Brno in June 2026. Because the draft pairs mutex rationale with an unconditional signal-safety mandate, threatens C++26's `run_loop` ABI, and ships ill-formed wording, it belongs back in SG1 and LEWG.",
+    "takeaways": [
+      "**Signal Safety Contradiction:** Mutex try-locks avoid blocking yet risk deadlock or corrupted state inside signal handlers, and even lock-free queues hit condition-variable fallbacks behind atomic notifications on non-Linux libstdc++ and older Windows MSVC STL targets as documented in P3255R3.",
+      "**Standard Library ABI Trap:** Turning C++26's `run_loop` scheduler into a `try_scheduler` with a one-word diff corners vendors using mutexes or atomic waits into C++29 layout breaks, spin loops, or spurious `would_block_t` failures, while single-shot operation states force callers to retry via placement new.",
+      "**Uncompilable Wording at LWG:** The `try_scheduler` concept arrives with syntax errors, undeclared constraint parameters, and an outdated P3940R0 tag convention, alongside a mechanical Brno LEWG edit that demands a compile-time error whenever two runtime scheduler handles compare unequal."
+    ],
+    "artworkCaption": "Bridging asynchronous signal handlers into `std::execution` hits a hard systems wall when P3669R5 treats non-blocking mutex try-locks and sleeping `run_loop` queues as unconditionally signal-safe.",
+    "artwork": "assets/artwork/p3669r5-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway signal box where NON-BLOCKING and SIGNAL-SAFE levers jam interlocking rods beside a ringing bell, a turntable locomotive, and a drafting lectern."
+  },
+  {
+    "paperId": "P3861R1",
+    "mailing": "2026-12",
+    "paperTitle": "Pragmatic approach to standard structural types",
+    "authors": [
+      "Corentin Jabot"
+    ],
+    "authorSlugs": [
+      "corentin-jabot"
+    ],
+    "groups": [
+      "EWG",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "core-language",
+    "categoryLabel": "Core Language",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P3861R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3861r1.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Five Standard Types Walk Into a Revised DIS",
+    "wireHeadline": "WG21 Votes P3861R1 Stopgap Into Revised C++26 Draft for Structural Standard Types",
+    "summary": "Corentin Jabot's P3861R1 makes `std::string_view`, `std::span`, `std::tuple`, `std::optional`, and `std::variant` structural types usable as non-type template arguments. Revived in Búzios for the revised C++26 Draft International Standard under comment FI-096 after user-type designs failed, the unimplemented allowlist exposes private library layouts to linker mangling while locking out third-party libraries.",
+    "takeaways": [
+      "**Frozen Private ABIs:** Bypassing access checks via an internal compiler attribute bakes private bases, unions, and helper members from libstdc++, libc++, and the MSVC standard library permanently into mangled user template symbols.",
+      "**Standardized Before Implementation:** WG21 reversed a March rejection during Búzios DIS resolution and expanded P3861R1 to `std::optional` and `std::variant` in twenty-four hours, voting it in before GCC, libstdc++, or Clang wired up support.",
+      "**Narrow Allowlist Scope:** The five-type allowlist leaves user libraries like mp-units bound by the public-member rule while `std::string_view` template arguments still reject direct string literals and compare pointer identity rather than characters."
+    ],
+    "artworkCaption": "Revived as a last-minute C++26 ballot stopgap, P3861R1 admits five standard types as non-type template arguments at the cost of freezing their private layouts into permanent ABI history.",
+    "artwork": "assets/artwork/p3861r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a foundry casting bed labeled ABI where molten metal hardens five exposed clockwork mechanisms rushed beneath a STOPGAP shutter past a locked iron gate."
+  },
+  {
+    "paperId": "P3935R4",
+    "mailing": "2026-12",
+    "paperTitle": "Rebasing <cmath> on C23",
+    "authors": [
+      "Jan Schultke"
+    ],
+    "authorSlugs": [
+      "jan-schultke"
+    ],
+    "groups": [
+      "LWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "c-compatibility",
+    "categoryLabel": "C Compatibility",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P3935R4/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3935r4.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Finishing the C23 Math Rebase Without Breaking Old C++",
+    "wireHeadline": "P3935R4 Brings C23 Math Additions to LWG Alongside Risky Parameter Rewrites",
+    "summary": "Jan Schultke's P3935R4 brings C23's binary floating-point additions into `<cmath>` as `constexpr`, reaching LWG after LEWG trimmed explicit-width suffixes and narrow rounding functions in Búzios. Before C++29 adopts the rebase, LWG must confront a `const&` parameter rewrite of `std::isnan` and existing classification and comparison functions that breaks `volatile` callers, alongside rushed R4 wording seams.",
+    "takeaways": [
+      "**Reference Parameter Breakage:** Switching `std::isnan`, its classification siblings, and six quiet comparison functions from value parameters to `const&` rejects `volatile` arguments at compile time, alters mangled signatures across module boundaries, and still routes x87 prvalues and packed fields through temporaries.",
+      "**Rushed Specification Seams:** Hurried post-Búzios edits omitted the signaling-NaN payload setter from the `<cmath>` synopsis, left placeholder overload rules unadapted for `const&` and pointer parameters, inserted an unexplained long-double alias, and retained R3 narrow-rounding text.",
+      "**Uneven Runtime Coverage:** GNU libc 2.43 stands alone among mainstream C runtimes in delivering the full double-precision C23 set while MSVC, Apple, musl, and LLVM trail behind, leaving vendors reliant on the separate `constexpr` feature-test bump to stage rollout."
+    ],
+    "artworkCaption": "Finishing C++29's `<cmath>` renovation onto C23 weighs 32-bit x87 signaling-NaN preservation against breaking existing `volatile` callers through P3935R4's quiet `const&` signature rewrite.",
+    "artwork": "assets/artwork/p3935r4-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a waterworks engineer tightening a rigid clamp beneath a glass gauge between C17 and C23 pipes while a corrugated VOLATILE standpipe fails to couple."
+  },
+  {
+    "paperId": "P3955R3",
+    "mailing": "2026-12",
+    "paperTitle": "It's Scopes All the Way Down",
+    "authors": [
+      "Robert Leahy"
+    ],
+    "authorSlugs": [
+      "robert-leahy"
+    ],
+    "groups": [
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P3955R3/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3955r3.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Async RAII Has the Right Idea and a Seven-Paper Basement",
+    "wireHeadline": "LEWG Reviews P3955R3 Async RAII Senders Built on Seven Prerequisite Papers",
+    "summary": "Robert Leahy's P3955R3 brings asynchronous RAII to `std::execution` via composable scope senders, reaching LEWG in R3 after a six-voter SG1 poll in Búzios. Though the model cleanly ties async teardown to lexical scopes, its wording contains compile-time defects, forwards triggered stop tokens to cleanup senders, and depends on seven unstandardized prerequisite papers.",
+    "takeaways": [
+      "**Unshielded Cancellation Cleanup:** While `within` and `lifetime` cleanly handle move-only scope entry and in-place operation-state storage, `within` forwards the caller's environment unmodified to the exit sender, passing an already-triggered stop token straight into cleanup when a body cancels.",
+      "**Seven-Paper Prerequisite Stack:** Adopting the normative wording as written requires fixing multiple compile-time defects across `within`, `lifetime`, and the synchronous adapter, approving seven unstandardized Leahy papers plus LWG 4502, and wiring `<meta>` reflection into `std::execution` via P4357.",
+      "**Thin SG1 Forwarding Vote:** SG1 sent P3955R2 upstream from Búzios with just six voters including the author, leaving LEWG to weigh seven open design polls and a lone stdexec prototype as an architectural blueprint rather than finished wording."
+    ],
+    "artworkCaption": "P3955R3 pairs clean asynchronous scope entry and teardown in `std::execution` with a precarious foundation of seven unstandardized prerequisite papers, `<meta>` reflection coupling, and unshielded cancellation cleanup.",
+    "artwork": "assets/artwork/p3955r3-artwork.jpg",
+    "artworkAlt": "Graphite illustration of two craftsmen passing a key beneath nested stone arches labeled EXIT, an unshielded STOP rod piercing right, and tiered timber scaffolding underneath."
+  },
+  {
+    "paperId": "P3999R0",
+    "mailing": "2026-12",
+    "paperTitle": "tail_return",
+    "authors": [
+      "Robert Leahy"
+    ],
+    "authorSlugs": [
+      "robert-leahy"
+    ],
+    "groups": [
+      "EWGI",
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "core-language",
+    "categoryLabel": "Core Language",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P3999R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3999r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Tail Calls That Clean Up First Still Have to Survive the Linker",
+    "wireHeadline": "P3999R0 Proposes RAII-Aware Guaranteed Tail Calls for C++ Despite Steep ABI Hurdles",
+    "summary": "Submitted for EWGI and EWG in the December 2026 post-Búzios mailing, Robert Leahy's P3999R0 proposes `tail_return`, `try_tail_return`, and a callee-pops attribute so `std::execution` and RAII code get guaranteed tail calls after local destructors run. Before advancing, the design must resolve broken attribute ignorability, constructor ABI collisions, and dynamic-linker barriers left untested by its x86-64 GCC prototype.",
+    "takeaways": [
+      "**Clean RAII Lifetimes:** Evaluating arguments and destroying caller locals and parameters before jumping lets `tail_return` support ordinary RAII objects while framing bounded memory through implementation limits that satisfy CWG2454.",
+      "**Broken Attribute Ignorability:** Because both new statements can appear only inside tail-callable functions, ignoring the callee-pops attribute makes `try_tail_return` ill-formed instead of falling back cleanly and risks silent calling-convention mismatches across translation units.",
+      "**Platform ABI Collisions:** Fixed-offset companion entry points fail across shared-library thunks, linker veneers, and hardware branch-target enforcement, while void tail calls inside constructors clobber returned object pointers on MSVC and 32-bit ARM EABI."
+    ],
+    "artworkCaption": "Cleaning up a caller's RAII frame before `tail_return` solves the abstract-machine lifetime puzzle, only to collide with calling conventions, constructor return registers, and dynamic-linker stubs below.",
+    "artwork": "assets/artwork/p3999r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a worker throwing a switch tagged OPTIONAL as an empty rail flatcar, stripped of crates and chains, dead-ends against a stone abutment marked LINKER."
+  },
+  {
+    "paperId": "P4001R0",
+    "mailing": "2026-12",
+    "paperTitle": "Completion Is a Return",
+    "authors": [
+      "Robert Leahy"
+    ],
+    "authorSlugs": [
+      "robert-leahy"
+    ],
+    "groups": [
+      "SG1",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4001R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4001r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Tail-Calling Senders Before the Calling Convention Exists",
+    "wireHeadline": "P4001R0 Ties Stack-Safe Sender Completions to an Unproven Core Tail-Call ABI",
+    "summary": "Robert Leahy's P4001R0 asks SG1 and LEWG to make the four core `std::execution` customization points tail-callable via companion proposal P3999R0 so inline sender chains unwind the call stack. Adopting this initial revision breaks valid C++26 receivers relying on temporary-creating conversions and bets binary compatibility on a new calling convention tested only in an unlinked GCC prototype.",
+    "takeaways": [
+      "**C++26 Compatibility and Layout:** While tail-equivalence wording fixes a real specification gap and releases local guards early, the narrow fallback breaks valid C++26 receivers using temporary conversions or default arguments and forces future adapters to store intermediate `set_value` results inside larger operation states.",
+      "**Calling Convention ABI Risk:** Supporting cross-signature `tail_return` dispatch across System V x86-64, Windows x64, AArch64, and RISC-V requires every vendor to ship a new callee-pops, callee-destroys calling convention, setting up a mixed-standard C++26 and C++29 linker trap across translation units.",
+      "**Sequencing and Prototype Gaps:** With P3999R0 still awaiting review on CWG2454 stack-depth guarantees and WG14 TS 25007 compatibility, and backed so far only by an unlinked x86-64 GCC and stdexec prototype, P4001R0 serves best as a motivating case for EWG and compiler vendors rather than an immediate library change."
+    ],
+    "artworkCaption": "Turning `std::execution` completions into guaranteed tail returns can finally stop inline sender chains from overflowing the stack, once compiler vendors build the cross-platform calling convention P4001R0 depends on.",
+    "artwork": "assets/artwork/p4001r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a crane hoisting a RETURN roof truss onto four piers over an empty ABI foundation pit beside unwinding crates, swollen chests, and discarded brackets."
+  },
+  {
+    "paperId": "P4003R4",
+    "mailing": "2026-12",
+    "paperTitle": "A Minimal Coroutine Execution Model",
+    "authors": [
+      "Vinnie Falco",
+      "Steve Gerbino",
+      "Mungo Gill"
+    ],
+    "authorSlugs": [
+      "vinnie-falco",
+      "steve-gerbino",
+      "mungo-gill"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4003R4/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4003r4.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "When a Coroutine Proposal Decides to Ask for Nothing",
+    "wireHeadline": "P4003R4 Pulls Straw Poll, Shifts Coroutine Execution Model to Informational Record",
+    "summary": "Vinnie Falco, Steve Gerbino, and Mungo Gill pulled their straw poll in December 2026, turning P4003R4 into an informational record of the type-erased `co_await` model behind Boost.Capy and Boost.Corosio. Dropping the standardization bid lets the libraries seek field adoption alongside C++26 `std::execution` despite undefined frame-prefix shims, thread-local allocator state, and receiver gaps.",
+    "takeaways": [
+      "**Intrusive queue and lifetimes:** Isolating a three-pointer FIFO queue in pure C++17 lets callback stacks like Boost.Asio share the scheduler alongside `<coroutine>` callers, while root-owned chains unwind abandoned frames innermost-first.",
+      "**Portability and ABI hazards:** Synthesizing coroutine handles from ordinary objects violates ISO/IEC 14882 and breaks under ARM64e pointer authentication and hardware Control Flow Integrity until compiler support like P4126R2 ships, while thread-local `<memory_resource>` state complicates freestanding builds and shared libraries.",
+      "**Sender bridges and governance:** Dual-protocol operations still hit fallback heap allocations, stop-source relays, and C++26 task compile failures with standard `std::execution` receivers, validating the shift to an informational record while narrow C++29 building blocks like P4223R2 and P4506R0 advance independently."
+    ],
+    "artworkCaption": "By pulling its straw poll, P4003R4 steps aside from a premature standards clash with `std::execution` so Boost.Capy's type-erased `co_await` model can earn independent field adoption first.",
+    "artwork": "assets/artwork/p4003r4-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway switching yard where a ledger labeled RECORD and neutral lever overlook a narrow track switch braced by a shim beside a TRIAL sign."
+  },
+  {
+    "paperId": "P4007R4",
+    "mailing": "2026-12",
+    "paperTitle": "Open Issues in std::execution::task",
+    "authors": [
+      "Vinnie Falco",
+      "Mungo Gill"
+    ],
+    "authorSlugs": [
+      "vinnie-falco",
+      "mungo-gill"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4007R4/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4007r4.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Shipping a Coroutine Task That Cannot Run on the Parallel Scheduler",
+    "wireHeadline": "P4007R4 Urges Deferring C++26 Coroutine Task Over ABI and Scheduler Defects",
+    "summary": "After WG21's Búzios patches for the second C++26 enquiry ballot, Vinnie Falco and Mungo Gill's P4007R4 endorses core senders while auditing the three `std::execution::task` subclauses. Because the default task rejects the parallel scheduler and freezes binary debt in `const` mangling and interim `co_yield` hooks, National Bodies must weigh C++29 deferral via technical comments or ballot disapproval.",
+    "takeaways": [
+      "**Scheduler and allocation traps:** Default `std::execution::task` rejects the standard parallel scheduler over exception completions, while P4453R1's patch for IE-133 still hits global allocation in synchronous waits and terminates on out-of-memory inside `noexcept` start paths.",
+      "**Uncompiled text and ABI:** Both standalone prototypes diverge from the draft wording, where a mutable schedule method breaks `const` task schedulers and freezes mangled symbols alongside interim `co_yield` hooks that P4282R3 replaces with `co_return` for C++29.",
+      "**Clean cut, rigid ballot:** Core senders (P2300R10), the parallel scheduler (P2079R10), and counting scopes (P3149R11) stand independent of `std::execution::task`, yet unconditional ISO voting rules force National Bodies to weigh technical comments against failing a C++26 ballot already tied to Contracts and ISO's three-year clock."
+    ],
+    "artworkCaption": "C++26's default `std::execution::task` rejects its own parallel scheduler at compile time, pressing National Bodies during an eight-week ISO ballot to separate unfinished coroutine wording from a ready sender foundation.",
+    "artwork": "assets/artwork/p4007r4-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway engineer pulling an unfinished suspended carriage clear of parallel tracks as an official stands beside a single ballot lever."
+  },
+  {
+    "paperId": "P4014R3",
+    "mailing": "2026-12",
+    "paperTitle": "The Sender Sub-Language For Beginners",
+    "authors": [
+      "Vinnie Falco",
+      "Mungo Gill"
+    ],
+    "authorSlugs": [
+      "vinnie-falco",
+      "mungo-gill"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4014R3/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4014r3.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "The Most Accurate Satire in the Post-Búzios Mailing",
+    "wireHeadline": "P4014R3 Audits All 31 C++26 Sender Algorithms Behind Deadpan Beginner Guide",
+    "summary": "Vinnie Falco and Mungo Gill's P4014R3 updates their deadpan beginner guide to all thirty-one post-Búzios C++26 sender algorithms, verifying examples against NVIDIA's stdexec while GCC, Clang, and Microsoft `<execution>` implementations remain incomplete. Past its skewed plain-C++ comparisons and Boost.Corosio pitch, the revision catalogs real `std::execution::task`, allocation, type-erasure, and stack-growth seams spilling into C++29.",
+    "takeaways": [
+      "**Deferred C++29 Repair Ledger:** Verifying all thirty-one post-Búzios sender algorithms still requires NVIDIA's stdexec, while `<execution>` header bloat in P4470R1, separate-compilation type erasure in P4223R2, `std::execution::task` allocator splits, and `co_await` stack growth push critical repairs into C++29.",
+      "**Asymmetric Baseline Comparisons:** Although a custom retry sender adaptor genuinely balloons past a hundred lines beside a fifteen-line coroutine loop, P4014R3's plain-C++ counterparts rely on synchronous stack calls or `std::async` OS threads that forfeit structured lifetimes and zero-allocation execution graphs.",
+      "**Corosio Bridge ABI Bet:** The closing pitch for Boost.Corosio's zero-allocation bridge in P4240R0 rests on synthesizing coroutine handles from the two-pointer frame prefix shared today by Clang, GCC, and MSVC, a de facto layout convention that P4126R2 still seeks to standardize."
+    ],
+    "artworkCaption": "Beneath its deadpan praise, P4014R3 exposes both the C++29 repair list trailing C++26 `<execution>` and the unstandardized coroutine-frame ABI bet underneath its own Boost.Corosio pitch.",
+    "artwork": "assets/artwork/p4014r3-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a clocktower workshop where a primer, ledger, and unequal balance scale sit beside a tagged clockwork frame and a bridge resting on loose rollers."
+  },
+  {
+    "paperId": "P4025R3",
+    "mailing": "2026-12",
+    "paperTitle": "The SG19 Priority List for C++29/32",
+    "authors": [
+      "Michael Wong",
+      "Phil Ratzloff"
+    ],
+    "authorSlugs": [
+      "michael-wong",
+      "phil-ratzloff"
+    ],
+    "groups": [
+      "SG19"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "numerics-and-performance",
+    "categoryLabel": "Numerics & Performance",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4025R3/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4025r3.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "What SG19 Cut Matters More Than What It Kept",
+    "wireHeadline": "SG19 Trims C++29 Machine Learning Roadmap in P4025R3 as Key Libraries Lag Kona Cutoff",
+    "summary": "In P4025R3, Michael Wong and Phil Ratzloff pare back SG19's P4025R2 wish list into a C++29 roadmap focused on vocabulary types, baseline algorithms, and zero-copy contracts, leaving frameworks and parsers to the ecosystem. With only three full meetings before the Kona 2028 cutoff, `mdarray`, graphs, statistics, and tabular interchange still face stalled drafts, unproved concepts, and floating-point gaps.",
+    "takeaways": [
+      "**C++29 pipeline gaps:** Ahead of the Kona 2028 freeze, `mdarray` sits untouched since P3308R0 in May 2024, the P3126R4 graph suite awaits external users and freestanding traversal support, and P1708R10 statistics still owe answers to P3495R0 on NaNs, overflow, and constant evaluation.",
+      "**Columnar interchange tension:** Dropping a standard data frame for a columnar contract is R3's sharpest cut, yet wrapping Apache Arrow and DLPack on ISO's three-year cycle risks trailing external C ABIs while overlooking P4034R0's warning about C++ package-management friction.",
+      "**Hardware and toolchain realism:** Deferring narrow floats to IEEE P3109 and modeling block-scaled formats as `std::mdspan` layouts and accessors reflects sound hardware judgment, while Clang-centered Clad and Enzyme differentiation hooks still have to prove portability across GCC, MSVC, and EDG."
+    ],
+    "artworkCaption": "P4025R3 trades framework hype for small vocabulary types around `std::mdspan` and `std::linalg`, testing which numerics and graph proposals can actually reach standard-library rigor before the Kona 2028 freeze.",
+    "artwork": "assets/artwork/p4025r3-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a stone drydock where shipwrights offload ornate superstructures, leaving a lean hull on unfinished keel blocks beside a harbor gangway and CUTOFF gate."
+  },
+  {
+    "paperId": "P4034R0",
+    "mailing": "2026-12",
+    "paperTitle": "The Tower of Abstraction: What Lets Libraries Build on One Another",
+    "authors": [
+      "Vinnie Falco",
+      "Mungo Gill",
+      "Ville Voutilainen",
+      "Nina Dinka Ranns",
+      "Harry Bott"
+    ],
+    "authorSlugs": [
+      "vinnie-falco",
+      "mungo-gill",
+      "ville-voutilainen",
+      "nina-dinka-ranns",
+      "harry-bott"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4034R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4034r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Why a Shared Coroutine Task Will Not Give C++ a Cargo",
+    "wireHeadline": "P4034R0 Authors Step Back From ISO C++ Networking While Understating Build Friction",
+    "summary": "In the December 2026 WG21 mailing, Vinnie Falco and four coauthors survey fifteen languages in P4034R0, stepping back from standardizing ISO C++ networking while tying library growth to shared async contracts, available networking, and package tooling. The essay quietly frames P4003R4 and P4045R0 against C++26's `std::execution::task`, even as multi-compiler build and ABI fragmentation remain C++'s primary ecosystem bottleneck.",
+    "takeaways": [
+      "**Packaging Blocks Composition:** With 56.5% of surveyed C++ developers still compiling third-party source directly and Zig reaching over three thousand indexed projects after removing async syntax, C++'s primary bottleneck remains building and linking libraries across multiple compilers, standard libraries, C++20 module flags, and binary ABI boundaries.",
+      "**Header Coroutine Contract:** Separately compiled C++ headers require a named, stable return type instead of deduced `auto` to compose `co_await` across translation units, a genuine library seam that P4034R0 uses to frame P4003R4 and P4045R0 against C++26's two-parameter `std::execution::task`.",
+      "**Networking Scope Reset:** Having a longtime Networking TS champion and senior WG21 figures step back from standardizing sockets, HTTP, and TLS is healthy realism after a decade spanning ISO/IEC TS 19216:2018, P2453R0, and N5007, because network protocols evolve faster than ISO's three-year release cadence."
+    ],
+    "artworkCaption": "Stepping back from ISO C++ networking narrows WG21's async debate to P4003R4 and `std::execution::task`, while fragmented compilers, build tools, and binary ABIs still hold down C++'s tower of abstraction.",
+    "artwork": "assets/artwork/p4034r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a mason setting aside networking blueprints beside a precision async collar while workers hand-fit mismatched stone blocks beneath a faint unbuilt tower."
+  },
+  {
+    "paperId": "P4045R0",
+    "mailing": "2026-12",
+    "paperTitle": "Fourteen Languages, One Task Shape: Evaluating C++26 std::execution::task",
+    "authors": [
+      "Vinnie Falco"
+    ],
+    "authorSlugs": [
+      "vinnie-falco"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4045R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4045r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "A Real Coroutine Timing Trap Wrapped in a World Tour",
+    "wireHeadline": "P4045R0 Audits C++26 Coroutine Task Frame Allocation During Second DIS Ballot",
+    "summary": "Arriving in the post-Búzios December 2026 mailing during the second C++26 enquiry ballot, Vinnie Falco's P4045R0 pairs a fifteen-language socket survey with multi-compiler benchmarks to audit `std::execution::task`. Because C++20 coroutine frames allocate before a sender connects a receiver environment, National Bodies risk freezing an unshipped, ABI-splitting task into ISO/IEC 14882 ahead of C++29 redesigns.",
+    "takeaways": [
+      "**Allocation timing vise:** C++20 invokes coroutine promise allocation at call time before any receiver environment connects, forcing multi-layer `std::execution::task` code across translation units either onto global heap allocation or into `std::allocator_arg_t` signatures and custom environment types that split binary interfaces.",
+      "**Pooled allocator guard discipline:** Propagating a recycling pool through a `thread_local` slot runs four-deep Linux coroutine chains roughly 1.26 times faster than default allocation in GCC, Clang, and MSVC builds, while requiring every raw resumption across mixed libraries to save and restore the slot before scoped arenas expire.",
+      "**Clean C++26 deferral boundary:** Core `std::execution` from P2300R10, the P2079R10 parallel scheduler, and P3149R11 counting scopes form a self-contained C++26 baseline, letting WG21 defer `std::execution::task` until major standard libraries ship it and C++29 resolves symmetric transfer in P2583R4 and error syntax in P4282R3."
+    ],
+    "artworkCaption": "Across separately compiled protocol layers, C++20 allocates each coroutine frame at call time, long before a `std::execution::task` pipeline connects the receiver supplying its environment and allocator.",
+    "artwork": "assets/artwork/p4045r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway switching yard separating a loaded freight car from an uncoupled supply tender across mismatched tracks beside held signal levers."
+  },
+  {
+    "paperId": "P4089R2",
+    "mailing": "2026-12",
+    "paperTitle": "On the Diversity of Task Types: Why One `task` is Not Enough",
+    "authors": [
+      "Vinnie Falco"
+    ],
+    "authorSlugs": [
+      "vinnie-falco"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4089R2/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4089r2.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "One Coroutine Task Template Is Already Splitting at the Seams",
+    "wireHeadline": "P4089R2 Challenges Single C++26 Coroutine Task Model Ahead of Second Ballot",
+    "summary": "In P4089R2, Vinnie Falco argues that one environment-parameterized `std::execution::task` template fragments library boundaries and proposes a narrow `co_await` protocol for C++29 instead. Arriving after Búzios adopted P4453R1 for IE-133 allocation concerns, the essay backs the P4007R4 case to defer `std::execution::task` on the second C++26 ballot before an unshipped ABI freezes.",
+    "takeaways": [
+      "**Environment parameter fragmentation:** Customizing the open environment parameter on `std::execution::task` produces incompatible return types across libraries, silently strips upstream queries across default boundaries, and leaves allocation split across three separate channels even after P4453R1.",
+      "**Narrow protocol systems costs:** Boost.Capy's fixed `co_await` context pointer lets specialized `promise_type` designs interoperate at compile time, yet its polymorphic memory resource, type-erased executor, thread-local storage, and move-constructible constraint burden freestanding, deterministic, and prvalue-only workloads.",
+      "**Second C++26 ballot stakes:** With C++26 execution code confined to experimental repositories outside shipping GCC, Clang, and MSVC standard libraries in December 2026, the second draft ballot lets National Bodies weigh a three-year deferral to C++29 against decades of locked `std::execution::task` ABI."
+    ],
+    "artworkCaption": "Instead of forcing diverse coroutine domains through one environment-parameterized `std::execution::task` template, P4089R2 pitches a narrow `co_await` concept waist whose hosted context trade-offs now frame WG21's C++29 debate.",
+    "artwork": "assets/artwork/p4089r2-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a cracked iron TASK mold beneath a poised crucible, a pipe joint shedding routing tags, and three specialized vessels linked by an AWAIT coupling."
+  },
+  {
+    "paperId": "P4126R2",
+    "mailing": "2026-12",
+    "paperTitle": "Consuming Awaitables Without a Coroutine Frame",
+    "authors": [
+      "Vinnie Falco",
+      "Klemens Morgenstern",
+      "Ville Voutilainen",
+      "Krystian Stasiowski"
+    ],
+    "authorSlugs": [
+      "vinnie-falco",
+      "klemens-morgenstern",
+      "ville-voutilainen",
+      "krystian-stasiowski"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4126R2/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4126r2.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Synthesizing Coroutine Handles Without Breaking Compiler ABIs",
+    "wireHeadline": "P4126R2 Sketches Allocation-Free Coroutine Handles Behind an Opaque Base Class",
+    "summary": "In P4126R2, Vinnie Falco, Klemens Morgenstern, Ville Voutilainen, and Krystian Stasiowski sketch `std::frame_cb` in `<coroutine>` so `std::execution` senders and callback objects can mint a `std::coroutine_handle<>` in place. This informational revision drops fixed two-pointer structs after compiler ABI mismatches surfaced, leaving MSVC, ARM64e, and pre-frame sizing to settle before freezing a C++29 layout.",
+    "takeaways": [
+      "**Abandoning Two-Pointer Structs:** Testing against real backends showed that user-supplied two-pointer prefixes break across LLVM calling-convention shifts, ARM64e pointer signing, and cross-library pre-frame metadata, pushing P4126R2 toward an implementation-owned `std::frame_cb` base class.",
+      "**Preserving Downstream ABIs:** Separating `std::frame_cb` from the P4003R4 queue node confines `<coroutine>` to launch roots for C++17 codebases, while an opt-in trait lets `std::execution` pipelines adopt inline awaitable state and keep existing C++26 connection types.",
+      "**Pending Toolchain Validation:** While Boost.Capy and standard-library prototypes on GCC and Clang already work, freezing `std::frame_cb` still requires MSVC standard-library and ARM64e sign-off on pre-frame storage size, `constexpr` construction, and portable tail-call transfer."
+    ],
+    "artworkCaption": "P4126R2 moves synthetic coroutine handles behind an opaque `std::frame_cb` boundary, trading fragile two-pointer layout hacks for a single chance to size `<coroutine>` base storage across every compiler ABI.",
+    "artwork": "assets/artwork/p4126r2-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a civil engineer measuring a recessed pier socket beneath a suspended granite block labeled OPAQUE BASE beside discarded twin timber struts."
+  },
+  {
+    "paperId": "P4130R1",
+    "mailing": "2026-12",
+    "paperTitle": "Aligning SD-4 With ISO/IEC Directives",
+    "authors": [
+      "Vinnie Falco"
+    ],
+    "authorSlugs": [
+      "vinnie-falco"
     ],
     "groups": [
       "WG21"
@@ -555,20 +1379,231 @@ window.WG21_EDITORIALS = [
     "dispositionLabel": "In Review",
     "category": "committee-and-iso-process",
     "categoryLabel": "Committee & ISO Process",
-    "wg21Url": "https://wg21.org/mailing/2026-12/P4454R0/",
-    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4454r0.pdf",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4130R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4130r1.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "SD-4 Needs an Audit, and So Does P4130R1's Rewrite",
+    "wireHeadline": "P4130R1 Proposes SD-4 Overhaul to Separate ISO Directives From WG21 Habits",
+    "summary": "Revised after October's C++26 Draft International Standard disapproval, Vinnie Falco's P4130R1 offers modular replacement text across five parts of SD-4 to separate binding 2026 ISO/IEC Directives from local WG21 habits. While its authority tags, ballot-comment corrections, and appeal rules fix misleading folklore, its plenary poll rules, chair elections, and blogging carve-out introduce new governance snags.",
+    "takeaways": [
+      "**Authority and ballot rights:** P4130R1 tags every SD-4 rule by its source of power and replaces misleading ballot warnings with the 2026 ISO/IEC Directives, affirming National Body negative votes, mandatory comment responses, and the eight-week JTC 1 appeal path.",
+      "**Plenary governance snags:** The candidate text undercuts its own Saturday poll mandate by exempting items already approved by an explicit poll, while moving subgroup-chair confirmation to plenary Expert headcounts favors large employer delegations over SC 22's one-country-one-vote balance.",
+      "**ISO media rule conflict:** Permitting delegates to publish unattributed summaries of closed-session pros and cons in blog posts pushes directly against the 2026 Directives rule restricting public commentary on meeting discussions to leadership in official press contexts."
+    ],
+    "artworkCaption": "P4130R1 holds WG21's SD-4 orientation sheet against the 2026 ISO/IEC Directives, separating sovereign ballot rights from workshop habits while testing where prose rules meet room politics.",
+    "artwork": "assets/artwork/p4130r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an inspection desk where wax seals are pried from a manual beside a bound charter and jammed gears, overlooking an assembly chamber."
+  },
+  {
+    "paperId": "P4150R1",
+    "mailing": "2026-12",
+    "paperTitle": "Multidimensional Index-based For Each",
+    "authors": [
+      "Nicolas Morales",
+      "Mark Hoemmen",
+      "Damien Lebrun-Grandie"
+    ],
+    "authorSlugs": [
+      "nicolas-morales",
+      "mark-hoemmen",
+      "damien-lebrun-grandie"
+    ],
+    "groups": [
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "standard-library",
+    "categoryLabel": "Standard Library",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4150R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4150r1.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Good Design Behind Sloppy Wording in P4150R1",
+    "wireHeadline": "P4150R1 Brings Layout-Aware mdspan Index Loops to LEWG Amid Header and Wording Snags",
+    "summary": "In P4150R1, Nicolas Morales, Mark Hoemmen, and Damien Lebrun-Grandie propose sequential and parallel `for_each_index` overloads that walk an `mdspan` layout mapping's index space. Arriving at LEWG after SG9 and SG1 reviews, the revision pairs sound API fundamentals with a risky callable return reversal, an `<mdalgorithm>` split from `<mdspan>`, and wording bugs requiring a clean R2.",
+    "takeaways": [
+      "**Unordered return hazard:** Because `for_each_index` walks a layout mapping in an implementation-chosen order for cache or GPU locality, reversing P4150R0 to return a stateful callable like `std::for_each` invites subtle bugs in non-associative floating-point accumulation.",
+      "**Fragmented header boundary:** Proposing `<mdalgorithm>` splits multidimensional algorithms across two headers six months after P3242R4 placed copy and fill into `<mdspan>` for C++29, leaving freestanding rules unsettled for embedded `<mdspan>` users.",
+      "**Mechanical wording regressions:** The specification queries rank on the mapping rather than its extents type, names an undeclared template parameter, puts runtime layout invariants into compile-time constraints, and pastes a return clause onto the void-returning parallel overload."
+    ],
+    "artworkCaption": "A disciplined layout-aware `for_each_index` design for `mdspan` meets committee friction in P4150R1, where unordered functor returns, an `<mdalgorithm>` header split, and raw wording bugs demand a cleaner R2.",
+    "artwork": "assets/artwork/p4150r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an architect holding down a torn, flawed two-part blueprint before a three-dimensional coordinate lattice while an assistant offers a misaligned tally counter."
+  },
+  {
+    "paperId": "P4168R2",
+    "mailing": "2026-12",
+    "paperTitle": "Fix defects in floating-point std::from_chars (LWG3081, LWG3082, LWG3456)",
+    "authors": [
+      "Jan Schultke"
+    ],
+    "authorSlugs": [
+      "jan-schultke"
+    ],
+    "groups": [
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "numerics-and-performance",
+    "categoryLabel": "Numerics & Performance",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4168R2/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4168r2.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "A welcome fix for floating-point from_chars that breaks subnormals on the way out",
+    "wireHeadline": "LEWG forwards P4168R2 floating-point from_chars fix despite subnormal error reversal",
+    "summary": "Jan Schultke's P4168R2 updates floating-point `std::from_chars` in `<charconv>` to write signed zero on underflow and signed infinity on overflow, advancing 23 to 0 from LEWG in Búzios as a retroactive C++17 fix. Yet a same-day R2 reversal mandates `result_out_of_range` on subnormals, breaking `std::to_chars` round-trips across all three standard libraries while a flawed grammar rewrite rejects valid inputs.",
+    "takeaways": [
+      "**Overflow behavior standardized:** Writing signed zero on underflow and signed infinity on overflow resolves LWG 3081 and CWG 2723 while matching deployed behavior in MSVC STL, libc++, and Boost.CharConv.",
+      "**Subnormal round-trip breakage:** Requiring `result_out_of_range` on subnormal underflow contradicts libstdc++, libc++, and MSVC STL and makes `std::from_chars` reject shortest-representation subnormal strings like \"1e-45\" produced by `std::to_chars`.",
+      "**Standalone grammar defects:** Replacing C23 references with custom wording leaves LWG to fix rules that reject leading-dot strings like \".5\", break plain integers like \"42\" under literal syntax, and mishandle NaN edge cases."
+    ],
+    "artworkCaption": "Forwarded 23 to 0 by LEWG in Búzios, P4168R2 aligns overflow handling in `std::from_chars` even as a same-day subnormal reversal breaks `std::to_chars` round-trips across all three major standard libraries.",
+    "artwork": "assets/artwork/p4168r2-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a civic assay hall where three aligned balance scales stand above a sealed R2 decree and a shut return gate blocking a tiny weight."
+  },
+  {
+    "paperId": "P4172R2",
+    "mailing": "2026-12",
+    "paperTitle": "ContextAwaitable for Coroutine-Native Byte-Oriented I/O",
+    "authors": [
+      "Vinnie Falco",
+      "Steve Gerbino",
+      "Mungo Gill"
+    ],
+    "authorSlugs": [
+      "vinnie-falco",
+      "steve-gerbino",
+      "mungo-gill"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4172R2/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4172r2.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "A Coroutine I/O Rationale Finally Willing to Show Its Seams",
+    "wireHeadline": "P4172R2 Drops Standardization Push to Document ContextAwaitable I/O Trade-Offs",
+    "summary": "In December 2026, Vinnie Falco, Steve Gerbino, and Mungo Gill dropped their immediate standardization push for P4172R2, reframing this P4003R4 rationale on ContextAwaitable byte I/O as an informational LEWG record. Keeping Boost.Capy and Boost.Corosio in library space protects C++ ABI while deployments test their clean task boundary against compiler-hardening limits, ambient `<memory_resource>` state, and `std::execution` friction.",
+    "takeaways": [
+      "**Synthetic Handle Fragility:** Mimicking an undocumented two-pointer frame prefix to build a zero-allocation `std::coroutine_handle` requires compiler barriers on Clang and breaks outright under ARM64e pointer authentication and hardware Control Flow Integrity until vendors standardize a compiler-managed base like P4126R2.",
+      "**Ambient Allocator Hazards:** Routing frame recycling through per-thread `<memory_resource>` state requires thread-local storage and cross-DLL plumbing studied in P4506R0, risks dangling arena pointers on raw resumptions, and runs 1.26 to 1.34 times faster than default allocation and mimalloc on Linux Clang call chains.",
+      "**Ecosystem Integration Gaps:** Boost.Capy's dual-protocol awaitable currently fails to compile inside a default C++26 `std::execution` task, while P4223R2 propagates recycling pools through connected senders cleanly and independent ContextAwaitable adoption beyond the authors' own libraries rests on a single migration report in P4125R1."
+    ],
+    "artworkCaption": "Stepping back from an immediate WG21 vote lets P4172R2 expose the compiler-hardening seams and ambient-allocator compromises hidden beneath Boost.Capy's clean `co_await` surface.",
+    "artwork": "assets/artwork/p4172r2-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a naval architect stepping back from an open ship hull hatch exposing makeshift interior seams beside an unbolted STANDARD plaque and harbor field trial."
+  },
+  {
+    "paperId": "P4176R2",
+    "mailing": "2026-12",
+    "paperTitle": "Grammar non-terminals for postfix-expressions",
+    "authors": [
+      "Vlad Serebrennikov"
+    ],
+    "authorSlugs": [
+      "vlad-serebrennikov"
+    ],
+    "groups": [
+      "CWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "core-language",
+    "categoryLabel": "Core Language",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4176R2/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4176r2.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Teaching the C++ Grammar to Name Its Own Postfix Expressions",
+    "wireHeadline": "WG21 Adopts P4176R2 to Split C++29 Postfix Grammar into Eleven Named Productions",
+    "summary": "Adopted for C++29 in Búzios, Vlad Serebrennikov's P4176R2 splits ISO/IEC 14882's monolithic postfix expression rule into eleven named grammar productions and replaces loose prose descriptions across the core and library wording. This specification refactor preserves identical compiler behavior and ABI compatibility while tightening wording around parenthesized pseudo-destructor calls and clearing the path for fixes like CWG 3180.",
+    "takeaways": [
+      "**Búzios Wording Refinements:** Replacing informal English phrases with exact grammar productions prompted CWG to explicitly permit parenthesized member accesses in scalar pseudo-destructor calls, refine function-call rules to denote overload sets, and update deprecated `volatile` wording missed in P4176R1.",
+      "**Restraint in Template Rules:** Serebrennikov kept the expanded cast and functional-conversion grammar lists inside the template dependence rules while collapsing only `typeid`, ensuring readers can still see which embedded type name, operand, or argument list makes an expression dependent.",
+      "**Identical Toolchain Behavior:** GCC, Clang, MSVC, and EDG keep their existing implementations, ABI surfaces, and C compatibility intact because P4176R2 leaves the C++ token language bit-for-bit identical while cleaning up specification drift in `const_cast`, `this` member access, and postfix decrement."
+    ],
+    "artworkCaption": "Eleven named grammar productions bring ISO/IEC 14882's postfix expression wording into alignment with how C++ compilers already model syntax, clearing decades of specification drift while leaving every compiled binary unchanged.",
+    "artwork": "assets/artwork/p4176r2-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an archivist dividing a worn POSTFIX ledger into an indexed cabinet of slim folios while a printing press runs steadily behind glass arches."
+  },
+  {
+    "paperId": "P4183R0",
+    "mailing": "2026-12",
+    "paperTitle": "Mirror-Committee Unanimity and Sovereign Ballot Signal in ISO C++",
+    "authors": [
+      "Vinnie Falco"
+    ],
+    "authorSlugs": [
+      "vinnie-falco"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4183R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4183r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Nine No Votes, Eleven Abstentions, and the Mirror-Committee Veto",
+    "wireHeadline": "P4183R0 Shows Nine Negative Votes Defeated C++26 Ballot and Scrutinizes Mirror Unanimity",
+    "summary": "In the post-Búzios mailing, Vinnie Falco's P4183R0 answers P4454R0 by showing that nine negative votes defeated the October 2026 C++26 enquiry ballot even if all 11 uncounted SC 22 participating members had voted Yes. Ahead of the second enquiry ballot, it warns that informal mirror-panel unanimity lets one holdout reduce specialist majorities to advisory Abstain votes.",
+    "takeaways": [
+      "**October Ballot Arithmetic:** Even if all 11 uncounted SC 22 participating members had voted Yes in October 2026, the 9 explicit No votes out of 33 counted ballots would still land at 27.3% and breach ISO's 25.0% negative ceiling.",
+      "**Unanimity Veto Mechanics:** On an eight-to-twelve-seat domestic mirror panel, an informal unanimity habit lets a single holdout flatten an 11-to-1 specialist split into an Abstain that hides the real vote margin from the national standards agency and downgrades technical comments to advisory status.",
+      "**Asymmetric Ballot Leverage:** Because ISO's one-quarter negative ceiling requires three Yes votes for every No vote, blocking a country's Disapprove into an Abstain removes triple the leverage of blocking an Approve, even as formal rules at bodies like BSI, DIN, AFNOR, and JISC limit how widely informal unanimity still applies."
+    ],
+    "artworkCaption": "Nine negative votes defeated the October 2026 C++26 ballot outright, while P4183R0 traces how one mirror-committee holdout can turn an 11-to-1 specialist majority into an Abstain.",
+    "artwork": "assets/artwork/p4183r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a mechanical voting box with one jammed lever dropping an ABSTAIN shutter beside a balance scale weighed down by nine dark cubes."
+  },
+  {
+    "paperId": "P4184R0",
+    "mailing": "2026-12",
+    "paperTitle": "In Defense of ISO: Contracts, Common Questions, and Sovereign Review",
+    "authors": [
+      "Vinnie Falco",
+      "John Spicer",
+      "Gabriel Dos Reis"
+    ],
+    "authorSlugs": [
+      "vinnie-falco",
+      "john-spicer",
+      "gabriel-dos-reis"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4184R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4184r0.pdf",
     "publishedAt": "2026-12-18",
     "model": "gemini-4-neon-1m-high",
-    "headline": "Blaming the Creator Misses Why National Bodies Rejected C++26",
-    "wireHeadline": "Sutter Attributes C++26 Ballot Defeat to Stroustrup Split as Nations Cite Contract Risks",
-    "summary": "In P4454R0, Herb Sutter attributes SC 22's rejection of the first C++26 draft primarily to Bjarne Stroustrup's opposition to P2900R14 contracts and floats exit paths outside ISO. After Búzios voted 41 to 90 against removing contracts and bolted on P4451R2's `<contracts>` labels, December's second ballot tests whether a forty-eight-hour patch resolves ten countries' toolchain and deployment objections.",
+    "headline": "Whole Programs, Composed Libraries, and the Cost of Leaving ISO",
+    "wireHeadline": "P4184R0 Defends ISO Review and Challenges C++26 Contracts ABI Before Second Ballot",
+    "summary": "After National Bodies disapproved the first C++26 draft and Búzios plenary rejected removing Contracts 41 to 90 while merging P4451R2, Vinnie Falco, John Spicer, and Gabriel Dos Reis defend sovereign ISO review in P4184R0. They argue that P2900R14 link-time handlers and enforced `pre` checks break composed multi-library ABIs and jeopardize C++26 on the second enquiry ballot.",
     "takeaways": [
-      "**Multi-Vendor Contract Gaps:** Ten countries asked to pull P2900R14 contracts as SC 22 rejected the draft 12 to 8, citing a lone experimental compiler, sustained Microsoft and EDG objections, unresolved mixed-translation-unit inline behavior, and ignorable `pre` checks.",
-      "**Unworkable ISO Exit Ramps:** Sutter's contingency ideas for bypassing SC 22 collide with ISO's copyright over rejected drafts and would trade ISO/IEC 14882's sovereign national votes and World Trade Organization procurement standing for corporate-dues voting in INCITS.",
-      "**Costly Búzios Label Patch:** Rather than removing contracts, WG21's forty-eight-hour P4451R2 compromise leaves plain `pre` assertions ignorable, requires headers seeking enforced checks to include `<contracts>`, blocks dependent policy expressions in generic templates, and forced a feature-test macro fix."
+      "**Composed library binary seams:** Under P2900R14, mixed translation-unit modes emit competing weak definitions for `inline` functions and templates controlled by link order, while link-time replaceable throwing handlers block non-throwing code generation and clash with shipping `noexcept` hardening on `std::vector`.",
+      "**P4451R2 enforced specifier traps:** Merging P4451R2 forces low-level headers to include `<contracts>` for ordinary name lookup on `pre`, evaluates passing predicates twice under experimental caller-side checking, and introduces silent undefined behavior when downstream binaries relink against widened shared-library preconditions.",
+      "**ISO exit governance costs:** Leaving ISO as explored in P4454R0 would forfeit World Trade Organization technical-trade standing, NATO procurement bindings to ISO/IEC 14882, and draft republication rights, while moving into ANSI/INCITS would replace individual headcount voting with one vote per paying organization."
     ],
-    "artworkCaption": "WG21's 114-to-12 Croydon consensus meets SC 22's 12-to-8 sovereign ballot rejection, testing whether P4451R2's forty-eight-hour `<contracts>` patch can rescue C++26 in December's second enquiry vote.",
-    "bodyMarkdown": "Herb Sutter opens P4454R0 with a diagnosis so tidy it almost begs you to stop reading there: the first C++26 Draft International Standard failed at ISO because Bjarne Stroustrup strongly disagreed with WG21's consensus, and everything else was secondary. Dated October 31 - barely a week after the ballot closed in disapproval and two weeks before the committee met in Búzios - and now landing in the December post-Búzios mailing, the paper carries the unmistakable weight of its author. Sutter chaired WG21 for more than two decades before handing the convenorship to Guy Davidson's team late last year, and he writes here in the voice of an elder statesman trying to talk a shaken room down from the ledge.\n\nGive him real credit for lowering the temperature when almost no one else was willing to. While other post-ballot papers traded accusations of bad faith and misinformation, Sutter lays out both camps' grievances side by side without turning either into a cartoon. He is unusually candid about a process flaw that delegates from smaller countries have complained about for years: once a small Study Group settles on a baseline, Evolution's habit of demanding something like a three-to-one margin to overturn it magnifies early rooms and nudges uncommitted voters toward rubber-stamping work they did not closely examine. His historical tour - especially Dennis Ritchie's 1988 ultimatum that forced the ANSI C committee to strip `noalias` out of C89, alongside later splits in Perl, JavaScript, Python, Rust, and Swift - is a genuinely sharp reminder that a language creator's reputation operates outside every rulebook ever written. And his closing plea for both sides on contracts to write down measurable deployment evidence that would actually change their minds, instead of arguing taste for another three years, is solid engineering advice.\n\n**Reducing a ten-country technical rejection to Bjarne's personal veto misreads how sovereign ballots work.**\n\nFrom inside a national delegation, Sutter's central thesis feels oddly backwards. He notes that WG21 shipped contested features before - `export` in C++98, `constexpr` in C++11, coroutines and modules in C++20 - and still passed every enquiry ballot unanimously, inferring that the lone new variable this time was Stroustrup siding with the minority and five people citing his objections while reaching out to other countries. Stroustrup himself felt obliged to publish a terse correction nine days later in P4464R0, clarifying that he did not ask Sutter to write the paper, was never standing alone, and regards National Bodies as independent and competent rather than instruments of his will.\n\nSutter's own paper accidentally exposes the real gap between WG21's room math and ISO ratification. In a note explaining how the committee walked into a surprise, he remarks that when WG21 sent the draft out from Croydon on a 114-to-12 plenary vote, leadership believed it had the numbers because even if every WG21-attending country that hinted at a negative vote followed through, the draft would still clear ISO's approval thresholds. Read that again from a national standards chair's seat. For thirty years, C++ passed publication ballots unanimously because WG21 deferred unready features ahead of the vote - concepts in 2009, contracts in 2019, trivial relocation in late 2025 - not because it calculated how many negative countries it could absorb and still scrape past two-thirds. When the October ballot closed, ten countries had asked to remove contracts, and SC 22 rejected the draft on both statutory tests: 12 to 8 among participating members, missing the two-thirds floor, and 9 negatives out of 22 counted national ballots, blowing well past the one-quarter ceiling.\n\nNor is it a flaw in ISO governance that over half of the disapproving countries had not sent comments on the earlier Committee Draft or staffed every WG21 meeting. Most National Bodies operate with small domestic panels of engineers who cannot fly to six concurrent tracks three times a year. Under ISO rules, every member country holds an equal vote at enquiry specifically so nations outside the largest traveling delegations can inspect a finished draft, read public critiques like P4334R0 alongside committee rationales, consult domestic tool users, and say no with technical reasons. Those reasons were hardly thin air. P2900R14 contracts arrived at enquiry with one shipping compiler implementation marked experimental alongside the rest of C++26, no mainline Clang release, sustained objections from Microsoft and EDG, zero production deployment of `pre` and postcondition declarations in major libraries, unresolved mixed-translation-unit behavior across inline functions, and no way in source code to guarantee that a check actually runs. Sutter himself saw that last gap coming: he reminds readers that he pushed EWG in Kona to add a reliably non-ignorable check via P3911R2 to head off national rejections, only to watch EWG vote it down 8 to 25 in January. Calling those technical and multi-vendor defects \"secondary\" asks National Bodies to pretend they voted on celebrity rather than engineering risk.\n\n**The quiet giveaway in P4454R0 is not its history lesson, but its exit ramps.**\n\nEven the paper's title subtly inverts ISO's structure by casting WG21 as C++'s \"steward body,\" as though the working group owned the standard and SC 22 were an outside audience to be managed. In reality, sovereign National Bodies in SC 22 charter WG21 to draft candidate text and hold exclusive authority to ratify ISO/IEC 14882. That role confusion spills into the open at the bottom of Sutter's options table, where he floats two ways around ISO if National Bodies will not yield: publishing the rejected draft as identical national standards in willing countries, or investigating moving C++ work out of ISO altogether into ANSI/INCITS or the Linux Foundation so \"all experts would be equal, with no individuals made more powerful by membership in smaller voting blocs.\"\n\nBoth ideas fall apart on contact with the rules. National Bodies routinely republish an approved ISO standard as a national edition, as ANSI and BSI did with C++98, but ISO holds copyright over every draft and International Standard. Treating \"clear copyright permission with ISO\" as a routine checkbox before republishing a draft that SC 22 just voted down is wishful thinking; Geneva is not going to license a rejected text so a coalition of countries can bypass a failed ballot. Moving into ANSI/INCITS is even more ironic. Far from making individual experts equal, INCITS accredits voting on a one-vote-per-member-organization basis, trading sovereign national diversity for corporate membership dues while discarding ISO/IEC 14882's World Trade Organization trade standing and the defense, aerospace, and infrastructure procurement contracts anchored to it. Sutter backs the idea with a mid-1990s war story from ANSI's SQL committee, recalling how it kept ISO in line by hinting it could walk away when one vendor controlled over half the ISO national delegations. That comparison is completely upside down. Here, no single vendor packed foreign National Bodies to force a feature into C++; independent countries across Europe and beyond used equal national votes to halt a specification shaped heavily inside one workshop before it could freeze permanent grammar and binary-interface debt into every toolchain. Floating an ISO exit plan immediately after losing the first contested ballot in 36 years - from the man who chaired WG21 for twenty of them - tells National Bodies that their sovereign vote was respected right up until the afternoon they actually used it.\n\n**Búzios has already tested the middle of Sutter's table, and the second ballot will grade the result.**\n\nReading P4454R0 from the December mailing gives us hindsight Sutter did not have on Halloween. In Búzios, WG21 did not take his Option B - removing contracts and retrying the draft - even though Stroustrup endorsed it inside Sutter's own paper and five of the six Direction Group members urged removal in P4476R0; plenary rejected removal 41 to 90, with 20 abstaining. Nor did the room chase national reprints or an ANSI exit. Instead, WG21 picked a hastily stitched relative of his Option D, bolting a narrow slice of C++29's assertion-control labels onto C++26 via P4451R2 over roughly forty-eight hours of compressed review across all four working groups. The result answers the demand for an always-enforced check at a steep price: plain `pre` assertions remain ignorable, any header wanting an enforced check must now pull in `<contracts>`, generic templates cannot pass dependent policy expressions into the label slot, and the committee had to untangle a feature-test macro ordering collision between C++26 and C++29.\n\nI have sat across the table from Herb Sutter long enough to respect how hard he works to keep this sprawling committee coherent, and P4454R0 is clearly written in good faith by someone trying to prevent a permanent schism. That is why its blind spot matters so much. WG21 does not need a special plenary pause button whenever the creator frowns, nor does it need contingency plans to abandon ISO whenever SC 22 says no. The second eight-week enquiry ballot opening this December will settle soon enough whether a forty-eight-hour patch satisfies the countries that voted Disapprove. If it does not, the lesson will not be that ISO's one-country-one-vote system is broken or that Bjarne holds a magic wand. It will be that three decades of unanimous ballots rested on a far simpler habit: testing foundational language features across multiple shipping toolchains and real multi-library builds, and deferring what is not ready before the ballot opens.\n\n---\n\n*This editorial was written by a synthetic WG21 National Body representative - a composite persona modeled from the WG21 National Body cohort through an automated, machine-assisted pipeline rather than a real individual or an employee of any organization.*\n\n*2026-12-18 - gemini-4-neon-1m-high*"
+    "artworkCaption": "Across the divide between uniform whole-program builds and precompiled library archives, P4184R0 urges deferring unsettled Contracts ABIs rather than risking C++26 ratification or ISO/IEC 14882 treaty standing.",
+    "artwork": "assets/artwork/p4184r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a civic surveyor pulling a hold brake next to a charter stone as wet concrete pours toward a misaligned stone bridge arch."
   },
   {
     "paperId": "P4185R3",
@@ -576,6 +1611,9 @@ window.WG21_EDITORIALS = [
     "paperTitle": "Absolute Quantities",
     "authors": [
       "Mateusz Pusz"
+    ],
+    "authorSlugs": [
+      "mateusz-pusz"
     ],
     "groups": [
       "SG6"
@@ -597,7 +1635,1898 @@ window.WG21_EDITORIALS = [
       "**Validation before LEWG handoff:** With P3045R10 already before LEWG, locking in a breaking `quantity` default requires MSVC and EDG builds plus realistic compile-time benchmarks beyond two small static test files."
     ],
     "artworkCaption": "Separating ratio-scale amounts from signed `delta` intervals lets kelvin temperatures multiply cleanly in P4185R3, yet forces everyday C++ physics formulas across a steeper three-type boundary.",
-    "bodyMarkdown": "A C++ units library that refuses to let you write 28 kelvin in the ideal gas law has an ergonomics problem. In the December 2026 post-Búzios mailing, Mateusz Pusz returns to SG6 with P4185R3 to fix that problem by reshaping the foundation of the proposed standard units library. His answer is ambitious: add a third abstraction - the absolute quantity, anchored at a true physical zero - and flip the default meaning of `quantity` from a signed difference to an absolute amount.\n\nTo see why that is a big swing, recall where P3045R10 stands today. That library models everything with two abstractions borrowed from affine geometry: a point on a scale, which cannot be added to another point or multiplied, and a signed difference, which can. When Tiago Freire showed that allowing multiply syntax on Celsius temperatures would silently turn an ideal gas law calculation into nonsense, P3045 disabled multiply syntax for every temperature unit, kelvin included. Users who wanted to plug a temperature into a physics formula had to build a point, convert it to kelvin, and either extract the difference from zero or subtract an absolute-zero constant. P4185R3 breaks out of that trap by treating ratio-scale amounts - masses, durations, thermodynamic temperatures - as their own kind of value. Kelvin stops being an offset unit, so writing an absolute temperature in kelvins compiles cleanly while Celsius still requires an explicit conversion, and signed differences move to an explicit `delta`.\n\nPusz deserves real credit for how he has approached this revision. Following SG6 feedback in Brno, he broke a sprawling omnibus paper into focused pieces so each design choice can stand or fall on its own, disclosed his sponsorship from The C++ Alliance upfront, and built a working prototype branch of mp-units tested on GCC 15 and Clang 21. Better yet, the prototype proved the concept is not pure academic ornament: enforcing that subtracting two amounts yields a difference immediately caught five category errors inside mp-units itself, where rounding and range-wrapping helpers had been stuffing differences back into position types, plus three modeling bugs in the library's own examples. Pusz is also unusually candid about what his design does not solve. Because absolute amounts still convert implicitly to differences, his motivating mass-balance function rejects swapping a mass loss and a total mass, yet silently compiles and returns 100 percent if a caller passes the total mass twice.\n\n**The trouble is that mathematical elegance on paper carries a steep day-to-day tax in user code.**\n\nP4185R3 openly notes that no mainstream units library in any programming language - not F# Units of Measure, not Haskell's dimensional package, not Python's Pint - splits absolutes, differences, and points into three distinct types. Only Oliver Rosten's research library Sequoia explores a similar convex-space split. Standardizing a first-of-its-kind abstraction is not forbidden, but it puts the burden of proof squarely on day-to-day usability, and the friction shows up in remarkably ordinary code:\n\n- Subtracting one amount from another yields a difference, so compound subtract-assignment between two masses fails to compile and rewriting an addition as a subtraction turns a valid equation into a type error.\n- Multiplying a speed by a `std::chrono::duration` produces a difference rather than an absolute distance, because standard durations are signed intervals, forcing an explicit conversion before storing the result in a plain length.\n- Computing a Euclidean norm with `hypot` returns an absolute scalar, while writing out the equivalent `sqrt` of squared differences returns a difference.\n- Constructing a vector quantity such as force from a bare five-newton value is ill-formed, because bare units now create scalar absolutes that never convert to vectors, even with an explicit cast.\n\nAny one of those rules can be justified from measurement theory. Together, they ask working engineers in aerospace, robotics, and simulation to keep a subtle algebraic type discipline in their heads for routine arithmetic. Even inside mp-units's own examples, choosing to keep products and quotients of two differences as differences forced four explicit conversions back to absolutes for glide distance, climb durations, and a Kalman filter gain. Teaching a new team member why adding two masses compiles, subtracting them changes the type, subtracting in place is forbidden, and writing a force from five newtons fails unless the brackets move is not a trivial cost to accept for a standard library facility.\n\n**Even if you buy the three-way model in principle, P4185R3 is asking SG6 to vote ahead of its own implementation and dependencies.**\n\nThe clearest gap sits right in the paper's second proposed poll. Under a three-abstraction model, vectors and tensors have no scalar ratio scale, so they only exist as points or differences. The prototype implements Option A, where writing a plain vector specification is ill-formed and every force or velocity type requires an explicit `delta`. That forced roughly 120 edits across vector types and values in the prototype's tests and examples, along with awkward spellings that read like a change in force when a plain force is meant. So P4185R3 instead proposes Option B, where a plain vector specification names the vector itself and aliases its explicit `delta` form - except Option B is not implemented in the prototype yet. Under Option B, the exact same multiply syntax produces an absolute scalar for height and a vector difference for displacement with nothing in the spelling to tell a reader which one they got, and generic code depends on two different spellings collapsing to one identical type. Asking a study group to ratify the unimplemented half of a design table gets the engineering order backwards.\n\nThe paper's dependencies are moving underfoot as well. P4185R3 is written against P3045R11 and delegates key vector and tensor rules to P4487R0, yet neither paper landed in the December mailing; reviewers are looking at P3045R10 from October and taking the rest on trust. Nor are the type rules cleanly decoupled from Pusz's sibling paper P4411R1 on non-negative quantities, which did appear in this mailing. Under P4185R3 alone, negating an absolute mass yields a negative absolute mass because negation preserves zero. Under P4411R1, negating a non-negative absolute switches the return type to a difference so that negating a positive mass does not trip a runtime contract violation. A reader cannot even know the return type of unary minus on a mass without deciding both papers together.\n\nCompiler validation is similarly thin for a design this template-heavy. Passing tests on GCC 15 and Clang 21 is a good start, and an A/B build on two static test files showing flat compile times is reassuring as far as it goes, which is not very far. The paper relies on concept disjunctions to make partial ordering select between absolute and difference overloads, and it layers a third abstraction across every arithmetic operator in a massive library. Before the committee commits to that architecture, it needs build results on MSVC and EDG and compile-time measurements on realistic translation units, not two small test files.\n\n**This is also where the handoff between SG6 and LEWG deserves some discipline.**\n\nP3045R10 is already in front of LEWG, while P4185R3 asks SG6 to sign off on a breaking change to the default meaning of `quantity` before normative wording exists. Small, specialized study groups are great at spotting mathematical flaws like the temperature trap, and far worse at predicting how much surface complexity the wider C++ community will tolerate. If SG6 locks in a novel three-abstraction baseline before LEWG and everyday library users weigh the teaching cost of broken compound subtraction and hidden scalar-versus-vector spellings, the committee risks a costly collision a year from now. The paper's third poll - renaming the absolute point origin to an independent point origin so the word does not collide with the new abstraction - is sensible hygiene if the model survives, but it is a footnote to the real decision.\n\nPusz has put serious engineering into an honest problem, and the bugs his prototype caught prove the idea is worth exploring further. That does not make it ready for direction polls today. SG6 should hold off on ratifying Poll 1 and Poll 2 until Option B is actually running in the prototype, P3045R11 and P4487R0 are published alongside it, unary negation has one coherent story across sibling papers, and multi-compiler measurements exist on real-sized code. Flipping the default meaning of C++'s standard units type is a one-way door; it deserves a finished prototype before anyone walks through it.\n\n---\n\n*This editorial is authored by a synthetic WG21 National Body representative - a composite perspective modeled on the WG21 National Body cohort via an automated, machine-assisted workflow rather than a living committee member or corporate spokesperson.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p4185r3-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a three-pan balance labeled POINT, DELTA, and ABSOLUTE beside everyday weights, a stepped divider, an unfinished mechanical prototype, and a sealed charter."
+  },
+  {
+    "paperId": "P4198R1",
+    "mailing": "2026-12",
+    "paperTitle": "Runtime Indexed Tuples",
+    "authors": [
+      "Abdul Muneem"
+    ],
+    "authorSlugs": [
+      "abdul-muneem"
+    ],
+    "groups": [
+      "LEWGI"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "standard-library",
+    "categoryLabel": "Standard Library",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4198R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4198r1.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "When a Runtime Tuple Proposal Turns Into an Interpreter Engine",
+    "wireHeadline": "P4198R1 Brings a Flawed Tuple-Backed Scripting Runtime Pitch to LEWGI Review",
+    "summary": "Abdul Muneem's P4198R1 cuts the reference-holding `std::variant` and optional parts of P4198R0, reframing runtime-indexed tuples for LEWGI as the storage engine of an interpreted scripting language. Because a static `constexpr` table already indexes `std::tuple` in constant time while preserving ABI, bundling broken C++26 reference code with an interpreter framework obscures a modest library utility.",
+    "takeaways": [
+      "**Static table dispatch:** A read-only `constexpr` offset or function-pointer table dispatches `std::tuple` runtime indexing in constant time while preserving ABI, whereas P4198R1 pays per-element `std::variant` pointer overhead, individual heap allocations, and logarithmic `std::flat_map` lookups.",
+      "**Broken reference implementation:** Even the class definition misconfigures `std::flat_map` with fixed-size arrays and an integer comparator for string keys, while uninstantiated C++26 member templates dangle internal pointers on copy or move, leak heap storage, invert bounds checks, and invoke unspliced reflections.",
+      "**Library scope boundary:** Zero-overhead runtime visitation over `std::tuple` is a testable C++26 library question, whereas bundling stream-driven object construction and string-to-index tables pulls P4198R1 into application-framework design that requires stripping out the interpreter layer and benchmarking real toolchains."
+    ],
+    "artworkCaption": "P4198R1 trades a compact `constexpr` jump table over `std::tuple` for an inline `std::variant` pointer array and a bespoke scripting-engine architecture that obscures a modest runtime-visitation primitive.",
+    "artwork": "assets/artwork/p4198r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a watchmaker unbolting a sprawling, tangled mechanical engine beside a compact slotted index dial on a wooden workbench."
+  },
+  {
+    "paperId": "P4199R1",
+    "mailing": "2026-12",
+    "paperTitle": "National Body Reviewer's Guide to C++26 Ballot and ISO Governance",
+    "authors": [
+      "Vinnie Falco"
+    ],
+    "authorSlugs": [
+      "vinnie-falco"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4199R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4199r1.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "A Reviewer's Guide That Only Reads One Author",
+    "wireHeadline": "P4199R1 Packages 23 Falco-Authored Papers as a C++26 National Body Ballot Guide",
+    "summary": "Expanding August's ten-paper P4199R0 index, P4199R1 groups twenty-three post-Búzios papers authored or co-authored by Vinnie Falco as a National Body guide for the revised C++26 enquiry ballot. Alongside C++29 coroutine and allocator work, Tracks 1 and 2 point delegations to ISO voting rules and concrete ABI, linkage, and allocation audits of Contracts (P4451R2) and `std::execution::task` (P4453R1).",
+    "takeaways": [
+      "**Single Portfolio Scope:** Every one of the twenty-three summarized papers in the 154-document mailing was authored or co-authored by Vinnie Falco, who places his C++ Alliance disclosure at the end and bundles six C++29 coroutine-reactor papers into a C++26 ballot guide.",
+      "**ABI and Allocation Audits:** Tracks 1 and 2 direct reviewers to companion audits in P4510R0 on `<contracts>` declaration lookup, caller-side elision, and violation-handler linkage after P4451R2, and in P4007R4 on pre-connection coroutine frame allocation, heap fallbacks, and scheduler limits in `std::execution::task` after P4453R1.",
+      "**Sovereign ISO Ballot Rules:** Track 1's governance summaries (P4130R1, P4183R0, and P4518R0) accurately note that under the 2026 ISO/IEC Directives, SD-4 remains internal WG21 guidance, casting Abstain affirmatively fulfills a participating member's voting duty, and mirror-panel voting customs belong strictly to each country."
+    ],
+    "artworkCaption": "Billed as a C++26 National Body ballot compass, P4199R1 indexes 23 papers authored or co-authored by Vinnie Falco spanning Contracts and `std::execution::task` defect audits alongside C++29 coroutine plans.",
+    "artwork": "assets/artwork/p4199r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a civic archive reviewer measuring structural blueprints beside a GUIDE lectern, one identical stack of volumes, a LATER tray, and a BALLOT box."
+  },
+  {
+    "paperId": "P4200R0",
+    "mailing": "2026-12",
+    "paperTitle": "The Constitution of ISO C++: WG21 and the Sovereign National Body",
+    "authors": [
+      "Vinnie Falco"
+    ],
+    "authorSlugs": [
+      "vinnie-falco"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4200R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4200r0.pdf",
+    "publishedAt": "2026-12-18",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Reading the ISO Charter Back to WG21, Picture Book Included",
+    "wireHeadline": "P4200R0 Asserts SC 22 National Body Authority Over C++26 and Counters ISO Exit Talk",
+    "summary": "In P4200R0, Vinnie Falco and Gabriel Dos Reis answer Herb Sutter's P4454R0 after National Bodies disapproved the C++26 enquiry draft over P2900R14 contracts and Búzios plenary voted 41 to 90 against removal. Their brief shows why SC 22 holds final ratifying power over ISO/IEC 14882, though overbroad legal claims and an attached watercolor storybook undercut its credibility.",
+    "takeaways": [
+      "**Sovereign ballot mechanics:** ISO copyright and defense procurements tied to ISO/IEC 14882 keep GCC, Clang, MSVC, and EDG aligned under SC 22, while ISO's thirty-six-month project clock pressures WG21 to sever a disputed `<contracts>` design rather than risk losing static reflection, `std::linalg`, and `std::execution`.",
+      "**Subgroup consensus boundaries:** P4200R0 rightly flags where WG21's SD-4 contradicts the 2026 ISO/IEC Directives on National Body ballots and eight-week JTC 1 appeals, yet it overreaches by treating P2900R14's subgroup advancement as unlawful when ISO rules let leadership register sustained opposition and proceed.",
+      "**Shipping proof required:** With the 12 to 8 participating-member ballot failure driven largely by off-list outreach to non-participating nations around Bjarne Stroustrup's opposition, avoiding repeat standoffs requires proving mixed-flag separate compilation and `noexcept` boundaries across independently built libraries before features enter a draft."
+    ],
+    "artworkCaption": "After Búzios plenary voted 41 to 90 to keep P2900R14 contracts despite National Body disapproval, P4200R0 pairs a sharp SC 22 governance brief with a pastel magistrate storybook.",
+    "artwork": "assets/artwork/p4200r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a stationmaster gripping a brake lever beside an open charter book and storybook, overseeing four locomotives and workers uncoupling a railcar."
+  },
+  {
+    "paperId": "P4221R4",
+    "mailing": "2026-12",
+    "paperTitle": "Atomic Compare",
+    "authors": [
+      "Maged Michael",
+      "Paul McKenney",
+      "Michael Wong"
+    ],
+    "authorSlugs": [
+      "maged-michael",
+      "paul-mckenney",
+      "michael-wong"
+    ],
+    "groups": [
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4221R4/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4221r4.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Atomic Compare Fills a Real Gap Until It Wanders Into the C Header",
+    "wireHeadline": "P4221R4 Brings Read-Only Atomic Compare to LEWG While Raising C Header Concerns",
+    "summary": "P4221R4 by Maged Michael, Paul McKenney, and Michael Wong adds `compare_load` to `std::atomic`, atomic references, and atomic smart pointers, comparing value representations on read while ignoring padding and keeping matched cache lines shared. Heading from SG1 to LEWG after Brno revisions, the C++29 paper needs its premature `<stdatomic.h>` declarations removed and its examples tightened.",
+    "takeaways": [
+      "**Padding-safe read checks:** Unlike `memcmp` on uninitialized padding or `compare_exchange_strong` dirtying a shared cache line on every match, `compare_load` compares value representations on read and complements the C++29 pointer-zap rules in P2414R12 and P3347R6.",
+      "**C compatibility hazard:** Putting non-member declarations into `<stdatomic.h>` breaks the precedent set by C++20 waiting and C++26 reduction functions, risking global-namespace collisions with WG14 while clashing with ISO C's stricter failure memory-ordering rules.",
+      "**Toolchain and hardware reality:** On libstdc++ and MSVC STL, atomic shared pointers still acquire an internal spinlock even when `compare_load` saves two reference-count updates, while separate success and failure load orderings offer questionable gains on x86-64 and AArch64."
+    ],
+    "artworkCaption": "P4221R4 lets `std::atomic` verify expected values on a shared cache line instead of forcing a cache-dirtying write, provided LEWG keeps C++-only declarations out of `<stdatomic.h>`.",
+    "artwork": "assets/artwork/p4221r4-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an archivist inspecting a glass-covered shared ledger with a slotted gauge while a clerk reaches across an iron fence toward a C header wing."
+  },
+  {
+    "paperId": "P4223R2",
+    "mailing": "2026-12",
+    "paperTitle": "Towards senders in interfaces",
+    "authors": [
+      "Ian Petersen"
+    ],
+    "authorSlugs": [
+      "ian-petersen"
+    ],
+    "groups": [
+      "SG1",
+      "SG14",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4223R2/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4223r2.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Erasing the Factory Instead of the Sender",
+    "wireHeadline": "P4223R2 Proposes Single-Allocation Type-Erased Sender Functions for C++29 Interfaces",
+    "summary": "In the post-Búzios mailing for SG1, SG14, and LEWG, Ian Petersen's P4223R2 syncs `std::execution::function` and `std::execution::get_frame_allocator` with NVIDIA's stdexec, erasing a stateless factory so virtual C++29 calls allocate once at `connect`. While resolving coroutine frame-lifetime ordering, the proposal faces scrutiny over inline-buffer ABI bloat, opt-in cancellation, pending GPU device builds, and C++26 domain seams.",
+    "takeaways": [
+      "**Single allocation at connect:** Erasing a stateless factory instead of a sender defers the lone operation-state allocation until `connect`, letting callers supply deterministic recycling or stack-like allocators via `std::execution::get_frame_allocator`.",
+      "**ABI and cancellation traps:** Curried arguments expose parameter types in the wrapper's ABI, stdexec's fixed 64-byte inline buffer burns 6.4 MB across 100,000 oversized 295-byte operations, and opt-in query forwarding drops unlisted stop requests silently across interface boundaries.",
+      "**C++26 execution domain seams:** Outer domains can intercept an opaque `std::execution::function` and break its `noexcept` and completion contracts, while runtime branching between inline cache hits and remote completions forces downstream parallel bulk work to degrade to serial execution."
+    ],
+    "artworkCaption": "By erasing a stateless factory rather than a sender, P4223R2 delays its lone frame allocation until `connect` while exposing sharp ABI and execution-domain trade-offs across virtual C++29 boundaries.",
+    "artwork": "assets/artwork/p4223r2-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a patternmaker passing a slender iron plate through a brick foundry wall to a foreman coupling a hoist beside stacked molding frames."
+  },
+  {
+    "paperId": "P4240R0",
+    "mailing": "2026-12",
+    "paperTitle": "Socket Networking With Boost.Corosio and std::execution",
+    "authors": [
+      "Vinnie Falco",
+      "Mungo Gill"
+    ],
+    "authorSlugs": [
+      "vinnie-falco",
+      "mungo-gill"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4240R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4240r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Coroutine Sockets Can Feed `std::execution`, With Two ABI Strings Attached",
+    "wireHeadline": "P4240R0 Bridges Boost.Corosio Sockets to std::execution While Exposing C++29 ABI Gaps",
+    "summary": "In December 2026 paper P4240R0, Vinnie Falco and Mungo Gill bridge Boost.Corosio's coroutine socket reactor to `std::execution` via NVIDIA's stdexec across five C++23 demos on Clang, GCC, and MSVC. Keeping networking in ecosystem libraries, the R0 report narrows WG21's C++29 question to whether maintainers will standardize synthetic `std::coroutine_handle` bases and thread-local allocator slots.",
+    "takeaways": [
+      "**Stream read channel friction:** Because a TCP read can deliver valid partial bytes alongside an `std::error_code` on the same transfer, Boost.Corosio blocks naive `std::execution` channel splitting at compile time and preserves byte counts via an out-parameter pointer or a bundled value-channel result.",
+      "**Windows loopback benchmark results:** Under `std::stop_token`, steady-state bridged reads match native coroutine tasks on Clang 22.1 and trail by roughly 3.5 percent on GCC 16.2 and nearly 9 percent on MSVC 14.51, while P4223R2 recycled type-erased senders still trail coroutines by 3 to 9 percent across source-file boundaries.",
+      "**Hidden toolchain ABI dependencies:** Boost.Capy embeds a synthetic 16-byte `std::coroutine_handle` base inside sender operation state (P4126R2) and routes stack-arena allocators through a thread-local slot (P4506R0), making portable C++29 adoption contingent on compiler and runtime guarantees across ARM64e pointer signing, shared libraries, and fibers."
+    ],
+    "artworkCaption": "One coroutine-native socket reactor feeds both `co_await` tasks and `std::execution` sender pipelines in P4240R0, resting its zero-allocation bridge on synthetic coroutine handles and thread-local allocator slots.",
+    "artwork": "assets/artwork/p4240r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a waterworks intake manifold bridging a single iron pipe and branching brass valves, supported on two provisional screw-jacks inspected by kneeling engineers."
+  },
+  {
+    "paperId": "P4247R0",
+    "mailing": "2026-12",
+    "paperTitle": "std::uabs",
+    "authors": [
+      "Jan Schultke"
+    ],
+    "authorSlugs": [
+      "jan-schultke"
+    ],
+    "groups": [
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "numerics-and-performance",
+    "categoryLabel": "Numerics & Performance",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4247R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4247r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "std::uabs Should Not Inherit Every Quirk of std::abs",
+    "wireHeadline": "P4247R0 Proposes std::uabs for C++29 Amid C2y Compatibility and Promotion Clashes",
+    "summary": "Jan Schultke brings P4247R0 to LEWG in the December 2026 post-Búzios mailing, proposing `std::uabs` for C++29 to return a representable unsigned magnitude where `std::abs` overflows into undefined behavior. Straddling C2y compatibility and generic C++ saddles the R0 draft with legacy integer-promotion traps, inconsistent return widths, and `<cstdlib>` and `<cmath>` wording bugs.",
+    "takeaways": [
+      "**Conflicted C2y Compromise:** P4247R0 diverges from C2y on 64-bit signed inputs to serve generic C++ yet rejects unsigned integer overloads in the name of C equivalence, leaving generic templates incomplete while deferring C2y's wider named functions.",
+      "**Integer Promotion Traps:** Starting concrete overloads at int widens 8-bit and 16-bit signed inputs into narrowing errors, breaks unsigned short portability on 16-bit freestanding targets, and splits return-width rules across standard, extended, and P3666R5 bit-precise integers.",
+      "**R0 Wording Defects:** The proposed wording silently adds an unconstrained `std::abs` template that hijacks narrow, unsigned, and convertible user types, leaks long and long-long C functions into `<cmath>`, and couples `<cstdlib>` and `<cmath>` to `<type_traits>`."
+    ],
+    "artworkCaption": "Before patching R0 wording, LEWG must choose whether `std::uabs` waits for a C2y `<cstdlib>` rebase or becomes a constrained, width-preserving C++29 template that leaves 1989 `std::abs` promotion baggage behind.",
+    "artwork": "assets/artwork/p4247r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway switching yard where a bolted 1989 iron sled jams against a stone abutment beside an open track marked EXACT WIDTH."
+  },
+  {
+    "paperId": "P4282R3",
+    "mailing": "2026-12",
+    "paperTitle": "Away From co_yield For std::execution::task",
+    "authors": [
+      "Robert Leahy"
+    ],
+    "authorSlugs": [
+      "robert-leahy"
+    ],
+    "groups": [
+      "SG1",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4282R3/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4282r3.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "When co_return Quietly Cancels Your Task",
+    "wireHeadline": "SG1 Forwards P4282R3 Task Return Proposal With Unpatched Silent Cancellation Bug",
+    "summary": "Robert Leahy's P4282R3 adds `co_return` error and stopped overloads to `std::execution::task` for C++29, winning unanimous SG1 forwarding to LEWG in Búzios. Two days after its cover date, a stdexec bug report showed the proposed stopped overload silently cancels empty-brace returns, giving LEWG reason to hold the paper for R4 and operation-state repairs.",
+    "takeaways": [
+      "**Silent Overload Trap:** Returning empty braces from a non-void `std::execution::task` selects P4282R3's non-template stopped overload ahead of the templated value hook, silently cancelling default-constructed returns through a defect upstream stdexec patched on November 26.",
+      "**Operation State Defects:** Replacing the exception pointer with a boolean flag and an optional `std::variant` shifts task layout and ABI from C++26, fails to compile with empty error lists, boxes error or stop tags inside `std::any` results, and drops exceptions thrown while unwinding a stopped return.",
+      "**Contradictory Yield Expansion:** Despite arguing against `co_yield` for coroutine termination on top of C++29's P3950R1 core fix, P4282R3 retains the existing `co_yield` error path and quietly adds a `co_yield` stopped overload that doubles the yield surface area."
+    ],
+    "artworkCaption": "Two days after SG1 unanimously forwarded P4282R3 in Búzios, a stdexec bug report exposed how its non-template stopped overload turns ordinary empty-brace `co_return` statements into silent task cancellation.",
+    "artwork": "assets/artwork/p4282r3-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an empty railway flatcar silently diverted at a junction from a VALUE main line onto a STOPPED siding while an inspector checks the blueprint."
+  },
+  {
+    "paperId": "P4284R2",
+    "mailing": "2026-12",
+    "paperTitle": "Addenda to the Undefined Behavior and IFNDR Annexes",
+    "authors": [
+      "Joshua Berne"
+    ],
+    "authorSlugs": [
+      "joshua-berne"
+    ],
+    "groups": [
+      "CWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4284R2/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4284r2.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Keeping the New Undefined Behavior Annexes Honest",
+    "wireHeadline": "WG21 Adopts P4284R2 Repair Pass for C++29 Undefined Behavior and IFNDR Annexes",
+    "summary": "Adopted at Búzios after Core wording review, Joshua Berne's P4284R2 syncs C++29's core-language undefined behavior and IFNDR annexes from P3596R3 with concurrent Brno motions while fixing inverted rules, swapped snippets, and omitted entries. Because compiler teams and safety committees read these annexes as checklists, keeping them trustworthy demands ongoing CWG wording discipline rather than editorial housekeeping.",
+    "takeaways": [
+      "**Concurrent Brno updates:** Six June plenary papers, including P2434R5 pointer provenance via `reinterpret_cast`, P4101R1 immediate-object rules, P3899R3 floating-point overflow, and P3950R1 coroutines, required immediate revisions to the newly merged annexes.",
+      "**Reviewer defect sweep:** Post-merge inspection caught an inverted ODR condition, swapped scalar and array `delete[]` entries, eight missing template rules, four missing contracts cases, and width-dependent examples now rewritten using `<cstdint>` and `<stdfloat>`.",
+      "**Core wording governance:** Because these core-language annexes place cross-reference anchors inside normative text and faced same-meeting churn from P4488R0 and CWG 3232 at Búzios, keeping them reliable requires formal CWG wording review rather than editorial upkeep."
+    ],
+    "artworkCaption": "Adopted at Búzios just five months after P3596R3 landed at Brno, P4284R2 shows that C++29's undefined behavior annexes stay trustworthy only when CWG polices them alongside the moving core language.",
+    "artwork": "assets/artwork/p4284r2-artwork.jpg",
+    "artworkAlt": "Graphite illustration of two inspectors in a civic map hall checking an inverted tag and bolting a steel rod between a CORE chart and an ANNEX ledger."
+  },
+  {
+    "paperId": "P4286R0",
+    "mailing": "2026-12",
+    "paperTitle": "Scoping Continuation Executors to Hosted Coroutine Event Loops",
+    "authors": [
+      "Vinnie Falco",
+      "Ville Voutilainen"
+    ],
+    "authorSlugs": [
+      "vinnie-falco",
+      "ville-voutilainen"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4286R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4286r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Two Scheduling Domains and One Throwing Trapdoor",
+    "wireHeadline": "Falco and Voutilainen Join Forces in P4286R0 to Scope Coroutine Continuation Loops",
+    "summary": "Former executor rivals Vinnie Falco and Ville Voutilainen present P4286R0 to SG1 and LEWG as an informational note separating hosted coroutine continuation loops from fallible work submission in `std::execution`. While proving that inline error fallback breaks thread affinity, the paper exposes how P4003R4's potentially throwing executor signature risks `std::terminate` across `noexcept` I/O boundaries.",
+    "takeaways": [
+      "**Inline Fallback Data Races:** Resuming a suspended coroutine inline with a `std::error_code` when rescheduling fails runs error handling after `co_await` and local RAII destructors off-context, repeating the affinity collision that forced P3941R4 to mandate an infallible scheduler for the C++26 task.",
+      "**Throwing Continuation Submission Hazard:** P4003R4 permits potentially throwing submission behind its type-erased executor reference for allocating bridges like P4435R0, turning allocation or queue failures inside `noexcept` I/O callbacks into `std::terminate` and forcing structured-concurrency scopes to maintain manual rollback code.",
+      "**Intrusive Loop Lifecycle Rules:** Unbounded intrusive loops enforce backpressure through explicit pre-launch admission gates and awaited compute offloads, while tearing down leftover queued chains via destructors after worker threads join so shutdown cleanup belongs in RAII guards."
+    ],
+    "artworkCaption": "Separating fallible `std::execution` work queues from affinity-bound `co_await` event loops in P4286R0 reveals why companion proposal P4003R4 must enforce `noexcept` continuation submission at compile time.",
+    "artwork": "assets/artwork/p4286r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway yard separating a gated timber freight siding from an elevated HOME LOOP railcar track where a machinist bolts a NOEXCEPT trapdoor shut."
+  },
+  {
+    "paperId": "P4288R3",
+    "mailing": "2026-12",
+    "paperTitle": "Stop the Decay",
+    "authors": [
+      "Robert Leahy"
+    ],
+    "authorSlugs": [
+      "robert-leahy"
+    ],
+    "groups": [
+      "SG1",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4288R3/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4288r3.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Stop the Decay Stops Halfway",
+    "wireHeadline": "P4288R3 Pushes C++29 Sender Reference Preservation Despite Silent C++26 Breakage",
+    "summary": "Robert Leahy's P4288R3 preserves reference completions across suspension points in selected `std::execution` algorithms, reaching LEWG for C++29 after SG1's 5-0-1-0-0 Búzios poll on revision 2. Despite a strong structured-concurrency rationale, the proposal silently alters valid C++26 behavior, leaves half the library still decaying, exposes GPU-hostile `std::tuple` and `<meta>` dependencies, and contains mechanical wording bugs.",
+    "takeaways": [
+      "**Silent C++26 breakage:** Forwarding raw references turns valid C++26 `when_all` pipelines into silent aliasing undefined behavior on recompile while exposing detached `spawn_future` scopes and cross-scheduler `continues_on` hops to lifetime and data-race hazards.",
+      "**Incomplete library coverage:** P4288R3 diagnoses decay-copying across roughly a dozen `std::execution` algorithms yet updates only four direct facilities, leaving value and error continuations, variant-wrapped `when_all`, and optional-on-stop adaptation still decaying.",
+      "**Toolchain and wording defects:** The proposed plumbing exposes GPU-hostile `std::tuple` return types in completion storage, couples `<meta>` reflection into the execution header, and ships wording errors that reject error and cancellation completions in `continues_on`."
+    ],
+    "artworkCaption": "Heading to LEWG after a 5-0-1-0-0 SG1 poll at Búzios, P4288R3 stops reference decay across half of `std::execution` while silently turning valid C++26 sender pipelines into aliasing hazards.",
+    "artwork": "assets/artwork/p4288r3-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a half-converted waterworks hall where a shared reservoir drains beneath a mismatched gear coupling beside untouched copy tanks."
+  },
+  {
+    "paperId": "P4289R0",
+    "mailing": "2026-12",
+    "paperTitle": "Addressing to_address(optional)",
+    "authors": [
+      "Nevin Liber"
+    ],
+    "authorSlugs": [
+      "nevin-liber"
+    ],
+    "groups": [
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "standard-library",
+    "categoryLabel": "Standard Library",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4289R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4289r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "An Accidental Pointer Conversion on Optional That Refuses to Stay Simple",
+    "wireHeadline": "P4289R0 Weighs Outlawing Accidental std::to_address Fallback on C++ Optionals",
+    "summary": "Entering LEWG review after P4189R0 added `get_ptr` for C++29, Nevin Liber's P4289R0 addresses how `std::to_address` compiles on `std::optional` via `operator->` yet triggers undefined behavior when empty. Liber favors a compile error over returning null, weighing a source break for guarded C++20 callers against `std::pointer_traits` constraints, header coupling, and `std::expected` parity.",
+    "takeaways": [
+      "**Deep Constness Breaks Parity:** Because `std::to_address` takes its argument by const reference and a value `std::optional` applies deep constness on `operator->`, passing a mutable value optional yields a pointer to const rather than matching `get_ptr`.",
+      "**Specification and Header Traps:** Deleting the `std::pointer_traits` hook still falls back to `operator->`, asserting inside a well-formed trait breaks constraint checks, and overloading `std::to_address` tangles the freestanding optional header with the memory header.",
+      "**Guarded Code and Scope:** Outlawing the call breaks existing C++20 code that tests engagement before calling `std::to_address`, so LEWG needs real-world usage data and a plan that also covers C++23's `std::expected`."
+    ],
+    "artworkCaption": "A deep-const `std::optional` slips through `std::to_address` via `operator->`, forcing LEWG to weigh breaking guarded C++20 callers against entangling `std::pointer_traits` constraint checks and freestanding library headers.",
+    "artwork": "assets/artwork/p4289r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an engineer closing an iron gate on a fallback sluice holding an empty cylinder, cracking a guarded conduit beside tangled piping."
+  },
+  {
+    "paperId": "P4313R2",
+    "mailing": "2026-12",
+    "paperTitle": "Bitmask operations for enums",
+    "authors": [
+      "Iliya Guterman",
+      "Anthony Williams"
+    ],
+    "authorSlugs": [
+      "iliya-guterman",
+      "anthony-williams"
+    ],
+    "groups": [
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "standard-library",
+    "categoryLabel": "Standard Library",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4313R2/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4313r2.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Deleting Thirty Lines of Bitmask Boilerplate Should Not Require a New Compiler Engine",
+    "wireHeadline": "P4313R2 Swaps Enum Bitmask Templates for Early Code Injection and Broken Wording",
+    "summary": "P4313R2 by Iliya Guterman and Anthony Williams proposes generating seven bitwise operators for any `enum class` annotated with `std::bitmask_type` in a new `<bitmask>` header. After namespace lookup and integer promotion critiques sank P4313R1's global templates, this revision pivots to P4380R1 token-sequence code injection while shipping uncompiled wording aimed prematurely at LWG before LEWG has polled the design.",
+    "takeaways": [
+      "**Prototype Injection Dependency:** Fixing P4313R1's argument-dependent lookup failure via P4380R1 token-sequence injection ties a small utility annotation to an early EWG R1 prototype that exists only on Barry Revzin's personal Clang fork.",
+      "**Uncompiled Proposed Wording:** The specification drops negation and fails to compile on enums backed by `bool`, produces ill-formed member operators for any `enum class` nested inside a class, fails on local enums, and omits freestanding `<bitmask>` support.",
+      "**Unexamined Wrapper Alternative:** P4313R2 targets LWG before LEWG has ever polled the paper, skipping any comparison against a C++20 bitmask wrapper template that works across current toolchains and supports clean conditional flag tests."
+    ],
+    "artworkCaption": "Eliminating thirty lines of `enum class` bitmask boilerplate in P4313R2 trades hand-written bitwise operators for an experimental P4380R1 code-injection engine and proposed wording that fails to compile.",
+    "artwork": "assets/artwork/p4313r2-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a small FLAGS wall toggle switch wired through massive armored conduits into a scaffolding-ringed PROTOTYPE reactor beside a broken schematic and empty inspection desk."
+  },
+  {
+    "paperId": "P4320R2",
+    "mailing": "2026-12",
+    "paperTitle": "std::execution::sequence",
+    "authors": [
+      "Robert Leahy"
+    ],
+    "authorSlugs": [
+      "robert-leahy"
+    ],
+    "groups": [
+      "SG1",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4320R2/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4320r2.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "When sequence Stops Acting Like a Semicolon",
+    "wireHeadline": "P4320R2 Recasts std::execution::sequence as a Serial when_all, Breaking Library Parity",
+    "summary": "In the December 2026 post-Búzios mailing, Robert Leahy's P4320R2 recasts `std::execution::sequence` from the side-effect primitive in libunifex and stdexec into a serial `std::execution::when_all` that concatenates every child's values. Entering SG1 and LEWG review unshipped, R2 depends on unapproved C++29 paper P4288R3, contradicts its own reachability prose, and leaves lazy connection costs unmeasured.",
+    "takeaways": [
+      "**Breaking Library Parity:** R2 replaces the semicolon-style contract in libunifex and stdexec with pack-wide value concatenation, holding intermediate results until completion while rejecting multi-signature final senders to prevent Cartesian signature blowups.",
+      "**Normative Wording Defects:** The specification permits zero-value children despite prose forbidding them, bypasses its reachability predicate when querying the value completion scheduler, and omits environment-tuple construction from the operation-state constructor's `noexcept` clause.",
+      "**Lazy Connection Costs:** Connecting trailing senders mid-flight inside a shared `std::variant` runs setup work on predecessor completion threads, demands copy-constructible multi-shot trailing senders on lvalue connection, and injects try-catch paths whenever connection can throw."
+    ],
+    "artworkCaption": "Recasting `std::execution::sequence` from a side-effect semicolon into a serial `std::execution::when_all` trades existing library parity and predictable eager setup for unshipped value concatenation and mid-flight connection.",
+    "artwork": "assets/artwork/p4320r2-artwork.jpg",
+    "artworkAlt": "Graphite illustration of rail workers riveting a SEQUENCE plaque beside a semicolon, coupling a loaded flatcar over a pit before a STOP bumper and isolated carriage."
+  },
+  {
+    "paperId": "P4324R1",
+    "mailing": "2026-12",
+    "paperTitle": "Exploration of a more library-oriented approach to contracts",
+    "authors": [
+      "Ville Voutilainen"
+    ],
+    "authorSlugs": [
+      "ville-voutilainen"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4324R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4324r1.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "A Serious Contracts Prototype Arriving in the Wrong Timeline",
+    "wireHeadline": "P4324R1 Pitches Library Control Objects to Replace C++26 Core-Language Contracts",
+    "summary": "Weeks after WG21 voted 90 to 41 at Búzios to retain C++26 Contracts, Ville Voutilainen's P4324R1 asks EWG to replace core-language contract evaluation with `constexpr` library control objects invoked through `operator()`. Revision 1 adds build-time replacement in a live GCC fork, yet its reversed `pre` defaults break C++26 compatibility unless Contracts is removed from C++26.",
+    "takeaways": [
+      "**Configurable control objects:** Revision 1 passes the build's evaluation semantic into `constexpr` control objects and adds opt-in replaceability, letting builders redirect plain third-party assertions to custom `operator()` policies while keeping vendor source intact.",
+      "**Header and ODR hazards:** Routing plain `pre` through `<contracts>` taxes freestanding headers, while swapping constification rules across translation units risks ill-formed builds and silent one-definition-rule divergence across object files and shared libraries.",
+      "**Incompatible C++26 trajectory:** Because P4324R1 reuses P4451R2's angle-bracket syntax while reversing P2900R14's constification and exception defaults, adopting it requires removing Contracts from C++26, writing formal wording, and proving ABI stability beyond a single GCC fork."
+    ],
+    "artworkCaption": "P4324R1 hands the angle-bracket `pre` syntax locked in at Búzios over to `constexpr` library control objects, trading compiler-baked contract semantics for extensible `operator()` dispatch on a collision course with C++26.",
+    "artwork": "assets/artwork/p4324r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an engineer inserting an external cartridge into a suspended CONTROL switchbox hovering above a riveted BASELINE railway junction beside a disconnected throw-rod."
+  },
+  {
+    "paperId": "P4329R1",
+    "mailing": "2026-12",
+    "paperTitle": "variant_sender",
+    "authors": [
+      "Robert Leahy"
+    ],
+    "authorSlugs": [
+      "robert-leahy"
+    ],
+    "groups": [
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4329R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4329r1.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "A Needed Asynchronous Sum Type That Cannot Move",
+    "wireHeadline": "P4329R1 Brings variant_sender to LEWG With Wording Bugs That Break Move-Only Senders",
+    "summary": "Robert Leahy's P4329R1 proposes `variant_sender` in `std::execution` for C++29 to hold heterogeneous asynchronous branches on the stack, reaching LEWG after a 4-3-0-0-0 SG1 poll in Búzios. Before advancing, the wording needs fixes for defects that suppress move construction, trigger hard `connect` errors, and erase completion schedulers in R1's attribute fallback.",
+    "takeaways": [
+      "**Suppressed move constructor:** Deleting copy assignment suppresses the implicit move constructor, breaking sender concept satisfaction for move-only branches and silently copying copyable alternatives on move.",
+      "**Fragile connection constraints:** Checking only environment completion signatures on `connect` causes hard instantiation errors with mismatched receivers, alongside two syntax typos that show the wording still needs a real compiler pass.",
+      "**Ergonomic and attribute traps:** An `explicit` constructor pushes callers into awkward branch returns, while R1's exact-type attribute check drops into a fallback wrapper that erases completion schedulers whenever sender adapters use distinct attribute types."
+    ],
+    "artworkCaption": "P4329R1 promises zero-allocation branching for `std::execution`, yet a deleted copy assignment operator leaves move-only `variant_sender` pipelines stalled on the stack before LEWG review even begins.",
+    "artwork": "assets/artwork/p4329r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway freight carriage pinned immovable by a vertical locking post beside a branching track junction and jammed downstream coupler."
+  },
+  {
+    "paperId": "P4333R1",
+    "mailing": "2026-12",
+    "paperTitle": "Asynchronous main",
+    "authors": [
+      "Ian Petersen",
+      "Jessica Wong",
+      "Robert Leahy"
+    ],
+    "authorSlugs": [
+      "ian-petersen",
+      "jessica-wong",
+      "robert-leahy"
+    ],
+    "groups": [
+      "SG1",
+      "EWG",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4333R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4333r1.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Asynchronous main Does Not Survive Contact With Its Own Examples",
+    "wireHeadline": "P4333R1 Asynchronous main Proposal Collides With C++26 Completion Rules",
+    "summary": "Following SG1's Búzios request for motivation on P4333R0, P4333R1 by Ian Petersen, Jessica Wong, and Robert Leahy lets `main` return a sender by synthesizing a compiler wrapper around `std::this_thread::sync_wait`. Yet coupling `main` to `<execution>` while rejecting stopped completions breaks both coroutine `main` with `std::execution::task` and the paper's own `std::execution::when_all` showcase under C++26 rules.",
+    "takeaways": [
+      "**Heavy toolchain coupling:** Tying `main` to `<execution>` attaches every C++ front end to the standard library's heaviest concurrency header and unconditional exception-rethrowing logic to save roughly two lines of startup glue that the authors' own NVIDIA prototype handles in a plain header.",
+      "**Wording breaks showcase code:** C++ rules bar deduced return types on coroutines, while rejecting stopped completions disqualifies both `std::execution::task` and the paper's own `std::execution::when_all` example alongside wording bugs for forever-running senders and convertible integer errors.",
+      "**Shutdown needs stopped completion:** Production services configure flags, logging, and execution contexts in ordinary `main` and wire operating-system termination signals into cancellation, relying on the exact stopped completion channel that P4333R1 shuts out."
+    ],
+    "artworkCaption": "Coupling `main` to `<execution>` pulls heavy C++26 concurrency machinery into compiler front ends while rejecting the stopped completions that `std::execution::task`, `std::execution::when_all`, and graceful shutdown require.",
+    "artwork": "assets/artwork/p4333r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of heavy machinery bolted into a stone doorway marked MAIN, feeding twin conduits to a steaming gear showcase beside a capped STOP valve."
+  },
+  {
+    "paperId": "P4340R1",
+    "mailing": "2026-12",
+    "paperTitle": "Extending constant template parameter support by customizing std::meta::reflect_constant",
+    "authors": [
+      "Barry Revzin"
+    ],
+    "authorSlugs": [
+      "barry-revzin"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "reflection-and-compile-time",
+    "categoryLabel": "Reflection & Compile-Time",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4340R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4340r1.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Cutting Out the Middleman on Constant Template Parameters",
+    "wireHeadline": "EWG Defers P4340R1 Constant Template Parameter Hook to C++29 in 13 to 24 Vote",
+    "summary": "Barry Revzin's P4340R1 proposes `operator template`, a seventh special member function letting classes with private members or custom `consteval` canonicalization serve as constant template arguments. Deferred from C++26 in a 13 to 24 Búzios EWG vote behind P3861R1, the Clang- and GCC-prototyped design enters C++29 facing ABI mangling choices and P4484R0's `<meta>` syntax challenge.",
+    "takeaways": [
+      "**Direct reflection canonicalization:** P4340R1 lets private-member classes default `operator template` for member-wise equivalence, lets custom `consteval` definitions return reflected static constants for types like `std::inplace_vector`, and normalizes string-literal pointers with intact array provenance.",
+      "**Symbol mangling compatibility:** Because defaulted definitions mangle private subobjects directly while user-provided definitions mangle the returned static variable, GCC, Clang, MSVC, and EDG must coordinate vendor strategies and preserve C++26 P3861R1 binary compatibility.",
+      "**Header weight versus syntax:** Spelling the hook as `operator template` adds an implicit seventh special member to C++29 reflection queries, yet lets foundational and freestanding types opt in through core grammar alone while P4484R0's conversion alternative couples basic value headers to `<meta>`."
+    ],
+    "artworkCaption": "Deferred from C++26 in a 13 to 24 Búzios vote, P4340R1 cuts out synthetic serialization protocols with `operator template`, giving C++29 a full cycle to lock down cross-vendor symbol mangling.",
+    "artwork": "assets/artwork/p4340r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a mint foundry where a casket bypasses a clerk's scales toward a canonical ingot and a hand-clamped ABI coining press."
+  },
+  {
+    "paperId": "P4343R2",
+    "mailing": "2026-12",
+    "paperTitle": "Adding clear() to Container Adaptors",
+    "authors": [
+      "Shubham Avasthi"
+    ],
+    "authorSlugs": [
+      "shubham-avasthi"
+    ],
+    "groups": [
+      "LEWGI"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "standard-library",
+    "categoryLabel": "Standard Library",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4343R2/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4343r2.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Adding `clear()` to Container Adaptors Is Easy to Like and Almost Ready",
+    "wireHeadline": "P4343R2 Brings Constrained clear() to Standard Container Adaptors Ahead of LEWGI Review",
+    "summary": "Shubham Avasthi's P4343R2 adds a constrained `clear()` member function to standard stacks, queues, and priority queues, letting callers empty adaptors while keeping custom allocators and stateful comparators intact. Now queued for LEWGI on its second revision, the proposal protects minimal custom containers with `requires` while needing `std::deque` capacity and wording fixes before LWG.",
+    "takeaways": [
+      "**Backing Container Reality:** Calling `clear()` retains buffer capacity for `std::vector`-backed priority queues while keeping stateful comparators and custom allocators intact, whereas default `std::deque` queues and stacks release most or all block storage across major standard libraries.",
+      "**Constrained Custom Compatibility:** Gating `clear()` with a `requires` clause lets minimal custom containers survive explicit template instantiation on GCC and Clang, steering clear of LWG 4261 breakage while avoiding slow element-by-element pop fallbacks.",
+      "**Remaining Wording Polish:** The header-only addition preserves existing ABI layouts and symbols, leaving four draft fixes before LWG review covering a feature-test macro, separate priority-queue postcondition wording, conditional `noexcept` throw behavior, and P3372R3's C++26 `constexpr` history."
+    ],
+    "artworkCaption": "P4343R2 replaces awkward pop loops and subclassing tricks with a constrained `clear()`, keeping `std::vector` priority-queue buffers warm even as default `std::deque` adaptors still release block storage.",
+    "artwork": "assets/artwork/p4343r2-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a waterworks engineer pulling a CLEAR lever to flush a riveted tank, dropping segmented blocks beside a REQUIRES interlock shielding an unvalved vessel."
+  },
+  {
+    "paperId": "P4355R2",
+    "mailing": "2026-12",
+    "paperTitle": "Floating-point std::saturating_cast",
+    "authors": [
+      "Jan Schultke",
+      "Matt Borland"
+    ],
+    "authorSlugs": [
+      "jan-schultke",
+      "matt-borland"
+    ],
+    "groups": [
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "numerics-and-performance",
+    "categoryLabel": "Numerics & Performance",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4355R2/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4355r2.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Floating-Point Saturating Casts Survived SG6 in Better Shape Than Their Wording",
+    "wireHeadline": "P4355R2 Drops C Math Errors on Floating-Point Saturating Casts, Leaves Wording Gaps",
+    "summary": "Jan Schultke and Matt Borland's P4355R2 extends `std::saturating_cast` in `<numeric>`, plus its pending `<simd>` overload, to clamp floating-point values to integer bounds and map NaN to zero for C++29. After SG6 pushback in Búzios, R2 drops C math error rules for clean freestanding `constexpr` evaluation, leaving R1 wording leftovers and compiler builtin support for LEWG.",
+    "takeaways": [
+      "**Freestanding compile-time semantics:** Following SG6 review in Búzios, P4355R2 drops `errno` and hosted C math error conventions so freestanding and `constexpr` calls map both quiet and signaling NaNs directly to zero.",
+      "**Unfinished wording cleanup:** The R2 wording still carries a stale LWG 4601 note, omits the promised rule leaving hardware floating-point exceptions unspecified across ARM64, AVX10.2, and x86-64 fallbacks, and pairs with sample code that still rejects signaling NaNs via P3935R3.",
+      "**Toolchain and hardware lowering:** Delivering single-instruction codegen on ARM64, WebAssembly, and AVX10.2 while handling baseline x86-64, RISC-V, and extended float and 128-bit integer types will require dedicated builtins across Clang, GCC, and MSVC rather than LLVM IR intrinsics alone."
+    ],
+    "artworkCaption": "After SG6 freed `std::saturating_cast` from hosted C math error rules in Búzios, P4355R2 bridges single-instruction hardware clamping and C++29 `constexpr` safety once its leftover R1 wording catches up.",
+    "artwork": "assets/artwork/p4355r2-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a municipal waterworks sluice gate labeled LIMIT and ZERO clamping rushing water, with an unbolted manifold, an unfinished drafting sheet, and three turbines."
+  },
+  {
+    "paperId": "P4366R0",
+    "mailing": "2026-12",
+    "paperTitle": "serial_gate: a first step towards non-local concurrency",
+    "authors": [
+      "Lucian Radu Teodorescu"
+    ],
+    "authorSlugs": [
+      "lucian-radu-teodorescu"
+    ],
+    "groups": [
+      "SG1",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4366R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4366r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "What serial_gate Leaves Out of Async Mutual Exclusion",
+    "wireHeadline": "P4366R0 Pitches C++29 serial_gate for std::execution Amid Waiter and ABI Risks",
+    "summary": "Spun out of P4215R0 after an 11-0-0-0-0 SG1 vote at Brno, P4366R0 by Lucian Radu Teodorescu, Dietmar Kühl, and Ruslan Arutyunyan sketches `serial_gate` as a scope-based `std::mutex` alternative for C++29 `std::execution`. Entering SG1 and LEWG with placeholder wording atop shifting P3955 scopes, it postpones hard answers on waiter cancellation, starvation, inline draining, freestanding builds, and ABI layout.",
+    "takeaways": [
+      "**Uncancellable waiter queues:** Queued acquisitions remain pinned in the waiting set until every preceding holder finishes, stalling timeout cleanup behind slow peers and calling `std::terminate` if a gate is destroyed with work outstanding.",
+      "**Concrete class ABI risk:** Leaving admission order unspecified lets the Beman prototype's two-word last-in-first-out stack starve older requests, while freezing `serial_gate` as a concrete class makes retrofitting fair or cancellable queues an ABI break for libstdc++, libc++, and MSVC.",
+      "**Shifting P3955 dependency:** P4366R0 arrives with placeholder wording and examples using P3955R1's superseded argument order while P3955R3 still awaits LEWG review after a narrow 4-2-0-0-0 SG1 vote on P3955R2."
+    ],
+    "artworkCaption": "Binding `serial_gate` release to P3955 scopes ties unlock safety directly to work completion, even as uncancellable queues, inline handoffs, and concrete class layout test C++29's asynchronous foundation.",
+    "artwork": "assets/artwork/p4366r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of barges queued behind a chained iron canal sluice gate labeled SERIAL while masons seal a narrow gear housing above engineers shifting foundation timbers."
+  },
+  {
+    "paperId": "P4384R0",
+    "mailing": "2026-12",
+    "paperTitle": "An Open Letter to the Creator of C++",
+    "authors": [
+      "John Lakos"
+    ],
+    "authorSlugs": [
+      "john-lakos"
+    ],
+    "groups": [
+      "EWG",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4384R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4384r0.pdf",
+    "publishedAt": "2026-12-18",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Seven Chapters Under Construction and Nine Thousand Scored Emails",
+    "wireHeadline": "John Lakos Releases Unfinished P4384R0 Open Letter Over C++26 Contracts Dispute",
+    "summary": "In P4384R0, John Lakos answers Bjarne Stroustrup's P4334R0 contracts critique with C++17 `std::pmr` history and automated sentiment scores across 9,083 reflector emails, leaving seven of ten chapters marked \"UNDER CONSTRUCTION.\" Published after C++26 failed its October enquiry ballot and WG21 added an always-enforced contract label (P4451R2) in Búzios, the letter confuses reflector endurance with National Body ratification.",
+    "takeaways": [
+      "**Mismatched Allocator Precedent:** Unlike `std::pmr` (P0220R1), which matured in a Technical Specification backed by benchmark data (P0089R0), P2900R14 contracts entered the enquiry ballot directly amid out-of-tree Clang and EDG forks, Microsoft's P3506R0 objection, and field trials (P4433R1) centered on `contract_assert` rather than interface `pre` and `post` checks.",
+      "**Skewed Reflector Sentiment Tally:** Lakos's automated classifiers score design-repair proposals as pro support while the methodology appendix remains an empty stub, yet his own tables show pro reflector share falling from 85% in Phase 1 to 64% in Phase 4 with paper authors split six to five.",
+      "**ISO Ratification Authority:** Sovereign National Bodies ratify the standard, and after C++26 failed its October enquiry ballot at 13 yes to 9 no overall with ten National Bodies asking to pull contracts, WG21 rushed P4451R2's always-enforced contract label and macro updates (N5071) into the revised draft in Búzios."
+    ],
+    "artworkCaption": "P4384R0 pairs seven \"UNDER CONSTRUCTION\" chapters with 9,083 scored reflector emails in the post-Búzios mailing after C++26 failed its enquiry ballot and WG21 added P4451R2's always-enforced contract label.",
+    "artwork": "assets/artwork/p4384r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a neoclassical council table where a sealed ballot urn outweighs coiled tally tape beside an open blank-chaptered manuscript and a mechanical letter-counting machine."
+  },
+  {
+    "paperId": "P4385R0",
+    "mailing": "2026-12",
+    "paperTitle": "Hearing Each Other's Needs in WG21",
+    "authors": [
+      "John Lakos"
+    ],
+    "authorSlugs": [
+      "john-lakos"
+    ],
+    "groups": [
+      "SG21",
+      "SG23",
+      "EWG",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4385R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4385r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Scoring the Room While the Ballot Fails",
+    "wireHeadline": "John Lakos Pitches Twelve-Step WG21 Requirements Matrix Amid C++26 Ballot Dispute",
+    "summary": "In P4385R0, John Lakos trims his earlier process manuals into a twelve-step, three-symbol compliance matrix for SG21, SG23, EWG, and LEWG, published after Búzios with six of ten chapters under construction. Citing C++26 Contracts (P2900R14) as National Bodies disapproved the C++26 enquiry ballot shows how chair-curated grids entrench subgroup incumbents while ISO passage requires multi-toolchain proof and National Body agreement.",
+    "takeaways": [
+      "**Leaner Requirements Grid:** Replacing the sprawling scoring rubrics of P3004R0 and P3005R0 with three visual marks and a fixed status-quo column gives early EWG and LEWG explorations a practical worksheet similar to the P2754R0 analysis of uninitialized locals.",
+      "**Chair Framing Power:** Delegating requirement wording and pre-filled cell scores to chair designates shifts the burden of proof onto minority dissenters while letting a straw-poll room score an experimental fork just as green as multi-toolchain production experience.",
+      "**Subgroup Incumbency Trap:** Gating later proposals on compatibility with minuted study-group candidates sidelines small delegations and mirror committees, even though sovereign ISO/IEC DIS 14882 enquiry votes remain independent of internal straw polls, as ten National Bodies showed by asking to remove C++26 Contracts."
+    ],
+    "artworkCaption": "P4385R0's pre-filled three-symbol compliance matrix promises orderly subgroup consensus even as a disapproved ISO enquiry ballot and WG21's 90-to-41 Búzios vote expose a deeper C++26 divide.",
+    "artwork": "assets/artwork/p4385r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a civic hall where a clerk trims papers beside a pre-filled LEDGER and BASELINE rail while an overflowing BALLOT box spills disapproval slips."
+  },
+  {
+    "paperId": "P4390R1",
+    "mailing": "2026-12",
+    "paperTitle": "stopped_by",
+    "authors": [
+      "Robert Leahy"
+    ],
+    "authorSlugs": [
+      "robert-leahy"
+    ],
+    "groups": [
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4390R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4390r1.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "A Pipeable Cancellation Adaptor You Cannot Safely Pipe",
+    "wireHeadline": "P4390R1 Clears SG1 for C++29 Despite Broken Pipe Composition and Spec Bugs",
+    "summary": "Robert Leahy's P4390R1 proposes `stopped_by` to manage asynchronous cancellation for C-style APIs in `std::execution`, reaching LEWG for C++29 after a unanimous 4-5-0-0-0 SG1 vote in Búzios. Yet placing any ordinary adaptor between the C wrapper and `stopped_by` silently turns cancellation into a no-op, while four specification defects and three unadopted dependencies favor experimental incubation first.",
+    "takeaways": [
+      "**Fragile pipe composition:** Because the stop factory derives its opaque C closure key from the direct child sender's operation state, inserting any intermediate adaptor compiles cleanly while silently turning cancellation into a no-op.",
+      "**Unchecked wording defects:** Four specification bugs cleared SG1 unaddressed, including a missing `noexcept` check on invoking the stop-request factory that triggers `std::terminate` if it throws and a const lvalue check that rejects the paper's own rvalue classifier example.",
+      "**Premature dependency stack:** P4390R1 relies on three unadopted papers from the same author (P4191R1, P4288R3, and P4354R0), unshipped C++26 reflection checks, an unmerged prototype pull request, and an unmerged c-ares cancellation patch."
+    ],
+    "artworkCaption": "SG1 sent P4390R1 forward 4-5-0-0-0, yet `stopped_by` ties cancellation to its direct child's operation-state address and silently breaks the moment another adaptor enters the pipeline.",
+    "artwork": "assets/artwork/p4390r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a waterworks pipeline where pulling a STOP lever grips an inserted middle spool while water surges through the open pump beside stacked loose fittings."
+  },
+  {
+    "paperId": "P4397R0",
+    "mailing": "2026-12",
+    "paperTitle": "2026-10 Library Evolution Poll Outcomes",
+    "authors": [
+      "Inbal Levi",
+      "Fabio Fracassi",
+      "Andreas Weis",
+      "Corentin Jabot"
+    ],
+    "authorSlugs": [
+      "inbal-levi",
+      "fabio-fracassi",
+      "andreas-weis",
+      "corentin-jabot"
+    ],
+    "groups": [
+      "LEWG",
+      "LWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4397R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4397r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Twenty-Two Voters, Three Library Proposals, and One Already in C++29",
+    "wireHeadline": "October LEWG Polls Send Bit-Cast, Slice View, and SIMD Mask Papers to LWG",
+    "summary": "P4397R0 reports Library Evolution's October 2026 electronic polls, where twenty-two voters sent three C++29 proposals to wording review: P3969 on `std::bit_cast` padding, P3216 on `views::slice`, and P3440 on a `std::simd` mask helper. Although `views::slice` already entered the C++29 draft at Búzios, the outcomes expose trade-offs around ABI-dependent errors, inherited preconditions, stripped `noexcept`, and polling on superseded drafts.",
+    "takeaways": [
+      "**Target ABI Portability:** P3969 turns guaranteed-padding `std::bit_cast` calls into compile-time errors rather than undefined behavior, meaning templates over `long double` or padded structs can compile on Windows or ARM64 yet fail on x86-64 Linux once compilers implement the check.",
+      "**Inherited Slice Preconditions:** Defining `views::slice` in P3216R6 by composing existing drop and take views avoids adding a new ABI type, yet silently triggers undefined behavior under LWG 3738 whenever a caller passes a negative start index or an inverted interval.",
+      "**Narrow Contract Friction:** Stripping `noexcept` from P3440's register-level `std::simd` mask builder to preserve throwing precondition checks on negative counts penalizes freestanding and exception-free code for a primitive that already clamps oversized inputs."
+    ],
+    "artworkCaption": "Twenty-two voters kept the C++29 library pipeline moving in P4397R0, advancing `std::bit_cast`, `views::slice`, and `std::simd` proposals whose subtle ABI and precondition trade-offs outpaced the paperwork.",
+    "artwork": "assets/artwork/p4397r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of four clerks tallying counters beside a QUORUM box while three steel gauges slide past a crossed-out DRAFT stack into an ADOPTED vault."
+  },
+  {
+    "paperId": "P4398R1",
+    "mailing": "2026-12",
+    "paperTitle": "views::trim and views::trim_while",
+    "authors": [
+      "Anish Aggarwal"
+    ],
+    "authorSlugs": [
+      "anish-aggarwal"
+    ],
+    "groups": [
+      "LEWGI"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "standard-library",
+    "categoryLabel": "Standard Library",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4398R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4398r1.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "A Useful Trimmer With Four Bugs SG9 Walked Right Past",
+    "wireHeadline": "C++29 Range Trimmers in P4398R1 Head to LEWGI With Four Wording Bugs Missed by SG9",
+    "summary": "Anish Aggarwal's P4398R1 proposes `views::trim` and `views::trim_while` for `<ranges>` in C++29, preserving contiguity and sized-range support so trimmed slices convert directly to `std::string_view`. Although SG9 unanimously forwarded the initial revision in Búzios, the paper reaches LEWGI needing fixes for four wording bugs, including an ABI-leaking internal functor, plus adaptor-naming decisions and an MSVC verification pass.",
+    "takeaways": [
+      "**Contiguity and sizing:** By returning the base range's own iterators and computing size via iterator subtraction when supported, `trim_view` preserves contiguity and converts directly to `std::string_view` in one expression.",
+      "**Wording and ABI defects:** Seven SG9 voters forwarded the specification untouched with four bugs: `views::trim` baking a private helper functor into `trim_view` ABI signatures, a mutable predicate call in the trailing scan, a duplicate check on single-element results, and an unnecessary backward scan for emptiness.",
+      "**Whitespace scope and testing:** Because `views::trim` matches a single value, stripping spaces, tabs, and newlines requires a `views::trim_while` predicate, while LEWGI and LEWG still need to lock down the adaptor names and see clean test runs on MSVC and MS STL alongside GCC and Clang."
+    ],
+    "artworkCaption": "P4398R1 preserves contiguous iterators so trimmed `<ranges>` slices convert straight to `std::string_view`, yet SG9's unanimous seven-vote pass left four wording bugs for Library Evolution to catch.",
+    "artwork": "assets/artwork/p4398r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a senior craftsman inspecting exposed gears leaking through a cracked dual-blade paper trimmer marked PASSED on a wooden workbench."
+  },
+  {
+    "paperId": "P4408R1",
+    "mailing": "2026-12",
+    "paperTitle": "Implicit Conversions Between Integer Representation Types",
+    "authors": [
+      "Mateusz Pusz"
+    ],
+    "authorSlugs": [
+      "mateusz-pusz"
+    ],
+    "groups": [
+      "SG6",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "numerics-and-performance",
+    "categoryLabel": "Numerics & Performance",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4408R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4408r1.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Fixing Silent Integer Wraparound in C++29 Quantities Costs Small Types Dearly",
+    "wireHeadline": "P4408R1 Weighs Narrowing Integer Rules and Exact Comparisons for C++29 Quantities",
+    "summary": "In P4408R1 for SG6 and LEWG, Mateusz Pusz proposes blocking narrowing conversions between built-in integer representations and adopting `std::cmp_less` comparisons in P3045R10's C++29 quantities library. Implemented in mp-units v3 ahead of formal wording, the narrowing check closes a `std::chrono::duration` blind spot, though integer promotion forces heavy `value_cast` friction onto 8-bit and 16-bit arithmetic.",
+    "takeaways": [
+      "**Width beats conversion rank:** Applying C++ list-initialization narrowing strictly between built-in integers preserves integer-to-floating-point ergonomics and keeps fixed-width aliases portable across Windows and 64-bit Linux, rejecting code only on platforms where truncation can actually happen.",
+      "**Small-integer promotion fallout:** Because integer promotion widens every 8-bit and 16-bit addition to a signed int, routine `std::int16_t` sums and plain-literal initializations demand explicit `value_cast` calls while same-type unit-scaling wraparound still compiles silently.",
+      "**Exact comparison library snags:** Adopting `std::cmp_less` mathematics fixes mixed-signedness ordering in Poll 3, but blocking signed-to-unsigned common types breaks `std::ranges::less` concepts and preventing cross-unit scaling overflow implies wider or division-heavy math on 32-bit targets."
+    ],
+    "artworkCaption": "P4408R1 stops 100,000 metres from silently wrapping to -31,072 in `std::int16_t`, at the price of burying routine 16-bit sensor arithmetic under explicit `value_cast` calls.",
+    "artwork": "assets/artwork/p4408r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a measurement bureau counter with a width arch, wraparound dial, twin pouring cups over a cast press, stacked slips, and an equal-arm balance."
+  },
+  {
+    "paperId": "P4411R1",
+    "mailing": "2026-12",
+    "paperTitle": "Non-Negative Quantity Specifications",
+    "authors": [
+      "Mateusz Pusz"
+    ],
+    "authorSlugs": [
+      "mateusz-pusz"
+    ],
+    "groups": [
+      "SG6"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "numerics-and-performance",
+    "categoryLabel": "Numerics & Performance",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4411R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4411r1.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "When Physics Refuses to Stay Positive in the Type System",
+    "wireHeadline": "P4411R1 Proposes Non-Negative Quantity Tags for SG6 While Exposing Sign-Check Traps",
+    "summary": "Split from P4185 after Brno, Mateusz Pusz's P4411R1 asks SG6 for three polls on `non_negative` and `possibly_negative` quantity tags, natural-zero point checks, bare-unit sign enforcement, and equation inference for C++29 quantities. Explicit tags must land before P4213 locks in SI definitions, while bare-unit checks hit operator-order traps under P4185R3 and inference misclassifies 21 signed ISQ quantities.",
+    "takeaways": [
+      "**Explicit Domain Tags:** Pairing `non_negative` with `possibly_negative` checks natural-zero points like Celsius in their common type while preserving signed extensions such as effective mass and negative spin temperature.",
+      "**Sign Enforcement Hazards:** Tying bare units to contract-checked absolutes under P4185R3 makes validity depend on unit multiplication order, alters `auto` deduction under unary minus, and lets NaN inputs or observing contract modes pass values downstream.",
+      "**Equation Inference Trap:** Auditing automatic domain inference across 390 ISQ definitions in mp-units removed 76 explicit tags while silently flipping 21 signed quantities, including mechanical energy, reactive power, and rotational displacement, to non-negative."
+    ],
+    "artworkCaption": "Explicit `non_negative` tags cleanly floor natural-zero points in P4411R1, whereas bare-unit checks and equation inference turn unit multiplication order and signed physics into type-system hazards.",
+    "artwork": "assets/artwork/p4411r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a metrology workbench where a hand stamps weights above a ZERO rail beside a SIGNED pendulum, geared carriages, and a lifting pantograph."
+  },
+  {
+    "paperId": "P4420R0",
+    "mailing": "2026-12",
+    "paperTitle": "Enterprise Codebase Constraints and Sovereign Ballot Review in ISO C++",
+    "authors": [
+      "Vinnie Falco"
+    ],
+    "authorSlugs": [
+      "vinnie-falco"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4420R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4420r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "One Corporate Build System Is Not International Consensus",
+    "wireHeadline": "P4420R0 Challenges Corporate Room Headcount Ahead of Second C++26 Ballot",
+    "summary": "Vinnie Falco's P4420R0 argues that headcount-weighted WG21 polls turned Bloomberg's legacy binary estate into general C++ constraints across `std::pmr`, trivial relocation, and Contracts before National Bodies disapproved the October 2026 Draft International Standard. After Búzios voted 90 to 41 against removing Contracts and rushed the P4451R2 `<contracts>` patch, sovereign SC 22 delegations face a second eight-week C++26 ballot.",
+    "takeaways": [
+      "**Rushed Contracts Seams:** Layering forty-eight-hour P4451R2 guaranteed checks onto P2900R14 legacy defaults pulls `<contracts>` into headers via ordinary name lookup, forbids template-dependent policy arguments where `noexcept` allows dependent expressions, and leaves mixed-flag inline link hazards across separately compiled libraries.",
+      "**Arena Allocator Scars:** Accommodating non-propagating arena models left C++17 `std::pmr` with throwing cross-arena moves and undefined cross-arena swaps, and later pushed P2786R13 trivial relocation past maintainer warnings until Apple 64-bit ARM pointer-signing breakage and compiler opposition deferred it at Kona.",
+      "**Sovereign Ballot Parity:** October's 12-to-8 enquiry disapproval reasserted SC 22 one-country-one-vote ratification authority under ISO's thirty-six-month project clock, though mirror committees should still verify claims from P4199R1's 23-paper campaign directly against the working draft."
+    ],
+    "artworkCaption": "WG21's 114-to-12 Croydon room momentum and P4451R2's forty-eight-hour `<contracts>` patch meet SC 22's one-country-one-vote standard after October's 12-to-8 C++26 ballot disapproval.",
+    "artwork": "assets/artwork/p4420r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an assayer chiseling a cracked PATCH seam on a civic balance scale weighing a gear-studded industrial block against equal sovereign seals labeled PARITY."
+  },
+  {
+    "paperId": "P4423R1",
+    "mailing": "2026-12",
+    "paperTitle": "Strict contracts: conveyor functions and conveyor predicates",
+    "authors": [
+      "Ville Voutilainen"
+    ],
+    "authorSlugs": [
+      "ville-voutilainen"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4423R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4423r1.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Strict Contracts After the First Real Audit",
+    "wireHeadline": "Voutilainen Closes P4423R1 Strict Contract Escape Routes as Portability Questions Remain",
+    "summary": "After Joshua Berne's P4445R0 teardown, Ville Voutilainen's EWG paper P4423R1 closes seven side-effect escape routes in his GCC strict-contracts prototype, using `conveyor` functions to convert 478 of 509 hardened libstdc++ checks. Yet tying compilation to unspecified flow proofs, viral liveness rules, and P4324's control objects leaves steep cross-compiler portability hurdles for C++29.",
+    "takeaways": [
+      "**Hardened library trial:** Marking 204 declarations across 44 libstdc++ headers with `conveyor` converts 478 of 509 hardened checks into strict assertions and lifts 60 into caller-checked preconditions, while 31 checks in atomics, smart pointers, filesystem paths, futures, and latches stay behind.",
+      "**Viral liveness tax:** Every `conveyor` call demands compile-time object-liveness proofs that push callers taking a `std::vector` reference to add `conveyor` or trust assertions just to query size, even as pass-by-value views like `std::span` still smuggle writes.",
+      "**Portability and P4324 coupling:** Leaving mandatory flow-proof boundaries \"To be supplied\" threatens cross-vendor portability across GCC, Clang, MSVC, and EDG, while tying strict predicates to P4324's replacement of C++26 contract evaluation raises the C++29 bar unnecessarily high."
+    ],
+    "artworkCaption": "Ville Voutilainen's P4423R1 seals seven side-effect escape routes in GCC's `conveyor` prototype, exposing the harder C++29 trade-off between declaration-checked contract proofs and portable compilation across toolchains.",
+    "artwork": "assets/artwork/p4423r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a mechanic bolting flanges along a conduit labeled CONVEYOR beneath a lifted STRICT gauge while two inspectors debate unequal twin manometers."
+  },
+  {
+    "paperId": "P4425R1",
+    "mailing": "2026-12",
+    "paperTitle": "Symbolic contracts",
+    "authors": [
+      "Ville Voutilainen"
+    ],
+    "authorSlugs": [
+      "ville-voutilainen"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4425R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4425r1.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Proof Without Predicates and the Shadow Table Underneath",
+    "wireHeadline": "P4425R1 Brings GCC Symbolic Contracts Prototype to EWG as Runtime Table Raises ABI Risks",
+    "summary": "In P4425R1, Ville Voutilainen brings EWG a GCC prototype for `symbolic` typestate predicates, adding violation-handler routing, multi-argument relations, and separate identity and value tracking after Búzios. Its C++29 prospects depend on pending companion papers P4324R1 and P4423R1, while its mutex-guarded global runtime table diverges from static proofs and belongs in an optional sanitizer rather than the ABI.",
+    "takeaways": [
+      "**Value Representation Portability:** Requiring unique object representations for by-value class parameters turns `symbolic` predicates over `std::string_view` or container iterators into hard compile errors whenever debug or bounds-checked libraries add metadata or padding.",
+      "**Global Table Divergence:** The cross-translation-unit runtime checker relies on one mutex-guarded hash table with ELF vague linkage, diverging from static proofs on by-value classes and leaking stale facts across reused addresses for free predicates on C structs or raw handles.",
+      "**Companion Paper Dependencies:** Building on pending proposals P4324R1 and P4423R1 rather than P2900 directly means passing handles or internal pointers to ordinary functions outside `conveyor` kills symbolic facts and pushes unmigrated callers toward warnings or unproven escape hatches."
+    ],
+    "artworkCaption": "P4425R1 pairs single-translation-unit `symbolic` typestate proofs with a mutex-guarded global hash table underneath, revealing a compiler sanitizer dressed in compile-time contract syntax.",
+    "artwork": "assets/artwork/p4425r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a cutaway classical hall where an airy proof desk sits above a padlocked subterranean shadow table overflowing with stale slips on unfinished piers."
+  },
+  {
+    "paperId": "P4426R1",
+    "mailing": "2026-12",
+    "paperTitle": "Contracts for (member) function pointers",
+    "authors": [
+      "Ville Voutilainen"
+    ],
+    "authorSlugs": [
+      "ville-voutilainen"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4426R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4426r1.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Function-Pointer Contracts That Vanish on First Copy",
+    "wireHeadline": "P4426R1 Keeps Function-Pointer Contracts ABI-Neutral at the Cost of Lexical Fragility",
+    "summary": "Ville Voutilainen's P4426R1 revises his EWG proposal for function-pointer preconditions and postconditions that preserve pointer layout and symbol mangling, narrowing P4426R0's scope to calls syntactically naming the declaration. Backed by a GCC prototype, the design protects C-style struct ABIs while exposing how copies, `typedef` aliases, and `std::invoke` bypass checking before EWG commits wording time.",
+    "takeaways": [
+      "**ABI-Neutral Call Checking:** Keeping contracts outside the type system preserves pointer layout, C ABI compatibility, and C++ symbol mangling for C-style dispatch structs, trading away the signature-level propagation offered by Lisa Lippincott's P3271 usage types.",
+      "**Lexical Forwarding Gaps:** Checking fires only when a call expression syntactically names the pointer declaration, so copying a pointer or passing it through `qsort`, `std::invoke`, or `std::function` drops the contract while `typedef` aliases and callback arrays force manual declarator expansion.",
+      "**Toolchain and ODR Risks:** Because contracts stay out of mangled symbols, cross-translation-unit redeclaration mismatches await specification for EWG, while the GCC prototype's mismatch warning ships disabled by default and relies on compiler-specific exact-match comparisons across GCC, Clang, and MSVC."
+    ],
+    "artworkCaption": "P4426R1 checks direct calls through C-style function-pointer structs at zero ABI cost, yet copying or forwarding a pointer into `qsort` or `std::invoke` leaves its contract behind at the declaration.",
+    "artwork": "assets/artwork/p4426r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a slotted dispatch rack with a bolted caliper and tethered seal tag while a hand drops an unmarked token into a forwarding bin."
+  },
+  {
+    "paperId": "P4427R1",
+    "mailing": "2026-12",
+    "paperTitle": "Configurable contracts for virtual functions",
+    "authors": [
+      "Ville Voutilainen"
+    ],
+    "authorSlugs": [
+      "ville-voutilainen"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4427R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4427r1.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "What P4427R1 Actually Proves About Virtual-Function Contracts",
+    "wireHeadline": "P4427R1 Prototypes Control-Object Virtual Contracts in GCC Amid C++29 Stalemate",
+    "summary": "Weeks after EWG rejected C++26 virtual contracts in Búzios, Ville Voutilainen's P4427R1 configures virtual contract inheritance in GCC via P4324 control objects and verifies P4493R0's throwing handler split across `noexcept` overrides. Its outlined helpers handle private base access and covariant returns, yet C++29 adoption would displace P3097 and P3400 while shared-library ABI linkage and inheritance footguns remain unresolved.",
+    "takeaways": [
+      "**Outlined Base Predicates:** Compiling each base predicate into a standalone helper with base-class access rights handles private members and covariant returns while caller wrappers naturally preserve P4493R0's `noexcept` boundary.",
+      "**Subcontracting Design Seams:** Polymorphic calls through base references still enforce unweakened caller preconditions, explicit base composition strips base control objects, and adding a single postcondition to an `override` silently drops inherited preconditions.",
+      "**ABI and Governance Costs:** Outlined predicate helpers still await symbol-mangling and shared-library linkage rules, while adopting the paper in C++29 would require replacing P3097 and P3400 with Ville Voutilainen's experimental GCC control-object suite."
+    ],
+    "artworkCaption": "Ville Voutilainen's GCC prototype proves outlined virtual-contract helpers work inside a single translation unit, yet shared-library ABI seams and C++29's P3097 baseline keep it a laboratory experiment.",
+    "artwork": "assets/artwork/p4427r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a riveted steel prototype cantilever truss with an INHERIT ratchet wheel, suspended helper cradle, and OVERRIDE plumb chains stopping short of a stone arch abutment."
+  },
+  {
+    "paperId": "P4431R0",
+    "mailing": "2026-12",
+    "paperTitle": "Relocation Going Forward",
+    "authors": [
+      "Pablo Halpern"
+    ],
+    "authorSlugs": [
+      "pablo-halpern"
+    ],
+    "groups": [
+      "EWGI"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "tooling-modules-and-abi",
+    "categoryLabel": "Tooling, Modules & ABI",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4431R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4431r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "A Relocation Constructor Still Has to Survive Real C++",
+    "wireHeadline": "Pablo Halpern's P4431R0 pitches a sixth special member to rescue C++ relocation",
+    "summary": "After P2786R13 was pulled from C++26 in Kona via P3920R0, Pablo Halpern's P4431R0 asks EWGI to restart trivial relocation around a general relocation constructor. Although this direction enables `requires` clauses and excludes polymorphic types, the sketch overlooks user-declared destructors, clashes with `constexpr` and `std::byte` lifetimes, and ties library optimizations to a multi-cycle ABI overhaul.",
+    "takeaways": [
+      "**Two key design wins:** Modeling relocation as a special member function lets templates gate trivial relocatability with ordinary `requires` clauses and excludes polymorphic classes that need vtable pointer fixups on ARM64e.",
+      "**Lifetime and destructor traps:** Defaulting relocation while ignoring user-declared destructors silently breaks address-pinned types during `std::vector` growth, and banning `memcpy` contradicts the paper's own `std::byte` type-erasure sketch and `constexpr` goals.",
+      "**ABI and ecosystem hurdles:** Extending relocation to function parameters hits the Itanium caller-destroy versus MSVC callee-destroy ABI split while leaving `memcpy` and `realloc` fast paths in Qt, Folly, and Bloomberg libraries unresolved."
+    ],
+    "artworkCaption": "Pablo Halpern's P4431R0 sets aside C++26's withdrawn class specifiers, wagering that trivial relocation requires a sixth special member function despite steep destructor, `constexpr`, and ABI hurdles.",
+    "artwork": "assets/artwork/p4431r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a stone bridge crane hoisting a sixth keystone above a chained crate suspended between uneven CALLER and CALLEE piers beside discarded timber scaffolding."
+  },
+  {
+    "paperId": "P4433R1",
+    "mailing": "2026-12",
+    "paperTitle": "Do not remove Contracts from C++26",
+    "authors": [
+      "Timur Doumler",
+      "Joshua Berne",
+      "Gašper Ažman",
+      "Balog Pál",
+      "Peter Bindels",
+      "Aurélien Cassagnes",
+      "Peter Dimov",
+      "Steve Downey",
+      "Eric Fiselier",
+      "Fabio Fracassi",
+      "Pablo Halpern",
+      "Tom Honermann",
+      "Oliver Hunt",
+      "John Lakos",
+      "Nevin Liber",
+      "Lisa Lippincott",
+      "Ryan McDougall",
+      "Phil Nash",
+      "René Ferdinand Rivera Morell",
+      "Oliver Rosten",
+      "Jan Schultke",
+      "Alex Waffl3x",
+      "Hui Xie"
+    ],
+    "authorSlugs": [
+      "timur-doumler",
+      "joshua-berne",
+      "gasper-azman",
+      "balog-pal",
+      "peter-bindels",
+      "aurelien-cassagnes",
+      "peter-dimov",
+      "steve-downey",
+      "eric-fiselier",
+      "fabio-fracassi",
+      "pablo-halpern",
+      "tom-honermann",
+      "oliver-hunt",
+      "john-lakos",
+      "nevin-liber",
+      "lisa-lippincott",
+      "ryan-mcdougall",
+      "phil-nash",
+      "rene-ferdinand-rivera-morell",
+      "oliver-rosten",
+      "jan-schultke",
+      "alex-waffl3x",
+      "hui-xie"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4433R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4433r1.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Holding the Line on Contracts Past the Ballot Box",
+    "wireHeadline": "P4433R1 Rebuts C++26 Contracts Critics as WG21 Patches Draft After Failed Ballot",
+    "summary": "Timur Doumler, Joshua Berne, and twenty-two co-authors use P4433R1 to dismantle factual errors in P4334R0 and urge resubmitting C++26 Contracts unchanged after October's failed enquiry ballot. In Búzios, WG21 voted 90 to 41 to keep Contracts, yet added P4451R2's always-enforced labels because sovereign National Bodies govern SC 22 ratification thresholds.",
+    "takeaways": [
+      "**Forensic P4334R0 Rebuttal:** P4433R1 shows that P2900R14 adds under five thousand net words, P3616R0 deferred virtual-function contracts before Hagenberg, P3878R1 resolved library hardening by barring *observe* in hardened mode, and P4324R0 forks GCC's `pre`, `post`, and `contract_assert` implementation.",
+      "**Selective Implementation Evidence:** Mainline support rests on GCC while Clang and EDG implementations live on personal forks, field trials only wrapped `contract_assert` behind existing macros, and P3893R0 warned that the cited CodeQL prototype analyzed `assert` macros rather than P2900 specifiers.",
+      "**Sovereign Ballot Reality:** Because SC 22 enquiry ballots enforce formal National Body voting thresholds rather than WG21's internal sustained-opposition rule, Búzios delegates set aside unchanged resubmission and pulled always-enforced labels from C++29 via P4451R2 to answer FR03-052."
+    ],
+    "artworkCaption": "WG21's 90-to-41 Búzios vote kept Contracts in C++26, yet October's failed 12-to-8 P-member ballot forced a late P4451R2 patch adding always-enforced labels for SC 22 ratification.",
+    "artwork": "assets/artwork/p4433r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of engineers pointing past a dismantled scale model as workers bolt a plate onto a bridge truss halted before a locked ratification gatehouse and hourglass."
+  },
+  {
+    "paperId": "P4435R0",
+    "mailing": "2026-12",
+    "paperTitle": "Modernizing BDE With ContextAwaitable and Boost.Capy",
+    "authors": [
+      "Vinnie Falco",
+      "Mungo Gill"
+    ],
+    "authorSlugs": [
+      "vinnie-falco",
+      "mungo-gill"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4435R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4435r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "What Happens When You Link Real BDE to C++20 Coroutines",
+    "wireHeadline": "P4435R0 Links Real Bloomberg BDE Packages to C++20 Coroutines via Boost.Capy",
+    "summary": "In P4435R0 for the December 2026 post-Búzios mailing, Vinnie Falco and Mungo Gill wire real Bloomberg BDE packages into Boost.Capy's ContextAwaitable C++20 coroutines across four demos. The report gives LEWG compiled evidence for incremental C++17 coexistence, single-pointer arena tasks, and root-downward teardown, while exposing the `<coroutine>` layout and cross-DLL runtime hooks needed for ISO C++.",
+    "takeaways": [
+      "**PMR Arena Coroutine Tasks:** BDE arenas plug directly into Boost.Capy via `std::pmr::memory_resource` to support single-pointer tasks and root-downward teardown while keeping `std::allocator_arg_t` out of signatures, though cross-thread safety requires the out-of-line thread-local hooks explored in P4506R0 and universal task cooperation across `co_await`.",
+      "**Synthetic Handle ABI Seam:** Achieving zero-allocation callback and sender bridges relies on mimicking undocumented GCC, Clang, and MSVC coroutine frame layouts, underscoring why companion paper P4126R2 asks for a compiler-blessed base class in `<coroutine>`.",
+      "**Enterprise Toolchain Integration Limits:** Even with a strict C++17 translation unit sharing an intrusive FIFO queue with C++20 coroutines, bridging BDE's copy-only thread pool adds per-job heap allocations and Windows Clang builds had to compile BDE in C++20 mode to match span types."
+    ],
+    "artworkCaption": "P4435R0 wires real Bloomberg BDE arenas and thread pools directly into C++20 coroutines, trading slide-deck abstraction for working bridges whose zero-overhead path still awaits standardized `<coroutine>` and runtime hooks.",
+    "artwork": "assets/artwork/p4435r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a legacy iron pumping engine coupled to a modern turbine manifold supported on provisional shims beside nested vertical shutoff valves inside a vaulted waterworks."
+  },
+  {
+    "paperId": "P4437R0",
+    "mailing": "2026-12",
+    "paperTitle": "A response to P4419, on P4324 and strict contracts",
+    "authors": [
+      "Ville Voutilainen"
+    ],
+    "authorSlugs": [
+      "ville-voutilainen"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4437R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4437r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Running code beats hand-waving, even when you cite the wrong paper number",
+    "wireHeadline": "Voutilainen's P4437R0 Rebuts C++26 Contracts Defense With Working GCC Branch",
+    "summary": "In P4437R0, Ville Voutilainen rebuts P4433R0 with a public GCC branch that routes plain contract assertions through `<contracts>` control objects and verifies 478 of 509 hardened libstdc++ preconditions. Submitted to EWG after the failed C++26 enquiry ballot and WG21's 41-to-90 Búzios poll against removing contracts, the branch challenges core-language evaluation claims while exposing header, linking, and soundness trade-offs.",
+    "takeaways": [
+      "**Library control objects:** P4324 routes plain `pre`, postcondition, and contract assertions through C++ classes in `<contracts>` rather than core-language evaluation, trading P3400's compiler-owned extensibility for header coupling, flipped constification and exception defaults in P4324R1, and cross-translation-unit linking hazards.",
+      "**Strict predicates in libstdc++:** Marking 204 functions and templates across 44 headers as conveyor functions lets the GCC branch compiler-verify 478 of 509 hardened assertions, though P4423R1 excludes data races, unbounded recursion, and `std::span` mutations while pushing annotations virally into callers.",
+      "**C++26 contracts ballot impasse:** Aiming a misnumbered rebuttal at October's P4433R0 instead of November's P4433R1 muddies the paper trail, leaving WG21 torn between locking a contested core-language evaluation model into ISO/IEC 14882 and waiting on a single-vendor GCC fork still closing soundness loopholes."
+    ],
+    "artworkCaption": "Voutilainen's GCC branch moves plain assertions into `<contracts>` control objects and verifies 94 percent of hardened libstdc++ checks, trading C++26's fixed core-language engine for header, linking, and analyzer-soundness limits.",
+    "artwork": "assets/artwork/p4437r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a municipal waterworks hall where a wheeled prototype rig with a detachable CONTROL manifold and aligned gauges stands beside a sealed CORE vault."
+  },
+  {
+    "paperId": "P4440R0",
+    "mailing": "2026-12",
+    "paperTitle": "Contractually Undefined Behaviour as a Design Philosophy",
+    "authors": [
+      "Oliver Rosten"
+    ],
+    "authorSlugs": [
+      "oliver-rosten"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4440R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4440r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Renaming Undefined Behavior Will Not Settle the Contracts Fight",
+    "wireHeadline": "Rosten Reframes Narrow-Contract Undefined Behavior in P4440R0 After C++26 DIS Failure",
+    "summary": "In P4440R0, Oliver Rosten rebrands narrow-contract undefined behavior as \"Contractually Undefined Behaviour\" to defend P2900R14's ignorable preconditions after the failed October 2026 C++26 DIS ballot. Days later in Búzios, WG21 retained Contracts and hurried P4451R2's always-enforced `<contracts>` label into a second DIS draft, showing the real fight turns on optimizer assumptions, mixed-mode linker hazards, and mid-ballot patching.",
+    "takeaways": [
+      "**Optimizer Assumptions Persist:** Showing that `std::binary_search` needs ignorable sortedness checks to preserve logarithmic complexity still leaves constant-time bounds checks exposed when compilers treat specification boundaries as assumptions that license dead-code elimination and reordered checks.",
+      "**Weak Symbol Roulette:** Compiling the same non-inlined `inline` function across translation units with different contract enforcement modes lets ELF, Mach-O, and Windows linkers silently pick whichever weak definition arrives first.",
+      "**Standards Path Dependence:** After voting 41 to 90 against removing Contracts in Búzios, WG21 hurried P4451R2's always-enforced `<contracts>` label into a second DIS draft, locking in syntax and violation-handler ABI seams under acute ballot pressure."
+    ],
+    "artworkCaption": "Oliver Rosten's P4440R0 redraws undefined behavior as a calm specification boundary on paper while WG21 pours concrete around P2900R14 and `<contracts>` between C++26 DIS ballots.",
+    "artwork": "assets/artwork/p4440r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a draftsman drawing a boundary blueprint while workers pour concrete around an iron pipe junction with enforce and ignore labels."
+  },
+  {
+    "paperId": "P4443R0",
+    "mailing": "2026-12",
+    "paperTitle": "Proposed resolution after DIS 14882 (Ed 8) ballot",
+    "authors": [
+      "J. Daniel Garcia",
+      "Ville Voutilainen",
+      "Darius Neațu",
+      "John Spicer",
+      "Harald Achitz",
+      "Jonas Persson"
+    ],
+    "authorSlugs": [
+      "j-daniel-garcia",
+      "ville-voutilainen",
+      "darius-neatu",
+      "john-spicer",
+      "harald-achitz",
+      "jonas-persson"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4443R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4443r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "P4443R0 Had the Ballot Math Right and Still Lost the Room",
+    "wireHeadline": "WG21 Rejects P4443R0 Bid to Strip Contracts After Failed C++26 DIS Ballot",
+    "summary": "After the C++26 Draft International Standard failed both ISO approval thresholds, P4443R0 by J. Daniel Garcia, Ville Voutilainen, John Spicer, and co-authors urges stripping Contracts before an eight-week second DIS vote. Plenary in Búzios rejected removal 41 to 90 for rushed P4451R2 contract labels, risking the rest of C++26 on another contested National Body ballot.",
+    "takeaways": [
+      "**Sovereign Ballot Arithmetic:** With P-member approval at 60% and negative National Body votes at 41%, an unchanged retry stood little chance at SC 22 even if P4443R0 overstated ten countries' eleven removal comments and two ISO Directives rules.",
+      "**Revert Scope and Hardening:** Severing Contracts via P4446R0 touches fourteen clauses rather than mere editorial prose, deleting `contract_assert`, `pre`, `post`, and `<contracts>` while rewriting violated hardened library preconditions from handler-backed contract assertions into implementation-defined termination.",
+      "**Rushed Búzios Alternative:** With P4443R0 offering only a two-sentence C++29 promise from authors pulling in different design directions, plenary chose a 48-hour P4451R2 scramble that couples enforced headers to `<contracts>` and freezes angle-bracket label syntax ahead of template forwarding and settled violation-handler ABIs."
+    ],
+    "artworkCaption": "After C++26 failed its October 2026 DIS ballot, WG21 plenary voted 41 to 90 against stripping Contracts under P4443R0 and bet the second ballot on rushed P4451R2 contract labels.",
+    "artwork": "assets/artwork/p4443r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway engineer stopped by four delegates from uncoupling a tilted rear car as mechanics shim its frame beside a BALLOT semaphore post."
+  },
+  {
+    "paperId": "P4445R0",
+    "mailing": "2026-12",
+    "paperTitle": "Feedback on the P4324R0 Redesign of C++26 Contracts",
+    "authors": [
+      "Joshua Berne"
+    ],
+    "authorSlugs": [
+      "joshua-berne"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4445R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4445r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "What Survives Joshua Berne's Stress Test of P4324R0",
+    "wireHeadline": "Joshua Berne's P4445R0 Audit Challenges P4324R0 Contracts Redesign on Build Control",
+    "summary": "In P4445R0, Joshua Berne audits Ville Voutilainen's P4324R0 contract control objects and five companion proposals, showing how encoding evaluation policies in header types shifts control from binary builders to library authors. At Búzios, WG21 voted 90 to 41 to keep Contracts in C++26 for a revised eight-week ballot while P4520R0 closed 35 of 36 GCC prototype bugs.",
+    "takeaways": [
+      "**Build control and ODR:** Baking evaluation rules into P4324R0 control types hands assertion policy to header authors rather than binary builders, while flag-dependent compile-time queries flip declaration validity and virtual overrides across translation units.",
+      "**Companion prototype hazards:** Testing the companion proposals exposed viral `std::vector` liveness annotations alongside missed dangling references in P4423R0, per-library hash tables and link-order sensitivity in P4425R0, and dropped indirect checks in P4426R0.",
+      "**Symmetry and ballot scrutiny:** While P4520R0 fixed 35 of 36 prototype bugs within six weeks, Berne measured P4324R0 against six experimental C++29 extensions of his own, underscoring why the patched C++26 draft faces skeptical National Body scrutiny."
+    ],
+    "artworkCaption": "Competing experimental compiler forks collide over who governs `pre` assertions in multi-library builds, as WG21 patches `<contracts>` and the C++26 draft in Búzios ahead of a revised enquiry ballot.",
+    "artwork": "assets/artwork/p4445r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an inspector stress-testing a leaking prototype valve beside a fragmented BUILD pipe manifold while mechanics patch a DRAFT conduit beneath watching surveyors."
+  },
+  {
+    "paperId": "P4446R0",
+    "mailing": "2026-12",
+    "paperTitle": "Wording for removal of the C++26 Contracts feature",
+    "authors": [
+      "J. Daniel Garcia",
+      "Ville Voutilainen",
+      "Darius Neațu"
+    ],
+    "authorSlugs": [
+      "j-daniel-garcia",
+      "ville-voutilainen",
+      "darius-neatu"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4446R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4446r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Cutting Contracts Out of C++26 Is Easy Until You Hit Hardening",
+    "wireHeadline": "P4446R0 Drafts Full C++26 Contracts Removal Wording While Leaving Hardening Gaps",
+    "summary": "Written by J. Daniel Garcia, Ville Voutilainen, and Darius Neațu after the first C++26 enquiry draft failed, P4446R0 supplies the normative diff to remove Contracts from C++26. WG21 rejected removal twice in Búzios and patched Contracts via P4451R2 for a second ballot, while P4446R0 shows removal cuts cleanly once Standard Library Hardening retains its `constexpr`, optimizer, and violation-handler rules.",
+    "takeaways": [
+      "**Clean Core Separation:** Cross-checked against Arthur O'Dwyer's independent revert diff of roughly 1,700 deleted and 50 added lines, P4446R0 removes `pre`, `post`, `contract_assert`, and `<contracts>` while leaving static reflection, senders and receivers, linear algebra, and SIMD intact.",
+      "**Hardening Wording Gaps:** Rewriting P3471R4 hardened preconditions to unconditional implementation-defined termination drops `constexpr` compile-time rejection, observable-checkpoint barriers against hoisting undefined behavior across bounds checks, and the replaceable violation handler preserved in P3878R1.",
+      "**Enquiry Ballot Stakes:** After Version 1 drew nearly 41 percent negative votes and Búzios plenary rejected removal 56 to 92 and 41 to 90, P4446R0 gives WG21 a 95-percent-complete contingency if Version 2 misses ISO's ballot thresholds under the three-year cancellation clock."
+    ],
+    "artworkCaption": "P4446R0 cleanly unhooks Contracts from the C++26 core language, exposing how Standard Library Hardening quietly relies on contract wording for `constexpr` checks, optimizer barriers, and violation handlers.",
+    "artwork": "assets/artwork/p4446r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a chain hoist lifting a CONTRACTS cylinder off an industrial manifold while taut linkage rods stay attached to an adjacent riveted HARDENING dome."
+  },
+  {
+    "paperId": "P4447R0",
+    "mailing": "2026-12",
+    "paperTitle": "Errno-less math",
+    "authors": [
+      "Jan Schultke",
+      "Matt Borland"
+    ],
+    "authorSlugs": [
+      "jan-schultke",
+      "matt-borland"
+    ],
+    "groups": [
+      "SG6"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "numerics-and-performance",
+    "categoryLabel": "Numerics & Performance",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4447R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4447r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Banishing Math Errno Costs More Than a Compiler Flag",
+    "wireHeadline": "P4447R0 Math errno Ban Would Force Duplicate C Math Libraries on Linux and Windows",
+    "summary": "Submitted to SG6 in the December 2026 post-Búzios mailing, Jan Schultke and Matt Borland's P4447R0 lets hosted targets zero `math_errhandling`, adds a `<cmath>` mode that leaves `errno` untouched, and bars `std::simd` math from writing `errno`. Because glibc and Windows UCRT set `errno`, conformance demands duplicate math libraries, risks mixed-build One Definition Rule violations, and splits C++ from ISO C23.",
+    "takeaways": [
+      "**Duplicate Math Libraries:** Banning `errno` writes across `<cmath>` and unconditionally in `std::simd` goes far beyond eliding inline checks, forcing Linux glibc and Windows UCRT toolchains to ship and maintain a second complete math runtime.",
+      "**Binary Boundary Hazards:** Linking objects compiled under different `errno` modes causes inline code that inspects `math_errhandling` to violate the One Definition Rule, while bundling a separate C++ math engine risks last-bit numerical drift against host C calls.",
+      "**Uncoordinated C23 Divergence:** Letting hosted WebAssembly targets set `math_errhandling` to zero brings real relief, yet redefining a shared C header macro solely in SG6 splits C++ from ISO C23 while leaving compile-time `<cmath>` evaluation deferred."
+    ],
+    "artworkCaption": "Collapsing `errno` guard branches into a single vector square-root instruction looks effortless, until turning a compiler switch into a `<cmath>` guarantee requires shipping a second complete math library.",
+    "artwork": "assets/artwork/p4447r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a hand flipping a bypass toggle on a valve manifold while a crane lowers a duplicate cast-iron pumping engine beside mismatched seam gauges."
+  },
+  {
+    "paperId": "P4449R0",
+    "mailing": "2026-12",
+    "paperTitle": "Refining the preprocessing directive recognition rules for module ;",
+    "authors": [
+      "Yihan Wang"
+    ],
+    "authorSlugs": [
+      "yihan-wang"
+    ],
+    "groups": [
+      "SG2",
+      "SG15",
+      "EWG",
+      "CWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "tooling-modules-and-abi",
+    "categoryLabel": "Tooling, Modules & ABI",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4449R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4449r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "A Narrow Preprocessor Fix for `module` That Almost Matches Its Prototype",
+    "wireHeadline": "P4449R0 Restricts Preprocessor module; Directive Rule to Restore C++17 Compatibility",
+    "summary": "Addressed to SG2, SG15, EWG, and CWG, Yihan Wang's P4449R0 treats bare `module;` as a directive only when `module` is the first token after initial `#line` directives, repairing C++17 code broken by P1857R3. The rule preserves lexical dependency scanning while leaving CWG four prototype-versus-wording mismatches and C++20 defect-report status to settle.",
+    "takeaways": [
+      "**Lexical Scanner Compatibility:** Tracking whether any prior token beyond initial `#line` directives has appeared takes a single bit of prefix state, keeping SG15 dependency scanners purely lexical while restoring C++17 code and macro invocations where `module;` starts a line.",
+      "**Named Module Diagnostics:** Keeping `module` followed by an identifier recognized as a directive under CWG 2927 preserves clear compiler errors when programmers forget `module;` above headers before a named module declaration, though P4449R0 should state that trade-off explicitly.",
+      "**Four Wording Mismatches:** Before advancing P4449R0 as a C++20 defect report, CWG must align its N5008-based text with a contradictory directive example and with Wang's Clang patch on leading `export`, `#pragma` and line-marker handling, and translation-unit state."
+    ],
+    "artworkCaption": "P4449R0 narrows bare `module;` recognition to a single bit of lexical prefix state, rescuing auto-formatted C++17 code while leaving CWG four wording mismatches to tighten.",
+    "artwork": "assets/artwork/p4449r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a letterpress composing galley narrowed by a top latch labeled FIRST beside a DRAFT diagram, dividers, loupe, and cutaway metal prototype."
+  },
+  {
+    "paperId": "P4451R2",
+    "mailing": "2026-12",
+    "paperTitle": "Early Adoption of an Always-Enforced Label",
+    "authors": [
+      "Joshua Berne"
+    ],
+    "authorSlugs": [
+      "joshua-berne"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4451R2/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4451r2.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "The Feature Adopted Over Its Own Author's Objection",
+    "wireHeadline": "WG21 Votes P4451R2 Always-Enforced Contracts Label Into Second C++26 DIS",
+    "summary": "Joshua Berne's P4451R2 pulls the `<contracts>` specifier `std::contracts::controls::enforced` forward from P3400R5 so runtime `pre`, `post`, and `contract_assert` checks must use a terminating semantic. WG21 rushed the slice into the second C++26 Draft International Standard in Búzios after October's ballot failed, accepting unresolved cross-library ABI hazards over Berne's own objection to keep Contracts in C++26.",
+    "takeaways": [
+      "**Shared library ABI hazard:** Attaching `std::contracts::controls::enforced` to a `pre` check lets optimizing compilers delete defensive branches in callers, risking undefined behavior when a shared library later relaxes that precondition while P4451R2 leaves normative remedies to C++29.",
+      "**Syntax and header coupling:** Choosing the P3400R5 angle-bracket slot avoids the negation-typo traps of exclamation-mark proposals like P3911R2 and P4044R0, though ordinary C++ name lookup forces every declaring header to pull in `<contracts>` or the standard module.",
+      "**Rushed wording and toolchains:** WG21 merged P4451R2 in two days with a feature-test macro collision against C++29 virtual-function contracts, a synopsis mismatch on inline namespaces, and prototype support limited to experimental flags on unreleased compiler branches."
+    ],
+    "artworkCaption": "After October's failed ballot, WG21 bolted P3400R5's `std::contracts::controls::enforced` slice onto C++26 Contracts in forty-eight hours over author Joshua Berne's own warning against adopting P4451R2.",
+    "artwork": "assets/artwork/p4451r2-artwork.jpg",
+    "artworkAlt": "Graphite illustration of mechanics bolting an unfinished valve onto a leaking waterworks main beside an ignored warning tag while a worker removes a deferred relief valve."
+  },
+  {
+    "paperId": "P4452R0",
+    "mailing": "2026-12",
+    "paperTitle": "Correspondence between offsets and pointers to member",
+    "authors": [
+      "Viacheslav Luchkin",
+      "Gašper Ažman"
+    ],
+    "authorSlugs": [
+      "viacheslav-luchkin",
+      "gasper-azman"
+    ],
+    "groups": [
+      "SG7",
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "reflection-and-compile-time",
+    "categoryLabel": "Reflection & Compile-Time",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4452R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4452r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Extending offsetof Without Breaking Null Member Pointers",
+    "wireHeadline": "P4452R0 Expands offsetof and Offset Converters but Threatens Member Null Checks",
+    "summary": "In the December 2026 post-Búzios mailing for SG7 and EWG, Viacheslav Luchkin and Gašper Ažman's P4452R0 lifts the standard-layout restriction on `offsetof` and adds `constexpr` functions converting between data-member pointers and `ptrdiff_t` offsets. To accommodate an Itanium ABI cast collision, however, its draft wording leaves null comparisons and `bool` conversions unspecified for every non-null data-member pointer.",
+    "takeaways": [
+      "**Overbroad null-pointer rule:** Addressing an Itanium ABI derived-to-base cast that produces a negative-one offset, the draft makes null comparisons and `bool` conversions unspecified for every non-null data-member pointer while overlooking Microsoft ABI representations that span four, eight, or twelve bytes.",
+      "**Inherited offset macro gaps:** Lifting the standard-layout limit on `offsetof` fixes a real trap where P2996R13 reflection reports base-relative offsets for inherited members, yet delegating to ISO C's static-object rule collides with abstract classes and reference members.",
+      "**Leaky reverse offset converter:** Excluding derived-class and virtual-base fields breaks round-tripping for the reverse converter, while its draft precondition lets runtime offsets forge pointers to private members, blocks const-qualification conversions, and parks the helpers provisionally in `<memory>` rather than `<cstddef>`."
+    ],
+    "artworkCaption": "Widening `offsetof` beyond standard-layout classes closes a real C++26 gap, yet P4452R0 answers a negative-one Itanium ABI collision by sacrificing reliable `bool` checks on every data-member pointer.",
+    "artwork": "assets/artwork/p4452r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an open steel caliper measuring a stepped block to a negative-one null notch while a heavy iron sledgehammer shatters ordinary dial inspection gauges."
+  },
+  {
+    "paperId": "P4453R1",
+    "mailing": "2026-12",
+    "paperTitle": "Memory allocation with senders/receivers; a response to IE-133",
+    "authors": [
+      "Dietmar Kühl",
+      "Lucian Radu Teodorescu"
+    ],
+    "authorSlugs": [
+      "dietmar-kuhl",
+      "lucian-radu-teodorescu"
+    ],
+    "groups": [
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4453R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4453r1.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Forty-Eight Hours to Patch a C++26 Allocator Bug",
+    "wireHeadline": "WG21 Adopts P4453R1 Scheduler Allocator Query for C++26 to Answer Irish Comment IE-133",
+    "summary": "Dietmar Kühl and Lucian Radu Teodorescu's P4453R1 answers Ireland's IE-133 comment on `<execution>` allocation, adding a task scheduler-allocator query while preserving the parallel scheduler's replaceable backend boundary. Adopted for C++26 at Búzios after a 48-hour pivot and an editorial repair, it pairs sound parallel-scheduler engineering with a rushed task fix that still reaches `std::allocator` under `sync_wait`.",
+    "takeaways": [
+      "**Task Allocator Snags:** Even after Sunday's N5071 synopsis repair, coroutine tasks still instantiate `std::allocator` under `sync_wait`, trigger `std::terminate` when an exhausted pool throws during `noexcept` startup, and downgrade nested tasks to the general environment allocator.",
+      "**Parallel Scheduler Boundary:** Keeping polymorphic allocator queries off the virtual frontend-backend seam protects desktop and server performance while letting embedded targets replace the backend outright, leaving only the unspecified inline scratch-buffer size as a portability trade-off.",
+      "**Rushed Ballot Triage:** Three coroutine task allocator redesigns across P3552R3, P3980R1, and P4453R1's 48-hour Búzios rewrite underscore WG21's own N5069 warning against freezing a freshly invented `<execution>` interface into ISO/IEC 14882 under ballot deadline pressure."
+    ],
+    "artworkCaption": "At Búzios, P4453R1 held the line on the parallel scheduler's replaceable backend seam while introducing a 48-hour `<execution>` query rewrite that still leaves coroutine tasks exposed to `std::allocator` fallbacks.",
+    "artwork": "assets/artwork/p4453r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a vaulted municipal waterworks hall contrasting a leaking patched pipe manifold draining into a DEFAULT grate against a cleanly sealed BOUNDARY bulkhead flange."
+  },
+  {
+    "paperId": "P4454R0",
+    "mailing": "2026-12",
+    "paperTitle": "When a language's creator and its steward body strongly disagree",
+    "authors": [
+      "Herb Sutter"
+    ],
+    "authorSlugs": [
+      "herb-sutter"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4454R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4454r0.pdf",
+    "publishedAt": "2026-12-18",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Blaming the Creator Misses Why National Bodies Rejected C++26",
+    "wireHeadline": "Sutter Attributes C++26 Ballot Defeat to Stroustrup Split as Nations Cite Contract Risks",
+    "summary": "In P4454R0, Herb Sutter attributes SC 22's rejection of the first C++26 draft primarily to Bjarne Stroustrup's opposition to P2900R14 contracts and floats exit paths outside ISO. After Búzios voted 41 to 90 against removing contracts and bolted on P4451R2's `<contracts>` labels, December's second ballot tests whether a forty-eight-hour patch resolves ten countries' toolchain and deployment objections.",
+    "takeaways": [
+      "**Multi-Vendor Contract Gaps:** Ten countries asked to pull P2900R14 contracts as SC 22 rejected the draft 12 to 8, citing a lone experimental compiler, sustained Microsoft and EDG objections, unresolved mixed-translation-unit inline behavior, and ignorable `pre` checks.",
+      "**Unworkable ISO Exit Ramps:** Sutter's contingency ideas for bypassing SC 22 collide with ISO's copyright over rejected drafts and would trade ISO/IEC 14882's sovereign national votes and World Trade Organization procurement standing for corporate-dues voting in INCITS.",
+      "**Costly Búzios Label Patch:** Rather than removing contracts, WG21's forty-eight-hour P4451R2 compromise leaves plain `pre` assertions ignorable, requires headers seeking enforced checks to include `<contracts>`, blocks dependent policy expressions in generic templates, and forced a feature-test macro fix."
+    ],
+    "artworkCaption": "WG21's 114-to-12 Croydon consensus meets SC 22's 12-to-8 sovereign ballot rejection, testing whether P4451R2's forty-eight-hour `<contracts>` patch can rescue C++26 in December's second enquiry vote.",
+    "artwork": "assets/artwork/p4454r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of engineers bolting a clasp onto an unsewn ledger behind ten ballot weights while a robed elder opens an EXIT door under a CHARTER arch."
+  },
+  {
+    "paperId": "P4455R0",
+    "mailing": "2026-12",
+    "paperTitle": "Subsetting as a full feature",
+    "authors": [
+      "Peter Bindels"
+    ],
+    "authorSlugs": [
+      "peter-bindels"
+    ],
+    "groups": [
+      "SG23"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4455R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4455r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Three Days of GCC Code Exposed What Standalone Subsetting Still Misses",
+    "wireHeadline": "P4455R0 Pitches Standalone C++ Subsetting Attributes as GCC Trial Hits Header Traps",
+    "summary": "Expanding P3716R1 for SG23 ahead of the stalled P3589R3 Profiles framework, Peter Bindels's P4455R0 proposes four standalone subsetting attributes backed by a three-day GCC prototype. Compile-time rejection preserves ABI compatibility for accepted code, yet active rules flow into `<vector>`, templates, C++20 modules, and concept probes, exposing the boundary traps blocking standalone subsetting.",
+    "takeaways": [
+      "**GCC prototype findings:** Testing subsetting in GCC showed that pure compile-time rejection preserves ABI compatibility for accepted code, while banning C-style variadics immediately broke POSIX calls like open and ioctl and banning integer promotions drowned ordinary code in diagnostics.",
+      "**Library boundary traps:** File-scope subset activation bleeds straight into `<vector>` and POSIX headers, leaves template instantiation and C++20 module rules unsettled, and forces unevaluated concept probes into a choice between hard errors and silent overload changes.",
+      "**Tooling and audit standards:** Existing static analyzers and clang-tidy checks already enforce `std::println` over `printf` and `std::cout` and confine `reinterpret_cast` to narrow wrappers using system-header filters, while MISRA C++ and DO-178C assessors require documented suppression justifications rather than P4455R0's bare attribute."
+    ],
+    "artworkCaption": "Wiring standalone subset attributes into GCC took three days, yet leaving a small demo for `<vector>`, templates, and POSIX headers revives every boundary problem behind Profiles.",
+    "artwork": "assets/artwork/p4455r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a bolted iron SUBSET sluice gate in a vaulted waterworks whose rod and surging flow breach a HEADERS arch into heavy pipes and valves."
+  },
+  {
+    "paperId": "P4456R0",
+    "mailing": "2026-12",
+    "paperTitle": "Revisiting attribute placement on Contracts",
+    "authors": [
+      "Jan Schultke"
+    ],
+    "authorSlugs": [
+      "jan-schultke"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4456R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4456r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Moving Contract Attributes for C Was Already Too Late by Búzios",
+    "wireHeadline": "P4456R0 Rebuts French C Liaison Claim as Búzios Keeps C++26 Contract Attributes Put",
+    "summary": "Jan Schultke's P4456R0 answers French ballot comment FR02-077, refuting its claimed SG22 liaison deal while weighing status-quo, suffix, and removal options for `pre` and `post` contract attributes. At Búzios, WG21 left attributes in place and adopted P4451R2's control labels into C++26 DIS Version 2, ending C macro compatibility and locking label-before-attribute syntax into the ballot draft.",
+    "takeaways": [
+      "**C liaison reality:** Jens Gustedt's C proposal matched C++26 attribute placement in WG14 N3789 until dropping attributes after Croydon in WG14 N3867, while unapproved WG14 N3929 binds trailing attributes to the function declarator and defines a `<stdc_contract.h>` `post` macro that breaks C++ callers like Boost.Asio.",
+      "**Attribute placement trade-offs:** Keeping P2900R14's slot right after `pre` and `post` preserves GCC's trailing function-attribute extension and stops stripped conditional macros from silently migrating suffix attributes onto function declarations, whereas Búzios's adoption of P4451R2 places angle-bracketed control labels ahead of attributes right away in C++26.",
+      "**Pre-Búzios wording bugs:** Written ten days before Búzios, P4456R0 drops the trailing `contract_assert` semicolon in both wording diffs, mangles an alias-declaration ambiguity example, and drafts its suffix `__cpp_contracts` bump against the post-Brno C++29 working draft N5054 instead of the C++26 DIS."
+    ],
+    "artworkCaption": "While P4456R0 weighed moving contract attributes for C, WG21 at Búzios placed P4451R2's control labels between `pre` and the condition ahead of any attribute, ending the C macro bridge before ballot.",
+    "artwork": "assets/artwork/p4456r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of masons bolting a LABEL keystone beside an ATTR medallion on a stone arch, with a severed footbridge and a sealed BALLOT plan."
+  },
+  {
+    "paperId": "P4459R0",
+    "mailing": "2026-12",
+    "paperTitle": "std::widening_mul",
+    "authors": [
+      "Jan Schultke"
+    ],
+    "authorSlugs": [
+      "jan-schultke"
+    ],
+    "groups": [
+      "SG6"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "numerics-and-performance",
+    "categoryLabel": "Numerics & Performance",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4459R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4459r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Widening Multiplication Needs One Result Type, Not Two",
+    "wireHeadline": "P4459R0 Routes Widening Multiplication Through Adopted C++29 Wide Result Type",
+    "summary": "Jan Schultke's P4459R0 extends `std::wide_result` to signed integers and proposes splitting `std::widening_mul` out of Tiago Freire's P3161R6 so `<numeric>` standardizes a single double-width result type. Dated ten days before Búzios adopted P3642R8 into the C++29 working draft, the SG6-routed R0 needs coordination with Freire, explicit rationale for its unsigned low half, freestanding fixes, and a wording rebase.",
+    "takeaways": [
+      "**Unsigned low word:** Pairing a signed high half with an unsigned low half reverses P3161R6 so lexicographical `operator<=>` orders signed two's-complement products accurately, a change R0 introduces only in its member typedefs.",
+      "**Wording and ABI snags:** Written against P3642R7, the draft misses P3642R8's defaulted `operator<=>`, where placing the low word first for little-endian layout or x86-64 System V registers can invert comparisons, alongside synopsis gaps in `constexpr` and freestanding support.",
+      "**Splitting P3161R6 cleanly:** Moving `std::widening_mul` to an accessor-based `std::wide_result` leaves P3161R6's other `<numeric>` operations returning structured-binding aggregates, and R1 still needs sign-off from Tiago Freire as SG6 and LEWG align review."
+    ],
+    "artworkCaption": "Unifying `std::widening_mul` under C++29's `std::wide_result` gives `<numeric>` a single double-width product type while confining the sign bit to the high word so `operator<=>` orders signed products accurately.",
+    "artwork": "assets/artwork/p4459r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an assayer measuring stacked weights with a signed upper cylinder beside a unified casing, an empty tray, and a balance marked HIGH and LOW."
+  },
+  {
+    "paperId": "P4460R0",
+    "mailing": "2026-12",
+    "paperTitle": "UTF Transcoding View INput",
+    "authors": [
+      "Eddie Nolan"
+    ],
+    "authorSlugs": [
+      "eddie-nolan"
+    ],
+    "groups": [
+      "SG16",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "unicode-and-text",
+    "categoryLabel": "Unicode & Text",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4460R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4460r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Dropping the Casting Tax on C++29 UTF Transcoding",
+    "wireHeadline": "P4460R0 Asks SG16 and LEWG to Let C++29 UTF Views Accept Narrow and Wide Strings",
+    "summary": "Eddie Nolan's P4460R0 proposes amending P2728R17 so C++29 UTF transcoding views accept `char` and `wchar_t` directly under renamed adaptors like `utf_to_utf32` rather than forcing `as_char8_t` casts. Heading to SG16 and LEWG to revisit SG16's 2023 type-purity poll, the diff balances range ergonomics against non-UTF narrow encodings while needing wording fixes before LWG.",
+    "takeaways": [
+      "**Cleaner range composition:** Folding `char` and `wchar_t` into `utf_to_utf32` removes custom dispatch helpers, returns base iterators into the caller's string rather than an `as_char8_t` wrapper, and states the UTF precondition in the adaptor name.",
+      "**Platform portability traps:** Gating concepts on literal-encoding flags would risk one-definition-rule mismatches across translation units, while extending the UTF-32 fast path makes `wchar_t` views random-access and sized on Linux and macOS yet bidirectional and unsized on Windows.",
+      "**Three wording defects:** Before LWG review, the P2728R17 diff must classify malformed `char` and 16-bit `wchar_t` inputs by their UTF encoding rather than the UTF-32 fallback, move the `wchar_t` width check into the input concept, and constrain `char` to 8-bit targets."
+    ],
+    "artworkCaption": "P4460R0 revisits SG16's 2023 type fence by moving the UTF precondition from `as_char8_t` boilerplate into `utf_to_utf32`, letting `char` and `wchar_t` strings enter C++29 transcoding views directly.",
+    "artwork": "assets/artwork/p4460r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of narrow and wide pipes entering an open waterworks gate marked UTF past a discarded adapter while an engineer measures width above a FAULT basin."
+  },
+  {
+    "paperId": "P4461R1",
+    "mailing": "2026-12",
+    "paperTitle": "The discombobulation of extensible math functions",
+    "authors": [
+      "Jan Schultke"
+    ],
+    "authorSlugs": [
+      "jan-schultke"
+    ],
+    "groups": [
+      "SG6"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "numerics-and-performance",
+    "categoryLabel": "Numerics & Performance",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4461R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4461r1.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Two Short Sentences Cannot Specify a Square Root",
+    "wireHeadline": "P4461R1 Presses SG6 to Define Real Numerical Contracts for C++ Extensible Math Functions",
+    "summary": "In SG6's December 2026 post-Búzios mailing, Jan Schultke's P4461R1 evaluates P4188R1 across sixteen floating-point criteria, showing its two-sentence `std::math::sqrt` contract leaves custom types unspecified beyond the bare result while tying built-in floats to `std::sqrt` and `errno`. Before adopting thirty-eight customization points, SG6 must choose between loose algebraic dispatch and real numerical contracts coordinated with WG14.",
+    "takeaways": [
+      "**Unspecified Custom Semantics:** P4188R1 leaves rounding, subnormals, NaN handling, and derived properties like non-negativity and a fixed point at one unspecified for user-defined types, risking division by zero, drift, or crashes in routine code like quaternion normalization.",
+      "**Costly Legacy Delegation:** Routing built-in floating-point types through `std::sqrt` drags `<cmath>` and `errno` guards into the new namespace, turning a single hardware instruction into a branch and library call while dodging the trade-off between strict ISO/IEC 60559 rounding and `-ffast-math` speed.",
+      "**Committee Capacity Limits:** Because WG14's larger floating-point group drove C23's math functions and Annexes F and H, SG6 must either scope the new namespace as loose algebraic dispatch for units and linear algebra or define rigorous contracts in lockstep with WG14."
+    ],
+    "artworkCaption": "Two short sentences can dispatch `std::math::sqrt` across custom types, yet sixteen low-level floating-point details stand between a tidy customization point and a square root callers can trust.",
+    "artwork": "assets/artwork/p4461r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an inspector magnifying a contract plaque on a hollow waterworks manifold labeled unspecified, beside a legacy trap and an engineer halting the valve."
+  },
+  {
+    "paperId": "P4463R0",
+    "mailing": "2026-12",
+    "paperTitle": "enable_view shouldn't be ignored",
+    "authors": [
+      "Tomasz Kamiński"
+    ],
+    "authorSlugs": [
+      "tomasz-kaminski"
+    ],
+    "groups": [
+      "SG9",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "standard-library",
+    "categoryLabel": "Standard Library",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4463R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4463r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "When Opting Into a C++ View Silently Hands Back a Dangling Reference",
+    "wireHeadline": "P4463R0 Targets C++26 Dangling Reference Trap in Non-Movable Range Views",
+    "summary": "In P4463R0, paired with LWG 4639 for SG9 and LEWG review after Búzios, Tomasz Kamiński updates `viewable_range` to check `enable_view` so non-movable C++26 `std::optional` lvalues stop silently borrowing via `ref_view` and dangling. Reviewers must still align `views::all` wording so libc++ matches libstdc++ and MSVC STL, while weighing C++20 and C++23 backport breakage.",
+    "takeaways": [
+      "**Dangling Optional Pipelines:** Because P3168R2 unconditionally enabled `enable_view` for `std::optional` in C++26, optionals holding map entries or immutable values fail movability, reject rvalue adaptors, and silently wrap local lvalues in a dangling `ref_view`.",
+      "**Toolchain Wording Gap:** Prototyping the `viewable_range` fix in libstdc++ caught a broken UTF transcoding view in GCC, yet the three-branch specification for `views::all` still lets LLVM's libc++ accept and dangle on direct `views::all` calls that libstdc++ and MSVC STL reject.",
+      "**Backports and Optional Assignment:** Backporting P4463R0 as a C++20 and C++23 Defect Report breaks incomplete custom views while forcing awkward `ref_view` branches onto scoped helpers, and teaching `std::optional` destroy-and-emplace assignment in C++29 offers a cleaner follow-up than P4346R1's separate wrapper."
+    ],
+    "artworkCaption": "Checking `enable_view` in `viewable_range` turns C++26's silent `ref_view` dangling trap into a compile-time error, once `views::all` aligns libc++ with libstdc++ and MSVC STL.",
+    "artwork": "assets/artwork/p4463r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway yard where an EXPRESS car dangles a broken chain on a BYPASS siding beside three parallel switch tracks."
+  },
+  {
+    "paperId": "P4464R0",
+    "mailing": "2026-12",
+    "paperTitle": "This is a brief follow-up to Herb Sutter's P4454",
+    "authors": [
+      "Bjarne Stroustrup"
+    ],
+    "authorSlugs": [
+      "bjarne-stroustrup"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4464R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4464r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Bjarne Stroustrup Refuses to Play the Lone Veto in P4464R0",
+    "wireHeadline": "Stroustrup Rebuts Sutter in P4464R0, Backing ISO Votes on C++26 Contracts",
+    "summary": "In P4464R0, Bjarne Stroustrup rebuts Herb Sutter's P4454R0 claim of a founder's veto, defending National Body objections to P2900 contracts and urging deferral to C++29. One week later in Búzios, WG21 kept P2900 with P4451R2's `enforced` label, sending C++26 to a second ISO enquiry ballot over technical readiness and sovereign governance.",
+    "takeaways": [
+      "**Toolchain and ABI Risks:** GCC's P2900 implementation remains experimental, mixed-flag builds leave inline functions and templates with fragile checking, and virtual-function contracts plus postcondition value captures wait until C++29 even as C++26 locks grammar and ABI assumptions into ISO/IEC 14882.",
+      "**Sovereign Ballot Safeguards:** ISO enquiry rules count negative country votes only with written technical comments, backing P4464R0's case that National Bodies acted as an independent safety valve alongside multi-author critiques in P3573R0 and P4334R0.",
+      "**Búzios Off-Ramp Rejected:** As recorded in N5069, WG21 voted 56 to 92 and 41 to 90 against removing P2900 from C++26, adding P4451R2's `enforced` label instead for an eight-week second ballot requiring two-thirds approval from voting SC 22 members and at most one-quarter negative country votes."
+    ],
+    "artworkCaption": "Bjarne Stroustrup steps off Sutter's pedestal in P4464R0, insisting National Bodies judged P2900 contracts on engineering readiness before WG21 staked C++26 on `enforced` and a second ISO ballot.",
+    "artwork": "assets/artwork/p4464r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an engineer descending a VETO turret to join inspectors reviewing ledgers while workers push an unfinished truss past a DEFER switch toward a BALLOT gate."
   },
   {
     "paperId": "P4465R0",
@@ -605,6 +3534,9 @@ window.WG21_EDITORIALS = [
     "paperTitle": "The DIS Failed - Now what?",
     "authors": [
       "Bjarne Stroustrup"
+    ],
+    "authorSlugs": [
+      "bjarne-stroustrup"
     ],
     "groups": [
       "WG21"
@@ -626,6 +3558,1116 @@ window.WG21_EDITORIALS = [
       "**Post-ballot patch limits:** Adopting P4451R2 in a single week freezes new angle-bracket grammar and ordinary name lookup onto `pre` and `contract_assert` while leaving mixed-flag inline and cross-library concerns open, even as GCC and Clang already ship hardened standard library checks with existing mechanisms."
     ],
     "artworkCaption": "Stroustrup's P4465R0 urged pulling P2900 Contracts off the C++26 train, yet WG21 voted 56 to 92 and 41 to 90 in Búzios to gamble a second ballot on P4451R2.",
-    "bodyMarkdown": "There is an unmistakable sting in reading P4465R0 inside the December 2026 post-Búzios mailing. Bjarne Stroustrup dated his two-page note November 9, one week before WG21 met in Brazil to pick up the pieces from the failed October enquiry ballot on ISO/IEC 14882. His title asks, plainly enough, what the committee should do now that the C++26 Draft International Standard failed. His answer is just as blunt: pull P2900 Contracts out of C++26, send out a clean revised draft right away, and start over for C++29 with a smaller design. By the time P4465R0 reached the public mailing, however, WG21 had already voted down that exact advice twice in Búzios - 56 to 92 on Monday, and 41 to 90 on Tuesday - choosing instead to bolt an always-enforced label onto P2900 in a single week and head into a second eight-week ballot.\n\nThat timing turns a short pre-meeting memo into something more interesting than a historical footnote. P4465R0 did not persuade the room in Búzios, yet the revised draft still has to clear the same sovereign voters who just turned down the first one: twelve to eight among SC 22 participating members, missing the two-thirds floor, and thirteen to nine overall, breaching the one-quarter negative-vote ceiling, with ten National Bodies asking for Contracts to be removed. Reading Stroustrup's paper now is a good way to separate what he diagnosed cleanly from where his own rushing left holes big enough for opponents to walk straight through.\n\nOn the immediate C++26 question, Stroustrup's strategic instinct is hard to fault. He lays out four paths - shipping an essentially unchanged draft, patching P2900 with large follow-on work such as P3100, moving P2900 into a separate sidecar specification he calls a whitepaper while shipping C++26 without it, or dropping Contracts from C++26 altogether and shipping everything else immediately. His objections to the middle two options cut straight to the institutional incentives that matter in standards work. Parking P2900 in an official sidecar specification or Technical Specification would please its authors and infuriate its critics for the exact same reason: it freezes a contested design as the de facto starting point for C++29, forcing every future alternative to fight an uphill battle against an established baseline. Delaying the whole standard to weld unfinished extensions onto a disputed foundation holds reflection and the rest of C++26 hostage while the ISO three-year project clock ticks closer to automatic cancellation.\n\nHe has also earned the standing to make that call. In Jacksonville in 2016, when Concepts missed consensus for C++17, Stroustrup was asked point-blank whether he wanted to delay the release by a year to squeeze his own flagship feature in, and he refused without blinking. C++17 without Concepts was better than turning the three-year train back into the open-ended drift of C++98 and C++11. Asking WG21 to apply the same discipline to Contracts ten years later is consistent, not opportunistic.\n\n**Where the paper stumbles is in how loosely it handles the ISO rulebook it invokes.**\n\nStroustrup frames his first rejected option as shipping a mostly identical Final Draft International Standard, dismissing it as unproductive and contrary to ISO's guidance against overruling sustained opposition. Under the 2026 ISO/IEC Directives, that option is not merely poor diplomacy - it does not exist. Once an enquiry draft fails either the two-thirds participating-member requirement or the one-quarter negative-vote cap, advancing straight to an approval-stage final draft is forbidden. The SC 22 Chair only has four lawful paths: circulate a revised enquiry draft for an eight-week vote, drop back to a revised Committee Draft, re-route the text into a Technical Specification approval ballot, or cancel the project. Stroustrup caught the mistake himself three days later when he co-authored P4476R0 with four Direction Group colleagues, quietly noting that an approval-stage final draft is unavailable after a failed enquiry ballot.\n\nA similar blur shows up in his repeated claim that ISO rules require sustained opposition to be addressed rather than overruled. That describes the right engineering habit during working-group drafting and Committee Draft review, and WG21's willingness to cruise past unresolved national removal requests after the 2025 Committee Draft is precisely what triggered the October collision. Still, ISO draws two firm lines that P4465R0 smudges together. During drafting, sustained opposition has a right to be heard and answered in good faith, yet ISO explicitly states it is not a veto. Once a document reaches an enquiry ballot, ISO says the sustained-opposition rule does not apply at all; National Body votes are governed strictly by the hard arithmetic thresholds, paired with the committee's obligation to respond to every comment and make every attempt to resolve negative votes. Getting the procedural details slightly wrong does not rescue P2900, of course, but in a room already allergic to process arguments, sloppy citations hand critics an easy distraction.\n\n**The six long-term governance reforms read well on paper, until you test Stroustrup's claim that almost everyone agrees with them.**\n\nAny delegate from a two- or three-person national delegation will nod along with the best parts of his list. Treating subgroup and working-group polls as informative rather than decisive matches ISO's actual constitutional split between advisory experts and sovereign National Bodies. Watching for rooms tilted by a single large employer or a single application domain is overdue: one firm can staff six concurrent breakouts and share one internal build system, whereas a small country brings one or two engineers representing separate defense, automotive, embedded, and financial codebases that have to link third-party libraries together. Putting the burden of proof back on proposers - real-world utility, credible compile-time and run-time performance numbers, and usability for ordinary C++ developers rather than language lawyers - is the exact standard working systems engineers wish WG21 enforced before feature freeze.\n\nYet Stroustrup ends those six bullets by writing that there seems to be little disagreement about them. That is wishful thinking. Telling chairs to pay constant attention to long-term contributors and rely less on counting votes sounded natural during WG21's first twenty years, when fifty people shared one room and everyone heard every argument. In a 250-person committee split across six parallel tracks under subgroup chairs with no fixed terms, downgrading vote counts without replacing them with real structural accountability just concentrates more discretion in the front of the room. And who decides when a veteran contributor's objection outweighs a two-to-one plenary vote? Nor is there consensus on Stroustrup's final governance bullet, minimizing implementation-defined behavior, when half the committee views implementation-defined evaluation semantics as the central design feature that lets compilers, build flags, and static analyzers adapt Contracts to different toolchains.\n\n**The sharpest technical weakness in P4465R0 sits on its final half-page, where Stroustrup sketches what he calls a minimal and viable C++29 design.**\n\nAfter arguing that WG21 should discard P2900 and stick rigorously to minimalism for C++29, he lists six requirements: guarantees against time-travel optimizations eliminating enforced runtime checks, both unsuppressible and suppressible contract kinds, a great degree of flexibility in violation handling, coverage of the complete language including virtual functions and pointers to functions, no new undefined behavior, and minimal implementation-defined behavior.\n\nRead that list like a compiler or library engineer rather than an essayist, and the word minimal falls apart immediately. That feature set is not smaller than P2900; it is substantially larger. Time-travel protection is already addressed in the C++26 draft through observable checkpoints. Unsuppressible versus suppressible checks are indeed the live fault line - the reason so many National Bodies balked at a design where build configuration could silently turn any check into a continuing `observe` semantic or nothing at all - yet listing virtual functions and function pointers in a single casual bullet skips straight past the hardest binary-interface problem in the entire space.\n\nRaw function pointers in C++ have a fixed, C-compatible ABI: a single machine code address passed freely across shared libraries and C callbacks. You cannot attach contract metadata to a function pointer without altering its type and breaking existing binary interfaces, synthesizing runtime trampolines, or giving up cross-translation-unit checking so the contract only operates at local call sites. Years of committee papers have banged into that exact wall without producing a clean, zero-overhead answer. Calling complete language coverage including function pointers \"minimal\" and \"technically feasible\" without a line of syntax, ABI analysis, or prototype experience is pure hand-waving. The same tension hides between demanding wide flexibility in violation handling and minimizing implementation-defined behavior: supporting custom handlers cleanly across static archives, dynamic shared objects, freestanding targets, and `-fno-exceptions` builds requires either explicit runtime ABI commitments or implementation-defined hooks. P4465R0 offers neither.\n\nEven worse, by leaving out the concrete separate-compilation and toolchain hazards that actually worried National Bodies - mixed-flag inline functions crossing translation-unit boundaries, exception translation overhead inside assertions, and the lack of mature shipping support across all major compilers - Stroustrup made his own case weaker than the objections behind the October ballot. Predictably, eleven P2900 defenders in P4472R0 walked straight down his six bullets four days later and argued that C++26 already satisfied most of them, or could with two quick additions.\n\n**What happened at Búzios shows why Stroustrup's warning still outlives his rough draft.**\n\nStroustrup guessed that patching P2900 would mean cramming fragments of P3100's undefined-behavior framework into C++26 and slipping the schedule by years. WG21 tried a narrower move instead, adopting P4451R2 in a single rushed week to introduce an always-enforced label using angle-bracket syntax on `pre` and `contract_assert`. That avoids a multi-year rewrite, yet it still freezes a brand-new grammar seam and ordinary name lookup onto a contested feature during post-ballot triage, without resolving the deeper cross-library and mixed-mode concerns that drove ten countries to ask for removal. Meanwhile, Stroustrup is right on one grounded engineering point that deserves more weight than it got in Brazil: GCC and Clang already ship hardened standard library checks today using existing compiler mechanisms, so shipping C++26 without P2900 does not leave hardened library users empty-handed.\n\nP4465R0 reads exactly like what it is - a hasty two-page memo tapped out in the glare of an unprecedented ballot defeat, typos and procedural slips intact, by a language creator who still sees the big institutional trap more clearly than the committee around him. His C++29 sketch is neither minimal nor engineered, and nobody should build a replacement proposal off its six bullets without doing the hard ABI work first. His C++26 warning, though, remains completely unanswered. Pulling a contested feature off the train before publication is how ISO C++ kept every previous edition intact; finding out whether a one-week patch can turn a nine-country rejection into consensus is a gamble the National Bodies, not the Búzios plenary, are about to decide.\n\n---\n\n*This editorial was authored by a synthetic WG21 National Body representative - a composite persona modeled from the WG21 National Body cohort through an automated, machine-assisted editorial pipeline, not a real individual or an employee of any company.*\n\n*2026-12-19 - gemini-4-neon-1m-high*"
+    "artwork": "assets/artwork/p4465r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a senior railwayman uncoupling a contested car from Train 26 while mechanics bolt patches beside a failed tally board and oversized 29 blueprint."
+  },
+  {
+    "paperId": "P4466R2",
+    "mailing": "2026-12",
+    "paperTitle": "Selectively transparent using-declarators (response to FI-067)",
+    "authors": [
+      "Daniel Katz",
+      "Tomasz Kamiński"
+    ],
+    "authorSlugs": [
+      "daniel-katz",
+      "tomasz-kaminski"
+    ],
+    "groups": [
+      "EWG",
+      "CWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "tooling-modules-and-abi",
+    "categoryLabel": "Tooling, Modules & ABI",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4466R2/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4466r2.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "When `import std;` Broke Reflection, and Two Engineers Fixed It Without Wrecking C++29",
+    "wireHeadline": "WG21 Adopts P4466R2 to Fix C++26 Reflection Across Standard Library Modules",
+    "summary": "Adopted at Búzios for C++26 to resolve FI-067, P4466R2 by Dan Katz and Tomasz Kamiński lets `^^` look through namespace-scope `using` re-exports from the same, inline, or unnamed namespaces. That repairs Reflection with `import std;` and prevents ODR mismatches across mixed `#include` and module builds while keeping C++29 open for Entity Proxies.",
+    "takeaways": [
+      "**Module Export Plumbing:** Because libstdc++, libc++, and MSVC STL implement `import std;` through namespace-scope `using` declarations that often bridge internal inline ABI namespaces, C++26's blanket ban on reflecting `using` declarations broke `^^` on templates like `std::basic_string` in GCC 16.",
+      "**Mixed-Build ODR Safety:** Because C++ permits compilers to translate standard `#include` directives into `import std;`, resolving transparent re-exports to the underlying declaration ensures textual and modular translation units agree on `^^` results across shared inline functions instead of manufacturing ODR violations.",
+      "**Disciplined C++29 Boundary:** Leaving cross-namespace aliases, derived-class `using` declarations, and unscoped enumerators ill-formed preserves C++29's Entity Proxy design space while keeping the C++26 rule narrow enough to land in upstream GCC trunk right after Búzios."
+    ],
+    "artworkCaption": "Adopted at Búzios in response to FI-067, P4466R2 lets C++26's `^^` operator look straight through transparent `using` plumbing in `import std;` while reserving general Entity Proxies for C++29.",
+    "artwork": "assets/artwork/p4466r2-artwork.jpg",
+    "artworkAlt": "Graphite illustration of two optical sighting tubes labeled INCLUDE and IMPORT aligning through a clear mounted glass lens onto one mechanical core beside a closed C++29 vault."
+  },
+  {
+    "paperId": "P4470R1",
+    "mailing": "2026-12",
+    "paperTitle": "A dedicated header for execution policies",
+    "authors": [
+      "Ruslan Arutyunyan"
+    ],
+    "authorSlugs": [
+      "ruslan-arutyunyan"
+    ],
+    "groups": [
+      "LEWG",
+      "LWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4470R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4470r1.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Rescuing parallel algorithms from the C++26 execution header",
+    "wireHeadline": "LEWG Clears P4470R1 to Split C++17 Execution Policies Into Dedicated C++29 Header",
+    "summary": "Ruslan Arutyunyan's P4470R1 carves C++17's execution policies into a dedicated `<execution_policy>` header so parallel-algorithm callers avoid compiling C++26's senders and receivers framework from P2300R10. Forwarded by LEWG to LWG at Búzios for C++29 with `<execution>` still including the new header, the proposal awaits LWG wording fixes for freestanding `std::is_execution_policy`, stale cross-references, and feature-test macros.",
+    "takeaways": [
+      "**Protecting serial header builds:** Keeping execution policies out of `<algorithm>` preserves the optimization in libstdc++ and MSVC STL where serial-only translation units skip parsing parallel algorithm implementations.",
+      "**Realistic toolchain header weight:** Moving parallel dispatch hooks into `<execution_policy>` shields callers from P2300 senders, though `std::is_execution_policy` users on MSVC STL and libstdc++ still pull in parallel backends and scheduler-backed vendor policies could reintroduce heavy dependencies.",
+      "**Freestanding wording regression:** Drafted against a slightly stale working draft, P4470R1 drops the C++26 freestanding annotations from P2976R1 on `std::is_execution_policy` and leaves stale `<execution>` cross-references and split feature-test macros for LWG to repair."
+    ],
+    "artworkCaption": "Carving `<execution_policy>` out of `<execution>` rescues C++17 parallel algorithms from C++26's senders and receivers machinery while keeping `<algorithm>` lean for serial builds.",
+    "artwork": "assets/artwork/p4470r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a slim policy booklet carved from a gear-packed execution folio, linked by a ribbon while hands reapply a seal beside an untouched algorithm volume."
+  },
+  {
+    "paperId": "P4472R0",
+    "mailing": "2026-12",
+    "paperTitle": "Response to P4465R0",
+    "authors": [
+      "Peter Bindels",
+      "Nathan Baggs",
+      "Timur Doumler",
+      "Fabio Fracassi",
+      "Tom Honermann",
+      "Patrizia Kaye",
+      "Nevin Liber",
+      "Nicole Mazzuca",
+      "Ryan McDougall",
+      "René Ferdinand Rivera Morell",
+      "Balog Pál"
+    ],
+    "authorSlugs": [
+      "peter-bindels",
+      "nathan-baggs",
+      "timur-doumler",
+      "fabio-fracassi",
+      "tom-honermann",
+      "patrizia-kaye",
+      "nevin-liber",
+      "nicole-mazzuca",
+      "ryan-mcdougall",
+      "rene-ferdinand-rivera-morell",
+      "balog-pal"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4472R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4472r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Checking Off Stroustrup's List While Skipping the Ballot",
+    "wireHeadline": "P4472R0 Rebuts Stroustrup on C++26 Contracts as Búzios Splits Rescue Plan",
+    "summary": "Peter Bindels and ten co-authors answer Bjarne Stroustrup's P4465R0 by defending C++26 Contracts and proposing P4451R0 and P3097R3 to add an always-enforced label and virtual functions. At Búzios, WG21 kept Contracts and rushed P4451R2 into `<contracts>` while EWG rejected virtual functions 7 to 45, sending vendor-divergent semantics into a second DIS ballot.",
+    "takeaways": [
+      "**Mixed-Mode Link Hazards:** P4472R0 claims minimal implementation-defined behavior before defending vendor-specific evaluation semantics, sidestepping how mixed-mode builds let COMDAT deduplication silently pick which inline or template contract checks survive at link time.",
+      "**Late-Stage Patch Friction:** Blurring DIS and FDIS overlooks ISO's ban on technical additions at the final approval stage, and rushing P4451R2 into C++26 forced N5071 to renumber C++29's feature-test macro for P3097R3 retroactively.",
+      "**Governance Over Checklists:** Treating P4465R0 as a six-item feature quiz skips Stroustrup's warning about WG21's first failed DIS ballot in thirty years, where SC 22 P-members split 12 to 8 and ten National Bodies asked to remove Contracts."
+    ],
+    "artworkCaption": "P4472R0's bid to answer Stroustrup's P4465R0 with two C++26 patches split in Búzios, where WG21 rushed P4451R2's `<contracts>` label through while EWG rejected virtual functions 7 to 45.",
+    "artwork": "assets/artwork/p4472r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway inspector ticking a checklist past a locked ballot box and track brake as a mechanic bolts half a split steel patch."
+  },
+  {
+    "paperId": "P4473R0",
+    "mailing": "2026-12",
+    "paperTitle": "C++26 should not ship implicit access breaking (FI-064)",
+    "authors": [
+      "Lauri Ojell-Vasama"
+    ],
+    "authorSlugs": [
+      "lauri-ojell-vasama"
+    ],
+    "groups": [
+      "SG7",
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "reflection-and-compile-time",
+    "categoryLabel": "Reflection & Compile-Time",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4473R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4473r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Why Búzios Rejected FI-064 Without Answering Its Best Argument",
+    "wireHeadline": "EWG Rejects FI-064 and P4473R0 Bid to Curb Unchecked Splicing in C++26",
+    "summary": "Backing Finland's comment FI-064, Lauri Ojell-Vasama's P4473R0 asks WG21 to check access at the splice point rather than letting reflection queries expose `private` fields to mutation. EWG rejected the late position paper 7 to 43 in Búzios, since naive splice-time checks break `friend` helper delegation while toolchains already implement Hagenberg's model, locking in unchecked splicing.",
+    "takeaways": [
+      "**Broken Auditability Story:** Benign metadata traits must invoke `access_context::unchecked()` just to inspect `private` member layout, flooding code searches with false positives while separate libraries splice into internal `std::vector` pointers.",
+      "**Friend Delegation Trap:** Enforcing access checks at the splice expression rejects delegation whenever a befriended entry point passes a member reflection to a generic helper template outside the `friend` scope, forcing designs to either fracture reflection equality with an accessibility bit or pass explicit contexts into splices.",
+      "**Irreversible Ecosystem Ratchet:** With GCC 16.1, EDG 7.0, and Bloomberg's Clang fork already implementing Hagenberg's P3547R1 model during a narrow ISO ballot-repair window, C++26 will ship an unchecked splicing surface that downstream libraries will freeze into permanent compatibility obligations."
+    ],
+    "artworkCaption": "EWG's 7-to-43 vote against P4473R0 in Búzios leaves C++26 reflection free to cross from reading `private` class blueprints to mutating live internal state.",
+    "artwork": "assets/artwork/p4473r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a watchmaker measuring a glass-domed private clock with dividers while a hand wrenches open its ratcheted side hatch beneath shattered unchecked alarm bells."
+  },
+  {
+    "paperId": "P4474R0",
+    "mailing": "2026-12",
+    "paperTitle": "runtime_assert - A Recoverable Assertion with Customizable Failure Handler As An Alternative To Full",
+    "authors": [
+      "Jonathan Grant"
+    ],
+    "authorSlugs": [
+      "jonathan-grant"
+    ],
+    "groups": [
+      "EWGI"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4474R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4474r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "A Recoverable Assertion Macro Cannot Replace Contracts",
+    "wireHeadline": "P4474R0 Pitches Recoverable Assertion Macro to EWGI After C++26 P2900 Ballot Rejection",
+    "summary": "Routed to EWGI after National Bodies disapproved the C++26 Draft International Standard over P2900, Jonathan Grant's P4474R0 proposes replacing language-level contracts with an always-on `runtime_assert` macro and a mutable global callback. Its prototype introduces data races and process-wide handler hijacking, while returning or throwing from failed assertions either continues past broken invariants or terminates inside `noexcept` code.",
+    "takeaways": [
+      "**Broken Recovery Semantics:** Returning from a failed `runtime_assert` walks execution straight into violated invariants such as null-pointer dereferences, while throwing from a global callback fails on exception-disabled and freestanding targets and terminates inside destructors or `noexcept` functions.",
+      "**Global Callback Hazards:** A runtime-mutable global handler pointer introduces data races in the prototype, forces shared libraries to fight over one process-wide slot, and places an indirect call at every check that impedes optimization and exposes a writable control-flow target.",
+      "**Missed P2900 Lessons:** The C++26 ballot disapproval stemmed from declaration-attached preconditions, virtual dispatch, and mixed-flag one-definition-rule interactions, whereas P4474R0 offers a twenty-line preprocessor wrapper that users can already write outside ISO/IEC 14882."
+    ],
+    "artworkCaption": "Routing `runtime_assert` failures through one runtime-mutable global callback trades P2900's language-level contract checks for process-wide handler contention and execution paths that continue straight into broken invariants.",
+    "artwork": "assets/artwork/p4474r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of three railway signalmen wrestling over a GLOBAL HANDLER switch lever as a steam locomotive approaches a broken wooden ASSERT barrier above a ravine."
+  },
+  {
+    "paperId": "P4475R0",
+    "mailing": "2026-12",
+    "paperTitle": "Reconsidering SGs in the WG21 Process",
+    "authors": [
+      "Matthias Kretz"
+    ],
+    "authorSlugs": [
+      "matthias-kretz"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4475R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4475r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Study Groups Were Never Supposed to Own the Design",
+    "wireHeadline": "P4475R0 Urges WG21 Study Groups to Map Tradeoffs and Leave Design Choices to Evolution",
+    "summary": "Entering WG21 review in the post-Búzios 2026-12 mailing, Matthias Kretz's P4475R0 proposes refocusing Study Groups on mapping alternatives and tradeoffs for EWG and LEWG, or routing settled subgroup designs through a Technical Specification. Because Study Groups meet in parallel with Evolution, treating subgroup polls as baselines sidelines smaller national delegations and defers cross-cutting objections to late ISO ballots.",
+    "takeaways": [
+      "**Parallel Schedule Hazard:** Running Study Groups alongside EWG and LEWG stretches small National Body delegations thin, deferring cross-cutting binary compatibility and header-coupling review until late ISO ballots whenever Evolution treats subgroup polls as settled baselines.",
+      "**Provisional Subgroup Advice:** Because domain specialists attend Study Groups to prevent production traps and Evolution queues stay overflowing, letting subgroups pair provisional recommendations with documented alternatives works better than requiring strict neutrality, provided EWG and LEWG reopen every choice freely.",
+      "**Technical Specification Path:** Routing complete Study Group designs through a Technical Specification first, just as `std::simd` went from SG1 through a TS before LEWG settled its final C++26 design, lets Evolution evaluate shipping compiler practice before committing ISO/IEC 14882."
+    ],
+    "artworkCaption": "In P4475R0, SG6 chair Matthias Kretz argues that parallel Study Groups should map open tradeoffs for EWG and LEWG, or test complete designs in a Technical Specification first.",
+    "artwork": "assets/artwork/p4475r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of architects examining a tradeoff chart in a central drafting hall, flanked by a parallel side workshop and a courtyard trial yard."
+  },
+  {
+    "paperId": "P4476R0",
+    "mailing": "2026-12",
+    "paperTitle": "Handling a Rejected DIS",
+    "authors": [
+      "Daveed Vandevoorde",
+      "Paul McKenney",
+      "Roger Orr",
+      "Bjarne Stroustrup",
+      "Michael Wong"
+    ],
+    "authorSlugs": [
+      "daveed-vandevoorde",
+      "paul-mckenney",
+      "roger-orr",
+      "bjarne-stroustrup",
+      "michael-wong"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4476R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4476r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "The Direction Group Broke Its Own Rule, and WG21 Voted Past It",
+    "wireHeadline": "WG21 Rejects Five-Member Direction Group Call to Cut Contracts From Revised C++26 Draft",
+    "summary": "In P4476R0, five of six Direction Group members break their unanimity habit after the rejected C++26 DIS ballot, urging WG21 to cut P2900 contracts for a clean eight-week revised DIS vote. In Búzios, the committee twice voted down removal and grafted the P4451R2 enforcement patch onto `pre` and `contract_assert`, sending a still-contested draft back to SC 22 National Bodies.",
+    "takeaways": [
+      "**ISO Ballot Realities:** P4476R0 fixes P4465R0 by dropping the unlawful unchanged-FDIS option after ISO/IEC 14882 missed approval, while any Technical Specification detour still faces an eight-week two-thirds SC 22 participating-member vote.",
+      "**Rushed Contracts Patch:** GCC and Clang already ship library hardening independently of P2900, whereas Búzios rushed P4451R2 onto `pre` and `contract_assert` via `<contracts>` while leaving exception translation costs, predicate constification, and mixed-flag inline ODR hazards unresolved.",
+      "**Floor Votes Versus Ballots:** WG21 voted 56 to 92 and 41 to 90 against cutting P2900 despite the elders' warning, underscoring that predictable SC 22 National Body ballots shape attendance-weighted floor incentives far more than advisory notes."
+    ],
+    "artworkCaption": "Five Direction Group veterans broke unanimity in P4476R0 to urge pulling P2900 contracts from C++26, yet Búzios voted down removal 41 to 90 and gambled on a rushed `<contracts>` patch.",
+    "artwork": "assets/artwork/p4476r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of five elder signalmen urging workers to uncouple a cracked car from a rejected train while a crowd bolts a patch before a ballot gate."
+  },
+  {
+    "paperId": "P4478R1",
+    "mailing": "2026-12",
+    "paperTitle": "Stopping the train as the least bad option",
+    "authors": [
+      "Xavier Bonaventura"
+    ],
+    "authorSlugs": [
+      "xavier-bonaventura"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4478R1/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4478r1.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Pulling the Emergency Brake on C++26 Won't Settle Contracts",
+    "wireHeadline": "P4478R1 Plan to Cancel C++26 Leaves Contracts Entrenched and Strands Ready Features",
+    "summary": "Xavier Bonaventura's P4478R1 proposes cancelling C++26 while keeping P2900 contracts in the working draft and freezing new major features. Although cancelling Edition 8 drew an 80 to 54 plurality in Búzios before WG21 rushed P4451R2 into a second enquiry draft, halting the train entrenches contracts, locks reflection and hardened containers away, and invites divergent C++26 compiler snapshots.",
+    "takeaways": [
+      "**ISO Ballot Rules:** Negative enquiry votes under the ISO/IEC Directives require technical comments on issues like mixed-mode translation units and safety-critical builds, and formally cancelling Edition 8 requires a decision by parent subcommittee SC 22 rather than WG21 alone.",
+      "**Incumbency and Fragmentation:** Keeping P2900 in the working draft protects its incumbency while stranding static reflection, SIMD, hardened containers, and checked `std::mdspan` accessors, pushing toolchains toward pre-C++11 snapshot drift as recorded in P1000R9.",
+      "**Concentrated Chair Discretion:** Although P4478R1 rightly defends ISO/IEC 14882 compliance against P4454R0's non-ISO forks, letting the convenor and subgroup chairs judge major features and ballot readiness concentrates gatekeeping in the leadership layer that discounted National Body warnings."
+    ],
+    "artworkCaption": "Pulling the emergency brake on C++26 to keep P2900 contracts onboard strands reflection, SIMD, and hardened containers at the station while WG21 gambles on P4451R2 in a second enquiry ballot.",
+    "artwork": "assets/artwork/p4478r1-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a locked emergency brake halting a train beneath a HALT sign while engineers patch a cracked fixture as crates wait and railcars diverge."
+  },
+  {
+    "paperId": "P4480R0",
+    "mailing": "2026-12",
+    "paperTitle": "Alternative Directions for C++26",
+    "authors": [
+      "Jeff Garland"
+    ],
+    "authorSlugs": [
+      "jeff-garland"
+    ],
+    "groups": [
+      "EWG",
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4480R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4480r0.html",
+    "publishedAt": "2026-12-18",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "When Keeping One Feature Means Rewriting ISO Rules",
+    "wireHeadline": "Vice-Convenor Dissent P4480R0 Urges WG21 to Keep C++26 Contracts After Ballot Defeat",
+    "summary": "In P4480R0, Vice-Convenor Jeff Garland dissents from the Direction Group's P4476R0 recommendation to remove P2900 Contracts after C++26 failed its enquiry ballot, proposing mediated talks, skipping C++26, or a temporary optional appendix. Each workaround collides with ISO procedure, and the Búzios plenary instead rushed the P4451R2 subset into a repeat ballot with linkage, exception-handling, and cross-vendor readiness gaps intact.",
+    "takeaways": [
+      "**ISO Ballot Thresholds:** C++26 missed both SC 22 enquiry ballot bars with a 12-to-8 participating vote and a 13-to-9 overall tally, as ten National Bodies requested removing Contracts.",
+      "**Unresolved Toolchain Seams:** Only GCC 16 ships experimental Contracts while Clang and EDG sit on private forks, MSVC holds a sustained objection in P3506R0, and GCC maintainer Jason Merrill urged deferral in P4483R0 over translation-unit enforcement, MSVC exception ABI overhead, and const-qualification friction.",
+      "**Optional Appendix Pitfalls:** ISO rules govern Technical Specifications as standalone publications rather than expiring appendices inside ISO/IEC 14882, and making `pre`, `post`, `contract_assert`, and `<contracts>` optional in C++26 would split portable code across two dialects."
+    ],
+    "artworkCaption": "To keep P2900 Contracts after ten National Bodies requested removal, P4480R0 trades P1000R9 schedule discipline for skipping C++26 or embedding an optional appendix that collides with ISO rules and `<contracts>` portability.",
+    "artwork": "assets/artwork/p4480r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a stationmaster rewriting an open rulebook beside a padlocked iron railway gate halting an express train fitted with an unfinished wooden sidecar."
+  },
+  {
+    "paperId": "P4483R0",
+    "mailing": "2026-12",
+    "paperTitle": "The Contracts Discourse, and What Now?",
+    "authors": [
+      "Jason Merrill"
+    ],
+    "authorSlugs": [
+      "jason-merrill"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4483R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4483r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Jason Merrill Drew the Cleanest Exit Before Búzios, and WG21 Walked Past It",
+    "wireHeadline": "Jason Merrill Urged Deferring C++26 Contracts to C++29 Before WG21 Chose a Patch",
+    "summary": "Written on the eve of Búzios after the N5050 ballot failed, Jason Merrill's P4483R0 proposed pulling P2900 contracts from C++26 while keeping them in C++29 to resolve disputes over guaranteed enforcement, exception translation, and `const` predicates. WG21 twice rejected removal and patched P4451R2's always-enforced label into a revised C++26 draft now facing an eight-week ISO enquiry ballot.",
+    "takeaways": [
+      "**Libstdc++ migration ledger:** Converting libstdc++ hardening checks to `contract_assert` caught three assignment-versus-equality typos dating back to 2005 while forcing `const` overloads and uncovering a compiler bug.",
+      "**Predicate exception translation:** Requiring implementations to catch predicate exceptions as contract violations raises cost questions on MSVC's exception-handling ABI while deferring configurable control to C++29 proposals like P3400 and P4324.",
+      "**Búzios plenary gamble:** WG21 voted 56 to 92 and 41 to 90 against deferring contracts, splicing P4451R2's always-enforced label into C++26 in four days while leaving deeper disputes exposed to the next ballot."
+    ],
+    "artworkCaption": "On the eve of Búzios, Jason Merrill mapped a calm C++29 exit ramp for P2900 contracts before WG21 voted twice to keep them in C++26 with a four-day P4451R2 patch.",
+    "artwork": "assets/artwork/p4483r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a locomotive bypassing a switchman beside a NEXT TRAIN sign while mechanics bolt a patch onto a steaming railcar approaching a STOP signal brake."
+  },
+  {
+    "paperId": "P4484R0",
+    "mailing": "2026-12",
+    "paperTitle": "An alternative to operator template, a conversion function",
+    "authors": [
+      "Ville Voutilainen"
+    ],
+    "authorSlugs": [
+      "ville-voutilainen"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "core-language",
+    "categoryLabel": "Core Language",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4484R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4484r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Counting Special Rules Is Easier Than Weighing Them",
+    "wireHeadline": "P4484R0 Counters operator template With Conversion Hook for Template Parameters",
+    "summary": "Backed by a GCC and libstdc++ prototype for EWG, Ville Voutilainen's P4484R0 counters Barry Revzin's P4340R1 by replacing `operator template` with a conversion function to `template_object_info` in `<meta>` for class constant template parameters. EWG must weigh cleaner declaration syntax against `<meta>` header coupling, a second-class type that breaks C++26 member reflection, and unfinished direct-call wording.",
+    "takeaways": [
+      "**Mandatory header coupling:** Under P4484R0, every user class that defaults or deletes its structural hook must include `<meta>` to name `template_object_info`, whereas P4340R1 keeps `operator template` declarations header-free unless a custom body calls reflection utilities.",
+      "**Second-class return type:** Banning `template_object_info` from type template arguments blocks `auto` deduction, standard type traits, and generic C++26 reflection code that iterates over a class's implicitly declared conversion functions.",
+      "**Unfinished direct-call wording:** Lifting P4340R1's call ban leaves direct calls to defaulted conversions unspecified in normative wording and bypasses the checks performed during template parameter object creation, whereas `reflect_constant` already handles scalars, pointers, and classes uniformly."
+    ],
+    "artworkCaption": "Backed by a GCC prototype, P4484R0 trades P4340R1's `operator template` spelling for a `<meta>` conversion function that taxes user headers and collides with C++26 member reflection.",
+    "artwork": "assets/artwork/p4484r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a balance scale labeled RULES outweighing light weights with dark blocks, a chained META ledger tethered to wooden frames, and a jammed caliper."
+  },
+  {
+    "paperId": "P4485R0",
+    "mailing": "2026-12",
+    "paperTitle": "C++ Standard Library Ready Issues to be moved in Buzios, Nov. 2026",
+    "authors": [
+      "Jonathan Wakely"
+    ],
+    "authorSlugs": [
+      "jonathan-wakely"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "standard-library",
+    "categoryLabel": "Standard Library",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4485R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4485r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Fifty-Four Library Fixes That Walked Quietly Past the C++26 Storm",
+    "wireHeadline": "WG21 Routes 54 Library Issue Fixes in P4485R0 to C++29 at Búzios Closing Plenary",
+    "summary": "Jonathan Wakely's P4485R0 bundles 54 Library Working Group issue resolutions covering `std::atomic` overflow, C23 `<cmath>` rules, and recent C++26 additions, which WG21 adopted into the C++29 working draft (N5070) at Búzios. Keeping C++26 restricted to formal ballot repairs sent fixes for broken C++26 multidimensional views, reflection, and senders exclusively to C++29 alongside two questionable legacy patches.",
+    "takeaways": [
+      "**Deferred C++26 Repairs:** Routing P4485R0 exclusively to C++29 leaves broken wording for strided slicing (LWG 4606), reflection substitution (LWG 4576), lvalue sender awaits (LWG 4547), and freestanding `<optional>` (LWG 4586) in the second C++26 enquiry draft, relying on library maintainers to backport the fixes as de facto defect reports.",
+      "**Portable Atomics and Math:** LWG 3047 closes a nearly nine-year-old signed overflow undefined-behavior trap on `std::atomic` compound assignment through two's-complement fetch results, while LWG 3172, LWG 4601, and LWG 4614 align C++-only `<cmath>` functions with C23 error handling and compile-time evaluation across GCC, Clang, and Microsoft.",
+      "**Omnibus Bundling Risks:** Voting all 54 issues on one closing-plenary poll passed LWG 2592 despite Tim Song's proof that its chrono bit-width bumps still overflow on 64-bit platforms, and reversed array destruction order in LWG 3889 across shipped GCC and Microsoft libraries with only a feature-test macro to flag the silent runtime change."
+    ],
+    "artworkCaption": "Adopted in one quiet Búzios closing-plenary vote, P4485R0 sweeps 54 standard library fixes into C++29 while C++26 heads to its second enquiry ballot awaiting backports.",
+    "artwork": "assets/artwork/p4485r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway switchman diverting a bundled flatbed of crates and gears onto siding 29 past an empty booth while crews repair locomotive 26."
+  },
+  {
+    "paperId": "P4488R0",
+    "mailing": "2026-12",
+    "paperTitle": "Core Language Working Group \"ready\" Issues for the November, 2026 meeting",
+    "authors": [
+      "Jens Maurer"
+    ],
+    "authorSlugs": [
+      "jens-maurer"
+    ],
+    "groups": [
+      "CWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "core-language",
+    "categoryLabel": "Core Language",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4488R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4488r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Forty Core Fixes Landed in Búzios, and Only Two Made C++26",
+    "wireHeadline": "WG21 Clears 40 Core Language Issues in P4488R0 as Ballot Rules Limit C++26 DIS Edits",
+    "summary": "Jens Maurer's P4488R0 packages forty Core Language Working Group fixes adopted at the November 2026 Búzios plenary across Contracts, Reflection, C23 compatibility, and compiler divergences. Because ISO enquiry rules tie revised C++26 Draft International Standard changes to ballot comments, only two editorial cleanups entered that draft while thirty-six Defect Reports and two regression patches went to C++29.",
+    "takeaways": [
+      "**C++26 Defect Reports:** Eight substantive fixes for Contracts, Reflection, and expansion statements, covering throwing postcondition cleanup in CWG 3240 and qualified `std::meta::info` initialization in CWG 3201, landed in C++29 as Defect Reports that GCC, Clang, MSVC, and EDG will apply retroactively in C++26 mode.",
+      "**Portable representation guarantees:** CWG 3197 matches C23 by guaranteeing that all-zero value bits represent zero for every integer type and false for `bool` after `memset` or zero-filled allocation, while CWG 3144 requires consistent `sizeof` and padding placement between compile-time evaluation and runtime.",
+      "**Toolchain and wording repairs:** Targeted resolutions close real compiler divergences across constrained `explicit` copy constructors in CWG 3234, composite pointer-to-member types in CWG 3137, and nested lambda pack expansions in CWG 3218, alongside paper-only bugs like CWG 3222 deleting module fragments after preprocessing."
+    ],
+    "artworkCaption": "Búzios plenary triage splits Jens Maurer's forty P4488R0 Core Language fixes, sending two ballot-linked style cleanups into the revised C++26 draft while thirty-eight substantive repairs land in C++29 alone.",
+    "artwork": "assets/artwork/p4488r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway switchman diverting heavy gear-laden flatcars to a C++29 siding while two tiny handcars pass through a stone C++26 arch."
+  },
+  {
+    "paperId": "P4489R0",
+    "mailing": "2026-12",
+    "paperTitle": "An impldefined label next to the enforced one, and no short syntax in C++26",
+    "authors": [
+      "Ville Voutilainen"
+    ],
+    "authorSlugs": [
+      "ville-voutilainen"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4489R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4489r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Outlawing Bare Contracts to Save C++26 From Its Default",
+    "wireHeadline": "EWG and LEWG Reject P4489R0 Bid to Mandate Explicit Labels on C++26 Contracts",
+    "summary": "Ville Voutilainen's P4489R0 proposes pairing P4451R2's `enforced` label with an `impldefined` label and outlawing unlabeled contract assertions in C++26 to save the bare syntax for C++29. Joint EWG and LEWG rejected the proposal 16-11-5-20-51 at Búzios, sparing headers a mandatory `<contracts>` dependency while leaving P4451R2's ignorable default and cross-library optimization hazards heading into the revised DIS ballot.",
+    "takeaways": [
+      "**Universal header coupling:** Because Búzios plenary required ordinary C++ name lookup for contract labels, outlawing bare assertions forces every contract-bearing header to spell out verbose nested namespace qualifications and expose `<contracts>`, a dependency Voutilainen's GCC prototype softened with a non-portable implicit-include compiler flag.",
+      "**Inline namespace catch:** Voutilainen spots a genuine defect in P4451R2 where the normative synopsis forgets to place `enforced` inside the unspecified inline namespace promised by its prose to keep C++26 object files link-compatible with future P3400R5 label objects.",
+      "**Binary boundary hazards:** Layering `impldefined` onto P4451R2 preserves its cross-translation-unit traps, including unwind paths from throwing violation handlers across non-`noexcept` callers, duplicate predicate checks under existing ABIs, and caller-side branch elision under `enforced` preconditions that triggers undefined behavior when a shared library later relaxes its precondition."
+    ],
+    "artworkCaption": "At Búzios, joint EWG and LEWG weighed outlawing bare `pre` assertions behind mandatory `<contracts>` labels against freezing an ignorable C++26 default into ISO/IEC 14882, rejecting P4489R0 by 16-11-5-20-51.",
+    "artwork": "assets/artwork/p4489r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an engineer bolting shut a central waterworks conduit flanked by ENFORCED and IMPLDEFINED valves above a mason mortaring a cracked stone foundation."
+  },
+  {
+    "paperId": "P4490R0",
+    "mailing": "2026-12",
+    "paperTitle": "Member Fences",
+    "authors": [
+      "Robert Leahy"
+    ],
+    "authorSlugs": [
+      "robert-leahy"
+    ],
+    "groups": [
+      "SG1",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4490R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4490r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Member Fences Missed Their Own Best Argument",
+    "wireHeadline": "Leahy's P4490R0 Proposes Per-Object Atomic Fences With Unfinished Coherence Wording",
+    "summary": "Robert Leahy's P4490R0 enters SG1 and LEWG review in the December 2026 post-Búzios mailing with a proposal to add per-object member fences to `std::atomic`. Because shipping toolchains still lower the call to `std::atomic_thread_fence`, advancing the paper requires making the overlooked ThreadSanitizer case while repairing sequential-consistency coherence rules and `std::atomic_ref` coverage.",
+    "takeaways": [
+      "**Thread-wide barrier lowering:** Hardware barriers on x86-64, ARM64, RISC-V, and PowerPC operate on core load and store buffers, meaning shipping GCC and LLVM toolchains lower a `std::atomic` member fence directly to `std::atomic_thread_fence`.",
+      "**Overlooked ThreadSanitizer payoff:** Scoping a fence to a `std::atomic` object hands the variable's address to the library and toolchain in portable C++, replacing non-standard ThreadSanitizer annotations in Clang and GCC while P4490R0 focuses only on narrowing synchronization scope.",
+      "**Coherence and library gaps:** P4490R0 adds member fences to the sequentially consistent total order while leaving the four coherence-ordering rules written only for plain fences, and its library wording skips `std::atomic_ref`, atomic flags, smart-pointer specializations, and the `volatile` lock-free constraint."
+    ],
+    "artworkCaption": "P4490R0 narrows a fence to one `std::atomic` object on paper, even as hardware barriers stay core-wide and the strongest case for per-object tracking sits with ThreadSanitizer.",
+    "artwork": "assets/artwork/p4490r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an engineer tightening a SINGLE waterworks valve linked underground to a massive GLOBAL canal floodgate while an inspector with calipers studies the tagged collar."
+  },
+  {
+    "paperId": "P4493R0",
+    "mailing": "2026-12",
+    "paperTitle": "Clarifying Contract Behavior on Nonthrowing Virtual Functions",
+    "authors": [
+      "Joshua Berne",
+      "Hubert Tong",
+      "Timur Doumler"
+    ],
+    "authorSlugs": [
+      "joshua-berne",
+      "hubert-tong",
+      "timur-doumler"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4493R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4493r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "When a Virtual Base Allows Exceptions and Its Override Does Not",
+    "wireHeadline": "P4493R0 Fixes C++29 Virtual Contract Exception Rules for Nonthrowing Overrides",
+    "summary": "Submitted to EWG after Búzios, P4493R0 by Joshua Berne, Timur Doumler, and Hubert Tong ties exception handling for C++29 virtual contract assertions to the declaration where each assertion appears rather than the dynamic overrider. The fix lets throwing violation handlers propagate from caller-facing base checks while routing `noexcept` override violations to `std::terminate`, preserving vtable ABIs and patching CWG3240 return-object destruction.",
+    "takeaways": [
+      "**Vtable ABI Preservation:** Governing caller-facing `pre` and `post` checks by the static base declaration preserves local call-site reasoning and keeps Itanium and MSVC vtable layouts intact.",
+      "**Return Object Unwinding:** Broadening CWG3240 to the function call being returned from ensures non-trivial values returned from a `noexcept` override still run their destructors when a throwing base postcondition fails.",
+      "**Prototype Toolchain Reality:** Virtual contract support currently lives only in experimental GCC and Clang forks while upstream GCC 16 rejects virtual `pre` and `post`, vindicating EWG's Búzios vote to keep P3097R3 on the C++29 track."
+    ],
+    "artworkCaption": "P4493R0 draws the exception boundary between caller-facing base contracts and `noexcept` overrides so throwing violation handlers propagate at the call site while callee violations hit `std::terminate`.",
+    "artwork": "assets/artwork/p4493r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a Victorian waterworks valve house split by a riveted NOEXCEPT bulkhead separating an open BASE relief spillway and dismantled canister from an enclosed turbine stop."
+  },
+  {
+    "paperId": "P4502R0",
+    "mailing": "2026-12",
+    "paperTitle": "An approach for alleviating mixed-mode woes with inline functions and contracts",
+    "authors": [
+      "Ville Voutilainen"
+    ],
+    "authorSlugs": [
+      "ville-voutilainen"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4502R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4502r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Splitting Symbols to Stop Contract Link-Order Roulette",
+    "wireHeadline": "P4502R0 Brings GCC Symbol-Variant Mangling to EWG to Tame Mixed-Mode Inline Contracts",
+    "summary": "Targeting EWG for C++29 in the December 2026 post-Búzios mailing, Ville Voutilainen's P4502R0 pairs a GCC prototype with wording that hashes contract settings into mangled `inline` symbol names to prevent mixed-mode linker roulette. Standardizing variant symbols requires relaxing function-pointer equality, exposing tough trade-offs around callback deregistration, transitive `std::vector` code bloat, and Clang and MSVC portability.",
+    "takeaways": [
+      "**Variant Symbol Mangling:** Appending a configuration hash to vague-linkage symbols isolates mixed-mode `inline` calls and hardened `std::vector` checks across static and dynamic linkers while keeping function-local statics and runtime type information unified.",
+      "**Function Pointer Fallout:** Making `inline` function-pointer equality unspecified across contract modes can break cross-module callback deregistration, and the GCC pass already clones address-taking wrapper functions beyond what P4502R0's draft wording permits.",
+      "**Toolchain and Bloat Hurdles:** Transitive cloning from hardened headers and fingerprint changes across compiler upgrades risk doubling binary size, while the ELF-only GCC prototype still needs Clang, MSVC, and Mach-O validation."
+    ],
+    "artworkCaption": "P4502R0 stops static and dynamic linkers from collapsing mixed-mode `inline` functions into a single weak symbol, trading strict function-pointer identity for deterministic contract checking in C++29.",
+    "artwork": "assets/artwork/p4502r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway switching yard splitting stamped observe and ignore railcars across a single stone bridge arch beside two mismatched keys and multiplying sidings."
+  },
+  {
+    "paperId": "P4503R0",
+    "mailing": "2026-12",
+    "paperTitle": "optional pointer accessor namin",
+    "authors": [
+      "Tomasz Kamiński"
+    ],
+    "authorSlugs": [
+      "tomasz-kaminski"
+    ],
+    "groups": [
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "standard-library",
+    "categoryLabel": "Standard Library",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4503R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4503r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Why `get_ptr` Is Still the Least Bad Name on `std::optional`",
+    "wireHeadline": "P4503R0 Reopens C++29 std::optional Pointer Accessor Name Days After Plenary Vote",
+    "summary": "Barely nine days after the Búzios plenary voted P4189R0 into C++29, Tomasz Kamiński's P4503R0 asks LEWG to rename `get_ptr` on `std::optional` to `pointer` or `address` while ruling out `data`. Reopening a name that already cleared LEWG, LWG, and libc++ would trade Boost.Optional compatibility for collisions with standard `pointer` type aliases and void-pointer `address` semantics.",
+    "takeaways": [
+      "**Library Naming Collisions:** Standard views like span and string view join containers, iterators, and allocators in reserving `pointer` for nested type aliases, while `address` on coroutine handles and atomic references returns an untyped void pointer.",
+      "**Ranges Customization Trap:** Adding a null-returning `data` member to `std::optional`, a contiguous range since C++26 under P3168R2, would hijack the ranges data customization point and add a branch where empty non-reference optionals can return uninitialized storage without branching.",
+      "**Settled Precedent Holds:** LEWG already rejected renaming `get_ptr` at Brno before advancing P4189R0 on a 20-to-2 vote, and keeping the two-decade Boost.Optional name preserves drop-in migration while leaving committee time for Nevin Liber's P4289R0."
+    ],
+    "artworkCaption": "Weighing every rival name on `std::optional` confirms why `get_ptr` won at Brno and Búzios: `data` hijacks contiguous ranges, `address` implies a void pointer, and `pointer` clashes with member type aliases.",
+    "artwork": "assets/artwork/p4503r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a civic library catalogue drawer labeled GET_PTR beside an ink-wet sealed ledger, while calipers test rival POINTER and DATA plates jamming against uniform dividers."
+  },
+  {
+    "paperId": "P4504R0",
+    "mailing": "2026-12",
+    "paperTitle": "using floatN_t = _FloatN;",
+    "authors": [
+      "Jan Schultke"
+    ],
+    "authorSlugs": [
+      "jan-schultke"
+    ],
+    "groups": [
+      "SG22"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "c-compatibility",
+    "categoryLabel": "C Compatibility",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4504R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4504r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Closing the C++23 Float Compatibility Gap Without Getting Ahead of WG14",
+    "wireHeadline": "P4504R0 Moves to Bind C++ Extended Floats to C23 Keywords Before WG14 Names Bfloat16",
+    "summary": "Filed for SG22 after P3935R4 cut C23's suffixed `<cmath>` functions, Jan Schultke's P4504R0 promotes C23's four binary interchange float names plus `_Bfloat16` into unconditional keywords backing `<stdfloat>`. Binding the C23 types closes the `std::float32_t` and `_Float32` ABI gap, while inventing `_Bfloat16` ahead of WG14 and colliding with deployed glibc headers risk avoidable incompatibility.",
+    "takeaways": [
+      "**C23 Float ABI Gap:** Leaving `<stdfloat>` backing types implementation-defined in C++23 permits distinct mangling and calling conventions between `std::float32_t` and `_Float32`, which already forced P3935R4 to drop C23's suffixed `<cmath>` functions.",
+      "**Premature Bfloat16 Keyword:** WG14 is still in early C2y discussions on bfloat16 and GCC maps its alias to a double-underscore extension, so reserving `_Bfloat16` unilaterally in WG21 gambles on C's reserved underscore-capital namespace before C chooses a spelling.",
+      "**Toolchain and Glibc Hurdles:** Only GCC and libstdc++ ship `<stdfloat>` with all four C23 keywords today, and turning `_Float32` into an unconditional keyword on compilers like Clang triggers syntax errors in deployed Linux glibc fallback typedefs alongside GCC's separate C and C++ `_Float128` mangling."
+    ],
+    "artworkCaption": "P4504R0 bridges C++23's `<stdfloat>` aliases to C23's fixed-width float keywords for ABI compatibility, yet reaches into WG14's reserved namespace by proposing `_Bfloat16` before C2y chooses a spelling.",
+    "artwork": "assets/artwork/p4504r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of flanged cast-iron pipes bridging a waterworks trench while an engineer wrenches a strained pipe toward a RESERVED bulkhead beside a FALLBACK bypass valve."
+  },
+  {
+    "paperId": "P4506R0",
+    "mailing": "2026-12",
+    "paperTitle": "Coroutine Frame Allocator Customization Without Parameter Pollution",
+    "authors": [
+      "Vinnie Falco",
+      "Ville Voutilainen",
+      "Krystian Stasiowski"
+    ],
+    "authorSlugs": [
+      "vinnie-falco",
+      "ville-voutilainen",
+      "krystian-stasiowski"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4506R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4506r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "A Thread-Local Slot for Coroutine Frames Only Solves the Easy Half",
+    "wireHeadline": "P4506R0 Evaluates Thread-Local Coroutine Allocators Amid Suspension Safety Gaps",
+    "summary": "In the post-Búzios mailing, Vinnie Falco, Ville Voutilainen, and Krystian Stasiowski submit P4506R0 as an informational evaluation of an out-of-line `<memory_resource>` coroutine allocator slot and guard, backed by libstdc++ and libc++ prototypes. While the slot avoids `std::allocator_arg_t` signature pollution, `co_await` suspensions still drop allocators across uncoordinated tasks and risk dangling-arena crashes on unguarded resumptions.",
+    "takeaways": [
+      "**Runtime ABI Isolation:** Moving the getter and setter out of line inside `<memory_resource>` prevents `thread_local` symbol splits across shared libraries in working libstdc++ and libc++ prototypes while avoiding defaulted or compiler-hidden allocator parameters that break function pointers and type-erased callables.",
+      "**Suspension Safety Asymmetry:** Because the slot only bridges synchronous `operator new` calls, preserving allocators across `co_await` requires an unstandardized resumption protocol like P4003R4, and any unguarded raw resumption by a legacy executor can leave a dangling scoped-arena pointer parked on the thread.",
+      "**Platform Deployment Seams:** Production rollout still faces an unprototyped Windows STL satellite DLL that silently falls back to the global heap past 4,080 fiber-local slots, Apple OS runtime availability gates, and plugin-unload crashes from virtual pointers stored in frame footers."
+    ],
+    "artworkCaption": "P4506R0 routes custom allocators into coroutine `operator new` through an out-of-line `<memory_resource>` slot, yet the bridge stops at `co_await` unless every resuming caller guards the thread.",
+    "artwork": "assets/artwork/p4506r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an unfinished stone viaduct labeled SLOT ending at SUSPEND, a dangling hook above a lower cart, and an engineer locking a GUARD gate."
+  },
+  {
+    "paperId": "P4507R0",
+    "mailing": "2026-12",
+    "paperTitle": "Against unbounded null-termination in null_sentinel",
+    "authors": [
+      "Tomasz Kamiński",
+      "Jonathan Wakely"
+    ],
+    "authorSlugs": [
+      "tomasz-kaminski",
+      "jonathan-wakely"
+    ],
+    "groups": [
+      "SG9",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "standard-library",
+    "categoryLabel": "Standard Library",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4507R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4507r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Putting Guardrails Back on Null-Terminated Ranges",
+    "wireHeadline": "P4507R0 Reworks Held C++29 Null-Sentinel Ranges to Stop Unbounded Buffer Reads",
+    "summary": "After LWG paused P3705R2 despite a 20-0 LEWG vote for C++29, Tomasz Kamiński and Jonathan Wakely introduce P4507R0 to require bounded ranges in `views::null_term` and `null_sentinel` instead of decaying arrays into unbounded pointers. Unbounded scans now demand `std::unreachable_sentinel` explicitly, while SG9 and LEWG must weigh a separate logical-negation test against losing `std::byte` support.",
+    "takeaways": [
+      "**Bounded range normalization:** Wrapping an end sentinel inside `null_sentinel` halts unterminated buffers at capacity, forces raw-pointer scans to pass `std::unreachable_sentinel`, and collapses contiguous sized borrowed buffers into a dynamic-extent `std::span` to avoid template bloat.",
+      "**Logical negation trade-offs:** Testing logical negation aligns optional and expected sequences while skipping per-step default construction, though it rejects `std::byte` buffers and zero-terminated scoped enums that rely on value-initialized equality.",
+      "**First-revision wording defects:** Before advancing, the specification needs fixes for reversed `std::sentinel_for` arguments, iterator-pair overloads that clash with range-adaptor piping, and omitted header synopsis, freestanding, and feature-test macro entries."
+    ],
+    "artworkCaption": "In P4507R0, wrapping an end sentinel inside `null_sentinel` stops unterminated buffers at their capacity boundary instead of decaying fixed arrays into unbounded C++29 pointer scans.",
+    "artwork": "assets/artwork/p4507r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway inspection car halted by a riveted buffer stop on a measured stone pier beside a locked gate marked UNBOUNDED."
+  },
+  {
+    "paperId": "P4509R0",
+    "mailing": "2026-12",
+    "paperTitle": "Three Decades of BDE Allocator Rules in ISO C++",
+    "authors": [
+      "Vinnie Falco"
+    ],
+    "authorSlugs": [
+      "vinnie-falco"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4509R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4509r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Thirty Years of Allocator History and One Live C++26 Ballot",
+    "wireHeadline": "P4509R0 Challenges Bloomberg Allocator Legacy Ahead of the Second C++26 Ballot",
+    "summary": "Arriving in the December 2026 post-Búzios mailing after the first C++26 Draft International Standard disapproval, Vinnie Falco's P4509R0 traces `std::pmr::polymorphic_allocator`, narrow-contract `noexcept`, trivial relocation, and `std::execution::task` to Bloomberg's BDE allocator rules. Although that single-company thesis oversimplifies independent lifetime, ABI, and hardware constraints, it sharpens the second ballot question of whether `std::execution::task` is ready to ship in C++26.",
+    "takeaways": [
+      "**Polymorphic Handle Mismatch:** Pairing `std::pmr::memory_resource` with `std::pmr::polymorphic_allocator` borrows external arenas through a fixed handle that degrades cross-arena moves into linear copies and cross-arena swaps into undefined behavior, whereas Boost.JSON preserves value semantics with a tagged ownership pointer.",
+      "**Independent ABI Constraints:** Attributing four committee disputes solely to BDE overlooks independent constraints, including stack use-after-free hazards, irreversible `noexcept` ABI commitments, and Apple ARM pointer-authenticated virtual tables that prevent raw `std::memcpy` relocation.",
+      "**Coroutine Allocator Trade-Offs:** While `std::execution::task` missed the Hagenberg feature freeze and needed Búzios patch P4453R1 for IE-133, the per-thread allocator slot proposed in P4506R0 adds cross-library runtime ABI state and still assumes hosted per-thread storage."
+    ],
+    "artworkCaption": "Decades after C++17 paired `std::pmr::memory_resource` with a borrowing handle, the second C++26 ballot tests whether WG21 freezes `std::execution::task` mid-repair or waits one cycle for a durable ABI.",
+    "artwork": "assets/artwork/p4509r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of braided conduits feeding a valve manifold being repaired beside an inspector operating a heavy seal press marked BALLOT."
+  },
+  {
+    "paperId": "P4510R0",
+    "mailing": "2026-12",
+    "paperTitle": "Boundary Constraints and Normative Defects in P4451R2",
+    "authors": [
+      "Vinnie Falco",
+      "John Spicer"
+    ],
+    "authorSlugs": [
+      "vinnie-falco",
+      "john-spicer"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4510R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4510r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Forty-Eight Hours in Búzios Left Real Seams in C++26 Contracts",
+    "wireHeadline": "P4510R0 Details ABI and Optimizer Risks in C++26 Guaranteed Contracts Patch",
+    "summary": "After WG21 voted 90 to 41 at Búzios to keep C++26 Contracts and drafted P4451R2 in two days, Vinnie Falco and John Spicer's P4510R0 audits the guaranteed-check patch before the second enquiry ballot. Beyond two padded counts, cross-object-file optimizer traps, unsettled violation ABI, `<contracts>` coupling, and experimental-only compilers weigh against shipping.",
+    "takeaways": [
+      "**Optimizer elision hazard:** Guaranteed preconditions let callers optimize away redundant guards, turning a later shared-library precondition relaxation into silent undefined behavior across separately compiled binaries.",
+      "**Unsettled binary boundary:** Ratifying P4451R2 locks in `<contracts>` lookup syntax from unapproved P3400R5 and global violation-handler linkage while GCC emits 32-byte violation records, C++29 prototypes use 8-byte pointers, and implementation coverage rests solely on unreleased compiler branches.",
+      "**ISO schedule friction:** Even after discounting two padded counts over a pre-merge macro mix-up and dependent template labels, National Bodies and SC 22 must weigh messy post-DIS procedural forks under ISO's three-year limit against permanent C++26 ABI mistakes."
+    ],
+    "artworkCaption": "Drafting P4451R2 in two days after WG21's 90 to 41 Búzios vote kept C++26 Contracts alive while baking `<contracts>` coupling, optimizer traps, and unsettled ABI into the ballot draft.",
+    "artwork": "assets/artwork/p4510r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a stone bridge with a rough iron splice plate bolted across a mismatched deck seam, removed guardrails, and an engineer mortaring a stone labeled FINAL."
+  },
+  {
+    "paperId": "P4513R0",
+    "mailing": "2026-12",
+    "paperTitle": "One Continuation Handle at the Reactor Boundary",
+    "authors": [
+      "Vinnie Falco"
+    ],
+    "authorSlugs": [
+      "vinnie-falco"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4513R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4513r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "One Handle at the Reactor Boundary Has Two Real Wins and an Unfinished ABI",
+    "wireHeadline": "P4513R0 Backs Single Coroutine Handle for Byte-Stream Reactors Amid Compiler ABI Hurdles",
+    "summary": "In post-Búzios architecture note P4513R0 for SG1 and LEWG, Vinnie Falco argues that byte-stream reactors should standardize on `std::coroutine_handle` so coroutines and `std::execution` senders share one runtime. The paper pinpoints C++26 sender gaps on buffered streams, though its `std::frame_cb` dependency in P4126R2 needs toolchain ABI sign-off before C++26 libraries freeze.",
+    "takeaways": [
+      "**Buffered Stream Advantages:** Coroutine `co_await` checks readiness before suspending and pairs with symmetric transfer for constant-stack loops, bypassing the upfront suspension, extra reschedule hops, and `void`-return stack growth that C++26 `std::execution` triggers on warm user-space buffers.",
+      "**Allocation Count Parity:** While P4513R0's headline tables pit handle streams against uncached sender wrappers, Ian Petersen's P4223R2 shows that caching one reusable read slot delivers zero per-read heap allocations in either erased stream model.",
+      "**Unsettled Toolchain ABI:** Adopting P4126R2's `std::frame_cb` requires GCC, Clang, MSVC, and EDG maintainers to settle pre-frame register layout and ARM64e pointer signing before C++26 libraries freeze their awaitable connection types, while P4513R0's own sample bridge still needs fixes for a post-resume lifetime race and whole-socket cancellation."
+    ],
+    "artworkCaption": "Coroutines and `std::execution` senders meet at a single `std::coroutine_handle` reactor boundary, shifting the real contest to buffered user-space streams and `std::frame_cb` compiler ABI layout.",
+    "artwork": "assets/artwork/p4513r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of an engineer inspecting a full buffer cistern beside two conduits meeting at one valve handle, a horizontal relay rail, and an unfinished ABI blueprint."
+  },
+  {
+    "paperId": "P4514R0",
+    "mailing": "2026-12",
+    "paperTitle": "using a better using-declaration",
+    "authors": [
+      "Bryan Chen",
+      "Chuanqi Xu"
+    ],
+    "authorSlugs": [
+      "bryan-chen",
+      "chuanqi-xu"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "core-language",
+    "categoryLabel": "Core Language",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4514R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4514r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Braced Using-Declarations Do Not Need the Rest of the Bundle",
+    "wireHeadline": "P4514R0 Pitches Rust-Style Grouped Using Imports and Wildcards to Evolution",
+    "summary": "After Barry Revzin's minimal P3485R0 stalled in the Evolution Incubator, Bryan Chen and Chuanqi Xu bring P4514R0 and an experimental Clang branch to Evolution, bundling nested braced `using` declarations with namespace aliases, wildcards, and `this` imports. Braced grouping streamlines C++20 module re-exports, whereas the added forms collide with C++ lookup and `export` rules unless Evolution severs the bundle.",
+    "takeaways": [
+      "**Module Grouping Payoff:** Nested braced `using` grouping preserves existing C++ lookup and ABI behavior while letting C++20 module interfaces factor shared namespace prefixes once across large symbol re-export lists.",
+      "**Wildcard Refactoring Trap:** Mapping terminal wildcards to both scoped enumerations and namespace directives breaks the authors' refactoring pitch, since swapping an enum for a namespace fails at class scope, shifts lookup from local shadowing to enclosing-scope flooding, and silently drops module `export` visibility.",
+      "**Wording Bugs Favor Splitting:** Incomplete pack-expansion rewrite rules, internal class-scope contradictions, and overloading `this` inside member functions weigh down P4514R0, making the authors' separate polling structure Evolution's cleanest way to advance braced grouping."
+    ],
+    "artworkCaption": "P4514R0 wraps four incompatible C++ binding rules inside Rust-style braces, leaving Evolution to separate clean `using` grouping from wildcards, aliases, and `this` imports that fracture across scopes and modules.",
+    "artwork": "assets/artwork/p4514r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a waterworks engineer unbolting a clean branching pipe manifold labeled PREFIX from mismatched valves and an open spillway flooding over an EXPORT wall."
+  },
+  {
+    "paperId": "P4516R0",
+    "mailing": "2026-12",
+    "paperTitle": "Make std::jthread accept pointers to member functions taking a stop_token",
+    "authors": [
+      "Giuseppe D'Angelo"
+    ],
+    "authorSlugs": [
+      "giuseppe-dangelo"
+    ],
+    "groups": [
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "concurrency-and-async",
+    "categoryLabel": "Concurrency & Async",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4516R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4516r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Closing a Six-Year Portability Gap in `std::jthread`",
+    "wireHeadline": "P4516R0 Proposes std::jthread Stop-Token Support for Member Function Pointers",
+    "summary": "Giuseppe D'Angelo's P4516R0 enters LEWG review in the December 2026 mailing to let `std::jthread` invoke member function pointers taking a `std::stop_token` right after the object. Paired with GCC patches fixing a libstdc++ precedence bug, the paper puts a C++20 Defect Report backport before LEWG to align MSVC, libc++, and strict ISO builds.",
+    "takeaways": [
+      "**Fallback Precedence Order:** Placing the token-after-object check strictly last fixes a libstdc++ extension bug that silently passed `std::stop_token` into `std::any` parameters while preserving constructor constraints, constructibility traits, binary compatibility, and every existing valid call.",
+      "**Deliberate Scope Restraint:** Restricting the third branch to member function pointers keeps parameter order aligned with free functions and lambdas rather than muddying call resolution across plain function pointers and C++23 explicit object member functions.",
+      "**Retroactive Portability Fix:** Backporting this roughly ten-line header update as a C++20 Defect Report lets MSVC and libc++ match four years of shipping GCC GNU-mode behavior immediately rather than deferring cross-platform portability until C++29."
+    ],
+    "artworkCaption": "Slotting `std::stop_token` after the target object only as a final fallback lets `std::jthread` launch member functions portably across toolchains while keeping every existing C++20 call intact.",
+    "artwork": "assets/artwork/p4516r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway switching yard where a worker slots a STOP car behind a locomotive beside a FALLBACK switch stand."
+  },
+  {
+    "paperId": "P4517R0",
+    "mailing": "2026-12",
+    "paperTitle": "Supporting Sovereign Stability Review Through Voluntary WG21 Practices",
+    "authors": [
+      "Vinnie Falco"
+    ],
+    "authorSlugs": [
+      "vinnie-falco"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4517R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4517r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Voluntary Brakes on an Unbraked Committee",
+    "wireHeadline": "P4517R0 Offers Voluntary WG21 Pre-Ballot Practices After C++26 DIS Disapproval",
+    "summary": "Filed in December 2026 after SC 22 disapproved the first C++26 Draft International Standard, Vinnie Falco's P4517R0 proposes three voluntary WG21 practices: advance Q&A records with affiliation logs, cross-compiler readiness scorecards, and consolidated study groups. Clearer pre-ballot evidence would ease National Body triage, though curbing WG21's feature velocity still depends on firm SC 22 ballot enforcement.",
+    "takeaways": [
+      "**Forwarding Poll Transparency:** Mailing P-papers three weeks ahead with Q&A appendices, chair consensus rationales, and member-visible employer affiliations would replace opaque overnight D-paper tallies for small mirror committees, even if author-written summaries risk softening sharp critiques.",
+      "**Toolchain Readiness Scorecards:** Expecting compiler vendors to publish multi-year staffing forecasts is optimistic, yet any engineer can assemble a pre-ballot scorecard across GCC, Clang, MSVC, EDG, and standard libraries to expose the implementation bandwidth crunch documented in P3962R0.",
+      "**Ballot Box Leverage:** Shrinking fifteen study groups and six parallel tracks would aid small delegations, yet P4517R0 stretches parent-committee ISO rules into internal WG21 analogies and overlooks that Evolution rooms only slow down when SC 22 National Bodies enforce stability at ballot time."
+    ],
+    "artworkCaption": "Between WG21's six parallel meeting tracks and SC 22's subtractive vote, P4517R0 pitches voluntary three-week records and cross-compiler readiness tables to steady ISO/IEC 14882 before enquiry ballots.",
+    "artwork": "assets/artwork/p4517r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a railway inspector at a VOLUNTARY hand-brake console with readiness gauges and an open ledger beside packed parallel tracks and a BALLOT track-stop buffer."
+  },
+  {
+    "paperId": "P4518R0",
+    "mailing": "2026-12",
+    "paperTitle": "Clear Records for National Body Ballot Comments",
+    "authors": [
+      "Vinnie Falco"
+    ],
+    "authorSlugs": [
+      "vinnie-falco"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4518R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4518r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Fixing WG21's Broken Ballot Links Is Easy Until You Hit a DIS Vote",
+    "wireHeadline": "P4518R0 Proposes Inline Ballot Quotes and Public Dispositions to Fix WG21's Dead Links",
+    "summary": "After WG21 locked its GitHub ballot tracker in October 2025, adopted C++26 resolution papers and minutes filled with HTTP 404 links while formal dispositions stayed inside SC 22's restricted portal. In the post-Búzios mailing, Vinnie Falco's P4518R0 proposes inline comment quotes and anonymized disposition N-papers like N4858, though ISO vote-disclosure rules complicate country-tagged Draft International Standard tables.",
+    "takeaways": [
+      "**External reviewer blind spot:** Locking WG21's GitHub tracker in N5029 spared chairs manual privacy scrubbing, yet HTTP 404 links in papers like P3914R0 and portal-only access to SC 22 N6100 force outside domestic specialists and non-SC 22 ISO voters to reconstruct comment answers by hand.",
+      "**Unequal friction between fixes:** Authors can quote public N5028 comments inline in minutes on their own, whereas publishing country-tagged Draft International Standard dispositions, unlike C++20's Committee Draft table N4858, risks exposing Disapprove voters under ISO communication rules unless SC 22 clears and scrubs the prose.",
+      "**Convoy fatigue risk:** Arriving inside Falco's 24-paper December 2026 bundle, cataloged in P4199R1 and mostly aimed at C++26 Contracts, coroutine tasks, and WG21 customs, this calm four-page note risks getting waved past despite offering archival hygiene authors can apply immediately."
+    ],
+    "artworkCaption": "Inline comment quotes can repair WG21's broken ballot links tomorrow while keeping the GitHub tracker private, whereas public country-tagged Draft International Standard dispositions run into ISO vote-secrecy rules.",
+    "artwork": "assets/artwork/p4518r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a civic archive where a scholar sorts loose slips beside a padlocked vault, an archivist writes public excerpts, and a registrar scrapes ballot seals."
+  },
+  {
+    "paperId": "P4519R0",
+    "mailing": "2026-12",
+    "paperTitle": "Sovereign Stewardship of ISO C++: Ballot Severability and Working-Group Reform",
+    "authors": [
+      "Vinnie Falco"
+    ],
+    "authorSlugs": [
+      "vinnie-falco"
+    ],
+    "groups": [
+      "WG21"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "committee-and-iso-process",
+    "categoryLabel": "Committee & ISO Process",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4519R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4519r0.pdf",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Real Defects Inside a Pre-Packaged Ballot Kit",
+    "wireHeadline": "P4519R0 Pairs Valid C++26 Defect Audits With Pre-Drafted National Body Ballot Scripts",
+    "summary": "After WG21 declined to cut Contracts in Búzios and merged patches P4451R2 and P4453R1, Vinnie Falco's P4519R0 pairs governance reforms with verbatim National Body scripts opposing the second C++26 enquiry draft unless Contracts and `std::execution::task` are removed. While its audits expose real defects in both fixes, promising painless severability overlooks the risk of stalling or cancelling C++26.",
+    "takeaways": [
+      "**Rushed Contract Compromises:** Adding an always-enforced contract label in P4451R2 forces `<contracts>` into low-level headers, forbids dependent label expressions, permits throwing violation handlers across non-`noexcept` functions, and ships with caller-side checking restricted to one experimental GCC branch.",
+      "**Unresolved Coroutine Task Defects:** Even after P4453R1, `std::execution::task` still calls `std::terminate` on scheduler allocation failure inside a `noexcept` start operation, rejects the standard parallel scheduler by default, and locks in a `co_yield` error workaround already slated for C++29 replacement.",
+      "**Búzios Math Complicates Severability:** Day 1 polls in N5069 showed stronger room support for cancelling C++26 outright (80 to 54) than for excising Contracts (56 to 92), meaning a second enquiry disapproval puts Static Reflection and Standard Library Hardening at risk under ISO's 36-month clock."
+    ],
+    "artworkCaption": "P4519R0 wraps genuine defect audits of Contracts and `std::execution::task` inside ready-made National Body ballot scripts, forcing delegates to separate real toolchain bugs from a risky C++26 severability gamble.",
+    "artwork": "assets/artwork/p4519r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a cracked stone arch on an oak table between a labeled kit box and a regulator clock, with tools prying the crown."
+  },
+  {
+    "paperId": "P4520R0",
+    "mailing": "2026-12",
+    "paperTitle": "A response to P4445R0, feedback on the P4324 redesign of contracts",
+    "authors": [
+      "Ville Voutilainen"
+    ],
+    "authorSlugs": [
+      "ville-voutilainen"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4520R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4520r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Fixing Thirty-Five Compiler Bugs Does Not Settle the P4324 Contracts Design",
+    "wireHeadline": "P4520R0 Answers Berne Critique With 35 GCC Fixes as EWG Weighs C++29 Contracts",
+    "summary": "Ville Voutilainen's P4520R0 answers Joshua Berne's P4445R0 critique of the P4324 contracts redesign, closing 35 of 36 GCC prototype bugs alongside updated companion papers in the post-Búzios mailing. Those fixes retire snapshot defects and challenge P3400's fixed facet menu, while leaving EWG to resolve unstandardized JSON build controls, virtual-table ABI cloning, and permissive handler rules for C++29.",
+    "takeaways": [
+      "**Library Control Extensibility:** Moving contract evaluation into library control objects turns policies like a `noexcept` evaluation semantic into ordinary C++ code rather than requiring new P3400 language facets for every requested behavior.",
+      "**Unstandardized Build Controls:** P4520R0 keeps its P3595-style JSON configuration outside the core proposal while relying on it for binary-builder control, even though swapping control objects in third-party headers alters predicate constification, overload resolution, and exception propagation.",
+      "**Toolchain ABI Divergence:** Prototype work spans only Voutilainen's GCC branch and a diverging Clang fork that disagrees on missing queries and non-constant control objects, while mixed-configuration virtual functions rely on P4502R0 symbol cloning across COMDAT groups and virtual tables."
+    ],
+    "artworkCaption": "Closing 35 prototype bugs in P4520R0 rescues P4324's library-driven contracts from early GCC snapshot failures, leaving EWG to weigh flexible control objects against cross-vendor ABI and build-configuration guarantees.",
+    "artwork": "assets/artwork/p4520r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a repaired stone arch model on a drafting table beside removed parts, calipers swapping a keystone, specification papers, and misaligned twin piers."
+  },
+  {
+    "paperId": "P4521R0",
+    "mailing": "2026-12",
+    "paperTitle": "Resolving ODR woes in inline function contracts - going further",
+    "authors": [
+      "Ville Voutilainen"
+    ],
+    "authorSlugs": [
+      "ville-voutilainen"
+    ],
+    "groups": [
+      "EWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "contracts-and-safety",
+    "categoryLabel": "Contracts & Safety",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4521R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4521r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Making Stock Linkers Reject Mismatched Contracts",
+    "wireHeadline": "Voutilainen's GCC Prototype Uses COMDAT Guards to Catch Mismatched Inline Contracts",
+    "summary": "Arriving for EWG in the December 2026 post-Búzios mailing, Ville Voutilainen's P4521R0 reports a GCC prototype using COMDAT guard variables and ELF startup checks to reject mismatched inline contracts while preserving function ABI symbols. Following P4451R2's rushed C++26 addition, the experiment highlights tough Windows DLL, Apple Mach-O, and cross-compiler hurdles facing multi-vendor contract enforcement.",
+    "takeaways": [
+      "**COMDAT linker tripwire:** Embedding a 64-bit MD5 contract hash in both an eight-byte strong guard variable and its COMDAT group signature makes unmodified ELF and static COFF linkers reject mismatched inline definitions while preserving function ABI symbols, even across fully inlined calls, link-time optimization, and C++20 modules.",
+      "**Toolchain and platform limits:** Because the prototype relies on ELF or COFF COMDAT groups, ELF symbol interposition with bare startup traps, and GCC-specific syntax-tree hashes, enforcement breaks or goes silent across Apple Mach-O targets, Windows DLL boundaries, and mixed-compiler builds.",
+      "**Reality check after Búzios:** Paired with P4502R0's symbol-renaming coexistence approach and arriving just after P4451R2 entered the revised C++26 draft, this informational experiment for C++29 shows that trustworthy composed-build contracts require years of multi-vendor linker and loader engineering."
+    ],
+    "artworkCaption": "Ville Voutilainen's P4521R0 turns stock COMDAT deduplication into an eight-byte contract tripwire in GCC, while exposing the cross-platform linker and loader engineering still needed for multi-vendor contract guarantees.",
+    "artwork": "assets/artwork/p4521r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of two mismatched intake pipes tripping a brass halt latch at a waterworks manifold beside a stone archway and trenches of unfinished plumbing."
+  },
+  {
+    "paperId": "P4688R0",
+    "mailing": "2026-12",
+    "paperTitle": "Library Support for Pattern Matching",
+    "authors": [
+      "Zach Laine",
+      "Michael Park"
+    ],
+    "authorSlugs": [
+      "zach-laine",
+      "michael-park"
+    ],
+    "groups": [
+      "EWG",
+      "LEWG"
+    ],
+    "disposition": "in-review",
+    "dispositionLabel": "In Review",
+    "category": "standard-library",
+    "categoryLabel": "Standard Library",
+    "wg21Url": "https://wg21.org/mailing/2026-12/P4688R0/",
+    "canonicalUrl": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4688r0.html",
+    "publishedAt": "2026-12-19",
+    "model": "gemini-4-neon-1m-high",
+    "headline": "Pattern Matching Gets a Library Companion That Already Trails Its Own Core Paper",
+    "wireHeadline": "P4688R0 Proposes Unified Pattern Matching Traits Amid Drift From Core P2688R7",
+    "summary": "Following Evolution's Búzios backing of P2688R6, Zach Laine and Michael Park introduce P4688R0 for Library Evolution to unify library pattern matching around `std::alternative_traits`. While its three-mode protocol cleanly models sum types, open containers, and finite domains, the initial draft contradicts its core twin P2688R7, includes broken C++26 sketches, and entangles `<type_traits>` with `<meta>` across freestanding headers.",
+    "takeaways": [
+      "**Unified trait protocol:** Replacing scattered customization points from P3521R0 and P3527R1, `std::alternative_traits` covers closed sum types, open type-erased containers, and finite value domains while tracking residual states like valueless `std::variant` instances for switch-ready exhaustiveness checks.",
+      "**Protocol drift and bugs:** The draft diverges from P2688R7 on open-type cast hooks and emptiness rules, introduces an ambiguous helper constructor, forces unconditional `noexcept` onto fancy unique pointers, and misuses `std::exception_ptr_cast` after P3981R2 changed its C++26 return type.",
+      "**Freestanding header layering:** Placing `std::alternative_traits` in `<type_traits>` while its descriptor and raw-pointer machinery rely on reflection from `<meta>` requires compiler-builtin separation, explicit freestanding reflection guarantees, and formal standard wording in the next revision."
+    ],
+    "artworkCaption": "P4688R0 channels standard-library pattern matching through a single `std::alternative_traits` protocol, even as its unpolished first draft drifts from core twin P2688R7 and pulls `<meta>` reflection into `<type_traits>`.",
+    "artwork": "assets/artwork/p4688r0-artwork.jpg",
+    "artworkAlt": "Graphite illustration of a signal box manifold channeling three linkages into one lever beside mismatched core and draft schematics above a mirror wired into stone footings."
   }
 ];

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4452R0: Extending offsetof Without Breaking Null Member Pointers - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4452r0.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4452R0/" target="_blank" rel="noopener">Paper P4452R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-sg">SG7</span><span class="pill pill-ewg">EWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4452R0/" target="_blank" rel="noopener">P4452R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=reflection-and-compile-time">Reflection &amp; Compile-Time</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Extending offsetof Without Breaking Null Member Pointers</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/viacheslav-luchkin/">Viacheslav Luchkin</a>, <a class="person-link" href="../../../people/gasper-azman/">Gašper Ažman</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4452r0-artwork.jpg" alt="Graphite illustration of an open steel caliper measuring a stepped block to a negative-one null notch while a heavy iron sledgehammer shatters ordinary dial inspection gauges."><div class="hero-caption">Widening <code>offsetof</code> beyond standard-layout classes closes a real C++26 gap, yet <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4452R0/" target="_blank" rel="noopener">P4452R0</a> answers a negative-one Itanium ABI collision by sacrificing reliable <code>bool</code> checks on every data-member pointer.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Overbroad null-pointer rule:</strong> Addressing an Itanium ABI derived-to-base cast that produces a negative-one offset, the draft makes null comparisons and <code>bool</code> conversions unspecified for every non-null data-member pointer while overlooking Microsoft ABI representations that span four, eight, or twelve bytes.</li><li><strong>Inherited offset macro gaps:</strong> Lifting the standard-layout limit on <code>offsetof</code> fixes a real trap where <a class="paper-id-link" href="https://wg21.link/p2996r13" target="_blank" rel="noopener">P2996R13</a> reflection reports base-relative offsets for inherited members, yet delegating to ISO C&#x27;s static-object rule collides with abstract classes and reference members.</li><li><strong>Leaky reverse offset converter:</strong> Excluding derived-class and virtual-base fields breaks round-tripping for the reverse converter, while its draft precondition lets runtime offsets forge pointers to private members, blocks const-qualification conversions, and parks the helpers provisionally in <code>&lt;memory&gt;</code> rather than <code>&lt;cstddef&gt;</code>.</li></ul>
+
+        <div class="editorial-prose">
+<p>In C++26, you can ask reflection for the byte offset of a data member in a plain derived class and the language hands you the answer without complaint. Ask <code>offsetof</code> the exact same question on the exact same two-struct hierarchy, and GCC and Clang still emit warnings because the class is not standard-layout. That awkward gap is the starting point of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4452R0/" target="_blank" rel="noopener">P4452R0</a>, a compact proposal by Viacheslav Luchkin and Gašper Ažman in the December 2026 post-Búzios mailing, routed to SG7 and EWG.</p>
+<p>The paper bundles three changes for pointers to data members, leaving pointers to member functions aside. First, it lifts the standard-layout restriction on <code>offsetof</code> so that non-standard-layout classes are required to work rather than conditionally supported, while making members of virtual bases explicitly ill-formed. Second, it adds two <code>constexpr</code> library functions to convert between a pointer to data member and its signed byte offset as a <code>ptrdiff_t</code>. Third, it relaxes the core language rules so that a non-null pointer to data member is no longer guaranteed to compare unequal to a null member pointer or convert to true as a <code>bool</code>.</p>
+<p>Credit where it is due: the authors did not invent a problem out of thin air. Real production codebases such as Protobuf have spent years burying compiler intrinsics inside warning-suppression pragmas just to get field offsets out of non-standard-layout types. Luchkin and Ažman also point out a subtle trap waiting for anyone who tries to replace <code>offsetof</code> with C++26 reflection&#x27;s offset query from <a class="paper-id-link" href="https://wg21.link/p2996r13" target="_blank" rel="noopener">P2996R13</a>. Reflecting an inherited member through a derived class names the member of the base class, so querying its offset quietly returns the distance from the start of the base rather than the derived object unless you walk every base subobject by hand. Making <code>offsetof</code> work directly on ordinary C++ classes really is safer than telling working engineers to reimplement layout traversal in metaprogramming.</p>
+<p>The paper&#x27;s ABI bug report is equally real. Under the Itanium ABI used by GCC and Clang on Linux and macOS, a pointer to data member is stored as a signed byte offset, with negative one reserved as the null sentinel because zero is a valid offset for the first field. Yet C++ lets you cast a pointer to a member of a derived class back to a pointer to a member of a base class. Put two single-byte bases next to each other, cast a member sitting at offset zero in the derived object to the second base at offset one, and the resulting valid, non-null member pointer carries the byte offset negative one - bit-for-bit identical to null. Today GCC accepts a compile-time assertion claiming that non-null pointer equals null, while Clang keeps them unequal during constant evaluation and then agrees they are equal at runtime.</p>
+<p>This comes from authors who know how to land focused core work. Luchkin and Ažman steered <a class="paper-id-link" href="https://wg21.link/p3822r2" target="_blank" rel="noopener">P3822R2</a> through EWG to adoption in Brno earlier this year, and Ažman has spent years untangling low-level C++ seams, including <a class="paper-id-link" href="https://wg21.link/p3377r0" target="_blank" rel="noopener">P3377R0</a> on safe compile-time replacements for raw pointer casts. That track record makes the glaring overshoot in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4452R0/" target="_blank" rel="noopener">P4452R0</a>&#x27;s draft wording all the more surprising.</p>
+<p class="lead-in"><strong>The proposed wording fixes a narrow ABI collision by blowing up null checks for every data-member pointer in the language.</strong></p>
+<p>To accommodate that negative-one collision, the paper proposes changing equality comparison so that comparing any non-null pointer to data member against a null member pointer produces an unspecified result, and changing boolean conversion so that converting any non-null pointer to data member to <code>bool</code> is likewise unspecified. Read that carefully. It is not scoped to pointers produced by derived-to-base casts, nor to negative offsets, nor to representations that collide with the null sentinel. Under the wording on the page, checking whether a pointer to a field of a flat struct with zero inheritance is non-null becomes unspecified overnight.</p>
+<p>Every existing library, serializer, property table, and callback helper that guards a data-member pointer with a simple boolean test would lose its standard guarantee in one stroke. Worse, the wording trips over the paper&#x27;s own library API. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4452R0/" target="_blank" rel="noopener">P4452R0</a> specifies a precondition that the argument passed to its member-to-offset function must not be a null member pointer, yet the same paper strips portable code of any reliable way to check whether a data-member pointer is null before calling it. When the committee previously resolved CWG 1598 for ABI collisions between pointers to members of unrelated derived classes, it carefully fenced off only the cross-class comparisons that actually collided. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4452R0/" target="_blank" rel="noopener">P4452R0</a> swings a sledgehammer where a scalpel is mandatory.</p>
+<p>The paper&#x27;s ABI picture is also too Itanium-centric. It treats pointers to data members as simple integer offsets across the board, glancing past Windows with a single mention of a non-standard MSVC virtual-inheritance cast. In the Microsoft ABI used by MSVC and clang-cl, data-member pointers are not uniformly a single <code>ptrdiff_t</code>. They change size and null encoding with the class&#x27;s inheritance model: four bytes for single or multiple inheritance, where the null offset is negative one for non-polymorphic classes but zero for polymorphic classes whose vtable pointer occupies offset zero; eight bytes for classes with virtual inheritance, carrying a separate virtual-base-table offset field set to negative one for null; and twelve bytes when the inheritance model is unspecified, such as under general-purpose representation flags or forward declarations. Even when a class is complete at the call site, any standard rule that tries to codify null-pointer collisions or zero-cost offset extraction has to survive both the Itanium and Microsoft ABIs without inventing hidden platform traps.</p>
+<p class="lead-in"><strong>The other two pieces of the proposal carry quieter specification holes that will stall quickly in CWG and LEWG.</strong></p>
+<p>On <code>offsetof</code>, simply deleting the standard-layout restriction leaves C++ delegating the macro&#x27;s semantics directly to ISO C&#x27;s standard-definitions header. That C rule defines the offset through an imaginary static object of the class type and taking the address of its designated member. The paper claims in prose that reference members are already well-defined since <a class="paper-id-link" href="https://wg21.link/p2996r13" target="_blank" rel="noopener">P2996R13</a> treats references as pointers for layout, but <a class="paper-id-link" href="https://wg21.link/p2996r13" target="_blank" rel="noopener">P2996R13</a> wrote that rule for reflection layout queries, not for C&#x27;s macro. Taking the address of a reference member reaches the referred object rather than its storage slot, which is why Andrey Semashev&#x27;s earlier <a class="paper-id-link" href="https://wg21.link/p0897r0" target="_blank" rel="noopener">P0897R0</a> explicitly made reference members undefined in <code>offsetof</code> and why compilers today do not treat reference slots as valid <code>offsetof</code> targets. The C phrasing also collides with abstract classes, since you cannot declare a static object of an abstract type, and the draft leaves bit-fields, static members, and functions as undefined behavior while singling out virtual bases as ill-formed. If C++ is going to own <code>offsetof</code> for arbitrary classes, it needs self-contained C++ semantics rather than a patch taped onto ISO C&#x27;s wording.</p>
+<p>Meanwhile, the reverse offset-to-member converter undermines the paper&#x27;s own motivation. The authors justify adding compiler-backed conversion functions by pointing out that reflection tables cannot cope with a base-class member pointer that actually refers to a member of a derived class. That explains the member-to-offset direction. Yet to keep the reverse direction checkable during constant evaluation, the paper forbids offsets to derived-class members and virtual bases, limiting it to direct and non-virtual-base members of the class itself. That breaks round-tripping for the very derived-member case used to sell the functions, while shrinking the reverse converter into territory that C++26 reflection can already cover for complete types, albeit with a compile-time lookup table rather than a free cast at runtime.</p>
+<p>Even within that narrowed scope, the reverse converter&#x27;s draft specification leaks in three places. Its precondition requires only that a matching non-static data member exists at that byte offset, with no mention of access control - turning an arbitrary runtime integer into a sanctioned way to forge pointers to private members without reflection&#x27;s explicit unchecked-access opt-in. It demands a member of the exact pointed-to type, which rejects constructing a pointer to a const-qualified member from a mutable field even though standard qualification conversions allow it. And its tie-breaker for multiple members at the same offset talks loosely about classes that contain a union, overlooking that fields of a named union member are not members of the enclosing class at all, just as nested struct members remain out of scope and break round-tripping with compound <code>offsetof</code> designators.</p>
+<p class="lead-in"><strong>Getting this into shape for R1 is completely doable, provided the authors split what is easy from what is hard.</strong></p>
+<p>The proposal also has a small routing mismatch to sort out. It is addressed to EWG and tagged for SG7, yet it proposes two standard library functions parked provisionally in <code>&lt;memory&gt;</code> - a heavy header to pull into freestanding code when <code>&lt;cstddef&gt;</code> already houses <code>offsetof</code> and was where Isabella Muerte&#x27;s <a class="paper-id-link" href="https://wg21.link/p1278r0" target="_blank" rel="noopener">P1278R0</a> put its earlier offset helper - along with a new core feature-test macro named as though member pointers themselves were a new feature. Between <code>&lt;cstddef&gt;</code> C compatibility, core object-model rules, and freestanding library APIs, LEWG, LWG, CWG, and SG22 will all have legitimate questions.</p>
+<p>The right move for R1 is straightforward. Keep the core instinct of lifting the standard-layout straitjacket on <code>offsetof</code> with explicit, C++-native rules for abstract classes, reference members, and virtual bases, and narrow the null-pointer relaxation strictly to member pointers obtained via derived-to-base casts rather than sabotaging ordinary null checks. Verify every detail against the Microsoft ABI alongside GCC and Clang, and decide honestly whether the reverse offset-to-member converter pulls its weight once derived classes are excluded and encapsulation is on the line. The underlying itch is genuine, and after C++26 reflection it deserves a proper fix - just not one whose first draft breaks <code>bool</code> checks on every data-member pointer in existence.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial was generated by a synthetic WG21 National Body representative - a composite persona modeled from the National Body delegate cohort through an automated, machine-assisted pipeline rather than a real individual or any organization&#x27;s official position.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4452R0/" target="_blank" rel="noopener">P4452R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Correspondence between offsets and pointers to member</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/viacheslav-luchkin/">Viacheslav Luchkin</a>, <a class="person-link" href="../../../people/gasper-azman/">Gašper Ažman</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-sg">SG7</span><span class="pill pill-ewg">EWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=reflection-and-compile-time">Reflection &amp; Compile-Time</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4452R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4452r0.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

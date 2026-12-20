@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4466R2: When `import std;` Broke Reflection, and Two Engineers Fixed It Without Wrecking C++29 - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4466r2.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4466R2/" target="_blank" rel="noopener">Paper P4466R2 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-ewg">EWG</span><span class="pill pill-cwg">CWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4466R2/" target="_blank" rel="noopener">P4466R2</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=tooling-modules-and-abi">Tooling, Modules &amp; ABI</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">When `import std;` Broke Reflection, and Two Engineers Fixed It Without Wrecking C++29</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/daniel-katz/">Daniel Katz</a>, <a class="person-link" href="../../../people/tomasz-kaminski/">Tomasz Kamiński</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4466r2-artwork.jpg" alt="Graphite illustration of two optical sighting tubes labeled INCLUDE and IMPORT aligning through a clear mounted glass lens onto one mechanical core beside a closed C++29 vault."><div class="hero-caption">Adopted at Búzios in response to FI-067, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4466R2/" target="_blank" rel="noopener">P4466R2</a> lets C++26&#x27;s <code>^^</code> operator look straight through transparent <code>using</code> plumbing in <code>import std;</code> while reserving general Entity Proxies for C++29.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Module Export Plumbing:</strong> Because libstdc++, libc++, and MSVC STL implement <code>import std;</code> through namespace-scope <code>using</code> declarations that often bridge internal inline ABI namespaces, C++26&#x27;s blanket ban on reflecting <code>using</code> declarations broke <code>^^</code> on templates like <code>std::basic_string</code> in GCC 16.</li><li><strong>Mixed-Build ODR Safety:</strong> Because C++ permits compilers to translate standard <code>#include</code> directives into <code>import std;</code>, resolving transparent re-exports to the underlying declaration ensures textual and modular translation units agree on <code>^^</code> results across shared inline functions instead of manufacturing ODR violations.</li><li><strong>Disciplined C++29 Boundary:</strong> Leaving cross-namespace aliases, derived-class <code>using</code> declarations, and unscoped enumerators ill-formed preserves C++29&#x27;s Entity Proxy design space while keeping the C++26 rule narrow enough to land in upstream GCC trunk right after Búzios.</li></ul>
+
+        <div class="editorial-prose">
+<p>Switch a C++26 program from textual <code>#include</code> directives to <code>import std;</code>, try to reflect <code>std::basic_string</code> with the <code>^^</code> operator, and GCC 16 rejects the code. Keep the exact same reflection expression with traditional headers, and it compiles cleanly. That jarring mismatch between two flagship modern C++ features is what prompted Finnish National Body comment FI-067 on the C++26 Draft International Standard, and what Dan Katz and Tomasz Kamiński set out to resolve in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4466R2/" target="_blank" rel="noopener">P4466R2</a>, adopted at Búzios in November 2026 and published in the December mailing.</p>
+<p>How C++26 ended up in that corner is easy to trace, and honestly hard to fault in hindsight. In the final sprint before Sofia in June 2025, Core review of the main Reflection paper (<a class="paper-id-link" href="https://wg21.link/p2996r13" target="_blank" rel="noopener">P2996R13</a>) spotted that reflection could not represent <code>using</code> declarations, leaving access-control modeling incomplete. <a class="paper-id-link" href="https://wg21.link/p3687r1" target="_blank" rel="noopener">P3687R1</a> arrived right before the meeting with a full design for &quot;Entity Proxies,&quot; which would turn <code>using</code> declarations into first-class reflectable entities. EWG did the responsible thing at the eleventh hour: it declined to bolt a brand-new entity model onto C++26 and instead made reflecting through any <code>using</code> declaration ill-formed, keeping the syntax free for C++29.</p>
+<p>What nobody saw in a room full of slides became obvious the moment a real compiler shipped. Once GCC 16 put C++26 Reflection in users&#x27; hands, people immediately paired it with libstdc++&#x27;s standard library module. Like libc++ and MSVC STL, libstdc++ builds <code>import std;</code> by pulling declarations into the global module fragment and re-exporting them through a giant block of namespace-scope <code>using</code> declarations, often bridging an internal inline ABI namespace along the way. Under the Sofia rule, every single exported standard library template and type became radioactive to <code>^^</code>. Users could contort type reflections into an ugly typename workaround, as FI-067 noted, while class templates like <code>std::basic_string</code> had no workaround at all.</p>
+<p class="lead-in"><strong>The deeper defect is not even the compile error, it is the silent cross-translation-unit trap hiding behind it.</strong></p>
+<p>Katz and Kamiński lay out a scenario that every systems engineer who maintains mixed header-and-module builds should appreciate. Standard C++ permits an implementation to translate a standard library <code>#include</code> into <code>import std;</code>. Put an inline function reflecting a standard library class inside a shared header, compile one translation unit with textual inclusion and another with module translation, and today one fails while the other succeeds. Worse, if C++29 later adopted Entity Proxies without <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4466R2/" target="_blank" rel="noopener">P4466R2</a>, both translation units would compile while quietly disagreeing on what <code>^^</code> produced - one yielding the class itself, the other yielding the module&#x27;s export proxy - manufacturing an ODR violation out of thin air across an otherwise legal build boundary. Fixing that seam before C++26 ships is not polish; it is basic ABI and modular hygiene.</p>
+<p>The temptation during late ballot resolution is always to reach back into the drawer for the full deferred feature. To their credit, Katz and Kamiński refuse to shove Entity Proxies into C++26 under deadline pressure. Instead, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4466R2/" target="_blank" rel="noopener">P4466R2</a> introduces a narrow concept called a reflection-transparent <code>using</code> declaration. When a <code>using</code> declaration sits at namespace scope, re-declaring an entity whose own declaration lives in that same namespace or inside nested inline or unnamed namespaces beneath it, <code>^^</code> looks straight through the re-export to the underlying entity. Anything that crosses a real named namespace boundary or pulls a base-class member into a derived class stays ill-formed. Standard library module exports work cleanly across all three major library architectures, mixed include-and-import builds agree on the reflected entity, and C++29 still owns the design space for every genuinely interesting <code>using</code> declaration.</p>
+<p class="lead-in"><strong>Every surgical fix carries a permanent trade-off, and the authors do not try to hide theirs.</strong></p>
+<p>Once <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4466R2/" target="_blank" rel="noopener">P4466R2</a> ships in C++26, reflecting a transparent re-export will yield the underlying declaration forever, even if Entity Proxies land in C++29. That is the right bargain. Nobody writing <code>^^</code> on <code>std::basic_string</code> wants a reflection of a libstdc++ module plumbing line; they want the template, and future graph-walking queries over a namespace&#x27;s members can still expose the <code>using</code> declaration when a metaprogram actually cares about export structure. The authors show the same discipline on an edge case surfaced during Core review. Unscoped enumerators pulled in by <code>using</code> declarations technically match the paper&#x27;s informal intuition, and leaving them out means even the reflection library&#x27;s own operator constants cannot be reflected through their shorthand names without qualifying the enum type. Rather than improvising enumerator proxy rules on a ballot clock, Katz and Kamiński leave them ill-formed for C++29 to settle properly. That kind of restraint is rare in late-stage WG21 papers and deserves more applause than it gets.</p>
+<p>On implementation and wording quality, the paper stands on solid ground. Marek Polacek, who led GCC&#x27;s reflection implementation, judged the compiler change straightforward, Ville Voutilainen prototyped the rule in his GCC fork with runnable Compiler Explorer links, and upstream GCC trunk landed support right after Búzios. Hubert Tong checked the Core wording, which handles subtle chains like re-exporting from one inline namespace through a sibling inline namespace back into the parent without ambiguity. Reading closely, a couple of harmless typographical slips did survive into the adopted revision - the unnamed-namespace illustration forgets to write its <code>using</code> declaration, and the normative example misspells one enum name - the sort of small glitches editors tidy up cleanly once the rule itself is right.</p>
+<p class="lead-in"><strong>In a December mailing dominated by the failed October DIS ballot and the fight over Contracts, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4466R2/" target="_blank" rel="noopener">P4466R2</a> is a quiet reminder of what the sovereign review loop looks like when it works.</strong></p>
+<p>Nothing here required procedural theatrics or emergency study-group politics. A compiler vendor shipped a major new feature early enough for real users to stress-test it against modules. A National Body filed a crisp, undeniable technical comment grounded in broken user code. Two engineers with real skin in both halves of the problem - Katz from the original <a class="paper-id-link" href="https://wg21.link/p2996" target="_blank" rel="noopener">P2996</a> design and Bloomberg&#x27;s Clang reflection fork, Kamiński from day-to-day libstdc++ maintenance at Red Hat - wrote six tight pages that solve the actual bug without smuggling in an unbaked C++29 design. Even the credits tell a reassuring story beneath the Búzios headlines: Voutilainen, one of the loudest voices on the opposite side of the Contracts battle, spent his own time prototyping Katz and Kamiński&#x27;s fix in the very same GCC fork he uses for his contracts experiments. When WG21 listens to shipping compilers, respects ballot feedback, and trims its ambition to what is proven, ISO/IEC 14882 comes out noticeably stronger.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This commentary is written in the voice of a synthetic WG21 National Body representative, a composite persona modeled on the National Body delegate cohort through an automated, machine-assisted editorial pipeline rather than an actual committee member or corporate spokesperson.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4466R2/" target="_blank" rel="noopener">P4466R2 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Selectively transparent using-declarators (response to FI-067)</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/daniel-katz/">Daniel Katz</a>, <a class="person-link" href="../../../people/tomasz-kaminski/">Tomasz Kamiński</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-ewg">EWG</span><span class="pill pill-cwg">CWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=tooling-modules-and-abi">Tooling, Modules &amp; ABI</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4466R2/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4466r2.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

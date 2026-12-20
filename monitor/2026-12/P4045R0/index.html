@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4045R0: A Real Coroutine Timing Trap Wrapped in a World Tour - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4045r0.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4045R0/" target="_blank" rel="noopener">Paper P4045R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-wg21">Plenary</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4045R0/" target="_blank" rel="noopener">P4045R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">A Real Coroutine Timing Trap Wrapped in a World Tour</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/vinnie-falco/">Vinnie Falco</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4045r0-artwork.jpg" alt="Graphite illustration of a railway switching yard separating a loaded freight car from an uncoupled supply tender across mismatched tracks beside held signal levers."><div class="hero-caption">Across separately compiled protocol layers, C++20 allocates each coroutine frame at call time, long before a <code>std::execution::task</code> pipeline connects the receiver supplying its environment and allocator.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Allocation timing vise:</strong> C++20 invokes coroutine promise allocation at call time before any receiver environment connects, forcing multi-layer <code>std::execution::task</code> code across translation units either onto global heap allocation or into <code>std::allocator_arg_t</code> signatures and custom environment types that split binary interfaces.</li><li><strong>Pooled allocator guard discipline:</strong> Propagating a recycling pool through a <code>thread_local</code> slot runs four-deep Linux coroutine chains roughly 1.26 times faster than default allocation in GCC, Clang, and MSVC builds, while requiring every raw resumption across mixed libraries to save and restore the slot before scoped arenas expire.</li><li><strong>Clean C++26 deferral boundary:</strong> Core <code>std::execution</code> from <a class="paper-id-link" href="https://wg21.link/p2300r10" target="_blank" rel="noopener">P2300R10</a>, the <a class="paper-id-link" href="https://wg21.link/p2079r10" target="_blank" rel="noopener">P2079R10</a> parallel scheduler, and <a class="paper-id-link" href="https://wg21.link/p3149r11" target="_blank" rel="noopener">P3149R11</a> counting scopes form a self-contained C++26 baseline, letting WG21 defer <code>std::execution::task</code> until major standard libraries ship it and C++29 resolves symmetric transfer in <a class="paper-id-link" href="https://wg21.link/p2583r4" target="_blank" rel="noopener">P2583R4</a> and error syntax in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a>.</li></ul>
+
+        <div class="editorial-prose">
+<p>Vinnie Falco&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4045R0/" target="_blank" rel="noopener">P4045R0</a> (&quot;Fourteen Languages, One Task Shape: Evaluating C++26 std::execution::task&quot;), published in the December 2026 post-Búzios mailing, closes with a deadpan five-word line: &quot;This paper asks for nothing.&quot; That line lands with a quiet wink. The paper arrives days after the second C++26 Draft International Standard went out to National Bodies for an eight-week enquiry ballot, sitting inside a coordinated December stack of more than twenty companion papers from Falco and his colleagues at The C++ Alliance. On paper it asks for nothing; in substance it is a targeted brief against letting C++26 freeze a two-parameter coroutine task into standard binary interfaces.</p>
+<p>The headline hook is a fifteen-language comparison implementing the same four-byte length-prefixed socket read across fourteen peer ecosystems and C++. Six of those peers - Go, Java virtual threads, Elixir, Ruby, PHP, and Zig - avoid function coloring altogether through stackful runtimes or explicit I/O handles. Seven stackless ecosystems - JavaScript and TypeScript, Python, Dart, C#, Kotlin, Swift, and Rust - keep ordinary sequential control flow behind at most one task result type. Only Scala 3&#x27;s purely functional effect libraries add environment and error type parameters, and even there, newer direct-style libraries on virtual threads have started walking away from that complexity.</p>
+<p>As an opening tour, it reads smoothly and makes an obvious readability point. As an architectural proof for C++, though, it stretches further than the evidence can carry. Twelve of those fourteen peer languages lean on garbage collection or reference counting to hide where asynchronous activation frames live and who frees them. Falco concedes that fact himself before moving on, which leaves only Zig and Rust as genuine systems-programming peers. Zig sidesteps coroutines completely by passing explicit I/O and allocator handles everywhere, while Rust compiles async functions into opaque inline state machines until callers explicitly box them on the heap. Knowing that C# and Go look clean over a socket tells us what application programmers prefer to read; it does not solve C++&#x27;s frame-allocation problem across separately compiled binaries.</p>
+<p class="lead-in"><strong>Strip away the language survey, and the middle of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4045R0/" target="_blank" rel="noopener">P4045R0</a> lands directly on a C++20 timing trap that the sender model cannot easily paper over.</strong></p>
+<p>In C++20, the compiler invokes a coroutine promise&#x27;s allocation hook the instant the coroutine function is called - before the returned task object even exists, and long before a sender pipeline connects that task to a receiver carrying an environment and an allocator. In single-file toy benchmarks, compiler heap-allocation elision can sometimes erase the frame. Across a realistic five-layer protocol stack separated by translation units and virtual stream boundaries, elision does not fire.</p>
+<p>That timing mismatch puts anyone trying to write layered libraries on <code>std::execution::task</code> (adopted via <a class="paper-id-link" href="https://wg21.link/p3552r3" target="_blank" rel="noopener">P3552R3</a>, revised in <a class="paper-id-link" href="https://wg21.link/p3941r4" target="_blank" rel="noopener">P3941R4</a> and <a class="paper-id-link" href="https://wg21.link/p3980r1" target="_blank" rel="noopener">P3980R1</a>, and patched again at Búzios via <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a> after Irish ballot comment IE-133) into an uncomfortable vise. If you use the single-argument default shorthand, non-elided frames fall back to default global heap allocation. Even after Búzios added a scheduler-allocator query to answer IE-133, the default task scheduler ignores any allocator passed into the coroutine call and drops back to global allocation unless the receiver environment explicitly supplies one. Worse, the default empty environment strips standard environment queries across task boundaries and rejects C++26&#x27;s own parallel scheduler outright, because the parallel scheduler can complete with an error while task schedulers demand an infallible one.</p>
+<p>Trying to do allocation and environment plumbing properly under the C++26 rules hurts in a different way. Every coroutine declaration and <code>co_await</code> call site across all five layers has to thread <code>std::allocator_arg_t</code> and an allocator parameter unrelated to the networking operation itself. Customizing the second environment template parameter then splits return types across libraries into distinct, differently mangled C++ types that cannot share virtual interfaces, containers, or compiled headers without wrapper layers.</p>
+<p>Meanwhile, the obvious escape hatches inside the sender model are not finished for C++26. Writing sequential byte-stream code in pure senders turns local buffers, branches, and read loops into nested closures, external state structs, and variant sum types. Sender completion callbacks return void, so C++26 provides no guaranteed symmetric transfer between tasks or across sender adapters - WG21 declined US 246-373 at Croydon and pushed symmetric transfer to C++29 under <a class="paper-id-link" href="https://wg21.link/p2583r4" target="_blank" rel="noopener">P2583R4</a> - leaving loops over synchronous completions exposed to unbounded stack growth. On top of that, C++26&#x27;s yield-based error syntax cannot even be written inside catch blocks and is already slated to be superseded in C++29 by <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a> now that Core lifted the underlying coroutine return restriction in <a class="paper-id-link" href="https://wg21.link/p3950r1" target="_blank" rel="noopener">P3950R1</a>.</p>
+<p class="lead-in"><strong>Where <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4045R0/" target="_blank" rel="noopener">P4045R0</a> earns genuine engineering respect is in showing working, cross-compiler code rather than arguing purely from slides.</strong></p>
+<p>Drawing on companion measurements in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4240R0/" target="_blank" rel="noopener">P4240R0</a>, and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4435R0/" target="_blank" rel="noopener">P4435R0</a>, Falco compares C++26&#x27;s two-parameter task against Boost.Capy&#x27;s single-parameter task running on real GCC, Clang, and MSVC builds over real loopback sockets. With a recycling pool propagated out of band, warmed single-parameter tasks execute 6,400 loopback reads across translation units with zero steady-state global allocations, matching inline sender pipelines on latency and running roughly 1.26 times faster than default allocation on a four-deep Linux coroutine chain. The same task model links cleanly into precompiled C++17 Bloomberg BDE code and bridges directly into <code>std::execution</code> parallel compute graphs on one shared reactor queue, undercutting the claim that networking needs two incompatible stacks.</p>
+<p>That engineering work deserves a fair hearing - and the exact same clinical scrutiny <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4045R0/" target="_blank" rel="noopener">P4045R0</a> applies to <code>std::execution::task</code>. Propagating a frame allocator through a <code>thread_local</code> slot (detailed further in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a>) keeps function signatures clean, yet introduces a sharp operational edge of its own. To his credit, Falco states the failure mode plainly in his objections section: if any direct coroutine resumption omits the save-and-restore guard, an inner slot write leaks onto the thread, and if that pointer referenced a scoped arena that has since expired, the next coroutine on that thread dereferences dangling memory. Answering that framework authors own raw resume sites works cleanly inside a single unified runtime; it is far less reassuring inside a twenty-year industrial codebase stitching together third-party libraries that do not share one framework&#x27;s guard wrapper.</p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4045R0/" target="_blank" rel="noopener">P4045R0</a> also leans heavily on Ian Petersen&#x27;s C++29 type-erased sender paper, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4223R2/" target="_blank" rel="noopener">P4223R2</a>, while glossing over half of Petersen&#x27;s argument. Petersen agrees that <code>std::execution::task</code> falters at separately compiled interface boundaries, and in Falco&#x27;s own loopback microbenchmark Petersen&#x27;s connection-time erased sender runs 3 to 9 percent slower per operation than Capy&#x27;s task while sacrificing coroutine ergonomics until future language extensions exist. Yet Petersen also highlights two properties single-parameter coroutines cannot deliver today: strictly nested frame lifetimes along sequential paths regardless of C++ argument evaluation order, and usability in GPU device code where C++20 coroutines are absent.</p>
+<p>It is also worth noting that every C++ listing in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4045R0/" target="_blank" rel="noopener">P4045R0</a> compiles against an open-source sender prototype and Boost libraries rather than a shipping C++26 standard library. That slightly limits how final any microbenchmark comparison can be. Ironically, though, it reinforces Falco&#x27;s strongest procedural warning: none of the major standard libraries has shipped a conforming implementation of C++26&#x27;s coroutine task yet, and even the standalone prototypes diverge from the post-Búzios draft wording.</p>
+<p class="lead-in"><strong>None of this means National Bodies should take a December paper blitz at face value, nor does it mean they should ignore the binary interface lock-in staring back at them.</strong></p>
+<p>Falco handles his disclosures cleanly. He lays out his role as President of The C++ Alliance, its funding of GCC and Clang compiler work, his co-maintenance of Boost.Capy and Boost.Corosio, and his authorship across the companion December papers. His track record of shipping working libraries and reproducible multi-compiler benchmarks gives his technical audits real weight. At the same time, dropping twenty-plus papers into an eight-week second-ballot window while insisting one of them asks for nothing is transparent advocacy, and mirror committees are right to stay allergic to high-volume campaigns from any side.</p>
+<p>When you strip away both the fourteen-language wrapper and the volume of the December mailing, the core engineering judgment is surprisingly straightforward. Core <code>std::execution</code> from <a class="paper-id-link" href="https://wg21.link/p2300r10" target="_blank" rel="noopener">P2300R10</a>, the parallel scheduler from <a class="paper-id-link" href="https://wg21.link/p2079r10" target="_blank" rel="noopener">P2079R10</a>, and counting scopes from <a class="paper-id-link" href="https://wg21.link/p3149r11" target="_blank" rel="noopener">P3149R11</a> form a self-contained C++26 baseline with zero reverse dependencies on <code>std::execution::task</code>, its type-erased scheduler, or the Búzios scheduler-allocator query. Deferring an unfinished facility costs one three-year cycle - exactly as WG21 sensibly deferred trivial relocation in <a class="paper-id-link" href="https://wg21.link/p3920r0" target="_blank" rel="noopener">P3920R0</a> ahead of the first C++26 ballot so mature features could proceed cleanly - whereas ratifying an unshipped, ABI-splitting task whose error syntax, symmetric transfer, and allocator plumbing are already being redesigned for C++29 locks in permanent regret. You do not need to adopt thread-local coroutine allocators, or buy every stop on Falco&#x27;s world tour, to conclude that <code>std::execution::task</code> is not ready to harden into ISO/IEC 14882.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial was generated by a synthetic WG21 National Body representative - a composite persona modeled from the National Body cohort through an automated, machine-assisted workflow rather than a real delegate or corporate employee.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4045R0/" target="_blank" rel="noopener">P4045R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Fourteen Languages, One Task Shape: Evaluating C++26 std::execution::task</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/vinnie-falco/">Vinnie Falco</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-wg21">Plenary</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4045R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4045r0.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

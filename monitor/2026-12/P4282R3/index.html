@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4282R3: When co_return Quietly Cancels Your Task - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4282r3.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">Paper P4282R3 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-sg">SG1</span><span class="pill pill-lewg">LEWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">When co_return Quietly Cancels Your Task</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/robert-leahy/">Robert Leahy</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4282r3-artwork.jpg" alt="Graphite illustration of an empty railway flatcar silently diverted at a junction from a VALUE main line onto a STOPPED siding while an inspector checks the blueprint."><div class="hero-caption">Two days after SG1 unanimously forwarded <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a> in Búzios, a stdexec bug report exposed how its non-template stopped overload turns ordinary empty-brace <code>co_return</code> statements into silent task cancellation.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Silent Overload Trap:</strong> Returning empty braces from a non-void <code>std::execution::task</code> selects <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a>&#x27;s non-template stopped overload ahead of the templated value hook, silently cancelling default-constructed returns through a defect upstream stdexec patched on November 26.</li><li><strong>Operation State Defects:</strong> Replacing the exception pointer with a boolean flag and an optional <code>std::variant</code> shifts task layout and ABI from C++26, fails to compile with empty error lists, boxes error or stop tags inside <code>std::any</code> results, and drops exceptions thrown while unwinding a stopped return.</li><li><strong>Contradictory Yield Expansion:</strong> Despite arguing against <code>co_yield</code> for coroutine termination on top of C++29&#x27;s <a class="paper-id-link" href="https://wg21.link/p3950r1" target="_blank" rel="noopener">P3950R1</a> core fix, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a> retains the existing <code>co_yield</code> error path and quietly adds a <code>co_yield</code> stopped overload that doubles the yield surface area.</li></ul>
+
+        <div class="editorial-prose">
+<p>On November 19 in Búzios, SG1 reviewed Robert Leahy&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a> (<em>Away From co_yield For std::execution::task</em>) and forwarded it to LEWG for C++29 by unanimous consent: four strongly in favor, three in favor, one neutral, nobody against. The paper landed in the December 2026 post-Búzios mailing citing Nvidia&#x27;s stdexec library as its implementation experience. Forty-eight hours after the date on <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a>&#x27;s cover page, a user filed a bug against stdexec showing that the exact overload set sitting in the paper turns an ordinary default-constructed value return into silent cancellation.</p>
+<p>That 48-hour sequence is a gift to anyone reviewing the paper ahead of LEWG. The underlying idea in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a> is sound, even overdue, yet the wording currently on the table has a nasty silent-miscompilation trap alongside several structural defects that deserve real scrutiny before this gets anywhere near LWG.</p>
+<p>The problem Leahy is solving goes back to a quirk in C++20 coroutines. Under the original rules, a coroutine promise type was ill-formed if it declared both a void return hook and a value return hook, even if the two were mutually exclusive via constraints. When C++26 adopted <code>std::execution::task</code> in <a class="paper-id-link" href="https://wg21.link/p3552r3" target="_blank" rel="noopener">P3552R3</a>, a void task could not use <code>co_return</code> to signal a non-exception error because its promise already had a void return hook. The library worked around that by routing non-exception errors through <code>co_yield</code> with an error wrapper, and left cancellation to awaiting a stopped sender. Both idioms lie to the reader: yielding and awaiting normally imply that the coroutine will resume, whereas sending an error or stopped signal tears the frame down on the spot.</p>
+<p>Earlier this year, Leahy fixed the root cause in the core language with <a class="paper-id-link" href="https://wg21.link/p3950r1" target="_blank" rel="noopener">P3950R1</a>, adopted in June for C++29 so that promise types can legally offer both void and value return hooks. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a> is the library follow-up. It introduces an empty stopped tag alongside the existing error wrapper and adds <code>co_return</code> overloads for both, so a coroutine can end cleanly with an error or a stopped signal using the keyword actually meant for ending a coroutine. That instinct is right, and doing the core-language fix first rather than layering on more library contortions was good engineering discipline. As of December 2026, <a class="paper-id-link" href="https://wg21.link/p3950r1" target="_blank" rel="noopener">P3950R1</a> has only landed on unreleased GCC 17 trunk, with Clang still pending and MSVC not there yet, so the void-task path cannot even be exercised across shipping compilers today - though for a C++29 target that lag is normal enough.</p>
+<p class="lead-in"><strong>The overload trap is not hypothetical, and it has already been fixed everywhere except the paper.</strong></p>
+<p>Look at the promise overloads <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a> proposes for a non-void <code>std::execution::task</code>. The normal value return hook is a function template whose template parameter defaults to the task&#x27;s result type. The new stopped hook is a plain non-template function taking the empty stopped tag by value, and that stopped tag is an empty aggregate. Now write a coroutine returning a task of <code>std::expected</code> with a void value - or an optional, a string, a vector, or any other default-constructible class type - and return empty braces to produce a default-constructed success value.</p>
+<p>Because a braced initializer list cannot deduce a template argument, the value overload falls back to its default template parameter and tries to list-initialize the task&#x27;s result type. The non-template stopped overload also accepts empty braces by list-initializing the empty aggregate tag. Both candidates tie on conversion rank, and C++ overload resolution breaks ties in favor of the non-template function. The code compiles cleanly without a warning, throws nothing, and completes the task as stopped instead of returning the value.</p>
+<p>This shipped in stdexec after Leahy merged his implementation in August, survived three revisions of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282</a>, passed an eight-person SG1 room in Búzios without a single objection, and bit a real user on November 21. Upstream stdexec merged a fix on November 26 - making the stopped overload a constrained template and constraining both overloads with a shared mutual-exclusion check so the value overload still accepts the stopped tag when the result type allows it - weeks before the December mailing closed. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a> still prints the broken non-template overload verbatim.</p>
+<p class="lead-in"><strong>Even once the overload set is repaired, the new operation state carries real structural defects.</strong></p>
+<p>To route <code>co_return</code> errors and stops through final suspension instead of completing immediately inside a yield awaitable, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a> replaces the operation state&#x27;s single exception pointer with a boolean stopped flag and an optional <code>std::variant</code> over every error type advertised by the task&#x27;s environment. That rewrite looks tidy on the page, until you trace the corners:</p>
+<ul><li>An empty error list breaks compilation outright because instantiating <code>std::variant</code> with zero alternatives is ill-formed, locking out freestanding, embedded, and no-exceptions environments that explicitly configure a task with no error completions.</li><li>Every task operation state unconditionally grows to hold the boolean flag plus an optional <code>std::variant</code> large enough for the biggest advertised error type, shifting the layout and ABI boundary between C++26 and C++29 tasks without a single sentence of cost or compatibility analysis in the paper.</li><li>Constraining the error and stopped return overloads off whenever their tag is convertible to the task&#x27;s value type means a task returning <code>std::any</code> - or any wrapper with an unconstrained converting constructor - silently boxes an intended error or stop tag as a normal value completion while <code>co_yield</code> still treats it as an error or stop, flatly contradicting the paper&#x27;s own argument against needing a value-disambiguation tag.</li><li>Final suspension checks the stopped flag before the error slot, so if a local variable&#x27;s destructor throws while unwinding after returning the stopped tag, the uncaught exception is overwritten in intent and quietly dropped in favor of a stopped completion.</li></ul>
+<p>There is also ordinary drafting sloppiness that LEWG and LWG should not have to clean up by hand. The new error return overload names its parameter one thing in the declaration and another in its mandates and effects. Worse, where the existing <code>co_yield</code> wording explicitly constructs the uniquely matched error type, the new <code>co_return</code> wording emplaces directly into the optional <code>std::variant</code>, relying on variant&#x27;s own converting constructor rules - which reject narrowing conversions that convertibility checks accept. There is no feature-test macro update either.</p>
+<p class="lead-in"><strong>Then there is the small matter of the paper doing the opposite of its own title.</strong></p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a> is titled <em>Away From co_yield For std::execution::task</em>, and its entire opening argument is that <code>co_yield</code> is the wrong tool for terminating a coroutine. Yet the proposal neither removes nor deprecates the existing <code>co_yield</code> error overload. In fact, buried in a single bullet of the R1 revision history with zero discussion in the prose, it adds a brand-new <code>co_yield</code> overload for the stopped tag. Doubling the <code>co_yield</code> surface area inside a paper arguing against <code>co_yield</code> deserves at least a paragraph explaining whether the committee wants a permanent two-syntax API or a migration path with deprecation once C++29 compilers implement <a class="paper-id-link" href="https://wg21.link/p3950r1" target="_blank" rel="noopener">P3950R1</a>.</p>
+<p>Leahy has a strong track record in the senders and receivers space - he got <a class="paper-id-link" href="https://wg21.link/p3373r4" target="_blank" rel="noopener">P3373R4</a> on operation-state lifetimes and <a class="paper-id-link" href="https://wg21.link/p3950r1" target="_blank" rel="noopener">P3950R1</a> adopted this year, and he has half a dozen thoughtful concurrency papers in this very mailing. His goal here is worth supporting. Still, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a> is a neat case study in why an eight-person unanimous SG1 poll is the start of review, not a rubber stamp. An overload bug that silently turns valid value returns into cancellation sat in the paper for four months and took a real user two days after Búzios to expose. LEWG should hold <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a> for an R4 that brings over the stdexec overload fix, handles empty error lists without breaking <code>std::variant</code>, settles the <code>std::any</code> and unwind-exception corners, accounts for the operation-state layout change, and decides plainly what it actually wants to do with <code>co_yield</code>.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This commentary was written from the perspective of a synthetic WG21 National Body representative - a composite viewpoint modeled from the WG21 National Body cohort through an automated, machine-assisted pipeline rather than a real person or an employee of any organization.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Away From co_yield For std::execution::task</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/robert-leahy/">Robert Leahy</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-sg">SG1</span><span class="pill pill-lewg">LEWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4282r3.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

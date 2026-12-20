@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P3669R5: P3669R5 Confuses Non-Blocking With Signal-Safe - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3669r5.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P3669R5/" target="_blank" rel="noopener">Paper P3669R5 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-lwg">LWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3669R5/" target="_blank" rel="noopener">P3669R5</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">P3669R5 Confuses Non-Blocking With Signal-Safe</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/detlef-vollmann/">Detlef Vollmann</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p3669r5-artwork.jpg" alt="Graphite illustration of a railway signal box where NON-BLOCKING and SIGNAL-SAFE levers jam interlocking rods beside a ringing bell, a turntable locomotive, and a drafting lectern."><div class="hero-caption">Bridging asynchronous signal handlers into <code>std::execution</code> hits a hard systems wall when <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3669R5/" target="_blank" rel="noopener">P3669R5</a> treats non-blocking mutex try-locks and sleeping <code>run_loop</code> queues as unconditionally signal-safe.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Signal Safety Contradiction:</strong> Mutex try-locks avoid blocking yet risk deadlock or corrupted state inside signal handlers, and even lock-free queues hit condition-variable fallbacks behind atomic notifications on non-Linux libstdc++ and older Windows MSVC STL targets as documented in <a class="paper-id-link" href="https://wg21.link/p3255r3" target="_blank" rel="noopener">P3255R3</a>.</li><li><strong>Standard Library ABI Trap:</strong> Turning C++26&#x27;s <code>run_loop</code> scheduler into a <code>try_scheduler</code> with a one-word diff corners vendors using mutexes or atomic waits into C++29 layout breaks, spin loops, or spurious <code>would_block_t</code> failures, while single-shot operation states force callers to retry via placement new.</li><li><strong>Uncompilable Wording at LWG:</strong> The <code>try_scheduler</code> concept arrives with syntax errors, undeclared constraint parameters, and an outdated <a class="paper-id-link" href="https://wg21.link/p3940r0" target="_blank" rel="noopener">P3940R0</a> tag convention, alongside a mechanical Brno LEWG edit that demands a compile-time error whenever two runtime scheduler handles compare unequal.</li></ul>
+
+        <div class="editorial-prose">
+<p>Detlef Vollmann opens <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3669R5/" target="_blank" rel="noopener">P3669R5</a> with a line that is hard to argue against: a framework that claims to support concurrent and asynchronous execution, yet cannot accept input from an asynchronous signal handler, is broken. Anyone who has built embedded firmware around hardware interrupts, written a real-time audio callback, or tried to bridge POSIX signals into an event loop knows that wall intimately. C++26 gives us <code>std::execution</code>, and nothing in it guarantees that starting a scheduled continuation will refrain from blocking.</p>
+<p>Landing in the December 2026 post-Búzios mailing and aimed at LWG for C++29, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3669R5/" target="_blank" rel="noopener">P3669R5</a> (<em>Non-Blocking Support for <code>std::execution</code></em>) tries to close that gap. The proposal introduces a <code>try_schedule</code> customization point, a <code>try_scheduler</code> concept, and a <code>would_block_t</code> error tag. When starting the resulting operation state would block, it immediately completes the connected receiver on the error channel with <code>would_block_t</code>. The paper has been circulating since April 2025, grew out of Vollmann&#x27;s long-running concurrent queues work in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P0260R23/" target="_blank" rel="noopener">P0260</a>, was turned away from C++26 by SG1 last autumn, and left Brno in June 2026 with LEWG consensus to move to LWG. Revision 5 adds a feature-test macro and stable names as if it were ready for final polish.</p>
+<p>It is not remotely ready for LWG. Beneath a handful of rough syntax errors sits a much deeper systems problem that neither SG1 nor LEWG caught before waving the paper through.</p>
+<p class="lead-in"><strong>The proposal conflates non-blocking execution with asynchronous signal safety, and those two properties do not live on the same continent.</strong></p>
+<p>In its design rationale, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3669R5/" target="_blank" rel="noopener">P3669R5</a> explains that starting a <code>try_schedule</code> operation might fail with <code>would_block_t</code> when inserting work into a queue protected by a mutex. A few pages later, the proposed wording unconditionally declares that starting that operation is signal-safe. Those two statements flatly contradict each other on real operating systems. Calling a mutex try-lock is non-blocking, but it is neither signal-safe under ISO C++ nor async-signal-safe under POSIX. If a signal interrupts a thread mid-operation inside a mutex implementation or a wakeup routine, calling back into that primitive from the handler invites deadlock or corrupted state.</p>
+<p>Even a lock-free work queue runs straight into the thread-wakeup problem. Pushing an intrusive node with compare-and-swap is easy enough to keep signal-safe, yet waking a sleeping worker thread is not. Condition variable notifications are off-limits inside signal handlers everywhere. Atomic notifications look safer on paper, but as <a class="paper-id-link" href="https://wg21.link/p3255r3" target="_blank" rel="noopener">P3255R3</a> has documented this year, standard libraries still fall back to hashed tables of condition variables on platforms without native futex-like system calls, including non-Linux targets in libstdc++ and older Windows targets in MSVC STL. A scheduler cannot casually promise ISO C++ signal safety across platforms just by swapping a blocking lock for a try-lock.</p>
+<p class="lead-in"><strong>That contradiction turns into an ABI and specification trap the moment <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3669R5/" target="_blank" rel="noopener">P3669R5</a> touches <code>run_loop</code>.</strong></p>
+<p>The paper&#x27;s entire specification for C++26&#x27;s built-in execution context is a one-word diff changing the scheduler returned by <code>run_loop</code> from modeling a plain scheduler to modeling <code>try_scheduler</code>. Nothing else changes. The paper never specifies what sender <code>try_schedule</code> returns on <code>run_loop</code>, whether its completion signatures include <code>would_block_t</code> after LWG 4476 deliberately stripped error completions from <code>run_loop</code>, or how a sleeping thread inside <code>run_loop</code> is supposed to wake up safely from a signal handler.</p>
+<p>Think about what happens to implementers who are locking down C++26 layouts right now. Beman&#x27;s execution library backs <code>run_loop</code> with a mutex and a condition variable, while NVIDIA&#x27;s stdexec moved to a lock-free atomic queue with atomic waits - and neither strategy guarantees cross-platform signal safety once you account for the condition-variable fallbacks behind atomic notifications on non-Linux and older Windows targets. If vendors freeze those C++26 layouts and C++29 suddenly requires <code>run_loop</code>&#x27;s scheduler to be signal-safe, library maintainers face a miserable choice between breaking the binary layout of <code>run_loop</code>, spinning on platforms without signal-safe kernel wakeups, or shipping a <code>try_schedule</code> that spuriously fails with <code>would_block_t</code> whenever a signal fires. Retrofitting signal safety onto an existing standard type takes careful design, not a single crossed-out word.</p>
+<p>The awkwardness also shows up on the caller&#x27;s side, right inside the paper&#x27;s own examples. In <code>std::execution</code>, operation states are single-shot and immovable. Revision 0 originally proposed a non-consuming try-start operation on the operation state, which would have let a caller retry cleanly on failure. Dropping that design in favor of <code>try_schedule</code> means that delivering <code>would_block_t</code> consumes the operation state. To retry in the timer example, the caller has to wrap the real receiver in a helper, smuggle a boolean failure flag out through a side channel, explicitly invoke the operation state&#x27;s destructor, and reconstruct a fresh operation state with placement new right inside the signal handler. Yet <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3669R5/" target="_blank" rel="noopener">P3669R5</a> only requires starting the operation to be signal-safe - it places no signal-safety or non-blocking requirements on <code>try_schedule</code> itself, on connecting a receiver, or on destroying the failed state. The bounded-queue example stumbles over the same immovable-state wall in an even simpler way, resetting the operation state with ordinary assignment that cannot compile.</p>
+<p class="lead-in"><strong>Even if the semantics were settled, the normative wording arriving at LWG cannot compile as written.</strong></p>
+<p>LWG&#x27;s job is to verify that approved library designs translate into tight, implementable standard prose, not to redesign broken drafts from scratch. Reading <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3669R5/" target="_blank" rel="noopener">P3669R5</a>&#x27;s wording straight off the page turns up four immediate blockers:</p>
+<ul><li>The proposed <code>try_scheduler</code> concept is ill-formed C++ because it declares an unused receiver template parameter, names a completely different undeclared parameter inside its own constraint expression, omits a trailing semicolon, and uses an old concept-tag naming convention that C++26 replaced under <a class="paper-id-link" href="https://wg21.link/p3940r0" target="_blank" rel="noopener">P3940R0</a>.</li><li>Following Brno LEWG&#x27;s instruction to change a completion-scheduler mismatch from undefined behavior to an ill-formed expression produced a rule demanding a compile-time error whenever a runtime equality comparison between two scheduler handles evaluates to false.</li><li>Core library plumbing is missing or wrong, including absent synopsis declarations for <code>try_schedule</code> and <code>try_scheduler</code>, an lvalue receiver passed to error completion instead of a moved receiver, and zero wording for completion signatures or concurrent data-race guarantees.</li><li>The naming discussion still tells the reader that SG1 and LEWG must pick the final names for <code>try_schedule</code> and <code>try_scheduler</code>, six months after LEWG forwarded the paper to LWG.</li></ul>
+<p>That second bullet is a textbook committee failure mode. In Brno, LEWG spotted &quot;undefined&quot; in a precondition sentence, asked for &quot;ill-formed&quot; in the forwarding poll, and moved on to the next paper. Swapping the word mechanically satisfies the minutes while asking compilers to evaluate runtime scheduler pointers at compile time.</p>
+<p>It gives me no pleasure to be blunt about a paper from Detlef Vollmann. He has represented Switzerland on WG21 for decades, keeps the committee&#x27;s email lists running, and brings genuine embedded and low-level concurrency discipline to SG1. His core instinct here is spot on: if <code>std::execution</code> is going to serve systems outside desktop thread pools and GPU clusters, it needs a clean story for interrupts, signals, and non-blocking queues.</p>
+<p>Precisely because the problem matters, LWG should send <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3669R5/" target="_blank" rel="noopener">P3669R5</a> straight back to SG1 and LEWG rather than trying to patch it on the fly. The committee needs to decide whether it is standardizing non-blocking scheduling, signal-safe scheduling, or two distinct guarantees, figure out how retry works without placement-new gymnastics inside signal handlers, and leave <code>run_loop</code> alone until multi-platform implementers confirm what can actually be promised without breaking C++26&#x27;s ABI. Better to take another year in design than to carve a broken concept and an impossible signal-safety guarantee into C++29.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial was generated by a synthetic WG21 National Body delegate persona - a composite profile modeled on the National Body cohort through an automated, machine-assisted workflow rather than an actual human committee member or corporate representative.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3669R5/" target="_blank" rel="noopener">P3669R5 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Non-Blocking Support for <code>std::execution</code></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/detlef-vollmann/">Detlef Vollmann</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-lwg">LWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P3669R5/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3669r5.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

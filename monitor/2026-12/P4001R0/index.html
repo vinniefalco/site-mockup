@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4001R0: Tail-Calling Senders Before the Calling Convention Exists - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4001r0.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4001R0/" target="_blank" rel="noopener">Paper P4001R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-sg">SG1</span><span class="pill pill-lewg">LEWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4001R0/" target="_blank" rel="noopener">P4001R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Tail-Calling Senders Before the Calling Convention Exists</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/robert-leahy/">Robert Leahy</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4001r0-artwork.jpg" alt="Graphite illustration of a crane hoisting a RETURN roof truss onto four piers over an empty ABI foundation pit beside unwinding crates, swollen chests, and discarded brackets."><div class="hero-caption">Turning <code>std::execution</code> completions into guaranteed tail returns can finally stop inline sender chains from overflowing the stack, once compiler vendors build the cross-platform calling convention <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4001R0/" target="_blank" rel="noopener">P4001R0</a> depends on.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>C++26 Compatibility and Layout:</strong> While tail-equivalence wording fixes a real specification gap and releases local guards early, the narrow fallback breaks valid C++26 receivers using temporary conversions or default arguments and forces future adapters to store intermediate <code>set_value</code> results inside larger operation states.</li><li><strong>Calling Convention ABI Risk:</strong> Supporting cross-signature <code>tail_return</code> dispatch across System V x86-64, Windows x64, AArch64, and RISC-V requires every vendor to ship a new callee-pops, callee-destroys calling convention, setting up a mixed-standard C++26 and C++29 linker trap across translation units.</li><li><strong>Sequencing and Prototype Gaps:</strong> With <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a> still awaiting review on CWG2454 stack-depth guarantees and WG14 TS 25007 compatibility, and backed so far only by an unlinked x86-64 GCC and stdexec prototype, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4001R0/" target="_blank" rel="noopener">P4001R0</a> serves best as a motivating case for EWG and compiler vendors rather than an immediate library change.</li></ul>
+
+        <div class="editorial-prose">
+<p>C++26 has not even shipped yet, and one of the sharpest defenders of <code>std::execution</code> is already drafting a breaking change against it. In the December 2026 post-Búzios mailing, Robert Leahy submitted <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4001R0/" target="_blank" rel="noopener">P4001R0</a> (&quot;Completion Is a Return&quot;) to SG1 and LEWG alongside a companion core-language paper, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a>, aimed at the Evolution incubator. Both papers chase a real, long-overdue goal: stopping synchronous chains of asynchronous operations from quietly blowing the call stack.</p>
+<p>Under the sender and receiver model, a sender plays the role of a function, a receiver is its return channel, and the operation state serves as its stack frame. Conceptually, firing a completion signal is returning. In C++26 as drafted, though, every completion is an ordinary nested function call, so a pipeline of operations that complete inline grows the stack one frame at a time instead of unwinding it. That flaw is not academic. Jonathan Müller showed in <a class="paper-id-link" href="https://wg21.link/p3801r0" target="_blank" rel="noopener">P3801R0</a> that a simple loop awaiting coroutine tasks can overflow the stack on an inline scheduler, Mungo Gill and Vinnie Falco documented in <a class="paper-id-link" href="https://wg21.link/p2583r3" target="_blank" rel="noopener">P2583R3</a> how intermediate sender structs break C++20 coroutine symmetric transfer, and NVIDIA&#x27;s stdexec library has to lean on trampoline schedulers just to keep looping algorithms safe.</p>
+<p>Rather than following <a class="paper-id-link" href="https://wg21.link/p2583r3" target="_blank" rel="noopener">P2583R3</a> down the road of rewriting every completion function and <code>start</code> to return a coroutine handle - a massive protocol break that drags coroutine machinery into code that never asked for it - Leahy attacks the missing primitive in the core language. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a> proposes guaranteed tail calls through a new <code>tail_return</code> statement and a conditional fallback keyword, paired with a function attribute that opts callees into a tail-compatible calling convention. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4001R0/" target="_blank" rel="noopener">P4001R0</a> then puts those pieces to work on the four choke points of <code>std::execution</code>: <code>set_value</code>, the error and stopped completion functions, and <code>start</code>. Every one of those four customization point objects would become tail-callable and dispatch to the user&#x27;s member function through the conditional tail-call form.</p>
+<p>Two details in this short paper deserve immediate credit. First, Leahy catches a subtle specification gap: today those four customization points are specified by expression-equivalence, which says nothing about stack growth or whether the call operator itself can be tail-called. Defining a stronger tail-equivalence relation is clean, careful wording work. Second, because <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a> destroys local variables before jumping to the target function, dispatching completions as tail calls eliminates an entire family of subtle lifetime bugs where a local lock or RAII handle lingers until the downstream receiver finishes executing. Calling completion a return stops being a metaphor and starts matching how synchronous C++ actually releases resources.</p>
+<p class="lead-in"><strong>The trouble starts as soon as you inspect what breaks in C++26 code and what the next revision has to pay.</strong></p>
+<p>Even though the four customization point objects use the conditional fallback form so ordinary, unannotated receivers keep compiling, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a> deliberately narrows that fallback to a single check: whether the target function is tail-callable. Every other tail-call rule remains a hard compile error, even inside templates and even when the receiver never asked for a tail call. As <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4001R0/" target="_blank" rel="noopener">P4001R0</a> candidly documents in its compatibility section, any valid C++26 program that completes a receiver through an implicit conversion creating a temporary (such as passing an integer to a wider const reference parameter, or passing a string literal to a standard string parameter whose constructor materializes a default allocator) becomes ill-formed. Relying on a default argument on a completion function breaks too, as does taking a by-value class parameter whose type cannot be moved and destroyed without throwing. That is a stiff source-compatibility tax to levy on receivers that are not even opting into tail calls.</p>
+<p>More telling is what <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4001R0/" target="_blank" rel="noopener">P4001R0</a> leaves for later. This revision changes only the four customization point objects and touches zero standard algorithms, which means real pipelines built from adapters like then, let-value, or coroutine tasks still grow the stack until a follow-up paper rewrites them. Leahy&#x27;s own companion paper gives away the hidden cost of that next step. Because a tail call cannot pass a temporary created inside the caller, an adapter that computes a new value from a child&#x27;s result can no longer pass that prvalue directly into <code>set_value</code>. It has to store the computed result inside its own operation state first and forward a reference from there. That swells operation-state layouts and extends the lifetime of intermediate results until the entire operation state is destroyed, quietly trading away part of the early resource-release benefit the paper celebrates for local guards.</p>
+<p class="lead-in"><strong>Underneath the library wording sits an even bigger bet: a cross-platform calling convention that no shipping toolchain provides.</strong></p>
+<p>On modern caller-cleanup ABIs across System V x86-64, Windows x64, AArch64, and RISC-V, arbitrary cross-signature tail calls cannot work without a new callee-pops, callee-destroys calling convention. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a> asks every vendor to implement one, complete with dual entry points or pointer-relative metadata so ordinary function pointers, C interop, linker stubs, dynamic library boundaries, and control-flow integrity jump tables all keep working. It also asks the core language group to reverse its position in CWG2454 and make bounded runtime stack depth a normative rule rather than a quality-of-implementation limit. Meanwhile, WG14 already has a draft Technical Specification (TS 25007) for generalized tail calls spelled with return and goto, and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a> leaves C alignment as an open poll question. Asking SG1 and LEWG to buy into a library protocol on top of an incubator paper that has not cleared EWG-I, CWG, or C compatibility is putting the roof on before anyone has poured the slab.</p>
+<p>There is a concrete binary-compatibility hazard waiting here too. Under <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a>, if a function is declared tail-callable in one translation unit, its first declaration in every translation unit must carry the same annotation, or the program is ill-formed with no diagnostic required. Flipping the calling convention of <code>std::execution</code>&#x27;s four foundational customization points between C++26 and C++29, and later altering the memory layout of standard algorithm operation states to hold intermediate results, sets up a classic mixed-standard linker trap. For embedded, freestanding, and regulated teams who care most about provably bounded stack usage, an ABI shift that ships nowhere outside a single experimental compiler branch is hard to bet a product roadmap on.</p>
+<p class="lead-in"><strong>The implementation section reads more like a demo note than verifiable engineering evidence.</strong></p>
+<p>Both <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4001R0/" target="_blank" rel="noopener">P4001R0</a> and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a> credit Claude, working under Leahy&#x27;s supervision, with adding a prototype to GCC&#x27;s front end on x86-64 and porting NVIDIA&#x27;s stdexec library so its repeat algorithm runs without a trampoline scheduler. Getting repeat off a trampoline is genuinely the right litmus test, and building a working end-to-end demo quickly is impressive. As implementation experience for a standards committee, though, it falls short. The GCC branch rejects 32-bit x86, supports no other target or compiler, still spells the feature with GNU attributes, and omits annotated function pointers and constructors. Worse, neither paper includes a link to the compiler patch, the stdexec diff, code-size figures, or measurements of how much larger operation states grew once intermediate values moved off the stack. On a change that alters calling conventions and breaks valid C++26 code, reviewers need inspectable branches and hard numbers, not an unlinked summary paragraph.</p>
+<p>None of this diminishes Robert Leahy&#x27;s grasp of the problem space. Over the past two years he has built one of the more credible track records in the concurrency room - cutting broken pieces like split in <a class="paper-id-link" href="https://wg21.link/p3682r0" target="_blank" rel="noopener">P3682R0</a>, tightening algorithms like when-all in <a class="paper-id-link" href="https://wg21.link/p3887r1" target="_blank" rel="noopener">P3887R1</a>, and thinking more rigorously about operation-state lifetimes in <a class="paper-id-link" href="https://wg21.link/p3373r1" target="_blank" rel="noopener">P3373R1</a> than almost anyone else on the committee. His instinct here is sound: if C++ wants zero-overhead, stack-safe asynchronous composition without twisting every library interface around coroutine handles, guaranteed tail calls in the language are the right long-term answer. SG1 and LEWG should treat <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4001R0/" target="_blank" rel="noopener">P4001R0</a> as a compelling motivating use case to hand to EWG and toolchain maintainers, not as a library change ready to advance. Publish the compiler branch and the stdexec port, measure the operation-state growth, find out whether Clang, MSVC, and WG14 will actually meet on a shared tail-call ABI, and test whether the conditional fallback truly needs to reject benign conversions in non-tail receivers. Once the language floor exists on real compilers, making completion a return will be an easy yes.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial reflects the perspective of a synthetic WG21 National Body representative - a composite profile modeled from the National Body delegate cohort and produced through an automated, machine-assisted pipeline rather than by a real individual or a representative of any organization.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4001R0/" target="_blank" rel="noopener">P4001R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Completion Is a Return</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/robert-leahy/">Robert Leahy</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-sg">SG1</span><span class="pill pill-lewg">LEWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4001R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4001r0.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

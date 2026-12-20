@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4390R1: A Pipeable Cancellation Adaptor You Cannot Safely Pipe - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4390r1.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4390R1/" target="_blank" rel="noopener">Paper P4390R1 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-lewg">LEWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4390R1/" target="_blank" rel="noopener">P4390R1</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">A Pipeable Cancellation Adaptor You Cannot Safely Pipe</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/robert-leahy/">Robert Leahy</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4390r1-artwork.jpg" alt="Graphite illustration of a waterworks pipeline where pulling a STOP lever grips an inserted middle spool while water surges through the open pump beside stacked loose fittings."><div class="hero-caption">SG1 sent <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4390R1/" target="_blank" rel="noopener">P4390R1</a> forward 4-5-0-0-0, yet <code>stopped_by</code> ties cancellation to its direct child&#x27;s operation-state address and silently breaks the moment another adaptor enters the pipeline.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Fragile pipe composition:</strong> Because the stop factory derives its opaque C closure key from the direct child sender&#x27;s operation state, inserting any intermediate adaptor compiles cleanly while silently turning cancellation into a no-op.</li><li><strong>Unchecked wording defects:</strong> Four specification bugs cleared SG1 unaddressed, including a missing <code>noexcept</code> check on invoking the stop-request factory that triggers <code>std::terminate</code> if it throws and a const lvalue check that rejects the paper&#x27;s own rvalue classifier example.</li><li><strong>Premature dependency stack:</strong> <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4390R1/" target="_blank" rel="noopener">P4390R1</a> relies on three unadopted papers from the same author (<a class="paper-id-link" href="https://wg21.link/p4191r1" target="_blank" rel="noopener">P4191R1</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4288R3/" target="_blank" rel="noopener">P4288R3</a>, and <a class="paper-id-link" href="https://wg21.link/p4354r0" target="_blank" rel="noopener">P4354R0</a>), unshipped C++26 reflection checks, an unmerged prototype pull request, and an unmerged c-ares cancellation patch.</li></ul>
+
+        <div class="editorial-prose">
+<p>Robert Leahy&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4390R1/" target="_blank" rel="noopener">P4390R1</a> landed in the December 2026 post-Búzios mailing for LEWG after clearing SG1 in Búzios with a unanimous 4-5-0-0-0 vote. Nine people in the room asked for a single change - two clarifying comments next to a pair of fence calls - and sent the proposal forward for C++29. That clean tally looks reassuring until you actually trace the proposed wording against the paper&#x27;s own motivating code, where the compile-time checks reject the author&#x27;s own example, a missing constraint quietly turns a user mistake into <code>std::terminate</code>, and the central abstraction breaks down the moment anyone treats it like an ordinary pipeable sender adaptor.</p>
+<p>None of that means the problem is fake. C++26 gives us <code>std::execution</code>, but production systems will be wrapping C-style asynchronous APIs for the next twenty years. Whether you are talking to Linux io_uring, Windows overlapped I/O, libuv, or the c-ares DNS library, the underlying interface usually identifies an in-flight operation by an opaque pointer stuffed into a request struct. Senders and operation states make supplying that pointer without heap allocation straightforward enough, and Leahy&#x27;s companion paper <a class="paper-id-link" href="https://wg21.link/p4394r0" target="_blank" rel="noopener">P4394R0</a> factors out that initiation boilerplate. Adding stop-request handling on top of it is where people routinely introduce subtle use-after-free bugs and shutdown races.</p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4390R1/" target="_blank" rel="noopener">P4390R1</a> tries to isolate that cancellation machinery in a single adaptor called <code>stopped_by</code>. You hand it a child sender representing the main work, a sender factory that receives a mutable reference to the child&#x27;s operation state and returns a second asynchronous operation to cancel it, and an optional classifier predicate that decides whether a completion from the child actually means the operation was stopped.</p>
+<p>There is genuine engineering craft in how Leahy approaches the problem. Making the stop request itself an asynchronous operation is the right call for completion-based kernels like io_uring, where issuing an async cancel is itself an operation whose completion has to be awaited before the parent operation state can safely be destroyed. His refusal to blindly turn every post-stop completion into a stopped signal is equally sound: if an asynchronous open or DNS lookup raced with cancellation and succeeded, silently discarding the result leaks a file descriptor or an owning heap allocation. Better still, the lock-free state machine avoids storing and replaying results on the common path where no stop arrives and initiation does not race with completion, and when the receiver supplies an unstoppable stop token the entire wrapper disappears at compile time so the child connects directly.</p>
+<p class="lead-in"><strong>The deeper design problem is that <code>stopped_by</code> advertises itself as a pipeable sender adaptor while quietly depending on direct structural adjacency.</strong></p>
+<p>To identify which C operation to cancel, the stop factory takes a mutable reference to the direct child sender&#x27;s operation state and takes its address as the opaque closure pointer. In the paper&#x27;s c-ares example, that works only because <code>stopped_by</code> wraps the raw initiation sender directly, with nothing in between. The moment a developer pipes a single ordinary adaptor between the C wrapper and <code>stopped_by</code> - say, a step that maps an error code or adapts a result type - the operation state handed to the stop factory belongs to the intermediate adaptor, not the underlying C operation. Because the closure key is an opaque pointer and the stop factory accepts any operation state generically, that mismatch compiles without a diagnostic and silently turns cancellation into a no-op. Wrapping a Windows overlapped structure with a concrete base type can catch an accidental layer at compile time if the user constrains the lambda tightly, yet for io_uring, epoll, libuv, and c-ares the whole point of the pattern is an untyped pointer or integer user-data field. An adaptor that silently malfunctions if you compose it with other adaptors is not really a composable library primitive; it is a tightly coupled constructor parameter wearing pipe syntax.</p>
+<p>A second limit sits on the operating-system boundary. Completion-based interfaces like io_uring and Windows IOCP match <code>stopped_by</code> naturally because the kernel still posts a completion event for a cancelled request. Readiness-based interfaces like epoll and kqueue do not: deleting a descriptor suppresses future notifications rather than delivering a cancellation completion. Leahy acknowledges this and suggests having the stop operation poke the main operation through a private cooperating API to force completion. That is honest, and it keeps the sender contract intact, yet it also means that for the POSIX readiness reactors backing a huge share of portable C++ networking, the author of the wrapper still has to build and prove the hard concurrent handshaking between the event loop and cancellation by hand.</p>
+<p class="lead-in"><strong>Even setting design scope aside, four concrete specification defects sailed straight past SG1&#x27;s unanimous poll in Búzios.</strong></p>
+<ul><li>The prose explicitly forbids both invoking the stop-request factory and connecting the resulting sender from throwing, yet the proposed concept only checks that connecting is <code>noexcept</code>, allowing a throwing factory lambda to compile cleanly and trigger <code>std::terminate</code> the first time a stop is requested at runtime.</li><li>The paper argues at length that the completion classifier runs at most once and therefore invokes it by moving an rvalue (matching the rvalue-qualified classifier in its own c-ares example), yet the compile-time validation checks whether the classifier is callable as a const lvalue, rejecting the paper&#x27;s own example.</li><li>The compile-time type check passes a completion-signatures value directly into a reflection utility from <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4288R3/" target="_blank" rel="noopener">P4288R3</a> that takes a reflection handle rather than a value, and then discards the result anyway.</li><li>The state machine relies on two <code>std::atomic_thread_fence</code> calls annotated with comments asking LWG to restrict what they synchronize with, waving away an over-broad memory-model guarantee that C++ does not currently have a way to express - a gap that led Leahy to file <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4490R0/" target="_blank" rel="noopener">P4490R0</a> proposing member fences the very next day.</li></ul>
+<p>Those slips are not isolated typos; they are symptoms of how far ahead of solid ground this stack is being pushed. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4390R1/" target="_blank" rel="noopener">P4390R1</a> declares hard dependencies on three other unadopted papers from the same author (<a class="paper-id-link" href="https://wg21.link/p4191r1" target="_blank" rel="noopener">P4191R1</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4288R3/" target="_blank" rel="noopener">P4288R3</a>, and <a class="paper-id-link" href="https://wg21.link/p4354r0" target="_blank" rel="noopener">P4354R0</a>), leans on C++26 reflection machinery inside its compile-time checks that is not yet shipping across standard libraries, and previews an expanded optimization based on <a class="paper-id-link" href="https://wg21.link/p3206r0" target="_blank" rel="noopener">P3206R0</a> while admitting <a class="paper-id-link" href="https://wg21.link/p3206r0" target="_blank" rel="noopener">P3206R0</a> lacks the compile-time query needed to unlock the big win. Its single library implementation is an open, unmerged pull request against NVIDIA&#x27;s reference implementation built without reflection, and even its motivating c-ares cancellation call does not exist in a released version of c-ares yet, living instead in an unmerged patch blocked on another pending merge. Meanwhile, one of its own hard dependencies, <a class="paper-id-link" href="https://wg21.link/p4191r1" target="_blank" rel="noopener">P4191R1</a>, still carries a joke in its acknowledgements about spelling &quot;connectable&quot; two different ways to see whether LEWG notices.</p>
+<p>Robert Leahy deserves real credit for doing the unglamorous work here. Over the past year he has been one of the few people consistently dragging <code>std::execution</code> out of slide decks and into real Linux and C library boundaries, and his adopted operation-state lifetime work in <a class="paper-id-link" href="https://wg21.link/p3373r4" target="_blank" rel="noopener">P3373R4</a> proved he cares about concrete storage and codegen costs rather than abstract elegance. Writing down the exact synchronization traps of async cancellation and putting working code on the table is valuable regardless of what happens to the standardization timeline.</p>
+<p>Still, a nine-person unanimous poll in a concurrency study group - with attendance literally logged as question marks - is not enough reason for LEWG to wave a half-baked dependency tower into C++29. Let the foundation papers earn consensus on their own merits first, fix the specification so it actually validates what it claims to validate, and solve the closure-identity problem so users cannot silently break cancellation by composing two adaptors in the obvious order. Until then, <code>stopped_by</code> belongs in an experimental library, not ISO/IEC 14882.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial reflects the viewpoint of a synthetic WG21 National Body representative - a composite persona modeled from the National Body delegate cohort and produced through an automated, machine-assisted pipeline rather than by any real individual or employer.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4390R1/" target="_blank" rel="noopener">P4390R1 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">stopped_by</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/robert-leahy/">Robert Leahy</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-lewg">LEWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4390R1/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4390r1.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

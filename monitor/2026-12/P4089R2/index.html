@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4089R2: One Coroutine Task Template Is Already Splitting at the Seams - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4089r2.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">Paper P4089R2 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-wg21">Plenary</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">P4089R2</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">One Coroutine Task Template Is Already Splitting at the Seams</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/vinnie-falco/">Vinnie Falco</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4089r2-artwork.jpg" alt="Graphite illustration of a cracked iron TASK mold beneath a poised crucible, a pipe joint shedding routing tags, and three specialized vessels linked by an AWAIT coupling."><div class="hero-caption">Instead of forcing diverse coroutine domains through one environment-parameterized <code>std::execution::task</code> template, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">P4089R2</a> pitches a narrow <code>co_await</code> concept waist whose hosted context trade-offs now frame WG21&#x27;s C++29 debate.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Environment parameter fragmentation:</strong> Customizing the open environment parameter on <code>std::execution::task</code> produces incompatible return types across libraries, silently strips upstream queries across default boundaries, and leaves allocation split across three separate channels even after <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a>.</li><li><strong>Narrow protocol systems costs:</strong> Boost.Capy&#x27;s fixed <code>co_await</code> context pointer lets specialized <code>promise_type</code> designs interoperate at compile time, yet its polymorphic memory resource, type-erased executor, thread-local storage, and move-constructible constraint burden freestanding, deterministic, and prvalue-only workloads.</li><li><strong>Second C++26 ballot stakes:</strong> With C++26 execution code confined to experimental repositories outside shipping GCC, Clang, and MSVC standard libraries in December 2026, the second draft ballot lets National Bodies weigh a three-year deferral to C++29 against decades of locked <code>std::execution::task</code> ABI.</li></ul>
+
+        <div class="editorial-prose">
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">P4089R2</a> closes its disclosure with five deadpan words: &quot;This paper asks for nothing.&quot; Coming from Vinnie Falco in the December 2026 post-Búzios mailing, right alongside half a dozen companion papers from the same stable - including <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a> urging National Bodies to defer <code>std::execution::task</code> on the second C++26 draft ballot - that closing line earns a dry smile. On its face, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">P4089R2</a> is a clean informational essay about C++29 coroutine architecture. In practice, it is the conceptual keystone of an argument whose immediate stakes sit right in front of delegates reviewing the revised C++26 draft.</p>
+<p>Even if you set the ballot politics aside, the engineering question Falco puts on the table is one WG21 has been dodging since C++20 shipped coroutine keywords without a standard task type. Should C++ unify asynchronous code around one heavily parameterized task class, or should the standard library define a small interoperability protocol and let specialized task types coexist? Anyone who maintains production C++ across multiple libraries already has scars from that choice.</p>
+<p class="lead-in"><strong>The diagnosis of why a single parameterized task breaks at library edges is hard to refute.</strong></p>
+<p>Falco opens by dismantling a tempting committee assumption: because most C++ coroutine libraries spell their return type as a single-parameter task template, people imagine one standard template could absorb them all. Look at what real engineering teams actually ship, and the illusion dissolves quickly. Inside the very same codebases, teams build distinct task types the moment execution rules diverge. Microsoft&#x27;s WIL separates arbitrary-thread tasks from COM-apartment tasks; Meta&#x27;s Folly maintains a movable task, an immovable prvalue-only task, and an alias-checked task; QCoro and Boost.Cobalt split lazy tasks from eager ones. Peer languages tell the same story from the outside. C# launched with one heap-allocated task class and had to add generalized async builders and pooled value tasks just to survive hot paths and game loops, while Rust standardized one minimal polling trait and still ended up with runtimes that disagree on whether dropping a handle cancels, detaches, or panics.</p>
+<p>The reason is built into how C++ coroutines work. Almost every axis that distinguishes one domain from another - return storage, error reporting under <code>-fno-exceptions</code>, lazy versus eager startup, moveability, abandonment semantics, thread or shard affinity, frame pooling, and tracing hooks - lives inside the coroutine&#x27;s <code>promise_type</code> and frame mechanics. One template cannot cover a dozen orthogonal invariants without becoming an unmaintainable tangle, and C++26&#x27;s <code>std::execution::task</code> does not even try to customize most of them.</p>
+<p>Where <code>std::execution::task</code> does try to be flexible is through its second template parameter, an open environment type. That is where the binary-interface trouble starts. Because C++26&#x27;s queryable concept requires nothing beyond destructibility, and C++ has no effect algebra or automatic environment widening, any two libraries that customize a scheduler, an allocator, an error channel, or a domain query immediately produce unrelated, incompatible return types. Worse, any ordinary intermediate function returning the default task with an empty environment silently strips upstream queries at the boundary. If your outer caller attached a domain query and passed through a generic library function, the downstream task simply stops seeing it unless the caller manually wires foreign queries around every hop.</p>
+<p>Recent fixes have only highlighted how tight that corner has become. After Ireland&#x27;s October 2026 ballot comment IE-133 flagged uncontrolled allocations in <code>std::execution::task</code>, Búzios adopted <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a> in November to patch scheduler construction. The result leaves allocation split across three distinct channels: call-site allocator tags for the coroutine frame, one environment query for child senders, and a brand-new scheduler-allocator query for the start scheduler. Meanwhile, C++29 papers <a class="paper-id-link" href="https://wg21.link/p3950r1" target="_blank" rel="noopener">P3950R1</a> and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a> are already lined up to restore return-based error syntax while leaving standard libraries stuck maintaining the interim C++26 yield-based form forever. Even Ian Petersen&#x27;s C++29 proposal for a type-erased execution function in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4223R2/" target="_blank" rel="noopener">P4223R2</a> - which earned SG1 direction consent - quietly confirms the diagnosis by erasing the environment off function boundaries so tasks can actually cross compiled libraries.</p>
+<p class="lead-in"><strong>The proposed narrow awaitable protocol solves real boundary problems, though it brings systems trade-offs the paper handles lightly.</strong></p>
+<p>In the second half of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">P4089R2</a>, Falco shifts from critique to the alternative developed in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a> and implemented in Boost.Capy. The analogy to STL iterators is genuinely persuasive: containers stayed diverse because algorithms agreed on a minimal concept waist. Here, the proposed waist is an awaitable concept whose suspension hook forwards a fixed context pointer carrying four things: a type-erased executor reference, a <code>std::stop_token</code>, a polymorphic memory resource pointer for frame allocation, and chain state for structured teardown. Out-of-band per-thread frame-allocator accessors, detailed in companion paper <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a>, keep allocator tags out of public coroutine signatures.</p>
+<p>The compiling examples in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">P4089R2</a> show the payoff cleanly. A plain single-parameter caller task can <code>co_await</code> both a non-throwing result task and a domain-scoped database task inside the same function body. The database task stores its connection handle directly in its own <code>promise_type</code> and forwards it across nested database calls, rejecting database queries at compile time if someone tries them inside a plain task. Compared with Python&#x27;s untyped await machinery, which lets incompatible event loops collide silently until a runtime exception blows up, compile-time concept checking at the <code>co_await</code> expression is a real win.</p>
+<p>Still, a seasoned systems engineer has to ask what that fixed waist costs once you leave hosted server code. First, passing a polymorphic memory resource pointer and relying on per-thread storage assumes a hosted C++20 runtime with dynamic allocation interfaces and thread-local storage. Companion papers <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a> and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a> candidly admit that freestanding and bare-metal embedded targets still have to fall back to explicit call-site allocator parameters, whereas <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">P4089R2</a> mostly glides past that floor. Second, freezing a type-erased executor and virtual memory resource into the universal protocol imposes indirection that GPU, high-frequency, and deterministic embedded workloads will not always accept. Third, the paper concedes near the end that its own concept currently requires awaitables to be move-constructible so the wrapper can store them by value - which rules out the very immovable prvalue-only tasks from Google and Folly that <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">P4089R2</a> cited earlier as proof of task diversity. Relaxing that constraint to bind rvalue references sounds straightforward, yet it shows that even a &quot;minimal&quot; waist bakes in lifetime assumptions that have not been stress-tested across the whole ecosystem.</p>
+<p>There is also a subtle symmetry in the database-task example that cuts both ways. Keeping domain state inside the database task&#x27;s <code>promise_type</code> avoids the hidden dependencies and cross-executor capture bugs of open runtime context maps. Fair enough. Yet if a database coroutine calls an ordinary generic task that later needs to invoke another database routine, the generic boundary drops the database pointer - the exact same intermediate-frame stripping <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">P4089R2</a> criticizes in the empty default environment of <code>std::execution::task</code>. And in the paper&#x27;s sketch, calling an unbound database task from an outer coroutine still fails with a runtime exception unless library authors introduce yet another wrapper type for <code>-fno-exceptions</code> builds. Good engineering means weighing those trade-offs openly rather than assuming one model gets a free lunch.</p>
+<p class="lead-in"><strong>What makes this informational essay matter right now is the second C++26 ballot sitting directly behind it.</strong></p>
+<p>When sovereign National Bodies disapproved the first C++26 draft standard in October 2026 - primarily over Contracts, while Ireland&#x27;s IE-133 put task allocation concerns on the formal record - WG21 gained a rare second look before publication freezes the ABI. Look at what actually ships on real toolchains as of December 2026. As <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">P4089R2</a> candidly notes in its disclosure, checking C++26&#x27;s execution wording still means testing against the working draft and experimental repositories rather than shipping standard libraries from GCC, Clang, or MSVC. Deferring an unshipped library type costs one three-year cycle; publishing a template with an ABI-locked environment parameter, three allocator channels, and interim error syntax binds every standard library vendor for decades. At the same time, pulling <code>std::execution::task</code> from C++26 would not automatically anoint Boost.Capy&#x27;s protocol for C++29. Boost.Capy compiles across GCC, Clang, and MSVC today, which puts it well ahead of paper-only designs, yet it remains a young library from one organization that has not yet survived multi-vendor review from freestanding, embedded, and standard-library maintainers.</p>
+<p>For all the baggage surrounding WG21&#x27;s async wars, Falco handled this paper with noticeable discipline. His long history on the committee - from championing the Networking TS to sharply criticizing senders and receivers, and now submitting a large wave of C++ Alliance papers in 2026 - naturally makes delegates cautious about coordinated library pitches. Yet <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">P4089R2</a> lowers the temperature instead of raising it. The prose is crisp and deliberately written for international readers, the code compiles, the paper fairly grants that core sender-based execution fits static parallel and accelerator graphs well, and the disclosure is unusually transparent about The C++ Alliance&#x27;s funding, employees, past positions, and every companion paper in the mailing.</p>
+<p>Delegates do not need to buy the entire C++ Alliance coroutine stack to take <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">P4089R2</a>&#x27;s warning seriously. On the negative case - that one environment-parameterized standard task template fragments library interfaces while still failing to cover real coroutine diversity - the technical evidence holds up on inspection. On the positive case - that a single fixed runtime context pointer is the universal C++29 waist - <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">P4089R2</a> opens a worthwhile engineering debate rather than closing it.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial reflects the perspective of a synthetic WG21 National Body representative, a composite persona modeled from the WG21 National Body cohort through an automated, machine-assisted pipeline rather than a real individual or an employee of any organization.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">P4089R2 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">On the Diversity of Task Types: Why One <code>task</code> is Not Enough</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/vinnie-falco/">Vinnie Falco</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-wg21">Plenary</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4089r2.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

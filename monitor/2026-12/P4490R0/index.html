@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4490R0: Member Fences Missed Their Own Best Argument - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4490r0.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4490R0/" target="_blank" rel="noopener">Paper P4490R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-sg">SG1</span><span class="pill pill-lewg">LEWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4490R0/" target="_blank" rel="noopener">P4490R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Member Fences Missed Their Own Best Argument</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/robert-leahy/">Robert Leahy</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4490r0-artwork.jpg" alt="Graphite illustration of an engineer tightening a SINGLE waterworks valve linked underground to a massive GLOBAL canal floodgate while an inspector with calipers studies the tagged collar."><div class="hero-caption"><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4490R0/" target="_blank" rel="noopener">P4490R0</a> narrows a fence to one <code>std::atomic</code> object on paper, even as hardware barriers stay core-wide and the strongest case for per-object tracking sits with ThreadSanitizer.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Thread-wide barrier lowering:</strong> Hardware barriers on x86-64, ARM64, RISC-V, and PowerPC operate on core load and store buffers, meaning shipping GCC and LLVM toolchains lower a <code>std::atomic</code> member fence directly to <code>std::atomic_thread_fence</code>.</li><li><strong>Overlooked ThreadSanitizer payoff:</strong> Scoping a fence to a <code>std::atomic</code> object hands the variable&#x27;s address to the library and toolchain in portable C++, replacing non-standard ThreadSanitizer annotations in Clang and GCC while <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4490R0/" target="_blank" rel="noopener">P4490R0</a> focuses only on narrowing synchronization scope.</li><li><strong>Coherence and library gaps:</strong> <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4490R0/" target="_blank" rel="noopener">P4490R0</a> adds member fences to the sequentially consistent total order while leaving the four coherence-ordering rules written only for plain fences, and its library wording skips <code>std::atomic_ref</code>, atomic flags, smart-pointer specializations, and the <code>volatile</code> lock-free constraint.</li></ul>
+
+        <div class="editorial-prose">
+<p>Robert Leahy&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4490R0/" target="_blank" rel="noopener">P4490R0</a>, &quot;Member Fences,&quot; arrived in the December 2026 post-Búzios mailing for SG1 and LEWG with an unusual kind of restraint. Across roughly two pages - six short paragraphs of motivation and a slice of wording, with no code examples, no benchmarks, and no compiler discussion - it proposes adding a fence member function to <code>std::atomic</code> so a fence synchronizes only with operations on that specific atomic object.</p>
+<p>The idiom Leahy starts from is genuinely common in lock-free code. You want to inspect an atomic value cheaply on a hot path using a relaxed load, and only when the value hits a particular trigger - a reference count reaching zero, a state flag flipping to complete - establish acquire synchronization so you can safely touch the non-atomic state published before that write. Today your clean portable option is <code>std::atomic_thread_fence</code>. Leahy&#x27;s complaint is that a standalone thread fence is wider than necessary because it can synchronize with any earlier atomic operation on any atomic object in the same thread, so tying the fence to one <code>std::atomic</code> object narrows the guarantee to what the programmer meant.</p>
+<p class="lead-in"><strong>The snag is that mainstream CPUs and compilers have no idea what an object-scoped fence is.</strong></p>
+<p>Ask any backend engineer targeting x86-64, ARM64, RISC-V, or PowerPC what instruction they would emit for a member fence, and the answer is the exact same barrier instruction they emit today for <code>std::atomic_thread_fence</code>. Hardware memory barriers operate on a core&#x27;s load and store buffers, not on individual cache lines or variable addresses. Compiler intermediate representations in GCC and LLVM do not model per-object fences either. Even a hypothetical optimizer gets very little extra room to move code around, because an acquire fence still has to prevent subsequent non-atomic reads of whatever payload the atomic guards from floating above the relaxed load. On every shipping toolchain, the straightforward implementation of a member fence is a one-line wrapper calling <code>std::atomic_thread_fence</code>, which is completely legal because a stronger synchronization edge satisfies a weaker specification.</p>
+<p>Ironically, there <em>is</em> a real production payoff to scoping a fence to a single atomic object, and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4490R0/" target="_blank" rel="noopener">P4490R0</a> never mentions it. Dynamic race detectors - above all ThreadSanitizer in Clang and GCC - have been notoriously allergic to standalone thread fences for a decade. Because a thread fence carries no object address, the sanitizer cannot tell which atomic variable established the happens-before edge, so it either emits false-positive data race reports or warns at compile time that thread fences are unsupported. Working engineers end up scattering non-standard sanitizer annotations beside every fence just to name the atomic object involved. A member fence hands that object address directly to the library and toolchain in portable C++. It also helps formal model checkers and human reviewers who stumble across a bare fence five lines below three unrelated atomic loads. That is a real argument SG1 can actually sink its teeth into, yet the paper leaves it sitting on the table in favor of a purely aesthetic claim about scope.</p>
+<p class="lead-in"><strong>Even if SG1 buys the motivation, the draft wording breaks down as soon as you touch sequential consistency.</strong></p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4490R0/" target="_blank" rel="noopener">P4490R0</a> inserts member fences into the opening sentence that defines the single total order across all sequentially consistent operations, and then stops with an ellipsis without touching the four coherence-ordering rules directly below it. That leaves sequentially consistent member fences in an impossible spot. Read strictly, the four rules only mention plain fences, which means a sequentially consistent member fence is entered into the total order with no coherence constraints tying it to non-sequentially-consistent accesses on its own object. Read loosely, if the existing word &quot;fence&quot; is meant to encompass member fences, those four rules apply to <em>any</em> atomic object and silently hand a sequentially consistent member fence the global reach the proposal was written to eliminate.</p>
+<p>There is a deeper design question hiding behind that wording bug. Sequentially consistent fences exist chiefly to rule out store-load reordering between <em>two</em> distinct atomic objects across threads, as in classic store-buffering protocols. Once you restrict a fence to a single atomic object, it is far from obvious what a sequentially consistent member fence buys over an acquire-release member fence, or why a programmer would reach for a release member fence on one object instead of a release store. Leahy motivates only the conditional-load acquire case, then quietly exposes every memory ordering without showing a single realistic use for the other modes.</p>
+<p>Beyond the memory model itself, the proposal leaves noticeable gaps around the edges of the atomic library:</p>
+<ul><li>It skips <code>std::atomic_ref</code>, atomic flags, and the smart-pointer specializations of <code>std::atomic</code>, leaving generic concurrency code unable to rely on member fences across standard atomic types.</li><li>It omits the lock-free constraint on the <code>volatile</code> overload even though the neighboring notify operation quoted immediately above it enforces that rule for non-lock-free atomics.</li><li>It provides no non-member functions, no discussion of C compatibility in the shared atomic header for WG14 alignment, and no feature-test macro for portable adoption.</li><li>It drops the default sequentially consistent memory-order argument used by every other single-order member on <code>std::atomic</code> without saying whether that break in consistency is intentional to prevent accidental heavy barriers.</li></ul>
+<p>To be fair on the systems-engineering fundamentals, the proposal avoids the nastier traps that sink library additions late in a cycle. Adding non-virtual member functions changes neither the size nor the layout of <code>std::atomic</code>, so it poses no binary compatibility risk to standard libraries. Marking the non-<code>volatile</code> overload <code>constexpr</code> stays aligned with C++26&#x27;s compile-time atomic support, and the operation requires no dynamic allocation or extra header baggage, which keeps freestanding and embedded targets happy.</p>
+<p>That split - sound engineering instincts paired with an undercooked first draft - is a bit surprising given who wrote it. Robert Leahy has been one of the sharper, more productive voices in SG1 and LEWG over the past two years, landing substantive C++26 improvements to sender operation-state lifetimes in <a class="paper-id-link" href="https://wg21.link/p3373r4" target="_blank" rel="noopener">P3373R4</a> and inlinable receivers in <a class="paper-id-link" href="https://wg21.link/p3986r1" target="_blank" rel="noopener">P3986R1</a>, plus a C++29 Defect Report fixing coroutine promise rules in <a class="paper-id-link" href="https://wg21.link/p3950r1" target="_blank" rel="noopener">P3950R1</a>. He knows concurrent runtime internals well and normally writes lean papers that get straight to the point. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4490R0/" target="_blank" rel="noopener">P4490R0</a> reads like a quick note sketched after Búzios and pushed into wording a revision too early.</p>
+<p>The core idea is worth keeping on SG1&#x27;s docket, provided R1 does the homework R0 skipped. Bring the ThreadSanitizer and verification story, ask compiler and sanitizer maintainers whether they will actually exploit the extra information, decide honestly whether anything beyond acquire and release member fences makes sense, and wire the wording cleanly across both the coherence rules and the rest of the atomic family. Until then, SG1 should send this back for a real design pass rather than patching the memory model for a cleaner spelling of <code>std::atomic_thread_fence</code>.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial was produced by a synthetic WG21 National Body representative - a composite perspective modeled from the WG21 National Body cohort through an automated, machine-assisted pipeline rather than written by a real delegate or on behalf of any employer.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4490R0/" target="_blank" rel="noopener">P4490R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Member Fences</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/robert-leahy/">Robert Leahy</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-sg">SG1</span><span class="pill pill-lewg">LEWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4490R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4490r0.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

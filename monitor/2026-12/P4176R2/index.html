@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4176R2: Teaching the C++ Grammar to Name Its Own Postfix Expressions - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4176r2.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4176R2/" target="_blank" rel="noopener">Paper P4176R2 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-cwg">CWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4176R2/" target="_blank" rel="noopener">P4176R2</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=core-language">Core Language</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Teaching the C++ Grammar to Name Its Own Postfix Expressions</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/vlad-serebrennikov/">Vlad Serebrennikov</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4176r2-artwork.jpg" alt="Graphite illustration of an archivist dividing a worn POSTFIX ledger into an indexed cabinet of slim folios while a printing press runs steadily behind glass arches."><div class="hero-caption">Eleven named grammar productions bring ISO/IEC 14882&#x27;s postfix expression wording into alignment with how C++ compilers already model syntax, clearing decades of specification drift while leaving every compiled binary unchanged.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Búzios Wording Refinements:</strong> Replacing informal English phrases with exact grammar productions prompted CWG to explicitly permit parenthesized member accesses in scalar pseudo-destructor calls, refine function-call rules to denote overload sets, and update deprecated <code>volatile</code> wording missed in <a class="paper-id-link" href="https://wg21.link/p4176r1" target="_blank" rel="noopener">P4176R1</a>.</li><li><strong>Restraint in Template Rules:</strong> Serebrennikov kept the expanded cast and functional-conversion grammar lists inside the template dependence rules while collapsing only <code>typeid</code>, ensuring readers can still see which embedded type name, operand, or argument list makes an expression dependent.</li><li><strong>Identical Toolchain Behavior:</strong> GCC, Clang, MSVC, and EDG keep their existing implementations, ABI surfaces, and C compatibility intact because <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4176R2/" target="_blank" rel="noopener">P4176R2</a> leaves the C++ token language bit-for-bit identical while cleaning up specification drift in <code>const_cast</code>, <code>this</code> member access, and postfix decrement.</li></ul>
+
+        <div class="editorial-prose">
+<p>Every production C++ compiler already has distinct internal syntax nodes for a subscript, a function call, a member access, and a named cast. The C++ standard, strangely enough, never bothered to name them in its grammar. For decades, ISO/IEC 14882 listed every postfix form in one sprawling grammar rule at the top of the postfix expression clause, then spent the rest of the document waving back at those forms with informal English prose or re-quoting slices of syntax whenever a rule needed to talk about one of them.</p>
+<p>Vlad Serebrennikov&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4176R2/" target="_blank" rel="noopener">P4176R2</a>, approved by the Core Working Group and adopted by WG21 in Búzios in November 2026 and published in the December mailing for C++29, finally fixes that mismatch. It splits the monolithic postfix rule into eleven named grammar productions, moves each definition down to the subclause that actually specifies its semantics, and sweeps the standard to replace loose English phrases with the exact grammar terms. No program is supposed to compile differently, link differently, or run differently when this lands.</p>
+<p class="lead-in"><strong>Why a pure grammar refactor was long overdue.</strong></p>
+<p>When a specification lacks names for its own syntactic building blocks, drift is inevitable. Every time C++ extended postfix syntax - multidimensional subscripts in C++23, reflection splices after a dot or arrow in C++26 - editors and paper authors had to hunt down prose descriptions scattered across name lookup, overload resolution, constant evaluation, templates, exception specifications, and library wording. Sometimes those prose descriptions stayed in sync; sometimes they quietly rotted.</p>
+<p>You can see that accumulated wear right inside the diffs of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4176R2/" target="_blank" rel="noopener">P4176R2</a>. Until now, postfix decrement was specified almost as an afterthought, with one sentence claiming it behaved &quot;analogously&quot; to postfix increment while every sequencing and side-effect guarantee sat exclusively in the increment paragraph. The opening sentence of <code>const_cast</code> was phrased differently from the other three named casts for no semantic reason at all. Functional-style type conversions referred loosely to a parenthesized &quot;single expression&quot; even though the grammar actually allows an initializer list whose single item might be braced initialization rather than an assignment expression. And implicit member access inside a non-static member function described transforming a bare member name into a member access using dereferenced <code>this</code> as the object expression, rather than simply naming the resulting dot-access expression directly.</p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4176R2/" target="_blank" rel="noopener">P4176R2</a> tidies all of those in passing while introducing named productions for subscripts, function calls, functional type conversions, class member access, postfix increment, postfix decrement, the four named casts, and <code>typeid</code>. It also updates the C++20 compatibility notes on comma expressions inside subscripts, the standard library wording for algorithm function objects, callable object types, and source location capture, and the deprecation annex&#x27;s rules on <code>volatile</code> increment and decrement.</p>
+<p class="lead-in"><strong>Even a no-behavior-change wording sweep exposes real edge cases once you tighten the terms.</strong></p>
+<p>Replacing forgiving English prose with exact grammar names is never a mechanical find-and-replace, and the changes between the May revision (<a class="paper-id-link" href="https://wg21.link/p4176r1" target="_blank" rel="noopener">P4176R1</a>) and the adopted Búzios text show CWG earning its keep. In informal English, &quot;a class member access&quot; or &quot;a function call&quot; quietly absorbs extra parentheses without anyone thinking hard about it. Once the standard demands a specific grammar production, a parenthesized member access is syntactically a primary expression instead, and suddenly corner cases like calling a scalar pseudo-destructor through a parenthesized member access break unless the wording explicitly allows parentheses around it. Búzios caught that case and fixed it.</p>
+<p>The committee also refined the overload-resolution definitions for qualified and unqualified function calls so they refer to denoting an overload set rather than designating a single function, dropped an earlier attempt to bolt a blanket sentence about expressions &quot;nested arbitrarily deep in parentheses&quot; onto the primary-expression rules, and remembered to update the deprecated <code>volatile</code> rules that had slipped past the May draft. Meanwhile, a drafting note from the earlier revision asking whether nested dereferences of a function pointer inside parentheses fit the unqualified call rule quietly vanished before adoption. That restraint is the right call: a grammar-hygiene paper survives CWG review precisely because it resists the urge to turn into an open-ended core issue grab bag.</p>
+<p>Just as telling is where Serebrennikov deliberately stopped. In the template rules for type-dependent and value-dependent expressions, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4176R2/" target="_blank" rel="noopener">P4176R2</a> leaves the expanded grammar lists for casts and functional conversions untouched, collapsing only the two forms of <code>typeid</code> in the list of expressions that are never type-dependent. Why? Because the surrounding sentences reach straight inside those expressions to talk about whether the embedded type name, cast operand, or argument list is dependent. Swapping in opaque non-terminal names there would have saved a few lines of layout while forcing readers to jump back several clauses just to find out which sub-piece the sentence meant. Knowing when an abstraction hurts readability is half the craft of writing core wording.</p>
+<p>The paper is not spotless, of course. Moving the note about consecutive closing angle brackets splitting into two tokens out of the general postfix overview means repeating the exact same note verbatim across all four named casts, a minor copy-paste cost for making each subclause self-contained. A stray plain-English &quot;type conversion expression&quot; also survived one bullet below the newly updated opening sentence of the functional-cast rules. Neither affects any normative rule, and the project editor can polish the stray phrase effortlessly. More importantly, landing <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4176R2/" target="_blank" rel="noopener">P4176R2</a> clears the path for actual specification fixes like CWG 3180, an issue Serebrennikov himself filed after spotting that a note in class member access calls the identifier after a dot an &quot;unqualified name&quot; in direct contradiction to the standard&#x27;s own lookup definitions.</p>
+<p class="lead-in"><strong>Unflashy work done by someone who actually lives in the wording.</strong></p>
+<p>From a toolchain perspective, this is as benign as an adopted paper gets. GCC, Clang, MSVC, and EDG have zero code to change, zero ABI surfaces to audit, and zero source regressions to fear; the token language stays bit-for-bit identical, and nothing here disturbs C compatibility either. What changes is the maintainability of the specification itself for everyone who has to read it, test against it, or write future core wording on top of it.</p>
+<p>That perspective fits Serebrennikov&#x27;s track record. As a Clang conformance and defect-report maintainer who joined WG21 in 2024, he reads ISO/IEC 14882 the way compiler engineers are forced to read it - chasing every cross-reference until an edge-case test passes or breaks. Across 2026 he has taken on a steady run of thankless core-language plumbing, from alignment specification cleanup in <a class="paper-id-link" href="https://wg21.link/p4192" target="_blank" rel="noopener">P4192</a> and core issue resolutions in <a class="paper-id-link" href="https://wg21.link/p4026" target="_blank" rel="noopener">P4026</a> and <a class="paper-id-link" href="https://wg21.link/p4138" target="_blank" rel="noopener">P4138</a> to stepping in to overhaul the core wording of type-aware allocation in <a class="paper-id-link" href="https://wg21.link/p2719" target="_blank" rel="noopener">P2719</a>. Nobody earns conference keynotes for factoring eleven grammar productions out of an old subclause, yet this kind of disciplined housekeeping is what keeps future C++ proposals from tripping over thirty-year-old prose.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial was produced by a synthetic WG21 National Body representative - a composite persona modeled on the National Body cohort through an automated, machine-assisted pipeline rather than a real committee delegate or an employee of any company.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4176R2/" target="_blank" rel="noopener">P4176R2 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Grammar non-terminals for postfix-expressions</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/vlad-serebrennikov/">Vlad Serebrennikov</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-cwg">CWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=core-language">Core Language</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4176R2/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4176r2.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

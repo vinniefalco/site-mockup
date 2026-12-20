@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vinnie Falco - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="archive-head">
+      <div class="archive-head-top">
+        <div class="person-hero-layout">
+          <div class="portrait-frame"><div class="portrait-inset"><img src="../../assets/portraits/vinnie-falco-graphite-portrait.jpg" alt="Vinnie Falco"></div></div>
+          <div>
+            <div class="panel-title">Contributor Profile</div>
+            <h2 class="archive-title">Vinnie Falco</h2>
+            <p class="archive-sub">Founder and president of The C++ Alliance and author of Boost.Beast, Boost.JSON, and Boost.URL. In WG21, he authors proposals on coroutine-native I/O, std::execution::task, and ISO standardization governance.</p>
+            <div class="person-stats">
+              <span class="pill pill-wg21">C++ Alliance President &amp; Paper Author</span>
+              <span class="pill pill-wg21">The C++ Alliance / Boost &amp; WG21</span>
+              <span class="pill pill-wg21">24 Papers / Editorials</span>
+              <a class="pill pill-wg21" href="https://github.com/vinniefalco" target="_blank" rel="noopener">GitHub &nearr;</a>
+              <a class="pill pill-wg21" href="https://cppalliance.org/people/vinnie/" target="_blank" rel="noopener">The C++ Alliance &nearr;</a>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+          <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="person-section">
+      <h3 class="person-section-head">Standards Papers &amp; Editorial Coverage</h3>
+      <div class="archive-list" style="margin-top: 0;">
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4003R4/">When a Coroutine Proposal Decides to Ask for Nothing</a></h3>
+            <p><a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/steve-gerbino/">Steve Gerbino</a>, and <a class="person-link" href="../../people/mungo-gill/">Mungo Gill</a> pulled their straw poll in December 2026, turning <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a> into an informational record of the type-erased <code>co_await</code> model behind Boost.Capy and Boost.Corosio. Dropping the standardization bid lets the libraries seek field adoption alongside C++26 <code>std::execution</code> despite undefined frame-prefix shims, thread-local allocator state, and receiver gaps.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/steve-gerbino/">Steve Gerbino</a>, <a class="person-link" href="../../people/mungo-gill/">Mungo Gill</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4007R4/">Shipping a Coroutine Task That Cannot Run on the Parallel Scheduler</a></h3>
+            <p>After WG21&#x27;s Búzios patches for the second C++26 enquiry ballot, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a> and <a class="person-link" href="../../people/mungo-gill/">Mungo Gill</a>&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a> endorses core senders while auditing the three <code>std::execution::task</code> subclauses. Because the default task rejects the parallel scheduler and freezes binary debt in <code>const</code> mangling and interim <code>co_yield</code> hooks, National Bodies must weigh C++29 deferral via technical comments or ballot disapproval.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/mungo-gill/">Mungo Gill</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4014R3/" target="_blank" rel="noopener">P4014R3</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4014R3/">The Most Accurate Satire in the Post-Búzios Mailing</a></h3>
+            <p><a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a> and <a class="person-link" href="../../people/mungo-gill/">Mungo Gill</a>&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4014R3/" target="_blank" rel="noopener">P4014R3</a> updates their deadpan beginner guide to all thirty-one post-Búzios C++26 sender algorithms, verifying examples against NVIDIA&#x27;s stdexec while GCC, Clang, and Microsoft <code>&lt;execution&gt;</code> implementations remain incomplete. Past its skewed plain-C++ comparisons and Boost.Corosio pitch, the revision catalogs real <code>std::execution::task</code>, allocation, type-erasure, and stack-growth seams spilling into C++29.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/mungo-gill/">Mungo Gill</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4034R0/" target="_blank" rel="noopener">P4034R0</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4034R0/">Why a Shared Coroutine Task Will Not Give C++ a Cargo</a></h3>
+            <p>In the December 2026 WG21 mailing, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a> and four coauthors survey fifteen languages in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4034R0/" target="_blank" rel="noopener">P4034R0</a>, stepping back from standardizing ISO C++ networking while tying library growth to shared async contracts, available networking, and package tooling. The essay quietly frames <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a> and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4045R0/" target="_blank" rel="noopener">P4045R0</a> against C++26&#x27;s <code>std::execution::task</code>, even as multi-compiler build and ABI fragmentation remain C++&#x27;s primary ecosystem bottleneck.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/mungo-gill/">Mungo Gill</a>, <a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a>, <a class="person-link" href="../../people/nina-dinka-ranns/">Nina Dinka Ranns</a>, <a class="person-link" href="../../people/harry-bott/">Harry Bott</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4045R0/" target="_blank" rel="noopener">P4045R0</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4045R0/">A Real Coroutine Timing Trap Wrapped in a World Tour</a></h3>
+            <p>Arriving in the post-Búzios December 2026 mailing during the second C++26 enquiry ballot, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4045R0/" target="_blank" rel="noopener">P4045R0</a> pairs a fifteen-language socket survey with multi-compiler benchmarks to audit <code>std::execution::task</code>. Because C++20 coroutine frames allocate before a sender connects a receiver environment, National Bodies risk freezing an unshipped, ABI-splitting task into ISO/IEC 14882 ahead of C++29 redesigns.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">P4089R2</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4089R2/">One Coroutine Task Template Is Already Splitting at the Seams</a></h3>
+            <p>In <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4089R2/" target="_blank" rel="noopener">P4089R2</a>, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a> argues that one environment-parameterized <code>std::execution::task</code> template fragments library boundaries and proposes a narrow <code>co_await</code> protocol for C++29 instead. Arriving after Búzios adopted <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a> for IE-133 allocation concerns, the essay backs the <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a> case to defer <code>std::execution::task</code> on the second C++26 ballot before an unshipped ABI freezes.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4126R2/" target="_blank" rel="noopener">P4126R2</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4126R2/">Synthesizing Coroutine Handles Without Breaking Compiler ABIs</a></h3>
+            <p>In <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4126R2/" target="_blank" rel="noopener">P4126R2</a>, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/klemens-morgenstern/">Klemens Morgenstern</a>, <a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a>, and <a class="person-link" href="../../people/krystian-stasiowski/">Krystian Stasiowski</a> sketch <code>std::frame_cb</code> in <code>&lt;coroutine&gt;</code> so <code>std::execution</code> senders and callback objects can mint a <code>std::coroutine_handle&lt;&gt;</code> in place. This informational revision drops fixed two-pointer structs after compiler ABI mismatches surfaced, leaving MSVC, ARM64e, and pre-frame sizing to settle before freezing a C++29 layout.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/klemens-morgenstern/">Klemens Morgenstern</a>, <a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a>, <a class="person-link" href="../../people/krystian-stasiowski/">Krystian Stasiowski</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4130R1/">SD-4 Needs an Audit, and So Does P4130R1&#x27;s Rewrite</a></h3>
+            <p>Revised after October&#x27;s C++26 Draft International Standard disapproval, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a> offers modular replacement text across five parts of SD-4 to separate binding 2026 ISO/IEC Directives from local WG21 habits. While its authority tags, ballot-comment corrections, and appeal rules fix misleading folklore, its plenary poll rules, chair elections, and blogging carve-out introduce new governance snags.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4172R2/" target="_blank" rel="noopener">P4172R2</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4172R2/">A Coroutine I/O Rationale Finally Willing to Show Its Seams</a></h3>
+            <p>In December 2026, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/steve-gerbino/">Steve Gerbino</a>, and <a class="person-link" href="../../people/mungo-gill/">Mungo Gill</a> dropped their immediate standardization push for <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4172R2/" target="_blank" rel="noopener">P4172R2</a>, reframing this <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a> rationale on ContextAwaitable byte I/O as an informational LEWG record. Keeping Boost.Capy and Boost.Corosio in library space protects C++ ABI while deployments test their clean task boundary against compiler-hardening limits, ambient <code>&lt;memory_resource&gt;</code> state, and <code>std::execution</code> friction.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/steve-gerbino/">Steve Gerbino</a>, <a class="person-link" href="../../people/mungo-gill/">Mungo Gill</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4183R0/" target="_blank" rel="noopener">P4183R0</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4183R0/">Nine No Votes, Eleven Abstentions, and the Mirror-Committee Veto</a></h3>
+            <p>In the post-Búzios mailing, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4183R0/" target="_blank" rel="noopener">P4183R0</a> answers <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4454R0/" target="_blank" rel="noopener">P4454R0</a> by showing that nine negative votes defeated the October 2026 C++26 enquiry ballot even if all 11 uncounted SC 22 participating members had voted Yes. Ahead of the second enquiry ballot, it warns that informal mirror-panel unanimity lets one holdout reduce specialist majorities to advisory Abstain votes.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4184R0/" target="_blank" rel="noopener">P4184R0</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4184R0/">Whole Programs, Composed Libraries, and the Cost of Leaving ISO</a></h3>
+            <p>After National Bodies disapproved the first C++26 draft and Búzios plenary rejected removing Contracts 41 to 90 while merging <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a>, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/john-spicer/">John Spicer</a>, and <a class="person-link" href="../../people/gabriel-dos-reis/">Gabriel Dos Reis</a> defend sovereign ISO review in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4184R0/" target="_blank" rel="noopener">P4184R0</a>. They argue that <a class="paper-id-link" href="https://wg21.link/p2900r14" target="_blank" rel="noopener">P2900R14</a> link-time handlers and enforced <code>pre</code> checks break composed multi-library ABIs and jeopardize C++26 on the second enquiry ballot.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/john-spicer/">John Spicer</a>, <a class="person-link" href="../../people/gabriel-dos-reis/">Gabriel Dos Reis</a></span>
+              <span>Published: 2026-12-18</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">P4199R1</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4199R1/">A Reviewer&#x27;s Guide That Only Reads One Author</a></h3>
+            <p>Expanding August&#x27;s ten-paper <a class="paper-id-link" href="https://wg21.link/p4199r0" target="_blank" rel="noopener">P4199R0</a> index, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">P4199R1</a> groups twenty-three post-Búzios papers authored or co-authored by <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a> as a National Body guide for the revised C++26 enquiry ballot. Alongside C++29 coroutine and allocator work, Tracks 1 and 2 point delegations to ISO voting rules and concrete ABI, linkage, and allocation audits of Contracts (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a>) and <code>std::execution::task</code> (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a>).</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4200R0/" target="_blank" rel="noopener">P4200R0</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4200R0/">Reading the ISO Charter Back to WG21, Picture Book Included</a></h3>
+            <p>In <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4200R0/" target="_blank" rel="noopener">P4200R0</a>, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a> and <a class="person-link" href="../../people/gabriel-dos-reis/">Gabriel Dos Reis</a> answer <a class="person-link" href="../../people/herb-sutter/">Herb Sutter</a>&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4454R0/" target="_blank" rel="noopener">P4454R0</a> after National Bodies disapproved the C++26 enquiry draft over <a class="paper-id-link" href="https://wg21.link/p2900r14" target="_blank" rel="noopener">P2900R14</a> contracts and Búzios plenary voted 41 to 90 against removal. Their brief shows why SC 22 holds final ratifying power over ISO/IEC 14882, though overbroad legal claims and an attached watercolor storybook undercut its credibility.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a></span>
+              <span>Published: 2026-12-18</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4240R0/" target="_blank" rel="noopener">P4240R0</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4240R0/">Coroutine Sockets Can Feed `std::execution`, With Two ABI Strings Attached</a></h3>
+            <p>In December 2026 paper <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4240R0/" target="_blank" rel="noopener">P4240R0</a>, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a> and <a class="person-link" href="../../people/mungo-gill/">Mungo Gill</a> bridge Boost.Corosio&#x27;s coroutine socket reactor to <code>std::execution</code> via NVIDIA&#x27;s stdexec across five C++23 demos on Clang, GCC, and MSVC. Keeping networking in ecosystem libraries, the R0 report narrows WG21&#x27;s C++29 question to whether maintainers will standardize synthetic <code>std::coroutine_handle</code> bases and thread-local allocator slots.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/mungo-gill/">Mungo Gill</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4286R0/" target="_blank" rel="noopener">P4286R0</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4286R0/">Two Scheduling Domains and One Throwing Trapdoor</a></h3>
+            <p>Former executor rivals <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a> and <a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a> present <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4286R0/" target="_blank" rel="noopener">P4286R0</a> to SG1 and LEWG as an informational note separating hosted coroutine continuation loops from fallible work submission in <code>std::execution</code>. While proving that inline error fallback breaks thread affinity, the paper exposes how <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a>&#x27;s potentially throwing executor signature risks <code>std::terminate</code> across <code>noexcept</code> I/O boundaries.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4420R0/" target="_blank" rel="noopener">P4420R0</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4420R0/">One Corporate Build System Is Not International Consensus</a></h3>
+            <p><a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4420R0/" target="_blank" rel="noopener">P4420R0</a> argues that headcount-weighted WG21 polls turned Bloomberg&#x27;s legacy binary estate into general C++ constraints across <code>std::pmr</code>, trivial relocation, and Contracts before National Bodies disapproved the October 2026 Draft International Standard. After Búzios voted 90 to 41 against removing Contracts and rushed the <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a> <code>&lt;contracts&gt;</code> patch, sovereign SC 22 delegations face a second eight-week C++26 ballot.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4435R0/" target="_blank" rel="noopener">P4435R0</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4435R0/">What Happens When You Link Real BDE to C++20 Coroutines</a></h3>
+            <p>In <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4435R0/" target="_blank" rel="noopener">P4435R0</a> for the December 2026 post-Búzios mailing, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a> and <a class="person-link" href="../../people/mungo-gill/">Mungo Gill</a> wire real Bloomberg BDE packages into Boost.Capy&#x27;s ContextAwaitable C++20 coroutines across four demos. The report gives LEWG compiled evidence for incremental C++17 coexistence, single-pointer arena tasks, and root-downward teardown, while exposing the <code>&lt;coroutine&gt;</code> layout and cross-DLL runtime hooks needed for ISO C++.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/mungo-gill/">Mungo Gill</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4506R0/">A Thread-Local Slot for Coroutine Frames Only Solves the Easy Half</a></h3>
+            <p>In the post-Búzios mailing, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a>, and <a class="person-link" href="../../people/krystian-stasiowski/">Krystian Stasiowski</a> submit <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a> as an informational evaluation of an out-of-line <code>&lt;memory_resource&gt;</code> coroutine allocator slot and guard, backed by libstdc++ and libc++ prototypes. While the slot avoids <code>std::allocator_arg_t</code> signature pollution, <code>co_await</code> suspensions still drop allocators across uncoordinated tasks and risk dangling-arena crashes on unguarded resumptions.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a>, <a class="person-link" href="../../people/krystian-stasiowski/">Krystian Stasiowski</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4509R0/">Thirty Years of Allocator History and One Live C++26 Ballot</a></h3>
+            <p>Arriving in the December 2026 post-Búzios mailing after the first C++26 Draft International Standard disapproval, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0</a> traces <code>std::pmr::polymorphic_allocator</code>, narrow-contract <code>noexcept</code>, trivial relocation, and <code>std::execution::task</code> to Bloomberg&#x27;s BDE allocator rules. Although that single-company thesis oversimplifies independent lifetime, ABI, and hardware constraints, it sharpens the second ballot question of whether <code>std::execution::task</code> is ready to ship in C++26.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4510R0/" target="_blank" rel="noopener">P4510R0</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=contracts-and-safety">Contracts &amp; Safety</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4510R0/">Forty-Eight Hours in Búzios Left Real Seams in C++26 Contracts</a></h3>
+            <p>After WG21 voted 90 to 41 at Búzios to keep C++26 Contracts and drafted <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a> in two days, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a> and <a class="person-link" href="../../people/john-spicer/">John Spicer</a>&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4510R0/" target="_blank" rel="noopener">P4510R0</a> audits the guaranteed-check patch before the second enquiry ballot. Beyond two padded counts, cross-object-file optimizer traps, unsettled violation ABI, <code>&lt;contracts&gt;</code> coupling, and experimental-only compilers weigh against shipping.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/john-spicer/">John Spicer</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4513R0/" target="_blank" rel="noopener">P4513R0</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4513R0/">One Handle at the Reactor Boundary Has Two Real Wins and an Unfinished ABI</a></h3>
+            <p>In post-Búzios architecture note <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4513R0/" target="_blank" rel="noopener">P4513R0</a> for SG1 and LEWG, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a> argues that byte-stream reactors should standardize on <code>std::coroutine_handle</code> so coroutines and <code>std::execution</code> senders share one runtime. The paper pinpoints C++26 sender gaps on buffered streams, though its <code>std::frame_cb</code> dependency in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4126R2/" target="_blank" rel="noopener">P4126R2</a> needs toolchain ABI sign-off before C++26 libraries freeze.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4517R0/" target="_blank" rel="noopener">P4517R0</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4517R0/">Voluntary Brakes on an Unbraked Committee</a></h3>
+            <p>Filed in December 2026 after SC 22 disapproved the first C++26 Draft International Standard, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4517R0/" target="_blank" rel="noopener">P4517R0</a> proposes three voluntary WG21 practices: advance Q&amp;A records with affiliation logs, cross-compiler readiness scorecards, and consolidated study groups. Clearer pre-ballot evidence would ease National Body triage, though curbing WG21&#x27;s feature velocity still depends on firm SC 22 ballot enforcement.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4518R0/" target="_blank" rel="noopener">P4518R0</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4518R0/">Fixing WG21&#x27;s Broken Ballot Links Is Easy Until You Hit a DIS Vote</a></h3>
+            <p>After WG21 locked its GitHub ballot tracker in October 2025, adopted C++26 resolution papers and minutes filled with HTTP 404 links while formal dispositions stayed inside SC 22&#x27;s restricted portal. In the post-Búzios mailing, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4518R0/" target="_blank" rel="noopener">P4518R0</a> proposes inline comment quotes and anonymized disposition N-papers like <a class="paper-id-link" href="https://wg21.link/n4858" target="_blank" rel="noopener">N4858</a>, though ISO vote-disclosure rules complicate country-tagged Draft International Standard tables.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">2026-12</span>
+                <span class="pill pill-wg21">Plenary</span>
+                <span class="pill pill-blue">In Review</span>
+                <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4519R0/" target="_blank" rel="noopener">P4519R0</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/2026-12/P4519R0/">Real Defects Inside a Pre-Packaged Ballot Kit</a></h3>
+            <p>After WG21 declined to cut Contracts in Búzios and merged patches <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a> and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a>, <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4519R0/" target="_blank" rel="noopener">P4519R0</a> pairs governance reforms with verbatim National Body scripts opposing the second C++26 enquiry draft unless Contracts and <code>std::execution::task</code> are removed. While its audits expose real defects in both fixes, promising painless severability overlooks the risk of stalling or cancelling C++26.</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a></span>
+              <span>Published: 2026-12-19</span>
+            </div>
+          </article>
+      </div>
+    </div>
+
+
+    <div class="person-section">
+      <h3 class="person-section-head">Illustrated Contributor Profiles (118)</h3>
+      <div class="panel" style="display: flex; gap: 8px; flex-wrap: wrap;"><a class="pill pill-wg21" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a><a class="pill pill-wg21" href="../../people/abdul-muneem/">Abdul Muneem</a><a class="pill pill-wg21" href="../../people/alex-waffl3x/">Alex Waffl3x</a><a class="pill pill-wg21" href="../../people/andre-kostur/">Andre Kostur</a><a class="pill pill-wg21" href="../../people/andreas-weis/">Andreas Weis</a><a class="pill pill-wg21" href="../../people/andrey-karpov/">Andrey Karpov</a><a class="pill pill-wg21" href="../../people/anish-aggarwal/">Anish Aggarwal</a><a class="pill pill-wg21" href="../../people/anthony-williams/">Anthony Williams</a><a class="pill pill-wg21" href="../../people/arthur-odwyer/">Arthur O&#x27;Dwyer</a><a class="pill pill-wg21" href="../../people/aurelien-cassagnes/">Aurélien Cassagnes</a><a class="pill pill-wg21" href="../../people/axel-naumann/">Axel Naumann</a><a class="pill pill-wg21" href="../../people/balog-pal/">Balog Pál</a><a class="pill pill-wg21" href="../../people/barry-revzin/">Barry Revzin</a><a class="pill pill-wg21" href="../../people/bjarne-stroustrup/">Bjarne Stroustrup</a><a class="pill pill-wg21" href="../../people/bruno-cardoso-lopes/">Bruno Cardoso Lopes</a><a class="pill pill-wg21" href="../../people/bryan-chen/">Bryan Chen</a><a class="pill pill-wg21" href="../../people/chris-mysen/">Chris Mysen</a><a class="pill pill-wg21" href="../../people/chuanqi-xu/">Chuanqi Xu</a><a class="pill pill-wg21" href="../../people/corentin-jabot/">Corentin Jabot</a><a class="pill pill-wg21" href="../../people/damien-lebrun-grandie/">Damien Lebrun-Grandie</a><a class="pill pill-wg21" href="../../people/daniel-gomez-vergel/">Daniel Gómez Vergel</a><a class="pill pill-wg21" href="../../people/daniel-katz/">Daniel Katz</a><a class="pill pill-wg21" href="../../people/darius-neatu/">Darius Neațu</a><a class="pill pill-wg21" href="../../people/daveed-vandevoorde/">Daveed Vandevoorde</a><a class="pill pill-wg21" href="../../people/david-sankel/">David Sankel</a><a class="pill pill-wg21" href="../../people/detlef-vollmann/">Detlef Vollmann</a><a class="pill pill-wg21" href="../../people/dietmar-kuhl/">Dietmar Kühl</a><a class="pill pill-wg21" href="../../people/eddie-nolan/">Eddie Nolan</a><a class="pill pill-wg21" href="../../people/eric-fiselier/">Eric Fiselier</a><a class="pill pill-wg21" href="../../people/eric-niebler/">Eric Niebler</a><a class="pill pill-wg21" href="../../people/fabio-fracassi/">Fabio Fracassi</a><a class="pill pill-wg21" href="../../people/gabriel-dos-reis/">Gabriel Dos Reis</a><a class="pill pill-wg21" href="../../people/gasper-azman/">Gašper Ažman</a><a class="pill pill-wg21" href="../../people/giovanni-dicanio/">Giovanni Dicanio</a><a class="pill pill-wg21" href="../../people/giuseppe-dangelo/">Giuseppe D&#x27;Angelo</a><a class="pill pill-wg21" href="../../people/gor-nishanov/">Gor Nishanov</a><a class="pill pill-wg21" href="../../people/guy-davidson/">Guy Davidson</a><a class="pill pill-wg21" href="../../people/harald-achitz/">Harald Achitz</a><a class="pill pill-wg21" href="../../people/harry-bott/">Harry Bott</a><a class="pill pill-wg21" href="../../people/hartmut-kaiser/">Hartmut Kaiser</a><a class="pill pill-wg21" href="../../people/herb-sutter/">Herb Sutter</a><a class="pill pill-wg21" href="../../people/hewill-kang/">Hewill Kang</a><a class="pill pill-wg21" href="../../people/hubert-tong/">Hubert Tong</a><a class="pill pill-wg21" href="../../people/hui-xie/">Hui Xie</a><a class="pill pill-wg21" href="../../people/ian-petersen/">Ian Petersen</a><a class="pill pill-wg21" href="../../people/iliya-guterman/">Iliya Guterman</a><a class="pill pill-wg21" href="../../people/inbal-levi/">Inbal Levi</a><a class="pill pill-wg21" href="../../people/j-daniel-garcia/">J. Daniel Garcia</a><a class="pill pill-wg21" href="../../people/jan-schultke/">Jan Schultke</a><a class="pill pill-wg21" href="../../people/jason-merrill/">Jason Merrill</a><a class="pill pill-wg21" href="../../people/jason-turner/">Jason Turner</a><a class="pill pill-wg21" href="../../people/jeanheyd-meneide/">JeanHeyd Meneide</a><a class="pill pill-wg21" href="../../people/jeff-garland/">Jeff Garland</a><a class="pill pill-wg21" href="../../people/jens-maurer/">Jens Maurer</a><a class="pill pill-wg21" href="../../people/jessica-wong/">Jessica Wong</a><a class="pill pill-wg21" href="../../people/john-lakos/">John Lakos</a><a class="pill pill-wg21" href="../../people/john-spicer/">John Spicer</a><a class="pill pill-wg21" href="../../people/jolly-chen/">Jolly Chen</a><a class="pill pill-wg21" href="../../people/jonas-persson/">Jonas Persson</a><a class="pill pill-wg21" href="../../people/jonathan-grant/">Jonathan Grant</a><a class="pill pill-wg21" href="../../people/jonathan-muller/">Jonathan Müller</a><a class="pill pill-wg21" href="../../people/jonathan-wakely/">Jonathan Wakely</a><a class="pill pill-wg21" href="../../people/joshua-berne/">Joshua Berne</a><a class="pill pill-wg21" href="../../people/klemens-morgenstern/">Klemens Morgenstern</a><a class="pill pill-wg21" href="../../people/krystian-stasiowski/">Krystian Stasiowski</a><a class="pill pill-wg21" href="../../people/lauri-ojell-vasama/">Lauri Ojell-Vasama</a><a class="pill pill-wg21" href="../../people/laurie-kirk/">Laurie Kirk</a><a class="pill pill-wg21" href="../../people/lawrence-crowl/">Lawrence Crowl</a><a class="pill pill-wg21" href="../../people/lisa-lippincott/">Lisa Lippincott</a><a class="pill pill-wg21" href="../../people/louis-dionne/">Louis Dionne</a><a class="pill pill-wg21" href="../../people/lucian-radu-teodorescu/">Lucian Radu Teodorescu</a><a class="pill pill-wg21" href="../../people/maged-michael/">Maged Michael</a><a class="pill pill-wg21" href="../../people/mark-hoemmen/">Mark Hoemmen</a><a class="pill pill-wg21" href="../../people/mateusz-pusz/">Mateusz Pusz</a><a class="pill pill-wg21" href="../../people/matt-borland/">Matt Borland</a><a class="pill pill-wg21" href="../../people/matthew-taylor/">Matthew Taylor</a><a class="pill pill-wg21" href="../../people/matthias-kretz/">Matthias Kretz</a><a class="pill pill-wg21" href="../../people/michael-florian-hava/">Michael Florian Hava</a><a class="pill pill-wg21" href="../../people/michael-jonker/">Michael Jonker</a><a class="pill pill-wg21" href="../../people/michael-park/">Michael Park</a><a class="pill pill-wg21" href="../../people/michael-wong/">Michael Wong</a><a class="pill pill-wg21" href="../../people/mike-shah/">Mike Shah</a><a class="pill pill-wg21" href="../../people/mungo-gill/">Mungo Gill</a><a class="pill pill-wg21" href="../../people/nathan-baggs/">Nathan Baggs</a><a class="pill pill-wg21" href="../../people/nevin-liber/">Nevin Liber</a><a class="pill pill-wg21" href="../../people/nicolas-morales/">Nicolas Morales</a><a class="pill pill-wg21" href="../../people/nicole-mazzuca/">Nicole Mazzuca</a><a class="pill pill-wg21" href="../../people/nina-dinka-ranns/">Nina Dinka Ranns</a><a class="pill pill-wg21" href="../../people/oliver-hunt/">Oliver Hunt</a><a class="pill pill-wg21" href="../../people/oliver-rosten/">Oliver Rosten</a><a class="pill pill-wg21" href="../../people/pablo-halpern/">Pablo Halpern</a><a class="pill pill-wg21" href="../../people/patrick-roberts/">Patrick Roberts</a><a class="pill pill-wg21" href="../../people/patrizia-kaye/">Patrizia Kaye</a><a class="pill pill-wg21" href="../../people/paul-mckenney/">Paul McKenney</a><a class="pill pill-wg21" href="../../people/peter-bindels/">Peter Bindels</a><a class="pill pill-wg21" href="../../people/peter-dimov/">Peter Dimov</a><a class="pill pill-wg21" href="../../people/phil-nash/">Phil Nash</a><a class="pill pill-wg21" href="../../people/phil-ratzloff/">Phil Ratzloff</a><a class="pill pill-wg21" href="../../people/rene-ferdinand-rivera-morell/">René Ferdinand Rivera Morell</a><a class="pill pill-wg21" href="../../people/robert-leahy/">Robert Leahy</a><a class="pill pill-wg21" href="../../people/roger-orr/">Roger Orr</a><a class="pill pill-wg21" href="../../people/ruslan-arutyunyan/">Ruslan Arutyunyan</a><a class="pill pill-wg21" href="../../people/ryan-mcdougall/">Ryan McDougall</a><a class="pill pill-wg21" href="../../people/s-levent-yilmaz/">S. Levent Yilmaz</a><a class="pill pill-wg21" href="../../people/sandor-dargo/">Sandor Dargo</a><a class="pill pill-wg21" href="../../people/shubham-avasthi/">Shubham Avasthi</a><a class="pill pill-wg21" href="../../people/steve-downey/">Steve Downey</a><a class="pill pill-wg21" href="../../people/steve-gerbino/">Steve Gerbino</a><a class="pill pill-wg21" href="../../people/timur-doumler/">Timur Doumler</a><a class="pill pill-wg21" href="../../people/tom-honermann/">Tom Honermann</a><a class="pill pill-wg21" href="../../people/tomasz-kaminski/">Tomasz Kamiński</a><a class="pill pill-wg21" href="../../people/viacheslav-luchkin/">Viacheslav Luchkin</a><a class="pill pill-wg21" href="../../people/ville-voutilainen/">Ville Voutilainen</a><a class="pill pill-ai" href="../../people/vinnie-falco/">Vinnie Falco</a><a class="pill pill-wg21" href="../../people/vlad-serebrennikov/">Vlad Serebrennikov</a><a class="pill pill-wg21" href="../../people/xavier-bonaventura/">Xavier Bonaventura</a><a class="pill pill-wg21" href="../../people/yihan-wang/">Yihan Wang</a><a class="pill pill-wg21" href="../../people/zach-laine/">Zach Laine</a></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

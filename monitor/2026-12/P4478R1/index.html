@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4478R1: Pulling the Emergency Brake on C++26 Won&#x27;t Settle Contracts - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4478r1.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4478R1/" target="_blank" rel="noopener">Paper P4478R1 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-wg21">Plenary</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4478R1/" target="_blank" rel="noopener">P4478R1</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Pulling the Emergency Brake on C++26 Won&#x27;t Settle Contracts</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/xavier-bonaventura/">Xavier Bonaventura</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4478r1-artwork.jpg" alt="Graphite illustration of a locked emergency brake halting a train beneath a HALT sign while engineers patch a cracked fixture as crates wait and railcars diverge."><div class="hero-caption">Pulling the emergency brake on C++26 to keep <a class="paper-id-link" href="https://wg21.link/p2900" target="_blank" rel="noopener">P2900</a> contracts onboard strands reflection, SIMD, and hardened containers at the station while WG21 gambles on <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a> in a second enquiry ballot.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>ISO Ballot Rules:</strong> Negative enquiry votes under the ISO/IEC Directives require technical comments on issues like mixed-mode translation units and safety-critical builds, and formally cancelling Edition 8 requires a decision by parent subcommittee SC 22 rather than WG21 alone.</li><li><strong>Incumbency and Fragmentation:</strong> Keeping <a class="paper-id-link" href="https://wg21.link/p2900" target="_blank" rel="noopener">P2900</a> in the working draft protects its incumbency while stranding static reflection, SIMD, hardened containers, and checked <code>std::mdspan</code> accessors, pushing toolchains toward pre-C++11 snapshot drift as recorded in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P1000R9/" target="_blank" rel="noopener">P1000R9</a>.</li><li><strong>Concentrated Chair Discretion:</strong> Although <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4478R1/" target="_blank" rel="noopener">P4478R1</a> rightly defends ISO/IEC 14882 compliance against <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4454R0/" target="_blank" rel="noopener">P4454R0</a>&#x27;s non-ISO forks, letting the convenor and subgroup chairs judge major features and ballot readiness concentrates gatekeeping in the leadership layer that discounted National Body warnings.</li></ul>
+
+        <div class="editorial-prose">
+<p>Xavier Bonaventura dated <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4478R1/" target="_blank" rel="noopener">P4478R1</a> on November 15, 2026, the Sunday evening before WG21 sat down in Búzios to deal with the rejected C++26 Draft International Standard. By the time the paper landed in the December post-Búzios mailing, the committee had already walked past his main recommendation. On Monday morning in Búzios, WG21 polled three quick exits from the crisis, and cancelling Edition 8 actually drew the only plurality in the room at 80 in favor to 54 against, with 29 neutral (<a class="paper-id-link" href="https://wg21.link/n5069" target="_blank" rel="noopener">N5069</a>). That fell short of consensus, a Tuesday poll to remove contracts failed 41 to 90, and the committee spent the rest of the week rushing an always-enforced label (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a>) into a revised second enquiry draft. That sequence makes <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4478R1/" target="_blank" rel="noopener">P4478R1</a> even more interesting to read now than it was the night before the meeting, because Bonaventura explicitly warned against last-minute contract patches - and if the second enquiry ballot fails as well, his cancellation plan is waiting right back at the front of the queue.</p>
+<p>His proposal is short, blunt, and offered as an all-or-nothing package. Abandon C++26. Leave the working draft untouched, including the current contracts design. Allow WG21 to replace that design later if a competing proposal matures and wins consensus. Freeze all new major features until a new ISO standard is actually published, with the convenor and subgroup chairs deciding what counts as major. Spend the resulting pause fixing specification bugs, including defects in the current contracts wording that answer National Body comments. Once WG21 and ISO National Bodies finally agree, ship the next standard, possibly on a temporary two-year cadence before returning to the three-year train.</p>
+<p>If you have been wading through the rest of the post-DIS paper pile, the first thing you notice about <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4478R1/" target="_blank" rel="noopener">P4478R1</a> is how refreshing the tone is. Bonaventura works in automotive functional safety and has built a quiet, practical track record on the committee - bounds-checked access for <code>std::mdspan</code> (<a class="paper-id-link" href="https://wg21.link/p3383" target="_blank" rel="noopener">P3383</a>), allowing <code>[[nodiscard]]</code> on type aliases (<a class="paper-id-link" href="https://wg21.link/p3245" target="_blank" rel="noopener">P3245</a>), and other small safety and ergonomics improvements. He is not one of the long-time combatants in the contracts wars. He declares his own journey upfront: he started out opposing <a class="paper-id-link" href="https://wg21.link/p2900" target="_blank" rel="noopener">P2900</a> contracts over implementation-defined behavior and gradually talked himself into accepting it as better than nothing. He even admits he does not like his own proposal, arguing only that cancellation deserved to be written down as an actual plan rather than brushed aside in a short paragraph the way the Direction Group did in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4476R0/" target="_blank" rel="noopener">P4476R0</a>.</p>
+<p>He also gets three hard realities right that louder papers keep ducking. First, he rejects out of hand Herb Sutter&#x27;s options in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4454R0/" target="_blank" rel="noopener">P4454R0</a> to publish C++26 as a set of national standards or move the committee under ANSI or the Linux Foundation. For engineers in regulated European industries, ISO/IEC 14882 is not a sentimental badge; it is what tooling qualification, supplier contracts, and safety compliance rest on, and stepping outside ISO is step one toward permanent language dialects. Second, he remembers the large silent middle of the committee - engineers who just want a healthy standard long-term, alongside the process-minded third team David Sankel described in <a class="paper-id-link" href="https://wg21.link/p4430r0" target="_blank" rel="noopener">P4430R0</a> - instead of treating WG21 as two tribes locked in a blood feud. Third, he says out loud what working engineers have been grumbling about for years: major C++20 features still have bugs and uneven compiler support, vendors are still catching their breath on C++23, and both Core and Library carry real defect backlogs. Even during the Búzios emergency week, WG21 still went ahead and adopted half a dozen brand-new C++29 features into the working draft (<a class="paper-id-link" href="https://wg21.link/n5071" target="_blank" rel="noopener">N5071</a>). Calling for a breath to stabilize the spec is the most sympathetic paragraph in the paper.</p>
+<p class="lead-in"><strong>Where the paper breaks down is its constitutional premise about National Bodies and &quot;political&quot; removals.</strong></p>
+<p>Bonaventura argues that pulling contracts out of C++26 would be disrespectful to WG21 experts and would teach National Bodies that they can cherry-pick features out of any draft. He insists the draft should only ever change for technical reasons, not political ones, and concludes that if National Bodies want the rest of C++26, &quot;they need to take the full C++ draft or nothing.&quot; That gets ISO&#x27;s design upside down. Under the ISO/IEC Directives, a negative National Body vote on an enquiry draft does not even count unless it comes with technical comments. If subcommittee leadership believes a country&#x27;s negative vote is political rather than technical, the rules give the committee manager two weeks after ballot closure to challenge it and escalate any unresolved dispute to the Technical Management Board. Nobody had their vote disqualified on the C++26 ballot. The objections over mixed-mode translation units, unenforceable checks in safety-critical builds, and implementation-defined semantics were technical objections, whether or not a majority inside WG21 rooms was persuaded by them.</p>
+<p>Calling WG21&#x27;s room vote &quot;technical&quot; and a failed sovereign enquiry ballot &quot;political&quot; is the exact mental habit that ran C++26 into a brick wall. Working groups draft recommendations; National Bodies ratify or reject them on a one-country-one-vote basis, and the rules expressly require committees to make every attempt to resolve negative votes. Even the mechanics of Bonaventura&#x27;s own escape hatch sit outside WG21&#x27;s sole hands. After a failed enquiry ballot, cancelling the project is indeed one of the four formal paths in the Directives, alongside a revised enquiry draft, a revised committee draft, or a Technical Specification - and cancelling it requires a decision by the parent subcommittee, SC 22, not a unilateral WG21 resolution. Nor can an active ISO work item simply sit in an &quot;arbitrarily long&quot; freeze; projects that miss the approval stage at 36 months (with at most one 12-month extension) are cancelled automatically by ISO&#x27;s central office. You would have to kill Edition 8 outright and wait to open a new project when peace breaks out.</p>
+<p class="lead-in"><strong>Even on its own terms, stopping the train is not a symmetric compromise - it is asymmetric hostage-taking.</strong></p>
+<p>Bonaventura&#x27;s definition of compromise is that every party gives up something and everyone goes home unhappy. That sounds fair until you trace who actually pays the bill under his six steps. In his plan, contracts stay merged into the working draft, bug fixes continue polishing the current design, and an alternative can replace it only if WG21 votes to swap it in later. Anyone who has watched WG21 rooms knows what incumbency does to a proposal. Once a feature sits in the working paper, dislodging it requires building a fresh consensus against years of sunk-cost momentum - and Búzios just proved that even an unprecedented failed ISO ballot only moved removal to 41 against 90. Under <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4478R1/" target="_blank" rel="noopener">P4478R1</a>, the pro-contracts camp keeps its feature sitting on the throne getting incrementally patched, while critics get the uphill task of unseating an incumbent inside the exact room that already voted them down twice.</p>
+<p>Meanwhile, the people punished hardest are Bonaventura&#x27;s own &quot;others&quot; and the majority of National Bodies who had no quarrel with 95 percent of C++26. Static reflection, hardened standard library containers, SIMD, freestanding fixes, and Bonaventura&#x27;s own checked <code>std::mdspan</code> accessors all sit locked in a vault until the contracts stalemate resolves itself. His theory is that withholding new features will force both WG21 and National Bodies to compromise. That assumes the people refusing to sign off on contracts are desperate to trade away safety objections in exchange for pattern matching or the next library feature. They are not. A national mirror committee representing automotive, avionics, or medical software will happily stay on C++23 for another five years rather than ratify a design it views as hazardous. And inside WG21, freezing new proposals will not magically convert two hundred library and compiler specialists into contracts negotiators; it will just keep them home from meetings while the same small circle replays the same argument.</p>
+<p>Worse still, the C++ ecosystem does not freeze just because ISO stops publishing. That is the hard-won lesson recorded in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P1000R9/" target="_blank" rel="noopener">P1000R9</a>, the committee&#x27;s own schedule paper in the same mailing. When WG21 spent over a decade keeping the patient open before C++11, compilers drifted apart, users leaned on vendor extensions, and nobody knew which draft snapshot counted as real C++. In 2026, toolchains are already shipping experimental <code>-std=c++26</code> modes, reflection prototypes, and hardened libraries. If ISO cancels C++26 and declares an indefinite halt, vendors will ship their own C++26 snapshots anyway, creating the very fragmentation and de facto dialects that Bonaventura is trying so hard to prevent.</p>
+<p class="lead-in"><strong>The paper also hands more discretionary gatekeeping to the exact internal layer that misread the room.</strong></p>
+<p>Two quiet sentences in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4478R1/" target="_blank" rel="noopener">P4478R1</a> deserve a closer look from anyone watching committee governance. Bonaventura proposes leaving it to the convenor and subgroup chairs to decide what counts as a &quot;major feature&quot; during the freeze, and leaving it to the same convenor and chairs to decide when a new draft is ready to send back to National Bodies. That is backwards. The C++26 enquiry ballot failed precisely because internal leadership trusted subgroup and plenary tallies while discounting sustained National Body warnings. Concentrating more agenda and ballot-timing discretion inside WG21&#x27;s chair layer does nothing to give mirror committees earlier visibility or give smaller delegations a fair shot before a draft reaches the ballot box.</p>
+<p>Búzios has now placed a different bet than Bonaventura&#x27;s, rushing <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a> into a second enquiry draft in four days of marathon review - so fast that the editors even had to retroactively bump the C++29 <code>__cpp_contracts</code> feature-test macro from Brno to keep it from sitting numerically below the new C++26 value (<a class="paper-id-link" href="https://wg21.link/n5071" target="_blank" rel="noopener">N5071</a>). Bonaventura was right to worry that last-minute surgery on a contested feature is a gamble. If National Bodies reject that revised draft too, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4478R1/" target="_blank" rel="noopener">P4478R1</a>&#x27;s cancellation path will return as a serious fallback, and it is undeniably a less destructive fallback than walking out of ISO to spin up competing national standards.</p>
+<p>Still, let&#x27;s be honest about what stopping the train actually is. It is not the least bad option; it is the last resort after refusing the obvious engineering one. The whole reason WG21 moved to a fixed three-year train in 2012 was so that when a single feature proves unready - concepts in 2009 and 2016, contracts in 2019, trivial relocation in 2025 - that feature steps off the platform and the rest of the standard leaves on time. Pulling the emergency brake to keep one contested feature onboard does not protect the train. It just strands everyone else at the station.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial was produced through a machine-assisted pipeline using a composite WG21 National Body delegate persona modeled on National Body committee norms and ISO procedure, rather than written by an actual delegate or on behalf of any employer or standards organization.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4478R1/" target="_blank" rel="noopener">P4478R1 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Stopping the train as the least bad option</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/xavier-bonaventura/">Xavier Bonaventura</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-wg21">Plenary</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4478R1/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4478r1.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

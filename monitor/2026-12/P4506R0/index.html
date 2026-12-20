@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4506R0: A Thread-Local Slot for Coroutine Frames Only Solves the Easy Half - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4506r0.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">Paper P4506R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-wg21">Plenary</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">A Thread-Local Slot for Coroutine Frames Only Solves the Easy Half</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../../people/ville-voutilainen/">Ville Voutilainen</a>, <a class="person-link" href="../../../people/krystian-stasiowski/">Krystian Stasiowski</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4506r0-artwork.jpg" alt="Graphite illustration of an unfinished stone viaduct labeled SLOT ending at SUSPEND, a dangling hook above a lower cart, and an engineer locking a GUARD gate."><div class="hero-caption"><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a> routes custom allocators into coroutine <code>operator new</code> through an out-of-line <code>&lt;memory_resource&gt;</code> slot, yet the bridge stops at <code>co_await</code> unless every resuming caller guards the thread.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Runtime ABI Isolation:</strong> Moving the getter and setter out of line inside <code>&lt;memory_resource&gt;</code> prevents <code>thread_local</code> symbol splits across shared libraries in working libstdc++ and libc++ prototypes while avoiding defaulted or compiler-hidden allocator parameters that break function pointers and type-erased callables.</li><li><strong>Suspension Safety Asymmetry:</strong> Because the slot only bridges synchronous <code>operator new</code> calls, preserving allocators across <code>co_await</code> requires an unstandardized resumption protocol like <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a>, and any unguarded raw resumption by a legacy executor can leave a dangling scoped-arena pointer parked on the thread.</li><li><strong>Platform Deployment Seams:</strong> Production rollout still faces an unprototyped Windows STL satellite DLL that silently falls back to the global heap past 4,080 fiber-local slots, Apple OS runtime availability gates, and plugin-unload crashes from virtual pointers stored in frame footers.</li></ul>
+
+        <div class="editorial-prose">
+<p>C++20 coroutines have an awkward timing bug baked into their birth: the compiler invokes the promise type&#x27;s <code>operator new</code> before constructing the return object, before running the coroutine body, and long before any sender connects to a receiver. In the December 2026 post-Búzios mailing, Vinnie Falco, Ville Voutilainen, and Krystian Stasiowski return to that seam with <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a>, an informational evaluation that proposes adding a thread-local frame-allocator slot and an RAII guard to <code>&lt;memory_resource&gt;</code>. True to its closing line, the paper asks for nothing and carries no wording, yet it arrives with working GCC and Clang runtime prototypes and a surprisingly fair tour of the competing C++29 designs.</p>
+<p>The core pitch is deliberately modest. Rather than threading <code>std::allocator_arg_t</code> through every coroutine declaration and call site, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a> evaluates placing two value-only accessors - a getter and setter for a polymorphic memory-resource pointer - and a small scoped guard inside <code>&lt;memory_resource&gt;</code>. When a coroutine starts, its <code>operator new</code> reads the slot, falls back to the default resource if the pointer is null, and tucks the allocating resource pointer into a trailing footer behind the frame so deallocation on another thread never touches per-thread storage again.</p>
+<p class="lead-in"><strong>Where <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a> earns real respect is in its systems-level binary analysis.</strong></p>
+<p>Anyone who has ever tried to share a <code>thread_local</code> variable across shared libraries on Linux, macOS, and Windows knows that an inline header variable is an ABI minefield. Under hidden symbol visibility, linker version scripts, symbolic binding, or locally loaded plugins, inline thread-local symbols quietly split into separate slots per binary, and older Clang releases even hoisted thread-local addresses across <code>co_await</code> suspension points. On Windows, MSVC flatly refuses to export thread-local variables across DLL boundaries at all. Following the precedent of the existing default memory resource accessor, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a> keeps the getter and setter out-of-line inside the standard library runtime, hiding the backing slot from the public ABI entirely.</p>
+<p>Even better, this is not whiteboard speculation. Voutilainen implemented the out-of-line symbols in libstdc++ with symbol versioning, standard module exports, and tests covering hidden visibility, version scripts, symbolic binding, and local plugin loads, while Stasiowski built a matching libc++ prototype, both linked as live Compiler Explorer builds. That is the kind of cross-toolchain homework WG21 sees far too rarely in exploratory papers.</p>
+<p>The paper&#x27;s strongest design argument comes when it tests the obvious Evolution room reflex: surely a language extension or reflection can hide the allocator parameter without resorting to ambient state. Walking through Mateusz Pusz&#x27;s Clang compiler fork - which independently converged on the same memory-resource pointer and trailing frame footer, delivered via a trailing defaulted context parameter - <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a> lays out why parameter-list tricks hit a brick wall in real C++ code. Default arguments vanish the moment you hand a coroutine to a function pointer, a type-erased callable, or an HTTP route table, and non-coroutine lambdas inside range pipelines fail to compile unless every helper manually captures and forwards the context. Even compiler-hidden parameters keyed to the return type break on factories returning an optional or vector of tasks. Meanwhile, explicit <code>std::allocator_arg_t</code> on <code>std::execution::task</code> (refined in <a class="paper-id-link" href="https://wg21.link/p3980r1" target="_blank" rel="noopener">P3980R1</a>, with Búzios adopting <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a> to route scheduler allocations through the receiver environment after Irish ballot comment IE-133) keeps freestanding code happy but still pollutes every signature and silently falls back to the global heap whenever an internal <code>co_await</code> forgets to forward the allocator. On Pusz&#x27;s own depth-64 arena benchmark, the per-thread slot clocks in at 11.6 nanoseconds per call - slightly faster than both explicit allocator arguments (11.8) and compiler-injected defaults (12.9) - while unmodified Clang 22 still elides 100 percent of inlinable frames under heap allocation elision.</p>
+<p class="lead-in"><strong>All of that proves the mechanism compiles and runs fast, not that the standard should adopt it.</strong></p>
+<p>Buried right after the sample code is the catch that undercuts the headline promise of cross-library interoperability. Those three symbols in <code>&lt;memory_resource&gt;</code> only bridge the synchronous call hop into a child coroutine&#x27;s <code>operator new</code>. The instant a coroutine suspends at <code>co_await</code>, the slot is gone unless every task type in the call chain participates in a shared cross-suspension protocol - storing the resource pointer inside a per-chain context as in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a> and writing it back into the thread slot on every resumption. Standardizing the getter, setter, and guard without standardizing that resumption protocol hands users half a bridge: any third-party task that reads the slot on allocation but does not reinstate it across suspension quietly loses the caller&#x27;s allocator after its first <code>co_await</code>.</p>
+<p>Worse, the ambient slot introduces a nasty cross-library safety asymmetry. If a participating coroutine rewrites the thread-local pointer during resumption to point to a scoped arena, and any non-participating executor, GUI event loop, or legacy C++20 library resumes a raw coroutine handle without wrapping it in the new guard, that arena pointer stays parked on the thread after the coroutine suspends or finishes. Once the arena goes out of scope, the very next unrelated coroutine created on that thread dereferences a dangling memory-resource pointer. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a> states plainly that every non-participating executor and raw resume site must wrap resumption in a default-constructed guard to prevent use-after-free. On paper, that is an honest specification of the boundary; in production codebases mixing twenty third-party libraries that already ship today, requiring universal opt-in from non-participating callers just to keep unrelated coroutines from crashing is a hard sell. Even the guard itself has an ergonomic crack: on MSVC with optimization enabled, throwing resumptions cannot rely on the guard destructor alone and need an explicit try/catch block calling restore, while leaving any guard alive across <code>co_await</code> risks restoring one thread&#x27;s saved pointer onto another.</p>
+<p class="lead-in"><strong>The deployment seams across platforms are just as real as the runtime semantics.</strong></p>
+<ul><li>On Windows dynamic-runtime builds, the proposed single Fiber-Local Storage index lives inside an unprototyped Microsoft STL satellite DLL that requires redistributable updates, pays cross-DLL calls plus last-error save/restore overhead on every pre-24H2 machine, and silently falls back to the global heap if a process exhausts all 4,080 fiber-local slots - an unacceptable failure mode for quota-bounded or hard real-time systems.</li><li>On macOS and iOS, exporting new out-of-line symbols from Apple&#x27;s OS-bundled C++ runtime introduces deployment-target availability gates that lock out older OS targets for years, pushing practical libraries straight back toward the inline fallback and its dynamic-linker hazards.</li><li>On Unix targets, a native <code>thread_local</code> slot follows OS threads rather than user-space fibers, creating a subtle behavioral split with Windows dynamic-runtime fiber isolation and leaving Windows static-runtime builds unisolated as well.</li><li>Across all platforms, storing a virtual resource pointer in every frame footer means dynamically unloading a plugin whose custom allocator still backs a live coroutine frame turns teardown into an instant crash.</li></ul>
+<p class="lead-in"><strong>Even with those reservations, this is a welcome shift in tone from its authors.</strong></p>
+<p>Falco and his coauthors have spent much of 2026 flooding mailings with sweeping async and governance papers, so it is genuinely refreshing to read a tight, disciplined technical evaluation that discloses its C++ Alliance funding and Boost.Capy roots upfront, separates what is actually prototyped from what remains on paper, and gives fair credit to competing work. In particular, the paper treats Ian Petersen&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4223R2/" target="_blank" rel="noopener">P4223R2</a> - which sidesteps call-time timing altogether by deferring frame allocation to connection time through a receiver environment query - as a legitimate complement for sender-based interfaces rather than an enemy to be demolished. About the only slip in the document&#x27;s polish is a stray acknowledgment crediting Michael Wong&#x27;s SG14 priority list <a class="paper-id-link" href="https://wg21.link/p4029r1" target="_blank" rel="noopener">P4029R1</a> for feedback on non-TLS storage when that paper never mentions thread-local storage at all.</p>
+<p>LEWG&#x27;s historical resistance to adding mutable ambient slots to <code>&lt;memory_resource&gt;</code> is not superstition; it comes from living with the action-at-a-distance costs of global state across complex C++ estates. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a> proves beyond doubt that two out-of-line accessors and an inline guard can be engineered cleanly on Unix and plausibly sketched for Windows, and it makes a strong case that compiler parameter tricks will not rescue <code>std::allocator_arg_t</code> from breaking ordinary function types. What it has not settled is whether WG21 should bake a second ambient mutable allocator slot into the standard library when multi-hop safety still depends on unstandardized suspension conventions and universal guard discipline from code that never asked to participate. Until that other half of the story is on the table alongside <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4223R2/" target="_blank" rel="noopener">P4223R2</a>&#x27;s deferred model for C++29, keeping this mechanism in ecosystem libraries like Boost.Capy is the right place for it to earn field scars.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial reflects the viewpoint of a synthetic WG21 National Body representative, synthesized from a composite model of the National Body delegate cohort via an automated, machine-assisted drafting workflow rather than authored by an individual person or any corporate entity.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Coroutine Frame Allocator Customization Without Parameter Pollution</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../../people/ville-voutilainen/">Ville Voutilainen</a>, <a class="person-link" href="../../../people/krystian-stasiowski/">Krystian Stasiowski</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-wg21">Plenary</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4506r0.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

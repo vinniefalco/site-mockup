@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4240R0: Coroutine Sockets Can Feed `std::execution`, With Two ABI Strings Attached - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4240r0.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4240R0/" target="_blank" rel="noopener">Paper P4240R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-wg21">Plenary</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4240R0/" target="_blank" rel="noopener">P4240R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Coroutine Sockets Can Feed `std::execution`, With Two ABI Strings Attached</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../../people/mungo-gill/">Mungo Gill</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4240r0-artwork.jpg" alt="Graphite illustration of a waterworks intake manifold bridging a single iron pipe and branching brass valves, supported on two provisional screw-jacks inspected by kneeling engineers."><div class="hero-caption">One coroutine-native socket reactor feeds both <code>co_await</code> tasks and <code>std::execution</code> sender pipelines in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4240R0/" target="_blank" rel="noopener">P4240R0</a>, resting its zero-allocation bridge on synthetic coroutine handles and thread-local allocator slots.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Stream read channel friction:</strong> Because a TCP read can deliver valid partial bytes alongside an <code>std::error_code</code> on the same transfer, Boost.Corosio blocks naive <code>std::execution</code> channel splitting at compile time and preserves byte counts via an out-parameter pointer or a bundled value-channel result.</li><li><strong>Windows loopback benchmark results:</strong> Under <code>std::stop_token</code>, steady-state bridged reads match native coroutine tasks on Clang 22.1 and trail by roughly 3.5 percent on GCC 16.2 and nearly 9 percent on MSVC 14.51, while <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4223R2/" target="_blank" rel="noopener">P4223R2</a> recycled type-erased senders still trail coroutines by 3 to 9 percent across source-file boundaries.</li><li><strong>Hidden toolchain ABI dependencies:</strong> Boost.Capy embeds a synthetic 16-byte <code>std::coroutine_handle</code> base inside sender operation state (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4126R2/" target="_blank" rel="noopener">P4126R2</a>) and routes stack-arena allocators through a thread-local slot (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a>), making portable C++29 adoption contingent on compiler and runtime guarantees across ARM64e pointer signing, shared libraries, and fibers.</li></ul>
+
+        <div class="editorial-prose">
+<p>For years, the networking argument inside WG21 has run on a quiet fear of schism: if C++ networking grows up around C++20 coroutine awaitables, then every user who bought into <code>std::execution</code> for structured concurrency and parallel compute will be left stranded unless someone builds a second networking stack out of senders. In the December 2026 mailing, Vinnie Falco and Mungo Gill arrive with <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4240R0/" target="_blank" rel="noopener">P4240R0</a> to test that claim against real sockets instead of whiteboard diagrams. Rather than proposing a standard networking library, they point at five runnable C++23 demos in Boost.Corosio that connect a coroutine-native reactor to NVIDIA&#x27;s stdexec through a single standalone bridge header across Clang, GCC, and MSVC.</p>
+<p>The demos cover more ground than a toy echo benchmark. On a single reactor queue, they interleave ordinary callbacks, coroutine tasks, and sender pipelines in FIFO order, build a live HTTP/1.1 client both as a pure sender graph and as a coroutine task, fan out concurrent socket requests with sibling cancellation, offload payload hashing onto a parallel thread pool, and tear down runtime-sized scopes abruptly without leaking memory. Everything compiles across three major toolchains, and the authors explicitly state that they are not asking to standardize networking.</p>
+<p class="lead-in"><strong>Where the paper genuinely sharpens the design debate is on the friction between stream I/O and sender composition.</strong></p>
+<p>TCP reads do not behave like neat mathematical functions. A socket read can deliver a partial buffer of valid bytes and hit end-of-file or a connection reset on the exact same transfer. Because <code>std::execution</code> routes normal results and errors down mutually exclusive completion channels, splitting an error code and a byte count automatically across value and error paths silently discards those trailing bytes. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4240R0/" target="_blank" rel="noopener">P4240R0</a> shows Boost.Corosio&#x27;s bridge rejecting naive automatic wrapping at compile time and offering sender callers two zero-allocation workarounds: writing the byte count through an out-parameter pointer before reporting the <code>std::error_code</code>, or bundling both fields together onto the value channel. It is a small detail on paper and a brutal silent-corruption bug in production.</p>
+<p>Putting the pure-sender HTTP client next to the coroutine version makes the broader architectural trade-off visible without rhetoric. Because C++26 <code>std::execution</code> ships with no standard loop algorithm, the pure-sender client has to pull in a non-standard repeat-until combinator from NVIDIA&#x27;s stdexec, hoist its local variables into an external state struct, and recover partial reads inside an error handler. Worse for anyone maintaining real protocol libraries, the resulting pipeline returns an unnameable deduced expression-template type. If you want TLS, HTTP, or database drivers compiled cleanly in separate source files behind stable headers, an un-erased sender pipeline forces you either to put the implementation into headers or to pay for type erasure. By contrast, the coroutine task returns a single pointer-sized handle, keeps normal loops and local variables inside a source file, and unpacks both the error code and byte count inline after <code>co_await</code>.</p>
+<p>The Windows Release measurements across 6,400 pre-filled loopback reads back up the intuition that one reactor can serve both camps without punishing sender callers on the fast path. Under <code>std::stop_token</code>, the bridge runs steady-state socket, acceptor, and timer operations with zero heap allocations and zero helper coroutine frames, matching native coroutine tasks on Clang 22.1 while trailing by roughly 3.5 percent on GCC 16.2 and nearly 9 percent on MSVC 14.51. Conventional type-erased senders still allocate twice across source-file boundaries. Wiring Ian Petersen&#x27;s proposed C++29 type-erased sender function wrapper from <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4223R2/" target="_blank" rel="noopener">P4223R2</a> to a recycling memory resource brings its global allocations down to zero too, yet per-operation erased sender reads still trail coroutine tasks by 3 to 9 percent across all three compilers while carrying heavier operation-state footprints.</p>
+<p class="lead-in"><strong>Look underneath that zero-allocation bridge, though, and two load-bearing pieces are not portable standard C++ yet.</strong></p>
+<p>The first is how the bridge hands a <code>std::coroutine_handle</code> to the operating-system reactor without allocating a helper coroutine frame. Boost.Capy synthesizes that handle directly from an ordinary 16-byte base object embedded inside the sender&#x27;s operation state, leaning on the fact that GCC, Clang, and MSVC all begin their coroutine frames with resume and destroy function pointers. That works in Boost.Capy today, and it is undeniably clever engineering, yet companion paper <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4126R2/" target="_blank" rel="noopener">P4126R2</a> candidly lays out why user code cannot rely on that layout portably. Older Clang releases lowered coroutine resumption through a fast calling convention that caused the optimizer to turn raw C-ABI function pointers into undefined behavior unless blocked by an inline-assembly barrier. Thirty-two-bit x86 split calling conventions across compilers. On ARM64e, cryptographic pointer signing and hardware control-flow integrity expect compiler-signed coroutine entry points, and targets that cannot emit arbitrary indirect tail calls may need hidden pre-frame metadata that would change the base object&#x27;s size. Until compiler vendors standardize and freeze an opaque, compiler-assisted handle base, any library using this bridge is maintaining toolchain-specific ABI glue rather than writing portable C++.</p>
+<p>The second quiet dependency is how stack-arena allocators flow bidirectionally between sender environments and nested coroutines without polluting every coroutine signature with explicit allocator parameters. Boost.Capy passes the active memory resource through a thread-local slot guarded across suspension and resumption, a pattern examined in companion paper <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a> in the same mailing. Inside a single-process test binary on Windows, a thread-local pointer looks effortless and fast. Across real deployment boundaries - Unix shared libraries compiled with hidden visibility or loaded locally at runtime, Windows dynamic-runtime DLLs, user-space or OS fibers, and freestanding embedded builds with no thread-local storage at all - a runtime-library thread-local slot carries real ABI and availability costs that a loopback demo never feels.</p>
+<p>Even the benchmark scope deserves a calm asterisk. The introduction opens by naming IOCP, epoll, kqueue, and io_uring, yet every timing and allocation number in the paper comes from Windows Release builds against NVIDIA&#x27;s stdexec rather than a shipping C++26 standard library. That is disclosed honestly at the end of the paper, and the authors are equally transparent about where allocations still occur: adapting a foreign inplace stop token, DNS lookup strings and endpoint vectors, and a stop-source object inside warmed timeouts. Still, delegates who care about Linux production servers will want to see epoll and io_uring measurements - where kernel submission rings and cross-DSO thread-local lookups behave quite differently from Windows loopback sockets - before treating the latency parity as universal.</p>
+<p class="lead-in"><strong>As a piece of committee communication, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4240R0/" target="_blank" rel="noopener">P4240R0</a> lands well, even if its &quot;asks for nothing&quot; closing line is a little modest.</strong></p>
+<p>Falco and Gill deserve real credit for how they wrote this. The disclosure section states Falco&#x27;s role as President of The C++ Alliance, Gill&#x27;s employment there, Falco&#x27;s co-maintenance of Boost.Capy and Boost.Corosio with Steve Gerbino, and Falco&#x27;s own shift away from his earlier support for the Networking TS toward keeping networking in the ecosystem. They cite Ian Petersen and the <code>std::execution</code> authors fairly, show real numbers across three compilers, and give reviewers runnable code they can compile and falsify in an afternoon. At the same time, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4240R0/" target="_blank" rel="noopener">P4240R0</a> does not arrive in isolation. It sits inside a tightly coordinated December 2026 bundle of C++ Alliance papers - alongside <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4126R2/" target="_blank" rel="noopener">P4126R2</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a>, and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4513R0/" target="_blank" rel="noopener">P4513R0</a> - building the case for a small standard coroutine execution layer so ecosystem networking libraries can flourish without duplicating the stack for senders. Saying this particular paper asks for nothing is literally true, yet its cleanest claims depend on compiler and standard-library commitments that sibling papers are actively trying to earn.</p>
+<p>Taken on its own engineering merits, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4240R0/" target="_blank" rel="noopener">P4240R0</a> narrows a long-running WG21 stalemate to the right question. One reactor queue can clearly drive coroutine protocol libraries, static <code>std::execution</code> fan-out, and parallel thread-pool offload side by side, and you do not need to force HTTP or TLS parsers into header-only sender templates just to interoperate with <code>std::execution</code>. What remains open for C++29 is no longer whether coroutine sockets shut out sender pipelines, but whether compiler and standard-library maintainers are prepared to pay the permanent ABI cost of standardizing synthetic coroutine handles and thread-local allocator slots so that bridge stops relying on clever workarounds.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This commentary was generated through an automated, machine-assisted workflow representing a composite WG21 National Body delegate modeled on the National Body cohort, rather than an individual committee member or corporate spokesperson.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4240R0/" target="_blank" rel="noopener">P4240R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Socket Networking With Boost.Corosio and std::execution</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../../people/mungo-gill/">Mungo Gill</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-wg21">Plenary</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4240R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4240r0.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

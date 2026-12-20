@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4425R1: Proof Without Predicates and the Shadow Table Underneath - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4425r1.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4425R1/" target="_blank" rel="noopener">Paper P4425R1 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-ewg">EWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4425R1/" target="_blank" rel="noopener">P4425R1</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=contracts-and-safety">Contracts &amp; Safety</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Proof Without Predicates and the Shadow Table Underneath</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/ville-voutilainen/">Ville Voutilainen</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4425r1-artwork.jpg" alt="Graphite illustration of a cutaway classical hall where an airy proof desk sits above a padlocked subterranean shadow table overflowing with stale slips on unfinished piers."><div class="hero-caption"><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4425R1/" target="_blank" rel="noopener">P4425R1</a> pairs single-translation-unit <code>symbolic</code> typestate proofs with a mutex-guarded global hash table underneath, revealing a compiler sanitizer dressed in compile-time contract syntax.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Value Representation Portability:</strong> Requiring unique object representations for by-value class parameters turns <code>symbolic</code> predicates over <code>std::string_view</code> or container iterators into hard compile errors whenever debug or bounds-checked libraries add metadata or padding.</li><li><strong>Global Table Divergence:</strong> The cross-translation-unit runtime checker relies on one mutex-guarded hash table with ELF vague linkage, diverging from static proofs on by-value classes and leaking stale facts across reused addresses for free predicates on C structs or raw handles.</li><li><strong>Companion Paper Dependencies:</strong> Building on pending proposals <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4423R1/" target="_blank" rel="noopener">P4423R1</a> rather than <a class="paper-id-link" href="https://wg21.link/p2900" target="_blank" rel="noopener">P2900</a> directly means passing handles or internal pointers to ordinary functions outside <code>conveyor</code> kills symbolic facts and pushes unmigrated callers toward warnings or unproven escape hatches.</li></ul>
+
+        <div class="editorial-prose">
+<p>A contract predicate with no function body cannot have side effects, cannot invoke undefined behavior, and cannot burn CPU cycles at run time. That is the neat opening gambit of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4425R1/" target="_blank" rel="noopener">P4425R1</a>, Ville Voutilainen&#x27;s December 2026 post-Búzios paper for SG21 and EWG, which proposes adding <code>symbolic</code> functions to C++ so compilers can track logical object states without inventing dummy boolean fields to store them. The twist comes halfway through the paper: after selling a facility explicitly built to have no run-time representation at all, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4425R1/" target="_blank" rel="noopener">P4425R1</a> turns around and bolts on an optional cross-translation-unit runtime checker backed by a global hash table.</p>
+<p>The timing is hard to miss. Weeks earlier in Búzios, WG21 declined to pull <a class="paper-id-link" href="https://wg21.link/p2900" target="_blank" rel="noopener">P2900</a> Contracts out of C++26 after October&#x27;s failed Draft International Standard ballot, choosing instead to patch an always-enforced label from <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a> into a revised Version 2 draft. Voutilainen, a former EWG chair and Finland&#x27;s Head of Delegation to SC 22 who co-authored both the 2024 static-analysis warning in <a class="paper-id-link" href="https://wg21.link/p3362" target="_blank" rel="noopener">P3362</a> and the post-ballot removal papers <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a> and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4446R0/" target="_blank" rel="noopener">P4446R0</a>, has spent the autumn doing something rarer in committee disputes than writing manifestos. He built a working GCC fork spanning five companion proposals, published runnable Compiler Explorer links, and put concrete compiler behavior on the table.</p>
+<p>In plain terms, a <code>symbolic</code> function replaces its body with a context-sensitive keyword and can never be defined, called directly, evaluated in constant expressions, or have its address taken. Member predicates must be <code>const</code> with no other qualifiers so every method on a class names the same logical fact. A function like an I/O handle&#x27;s open operation establishes a symbolic postcondition as a trusted axiom, and a later write operation demands that fact as a precondition. An opt-in static pass inside a single translation unit checks whether the fact was established earlier and never invalidated, printing a hard error on a proven contradiction and a warning when the proof runs out of visibility.</p>
+<p class="lead-in"><strong>R1 earns real credit for taking hard review feedback straight on the chin.</strong></p>
+<p>Between October&#x27;s R0 and this December revision, Voutilainen fixed several fundamental holes instead of talking around them. R0 aborted unconditionally on runtime misses regardless of the build&#x27;s evaluation semantic; R1 routes failures through the replaceable violation handler using the selected semantic. More importantly, R1 introduces a clean split between facts about object identity and facts about values. A pointer or reference parameter ties a fact to a specific object in memory, so making a copy starts fresh with no inherited guarantees. A by-value parameter ties a fact to the value itself, so copying a zero-terminated <code>std::string_view</code> carries the fact along until the variable is overwritten or the underlying owning object may have mutated.</p>
+<p>R1 also moves past toy single-object flags into multi-argument relations. Expressing that a container owns an iterator, or that one iterator is reachable from another, is where symbolic predicates start looking genuinely useful for real C++ libraries rather than classroom state machines. Just as refreshing is the paper&#x27;s candor: R1 drops R0&#x27;s overconfident claims about lifetime tracking and dual-engine agreement, explicitly calling its runtime store a prototype and cataloging the exact situations where it leaks stale state.</p>
+<p class="lead-in"><strong>The trouble starts where the static checker and the runtime table quietly stop agreeing about what a program means.</strong></p>
+<p>The first sharp seam sits right inside the rule for value facts. To decide whether two values are identical by comparing raw bytes, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4425R1/" target="_blank" rel="noopener">P4425R1</a> restricts by-value class parameters in a <code>symbolic</code> function to types with unique object representations, making anything else ill-formed. Two portability problems jump out immediately. Standard C++ already says floating-point scalars lack unique object representations because signed zeros and NaN bit patterns break bytewise equality, so the paper&#x27;s casual assurance that scalars qualify contradicts its own chosen trait. Worse, ISO/IEC 14882 makes no guarantee that <code>std::string_view</code> or standard container iterators have unique object representations across implementations or build modes. Flip on a debug or bounds-checked standard library that adds iterator metadata or padding, and a symbolic relation that compiled cleanly in release mode on x86-64 GCC turns into a hard compile error.</p>
+<p>A deeper mismatch separates the two checking modes themselves. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4425R1/" target="_blank" rel="noopener">P4425R1</a> pitches the static pass and the runtime pass as independent layers that answer complementary questions, yet a working engineer who flips on the runtime flag to gain cross-translation-unit coverage runs into silent false passes on one side and unexpected runtime failures on the other.</p>
+<div class="editorial-table-wrap"><table><thead><tr><th>C++ construct</th><th>Static proof pass</th><th>Runtime shadow table</th></tr></thead><tbody><tr><td>Class passed or returned by value</td><td>Tracks facts through guaranteed copy elision</td><td>Records nothing and silently passes checks</td></tr><tr><td>Value fact stored in a member</td><td>Follows the value while its source stays live</td><td>Erased at the end of the establishing block</td></tr><tr><td>Free predicate on an unmodified type</td><td>Tracks object identity inside one translation unit</td><td>Never cleared on lifetime end, leaking stale facts</td></tr><tr><td>Inline function built with mixed flags</td><td>Checks each translation unit independently</td><td>Linker picks one definition and silently drops checks</td></tr></tbody></table></div>
+<p>Look closely at that third row. The runtime checker clears stale object records on scope exit, delete expressions, placement new, destructor entry, and <code>memcpy</code> family writes - but only for types that contain a class declaring a <code>symbolic</code> predicate. If you write a free predicate over a raw handle, an integer file descriptor, or a C struct you cannot modify, the lifetime hooks never fire. Reusing that address via raw allocation, union member switches, non-local jumps, or explicit destruction of trivial types hands an old object&#x27;s facts to an unrelated new object. Ironically, the paper&#x27;s own adapted example from <a class="paper-id-link" href="https://wg21.link/p2176r0" target="_blank" rel="noopener">P2176R0</a> uses a free predicate over a pointer to a file struct, the exact pattern where silent leakage happens.</p>
+<p>Then look at how the runtime record is actually built. Under the hood, it is a single process-wide hash table guarded by a single global mutex, allocated on first use, never destroyed, and unified across ELF shared libraries through one vague-linkage pointer with default visibility. Local symbol binding, hidden visibility on the runtime library, or a statically linked executable loading plugins splits the process into isolated tables that cannot see each other&#x27;s postconditions, and the paper does not touch how Windows DLL boundaries would survive that design at all. Meanwhile, mixed-flag inline functions reproduce the same undiagnosed one-definition-rule hazard that drew sharp criticism against <a class="paper-id-link" href="https://wg21.link/p2900" target="_blank" rel="noopener">P2900</a> itself. Strip away the contract syntax, and this runtime layer is not a portable language feature for hot multithreaded services or freestanding embedded targets - it is a compiler sanitizer wearing a contract&#x27;s clothes.</p>
+<p class="lead-in"><strong>Even if the technical seams were patched tomorrow, the paper sits on an unbuilt foundation.</strong></p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4425R1/" target="_blank" rel="noopener">P4425R1</a> reassures EWG that symbolic contracts require no change whatsoever to what <a class="paper-id-link" href="https://wg21.link/p2900" target="_blank" rel="noopener">P2900</a> already specifies. That is true only in the narrowest sense that plain assertions stay untouched. Architecturally, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4425R1/" target="_blank" rel="noopener">P4425R1</a> does not plug into <a class="paper-id-link" href="https://wg21.link/p2900" target="_blank" rel="noopener">P2900</a> or into Version 2 of the C++26 draft; it requires both <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a>&#x27;s library-oriented contract control objects and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4423R1/" target="_blank" rel="noopener">P4423R1</a>&#x27;s <code>conveyor</code> functions, whose aliasing and invalidation rules the symbolic static pass reuses wholesale. Neither companion paper has EWG consensus.</p>
+<p>That dependency also forces an awkward compromise when runtime and symbolic conditions meet. Because a control object cannot be both strict and symbolic, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4425R1/" target="_blank" rel="noopener">P4425R1</a> splits combined requirements into separate preconditions. That handles logical conjunctions cleanly, as in checking non-null before checking that a file is open, yet it quietly steps past the exact disjunction case that Andrzej Krzemieński flagged in <a class="paper-id-link" href="https://wg21.link/p2176r0" target="_blank" rel="noopener">P2176R0</a>: preconditions saying a pointer is either null or zero-terminated. On top of that, because any call to an ordinary non-<code>conveyor</code> function that receives a copy of a handle or a pointer read out of it kills an object&#x27;s symbolic facts, everyday codebases that have not rewritten their helper libraries as <code>conveyor</code> will either drown in warnings or plaster the never-proven &quot;trust me&quot; escape hatch everywhere, hollowing out the proof guarantee the feature exists to buy.</p>
+<p>None of that diminishes what Voutilainen accomplished here. Writing a GCC prototype, running both front-end and intermediate-representation analysis engines against a shared test suite, and documenting every crack reviewers uncovered is the right way to bring an early C++29 design to EWG. There is no wording yet, no second compiler implementation, and no answer for how standard library mutators should declare selective invalidation. As an exploration, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4425R1/" target="_blank" rel="noopener">P4425R1</a> makes a credible case that bodyless typestate predicates belong in C++&#x27;s long-term conversation once the committee settles its C++29 extensibility model - provided EWG treats the shadow-table runtime layer as an optional sanitizer and keeps it far away from the language&#x27;s ABI surface.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial was authored by a synthetic WG21 National Body representative, a composite persona modeled from the WG21 National Body cohort through an automated, machine-assisted pipeline rather than a real individual or an employee of any organization.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4425R1/" target="_blank" rel="noopener">P4425R1 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Symbolic contracts</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/ville-voutilainen/">Ville Voutilainen</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-ewg">EWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=contracts-and-safety">Contracts &amp; Safety</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4425R1/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4425r1.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

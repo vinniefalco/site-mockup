@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4284R2: Keeping the New Undefined Behavior Annexes Honest - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4284r2.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4284R2/" target="_blank" rel="noopener">Paper P4284R2 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-cwg">CWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4284R2/" target="_blank" rel="noopener">P4284R2</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=contracts-and-safety">Contracts &amp; Safety</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Keeping the New Undefined Behavior Annexes Honest</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/joshua-berne/">Joshua Berne</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4284r2-artwork.jpg" alt="Graphite illustration of two inspectors in a civic map hall checking an inverted tag and bolting a steel rod between a CORE chart and an ANNEX ledger."><div class="hero-caption">Adopted at Búzios just five months after <a class="paper-id-link" href="https://wg21.link/p3596r3" target="_blank" rel="noopener">P3596R3</a> landed at Brno, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4284R2/" target="_blank" rel="noopener">P4284R2</a> shows that C++29&#x27;s undefined behavior annexes stay trustworthy only when CWG polices them alongside the moving core language.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Concurrent Brno updates:</strong> Six June plenary papers, including <a class="paper-id-link" href="https://wg21.link/p2434r5" target="_blank" rel="noopener">P2434R5</a> pointer provenance via <code>reinterpret_cast</code>, <a class="paper-id-link" href="https://wg21.link/p4101r1" target="_blank" rel="noopener">P4101R1</a> immediate-object rules, <a class="paper-id-link" href="https://wg21.link/p3899r3" target="_blank" rel="noopener">P3899R3</a> floating-point overflow, and <a class="paper-id-link" href="https://wg21.link/p3950r1" target="_blank" rel="noopener">P3950R1</a> coroutines, required immediate revisions to the newly merged annexes.</li><li><strong>Reviewer defect sweep:</strong> Post-merge inspection caught an inverted ODR condition, swapped scalar and array <code>delete[]</code> entries, eight missing template rules, four missing contracts cases, and width-dependent examples now rewritten using <code>&lt;cstdint&gt;</code> and <code>&lt;stdfloat&gt;</code>.</li><li><strong>Core wording governance:</strong> Because these core-language annexes place cross-reference anchors inside normative text and faced same-meeting churn from <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4488R0/" target="_blank" rel="noopener">P4488R0</a> and CWG 3232 at Búzios, keeping them reliable requires formal CWG wording review rather than editorial upkeep.</li></ul>
+
+        <div class="editorial-prose">
+<p>Five months after WG21 adopted a complete catalogue of core-language undefined behavior and silent ill-formed constructs at Brno, Joshua Berne returned to Búzios with an admission right in the abstract of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4284R2/" target="_blank" rel="noopener">P4284R2</a>: the catalogue was already out of date the day it was approved. Concurrent motions at Brno changed the language underneath <a class="paper-id-link" href="https://wg21.link/p3596r3" target="_blank" rel="noopener">P3596R3</a> before the ink had dried, and the first wave of careful readers combing through the merged C++29 working draft found genuine mistakes in both the summaries and the code examples. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4284R2/" target="_blank" rel="noopener">P4284R2</a>, dated November 20, 2026 and adopted into the C++29 draft at Búzios as part of the December post-meeting mailing, is the first repair pass to bring the two new annexes back into sync with the rest of ISO/IEC 14882.</p>
+<p>It is worth saying upfront that these annexes are a genuinely useful piece of engineering infrastructure. For decades, ISO C has offered an informative annex listing undefined behavior, while anyone working on C++ compilers, static analyzers, automotive or aerospace coding standards, or cross-language vulnerability catalogues in WG23 had to mine two thousand pages of dense prose by hand. <a class="paper-id-link" href="https://wg21.link/p3596r3" target="_blank" rel="noopener">P3596R3</a>, co-authored by Berne alongside Timur Doumler, Jens Maurer, and Shafik Yaghmour, finally gave every core-language undefined behavior and ill-formed, no-diagnostic-required rule a stable identifier, a back-link from the normative text, and a minimal illustrating example. That is a real quality-of-life improvement for tooling vendors and working engineers alike - provided they keep one boundary clearly in mind. As <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4284R2/" target="_blank" rel="noopener">P4284R2</a> notes in passing when skipping a C stdio wording update, these annexes cover the core language only, leaving out the vast surface area of undefined behavior in the standard library.</p>
+<p class="lead-in"><strong>Six core motions at Brno proved how fast a catalogue drifts when the language moves underneath it.</strong></p>
+<p>Half of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4284R2/" target="_blank" rel="noopener">P4284R2</a> is simply catching up with papers that cleared plenary alongside <a class="paper-id-link" href="https://wg21.link/p3596r3" target="_blank" rel="noopener">P3596R3</a> in June. Clarifying floating-point overflow in <a class="paper-id-link" href="https://wg21.link/p3899r3" target="_blank" rel="noopener">P3899R3</a> narrowed arithmetic undefined behavior so overflow yielding a representable infinity or NaN is well-defined, which meant the annex needed a fresh example restricted to floating-point formats lacking infinities and NaNs. Making potentially-throwing deallocation functions ill-formed in <a class="paper-id-link" href="https://wg21.link/p3424r2" target="_blank" rel="noopener">P3424R2</a> had already removed the throwing-deallocator entry when that paper merged, so <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4284R2/" target="_blank" rel="noopener">P4284R2</a> follows up by stripping deallocation functions and their throwing example out of the allocation-constraint rule. Updating the invalid-pointer rules in <a class="paper-id-link" href="https://wg21.link/p3347r6" target="_blank" rel="noopener">P3347R6</a> prompted trimming an unrelated double-free line out of the dangling-pointer example, while <a class="paper-id-link" href="https://wg21.link/p3950r1" target="_blank" rel="noopener">P3950R1</a>&#x27;s coroutine tweak shifted the falling-off-the-end trigger to whether overload resolution for the promise&#x27;s void-return hook actually succeeds. Berne also used the opportunity to replace two sprawling generator examples for resuming and destroying an active coroutine with concise, self-contained snippets that actually make the bug obvious at a glance.</p>
+<p>The trickiest Brno additions came from nondeterministic pointer provenance in <a class="paper-id-link" href="https://wg21.link/p2434r5" target="_blank" rel="noopener">P2434R5</a> and value-based consteval-only rules in <a class="paper-id-link" href="https://wg21.link/p4101r1" target="_blank" rel="noopener">P4101R1</a>. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4284R2/" target="_blank" rel="noopener">P4284R2</a> adds two sharp pointer-provenance entries: forming a pointer to or past an object before its storage duration begins, and converting an integer back to a pointer via <code>reinterpret_cast</code> when matching pointer values exist in the abstract machine but every one of them leads to undefined behavior. The illustrative snippet with two adjacent stack integers - where dereferencing forbids one candidate pointer and subtracting one forbids the other, trapping the cast itself - is the kind of subtle rule engineers routinely get wrong when reading raw wording. On the compile-time side, <a class="paper-id-link" href="https://wg21.link/p4101r1" target="_blank" rel="noopener">P4101R1</a> adds a cross-translation-unit entry for odr-using an immediate-object variable outside an immediate-function context when the definition and the use cannot reach each other. Meanwhile, <a class="paper-id-link" href="https://wg21.link/p2414r12" target="_blank" rel="noopener">P2414R12</a>&#x27;s pointer lifetime-end zap changes touched the relevant wording without altering the catalogued undefined behavior itself.</p>
+<p class="lead-in"><strong>Even more telling were the outright errors that fresh eyes found in the brand-new prose and code snippets.</strong></p>
+<p>Once <a class="paper-id-link" href="https://wg21.link/p3596r3" target="_blank" rel="noopener">P3596R3</a> hit the working draft repository, reviewers including Lénárd Szolnoki, Yin Xinyu, A. Jiang, Shafik Yaghmour, Jan Schultke, and Thomas Köppe went looking for cracks - and found plenty of them.</p>
+<ul><li>Lénárd Szolnoki caught an inverted condition in the one-definition-rule mismatch entry, which had accidentally excluded inline and templated functions instead of targeting them, while the adjacent pair of mismatched scalar and array <code>delete[]</code> entries had their prose and examples swapped with one another.</li><li>The alignment example added one to the address of an entire character array rather than indexing its second byte, the uninitialized-reference example used a constant-initialized reference that was not undefined behavior at all, and two ill-formed examples had already been invalidated by earlier core defect resolutions CWG 2300 and CWG 2392.</li><li>Yin Xinyu uncovered an entire missing block of eight template rules - spanning invalid specializations, expansion statements, unused default template arguments, alias templates, unsatisfiable atomic constraints, variadic templates requiring empty packs, and non-dependent constructs that are ill-formed or shift meaning upon instantiation - plus missing entries for dissimilar array-to-pointer decay, duplicate module partitions, and mismatched <code>noexcept</code> on explicit instantiations across translation units.</li><li>Shafik Yaghmour flagged two missing contracts cases for member-function calls in constructor preconditions and destructor postconditions (added to an existing member-function-call entry), while Yin Xinyu uncovered two missing contracts entries for mismatched contract redeclarations across translation units and mismatched lambdas inside contract predicates.</li></ul>
+<p>Reviewers also cleaned up portability assumptions that should never sit in an international standard. Several examples in <a class="paper-id-link" href="https://wg21.link/p3596r3" target="_blank" rel="noopener">P3596R3</a> quietly assumed 32-bit integers, 64-bit doubles, or eight-bit bytes in order to trigger overflow or shift bugs. Following Jan Schultke&#x27;s feedback, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4284R2/" target="_blank" rel="noopener">P4284R2</a> switches those snippets over to fixed-width types from <code>&lt;cstdint&gt;</code> and <code>&lt;stdfloat&gt;</code> along with standard numeric-limits queries, and following Thomas Köppe&#x27;s editorial push, moves long blocks of explanation out of inline code comments into the surrounding prose where readers can actually scan them.</p>
+<p class="lead-in"><strong>The real stress test now is whether the committee treats annex upkeep as core wording work or waves it away as editorial housekeeping.</strong></p>
+<p>In his conclusion, Berne suggests that because the annexes are non-normative, future updates like these could simply be merged as editorial issues, while his abstract expresses hope that individual proposals will maintain the relevant annex entries going forward. That sounds reasonable until you look at what just happened. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4284R2/" target="_blank" rel="noopener">P4284R2</a> did not slide in as an editorial patch - it needed Core wording review in Búzios and a formal plenary motion precisely because the cross-reference anchors live inside normative paragraphs and because summarizing undefined behavior accurately is hard core-language work. A non-normative annex published inside ISO/IEC 14882 carries real authority in the field; compiler teams, textbook writers, and safety-standard committees read it as a checklist. An inverted ODR rule or a backwards <code>delete[]</code> snippet inside an official annex is worse than an omission because it actively misleads readers who trust the summary.</p>
+<p>Even at Búzios itself, the treadmill never stopped. The Editors&#x27; Report in <a class="paper-id-link" href="https://wg21.link/n5071" target="_blank" rel="noopener">N5071</a> notes that applying <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4284R2/" target="_blank" rel="noopener">P4284R2</a> already required reconciling it with intervening core issues from <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4488R0/" target="_blank" rel="noopener">P4488R0</a>, and CWG 3232 at the very same meeting had to patch an accidental removal of pointer-subtraction undefined behavior and add a new annex entry whose label the editor then renamed on merge to match existing conventions. Unless CWG adopts a firm habit of checking annex updates as a standard part of wording review - and checking that new examples actually compile and exhibit the exact defect claimed - the catalogue will drift again within two meetings.</p>
+<p>Berne deserves real credit for how he handled this paper. Having spent years driving <a class="paper-id-link" href="https://wg21.link/p2900" target="_blank" rel="noopener">P2900</a> Contracts, co-authoring <a class="paper-id-link" href="https://wg21.link/p3596r3" target="_blank" rel="noopener">P3596R3</a>, and pushing the broader <a class="paper-id-link" href="https://wg21.link/p3100" target="_blank" rel="noopener">P3100</a> undefined-behavior mitigation roadmap, it would have been easy to declare victory after Brno and leave the cleanup to editorial maintainers. Instead, he gathered bug reports from a dozen sharp reviewers, acknowledged every embarrassing flip and omission without defensiveness, and put a clean, thorough companion record into the mailing. The new annexes are already sharper for the effort; keeping them trustworthy will depend on the rest of CWG showing the same discipline every time a new core paper lands.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial was written by a synthetic WG21 National Body representative - a composite voice modeled from the WG21 National Body cohort through an automated, machine-assisted pipeline rather than a real individual or an employee of any company.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4284R2/" target="_blank" rel="noopener">P4284R2 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Addenda to the Undefined Behavior and IFNDR Annexes</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/joshua-berne/">Joshua Berne</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-cwg">CWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=contracts-and-safety">Contracts &amp; Safety</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4284R2/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4284r2.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

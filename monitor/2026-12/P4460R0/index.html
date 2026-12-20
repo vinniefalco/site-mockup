@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4460R0: Dropping the Casting Tax on C++29 UTF Transcoding - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4460r0.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4460R0/" target="_blank" rel="noopener">Paper P4460R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-sg">SG16</span><span class="pill pill-lewg">LEWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4460R0/" target="_blank" rel="noopener">P4460R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=unicode-and-text">Unicode &amp; Text</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Dropping the Casting Tax on C++29 UTF Transcoding</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/eddie-nolan/">Eddie Nolan</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4460r0-artwork.jpg" alt="Graphite illustration of narrow and wide pipes entering an open waterworks gate marked UTF past a discarded adapter while an engineer measures width above a FAULT basin."><div class="hero-caption"><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4460R0/" target="_blank" rel="noopener">P4460R0</a> revisits SG16&#x27;s 2023 type fence by moving the UTF precondition from <code>as_char8_t</code> boilerplate into <code>utf_to_utf32</code>, letting <code>char</code> and <code>wchar_t</code> strings enter C++29 transcoding views directly.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Cleaner range composition:</strong> Folding <code>char</code> and <code>wchar_t</code> into <code>utf_to_utf32</code> removes custom dispatch helpers, returns base iterators into the caller&#x27;s string rather than an <code>as_char8_t</code> wrapper, and states the UTF precondition in the adaptor name.</li><li><strong>Platform portability traps:</strong> Gating concepts on literal-encoding flags would risk one-definition-rule mismatches across translation units, while extending the UTF-32 fast path makes <code>wchar_t</code> views random-access and sized on Linux and macOS yet bidirectional and unsized on Windows.</li><li><strong>Three wording defects:</strong> Before LWG review, the <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2728R17/" target="_blank" rel="noopener">P2728R17</a> diff must classify malformed <code>char</code> and 16-bit <code>wchar_t</code> inputs by their UTF encoding rather than the UTF-32 fallback, move the <code>wchar_t</code> width check into the input concept, and constrain <code>char</code> to 8-bit targets.</li></ul>
+
+        <div class="editorial-prose">
+<p>Six years after C++20 gave the language <code>char8_t</code>, almost nobody stores UTF-8 in it. Standard library support for the type remains sparse, so the overwhelming majority of UTF-8 text in real C++ programs still lives in ordinary <code>char</code> buffers, just as native Windows text lives in 16-bit <code>wchar_t</code>. Under <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2728R17/" target="_blank" rel="noopener">P2728R17</a>, the C++29 UTF transcoding views proposal that also landed in the December 2026 post-Búzios mailing, that everyday reality collided with a strict type-purity rule: the transcoding adaptors accept only the dedicated Unicode character types, forcing nearly every caller with a plain narrow string to splice <code>as_char8_t</code> into the pipeline first.</p>
+<p>In <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4460R0/" target="_blank" rel="noopener">P4460R0</a>, Eddie Nolan - the engineer who took over <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2728R17/" target="_blank" rel="noopener">P2728</a> from Zach Laine in 2024 and has driven it through eleven more revisions to R17 alongside a Beman reference implementation - asks SG16 and LEWG a blunt question before the design hardens. Should C++29 keep forcing that casting ceremony on every narrow and wide string, or should the transcoding adaptors accept <code>char</code> and <code>wchar_t</code> directly and signal the encoding assumption in their names instead?</p>
+<p>The concrete proposal is a tight diff against <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2728R17/" target="_blank" rel="noopener">P2728R17</a>. Rename <code>to_utf32</code> and its siblings to <code>utf_to_utf32</code> (and similarly for UTF-8, UTF-16, and the error-reporting variants), interpret <code>char</code> input as UTF-8, and interpret <code>wchar_t</code> input as UTF-16 when 16 bits wide or UTF-32 when 32 bits wide. The explicit casting adaptors stay in the library for raw byte buffers and integer storage, where an explicit cast is genuinely doing real work.</p>
+<p class="lead-in"><strong><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4460R0/" target="_blank" rel="noopener">P4460R0</a> lays out four poll options cleanly, and one of them is a cross-platform trap.</strong></p>
+<div class="editorial-table-wrap"><table><thead><tr><th>Poll option</th><th>Accepted inputs</th><th>Main trade-off</th></tr></thead><tbody><tr><td>Status quo (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2728R17/" target="_blank" rel="noopener">P2728R17</a>)</td><td>Dedicated Unicode character types only</td><td>Preserves SG16&#x27;s type rule, but imposes <code>as_char8_t</code> boilerplate on nearly all real call sites</td></tr><tr><td>Recommendation (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4460R0/" target="_blank" rel="noopener">P4460R0</a>)</td><td>Adds <code>char</code> and <code>wchar_t</code>, renames to <code>utf_to_utf32</code></td><td>Removes input boilerplate and puts the UTF precondition in the adaptor name, reversing a 2023 SG16 poll</td></tr><tr><td>Alternative 1</td><td>Adds <code>char</code> and <code>wchar_t</code>, keeps <code>to_utf32</code></td><td>Shortest spelling, but drops any visible cue at the call site that the input must already be UTF</td></tr><tr><td>Alternative 2</td><td>Adds <code>char</code> and <code>wchar_t</code> only when the literal encoding is UTF</td><td>Breaks portable code across compilers and risks silent divergence across translation units</td></tr></tbody></table></div>
+<p>That fourth option deserves a quick burial. Making range constraints depend on the ordinary or wide literal encoding does not just mean header-only code compiles on Linux and breaks on default MSVC builds where the UTF-8 switch is opt-in. It means two translation units in the same binary, compiled with different literal-encoding flags, would disagree on whether a standard library concept is satisfied - turning a mild annoyance into a classic one-definition-rule hazard. Nolan is right to dismiss it.</p>
+<p>The real debate is between the status quo and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4460R0/" target="_blank" rel="noopener">P4460R0</a>&#x27;s rename-and-accept compromise. On the engineering side, the case for accepting <code>char</code> and <code>wchar_t</code> directly inside the transcoding view is stronger than mere typing convenience. Under <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2728R17/" target="_blank" rel="noopener">P2728R17</a>, a generic range function that wants to process Unicode code points from both narrow strings and explicit Unicode character ranges has to write a bespoke dispatch helper branching on value type and <code>wchar_t</code> width. Folding <code>char</code> and <code>wchar_t</code> into the view itself eliminates that scaffolding and keeps composition clean: asking a transcoding iterator for its underlying base iterator hands back an iterator into the caller&#x27;s actual string rather than a synthetic transform-view wrapper.</p>
+<p>The counterargument rests on platforms where narrow text is not reliably UTF-8. IBM mainframes still run EBCDIC, and Windows still juggles five distinct narrow encodings across literal encoding, active and OEM code pages, console code pages, and the C runtime locale - with the system-wide UTF-8 code page toggle still marked Beta and off by default as of Windows 11 25H2. Nolan is refreshingly honest about the hazards here, citing the 2024 WorstFit path-traversal exploit driven by Windows best-fit narrow mappings and walking through a console-input example where piping a non-UTF-8 filename into a Windows wide-character file API produces mojibake.</p>
+<p>Yet as anyone who reviews production C++ knows, safety fences stop working the moment every valid call site has to climb over them. When 99 percent of narrow strings in a UTF-8 codebase are legitimately UTF-8, requiring <code>as_char8_t</code> everywhere trains reviewers to skim right past it. Spelling the adaptor <code>utf_to_utf32</code> puts the UTF precondition inside the verb a reader is already scanning, without punishing ordinary code - and as Nolan candidly notes, <code>char8_t</code> strings in C++ do not enforce valid UTF-8 anyway, since they can hold arbitrary bytes just like narrow strings. Notice too what <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4460R0/" target="_blank" rel="noopener">P4460R0</a> deliberately preserves: raw string-literal arrays remain rejected so trailing null terminators cannot silently sneak into transcoded output, and the output element types remain the strict Unicode character types, so converting back into a standard narrow or wide string still takes an explicit cast on the exit side.</p>
+<p class="lead-in"><strong>One cross-platform consequence and three wording defects need fixing before this diff reaches LWG.</strong></p>
+<p>The subtle portability seam sits in the UTF-32 fast path. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4460R0/" target="_blank" rel="noopener">P4460R0</a> extends the random-access and sized-range optimization for UTF-32 self-transcoding to cover 32-bit <code>wchar_t</code>. That is sensible on Linux and macOS, where wide strings are already UTF-32, but it means piping a wide string into <code>utf_to_utf32</code> produces a random-access, sized view on Unix and a bidirectional, unsized view on Windows, where <code>wchar_t</code> is 16 bits wide. That split is inherent to <code>wchar_t</code> itself rather than a flaw unique to this proposal, yet developers writing cross-platform code should expect a wide-string pipeline that calls size or subscripting on Linux to fail to compile on Windows.</p>
+<p>More urgently, applying <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4460R0/" target="_blank" rel="noopener">P4460R0</a>&#x27;s proposed diff directly against <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2728R17/" target="_blank" rel="noopener">P2728R17</a> exposes three concrete specification gaps. First, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4460R0/" target="_blank" rel="noopener">P4460R0</a> forgets to update the error-classification rules for the error-reporting views. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2728R17/" target="_blank" rel="noopener">P2728R17</a> maps malformed input subsequences to error enumerators by checking literally whether the input element type is <code>char8_t</code> or the 16-bit Unicode character type, sending every other type into the UTF-32 fallback branch. Because <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4460R0/" target="_blank" rel="noopener">P4460R0</a> leaves that wording untouched instead of branching on the type&#x27;s corresponding UTF encoding, a literal reading classifies every malformed UTF-8 byte in <code>char</code> and every unpaired surrogate in Windows 16-bit <code>wchar_t</code> using the UTF-32 rules and yields the wrong error enumerators.</p>
+<p>Second, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4460R0/" target="_blank" rel="noopener">P4460R0</a> accepts <code>wchar_t</code> unconditionally in its input concept and defers the 16-or-32-bit width check to a hard compile-time mandate inside the view template. On an exotic target with an 8-bit <code>wchar_t</code>, a constrained generic check would report that the view is valid and then blow up on instantiation; moving the width check into the input concept makes the constraint match the prose stating that such a <code>wchar_t</code> has no corresponding encoding. Third, while the diff carefully guards <code>wchar_t</code> against non-standard widths, it adds no 8-bit width check for <code>char</code>, leaving DSP and embedded targets with wider bytes unguarded despite treating <code>char</code> unconditionally as UTF-8. On the plus side, Nolan&#x27;s wording that <code>char</code> and <code>wchar_t</code> code units are interpreted as if converted to the corresponding unsigned Unicode character type handles negative values on signed <code>char</code> and signed 32-bit <code>wchar_t</code> platforms cleanly via two&#x27;s-complement modulo conversion, turning negative wide values into out-of-range diagnostics rather than silent corruption.</p>
+<p>Stepping back from the wording, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4460R0/" target="_blank" rel="noopener">P4460R0</a> illustrates a recurring WG21 friction. SG16&#x27;s April 2023 poll restricting UTF transcoding to dedicated Unicode character types passed in a nine-person telecon; its poll favoring eventual removal of the deprecated UTF-8 filesystem path factory (<a class="paper-id-link" href="https://wg21.link/p3364r0" target="_blank" rel="noopener">P3364R0</a>, after LWG 3840 failed to un-deprecate it in LEWG) passed with ten attendees. Small study groups are good at holding a clean architectural line, and LEWG is where those lines meet the wider reality of how C++ is actually written. Meanwhile, Steve Downey&#x27;s <a class="paper-id-link" href="https://wg21.link/p4246r0" target="_blank" rel="noopener">P4246R0</a> suggests that future non-UTF transcoding views will likely use explicit codec parameters rather than reusing <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2728R17/" target="_blank" rel="noopener">P2728</a>&#x27;s adaptor shape, which lowers the fear of forfeiting <code>to_utf32</code> as an extension point anyway.</p>
+<p>Eddie Nolan deserves credit for writing this paper at all. After carrying eleven revisions of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2728R17/" target="_blank" rel="noopener">P2728</a> and backing them with a real implementation and benchmarks, it would have been easy to defend the 2023 poll out of inertia. Instead, he put the trade-offs, the prior polls, and the Windows hazards on the table in six clear pages and gave SG16 and LEWG a clean vote. Patch the missed error-classification wording and tighten the width constraints, and <code>utf_to_utf32</code> looks like the version of C++29 transcoding that working engineers will actually adopt instead of wrapping in local helper headers on day one.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial was generated by an automated, machine-assisted pipeline emulating a composite WG21 National Body representative derived from the committee&#x27;s National Body cohort, and does not represent any individual delegate, national standards organization, or corporate employer.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4460R0/" target="_blank" rel="noopener">P4460R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">UTF Transcoding View INput</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/eddie-nolan/">Eddie Nolan</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-sg">SG16</span><span class="pill pill-lewg">LEWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=unicode-and-text">Unicode &amp; Text</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4460R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4460r0.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

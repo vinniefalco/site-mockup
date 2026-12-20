@@ -13,11 +13,11 @@
       <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
       <div class="breaking-text">
         <strong>LATEST:</strong>
-        <a href="../monitor/2026-12/P3097R4/">EWG rejects virtual contracts for C++26 (0-7-14-28-17)</a>
+        <a href="../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
         &nbsp;&bull;&nbsp;
-        <a href="../monitor/2026-12/P2688R7/">Pattern Matching P2688R7 lands first core wording</a>
+        <a href="../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
         &nbsp;&bull;&nbsp;
-        <a href="../monitor/2026-12/P1000R9/">C++29 front-loading slips to Istanbul after December virtual plenary</a>
+        <a href="../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
       </div>
     </div>
   </div>
@@ -97,8 +97,7 @@
         <input class="field-input" id="searchInput" type="search" placeholder="Search paper ID, headline, or author (e.g. P2688, Park, contracts)...">
         <select class="field-select" id="mailingSelect" aria-label="Filter by mailing">
           <option value="all">All Mailings</option>
-          <option value="2026-12">2026-12 (Post-Buzios)</option>
-          <option value="2026-11">2026-11 (Pre-Buzios sample)</option>
+          <option value="2026-12">2026-12 (post-Búzios)</option>
         </select>
         <select class="field-select" id="categorySelect" aria-label="Filter by category">
           <option value="all">All Categories</option>
@@ -185,11 +184,11 @@
       'rejected': { text: 'Rejected', cls: 'pill-red' },
       'in-review': { text: 'In Review', cls: 'pill-blue' }
     };
-    const ARCHIVE_SAMPLES = [{"paperId": "P3920R0", "mailing": "2026-11", "paperTitle": "Deferring Trivial Relocation Ahead of DIS", "authors": ["Committee Archive"], "groups": ["EWG"], "disposition": "rejected", "dispositionLabel": "Deferred", "category": "tooling-modules-and-abi", "categoryLabel": "Tooling, Modules & ABI", "wg21Url": "https://wg21.org/mailing/2025-11/P3920R0/", "canonicalUrl": "", "publishedAt": "2026-11-18", "model": "archive-sample", "headline": "Deferring Trivial Relocation Ahead of the C++26 Ballot", "summary": "Historical archive entry illustrating how older mailings remain browsable alongside ABI and multi-toolchain relocation trade-offs."}, {"paperId": "P4052R0", "mailing": "2026-11", "paperTitle": "Rename add_sat to saturating_add", "authors": ["Committee Archive"], "groups": ["LWG"], "disposition": "adopted", "dispositionLabel": "Adopted", "category": "numerics-and-performance", "categoryLabel": "Numerics & Performance", "wg21Url": "https://wg21.org/mailing/2026-11/P4052R0/", "canonicalUrl": "", "publishedAt": "2026-11-18", "model": "archive-sample", "headline": "Renaming add_sat to saturating_add via NB Comment FR-026-265", "summary": "Historical archive entry demonstrating how National Body ballot dispositions translate into searchable prior-mailing coverage."}];
-    const EDITORIALS = [...(window.WG21_EDITORIALS || []), ...ARCHIVE_SAMPLES];
+    const KNOWN_PAPER_URLS = {"P2688R7": "https://wg21.org/mailing/2026-12/P2688R7/", "P3097R4": "https://wg21.org/mailing/2026-12/P3097R4/", "P1000R9": "https://wg21.org/mailing/2026-12/P1000R9/", "P2716R0": "https://wg21.org/mailing/2026-12/P2716R0/", "P2806R6": "https://wg21.org/mailing/2026-12/P2806R6/", "P0260R23": "https://wg21.org/mailing/2026-12/P0260R23/", "P1040R12": "https://wg21.org/mailing/2026-12/P1040R12/", "P2728R17": "https://wg21.org/mailing/2026-12/P2728R17/", "P0085R5": "https://wg21.org/mailing/2026-12/P0085R5/", "P0917R5": "https://wg21.org/mailing/2026-12/P0917R5/", "P1962R1": "https://wg21.org/mailing/2026-12/P1962R1/", "P2481R3": "https://wg21.org/mailing/2026-12/P2481R3/", "P2726R1": "https://wg21.org/mailing/2026-12/P2726R1/", "P2727R5": "https://wg21.org/mailing/2026-12/P2727R5/", "P2758R6": "https://wg21.org/mailing/2026-12/P2758R6/", "P2952R5": "https://wg21.org/mailing/2026-12/P2952R5/", "P2989R4": "https://wg21.org/mailing/2026-12/P2989R4/", "P3116R1": "https://wg21.org/mailing/2026-12/P3116R1/", "P3117R2": "https://wg21.org/mailing/2026-12/P3117R2/", "P3216R6": "https://wg21.org/mailing/2026-12/P3216R6/", "P3411R7": "https://wg21.org/mailing/2026-12/P3411R7/", "P3568R4": "https://wg21.org/mailing/2026-12/P3568R4/", "P3574R1": "https://wg21.org/mailing/2026-12/P3574R1/", "P3625R3": "https://wg21.org/mailing/2026-12/P3625R3/", "P3642R8": "https://wg21.org/mailing/2026-12/P3642R8/", "P3669R5": "https://wg21.org/mailing/2026-12/P3669R5/", "P3861R1": "https://wg21.org/mailing/2026-12/P3861R1/", "P3935R4": "https://wg21.org/mailing/2026-12/P3935R4/", "P3955R3": "https://wg21.org/mailing/2026-12/P3955R3/", "P3999R0": "https://wg21.org/mailing/2026-12/P3999R0/", "P4001R0": "https://wg21.org/mailing/2026-12/P4001R0/", "P4003R4": "https://wg21.org/mailing/2026-12/P4003R4/", "P4007R4": "https://wg21.org/mailing/2026-12/P4007R4/", "P4014R3": "https://wg21.org/mailing/2026-12/P4014R3/", "P4025R3": "https://wg21.org/mailing/2026-12/P4025R3/", "P4034R0": "https://wg21.org/mailing/2026-12/P4034R0/", "P4045R0": "https://wg21.org/mailing/2026-12/P4045R0/", "P4089R2": "https://wg21.org/mailing/2026-12/P4089R2/", "P4126R2": "https://wg21.org/mailing/2026-12/P4126R2/", "P4130R1": "https://wg21.org/mailing/2026-12/P4130R1/", "P4150R1": "https://wg21.org/mailing/2026-12/P4150R1/", "P4168R2": "https://wg21.org/mailing/2026-12/P4168R2/", "P4172R2": "https://wg21.org/mailing/2026-12/P4172R2/", "P4176R2": "https://wg21.org/mailing/2026-12/P4176R2/", "P4183R0": "https://wg21.org/mailing/2026-12/P4183R0/", "P4184R0": "https://wg21.org/mailing/2026-12/P4184R0/", "P4185R3": "https://wg21.org/mailing/2026-12/P4185R3/", "P4198R1": "https://wg21.org/mailing/2026-12/P4198R1/", "P4199R1": "https://wg21.org/mailing/2026-12/P4199R1/", "P4200R0": "https://wg21.org/mailing/2026-12/P4200R0/", "P4221R4": "https://wg21.org/mailing/2026-12/P4221R4/", "P4223R2": "https://wg21.org/mailing/2026-12/P4223R2/", "P4240R0": "https://wg21.org/mailing/2026-12/P4240R0/", "P4247R0": "https://wg21.org/mailing/2026-12/P4247R0/", "P4282R3": "https://wg21.org/mailing/2026-12/P4282R3/", "P4284R2": "https://wg21.org/mailing/2026-12/P4284R2/", "P4286R0": "https://wg21.org/mailing/2026-12/P4286R0/", "P4288R3": "https://wg21.org/mailing/2026-12/P4288R3/", "P4289R0": "https://wg21.org/mailing/2026-12/P4289R0/", "P4313R2": "https://wg21.org/mailing/2026-12/P4313R2/", "P4320R2": "https://wg21.org/mailing/2026-12/P4320R2/", "P4324R1": "https://wg21.org/mailing/2026-12/P4324R1/", "P4329R1": "https://wg21.org/mailing/2026-12/P4329R1/", "P4333R1": "https://wg21.org/mailing/2026-12/P4333R1/", "P4340R1": "https://wg21.org/mailing/2026-12/P4340R1/", "P4343R2": "https://wg21.org/mailing/2026-12/P4343R2/", "P4355R2": "https://wg21.org/mailing/2026-12/P4355R2/", "P4366R0": "https://wg21.org/mailing/2026-12/P4366R0/", "P4384R0": "https://wg21.org/mailing/2026-12/P4384R0/", "P4385R0": "https://wg21.org/mailing/2026-12/P4385R0/", "P4390R1": "https://wg21.org/mailing/2026-12/P4390R1/", "P4397R0": "https://wg21.org/mailing/2026-12/P4397R0/", "P4398R1": "https://wg21.org/mailing/2026-12/P4398R1/", "P4408R1": "https://wg21.org/mailing/2026-12/P4408R1/", "P4411R1": "https://wg21.org/mailing/2026-12/P4411R1/", "P4420R0": "https://wg21.org/mailing/2026-12/P4420R0/", "P4423R1": "https://wg21.org/mailing/2026-12/P4423R1/", "P4425R1": "https://wg21.org/mailing/2026-12/P4425R1/", "P4426R1": "https://wg21.org/mailing/2026-12/P4426R1/", "P4427R1": "https://wg21.org/mailing/2026-12/P4427R1/", "P4431R0": "https://wg21.org/mailing/2026-12/P4431R0/", "P4433R1": "https://wg21.org/mailing/2026-12/P4433R1/", "P4435R0": "https://wg21.org/mailing/2026-12/P4435R0/", "P4437R0": "https://wg21.org/mailing/2026-12/P4437R0/", "P4440R0": "https://wg21.org/mailing/2026-12/P4440R0/", "P4443R0": "https://wg21.org/mailing/2026-12/P4443R0/", "P4445R0": "https://wg21.org/mailing/2026-12/P4445R0/", "P4446R0": "https://wg21.org/mailing/2026-12/P4446R0/", "P4447R0": "https://wg21.org/mailing/2026-12/P4447R0/", "P4449R0": "https://wg21.org/mailing/2026-12/P4449R0/", "P4451R2": "https://wg21.org/mailing/2026-12/P4451R2/", "P4452R0": "https://wg21.org/mailing/2026-12/P4452R0/", "P4453R1": "https://wg21.org/mailing/2026-12/P4453R1/", "P4454R0": "https://wg21.org/mailing/2026-12/P4454R0/", "P4455R0": "https://wg21.org/mailing/2026-12/P4455R0/", "P4456R0": "https://wg21.org/mailing/2026-12/P4456R0/", "P4459R0": "https://wg21.org/mailing/2026-12/P4459R0/", "P4460R0": "https://wg21.org/mailing/2026-12/P4460R0/", "P4461R1": "https://wg21.org/mailing/2026-12/P4461R1/", "P4463R0": "https://wg21.org/mailing/2026-12/P4463R0/", "P4464R0": "https://wg21.org/mailing/2026-12/P4464R0/", "P4465R0": "https://wg21.org/mailing/2026-12/P4465R0/", "P4466R2": "https://wg21.org/mailing/2026-12/P4466R2/", "P4470R1": "https://wg21.org/mailing/2026-12/P4470R1/", "P4472R0": "https://wg21.org/mailing/2026-12/P4472R0/", "P4473R0": "https://wg21.org/mailing/2026-12/P4473R0/", "P4474R0": "https://wg21.org/mailing/2026-12/P4474R0/", "P4475R0": "https://wg21.org/mailing/2026-12/P4475R0/", "P4476R0": "https://wg21.org/mailing/2026-12/P4476R0/", "P4478R1": "https://wg21.org/mailing/2026-12/P4478R1/", "P4480R0": "https://wg21.org/mailing/2026-12/P4480R0/", "P4483R0": "https://wg21.org/mailing/2026-12/P4483R0/", "P4484R0": "https://wg21.org/mailing/2026-12/P4484R0/", "P4485R0": "https://wg21.org/mailing/2026-12/P4485R0/", "P4488R0": "https://wg21.org/mailing/2026-12/P4488R0/", "P4489R0": "https://wg21.org/mailing/2026-12/P4489R0/", "P4490R0": "https://wg21.org/mailing/2026-12/P4490R0/", "P4493R0": "https://wg21.org/mailing/2026-12/P4493R0/", "P4502R0": "https://wg21.org/mailing/2026-12/P4502R0/", "P4503R0": "https://wg21.org/mailing/2026-12/P4503R0/", "P4504R0": "https://wg21.org/mailing/2026-12/P4504R0/", "P4506R0": "https://wg21.org/mailing/2026-12/P4506R0/", "P4507R0": "https://wg21.org/mailing/2026-12/P4507R0/", "P4509R0": "https://wg21.org/mailing/2026-12/P4509R0/", "P4510R0": "https://wg21.org/mailing/2026-12/P4510R0/", "P4513R0": "https://wg21.org/mailing/2026-12/P4513R0/", "P4514R0": "https://wg21.org/mailing/2026-12/P4514R0/", "P4516R0": "https://wg21.org/mailing/2026-12/P4516R0/", "P4517R0": "https://wg21.org/mailing/2026-12/P4517R0/", "P4518R0": "https://wg21.org/mailing/2026-12/P4518R0/", "P4519R0": "https://wg21.org/mailing/2026-12/P4519R0/", "P4520R0": "https://wg21.org/mailing/2026-12/P4520R0/", "P4521R0": "https://wg21.org/mailing/2026-12/P4521R0/", "P4688R0": "https://wg21.org/mailing/2026-12/P4688R0/"};
+    const EDITORIALS = window.WG21_EDITORIALS || [];
 
     function slugify(name) {
-      return String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/'/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      return String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['\u2019]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     }
     function escapeHtml(s) {
       return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -201,7 +200,10 @@
         return `\x00C${codes.length - 1}\x00`;
       });
       out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
-      out = out.replace(/\b(P\d{4}R\d+)\b/g, '<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/$1/" target="_blank" rel="noopener">$1</a>');
+      out = out.replace(/\b([PN]\d{4}(?:R\d+)?)\b/g, (_, pid) => {
+        const href = KNOWN_PAPER_URLS[pid] || `https://wg21.link/${pid.toLowerCase()}`;
+        return `<a class="paper-id-link" href="${href}" target="_blank" rel="noopener">${pid}</a>`;
+      });
       return out.replace(/\x00C(\d+)\x00/g, (_, i) => codes[Number(i)]);
     }
     function getWgPill(wg) {
@@ -213,13 +215,19 @@
       return { cls: 'pill-wg21', label: 'Plenary' };
     }
     function renderWgPills(groups) {
+      const seen = new Set();
       return (groups && groups.length ? groups : ['WG21']).map(g => {
         const p = getWgPill(g);
+        if (seen.has(p.label)) return '';
+        seen.add(p.label);
         return `<span class="pill ${p.cls}">${p.label}</span>`;
       }).join('');
     }
-    function formatAuthorLinks(authors) {
-      return (authors || []).map(a => `<a class="person-link" href="../people/${slugify(a)}/">${escapeHtml(a)}</a>`).join(', ');
+    function formatAuthorLinks(authors, slugs) {
+      return (authors || []).map((a, idx) => {
+        const sl = (slugs && slugs[idx]) ? slugs[idx] : slugify(a);
+        return `<a class="person-link" href="../people/${sl}/">${escapeHtml(a)}</a>`;
+      }).join(', ');
     }
 
     const state = { q: '', mailing: 'all', wg: 'all', category: 'all', disposition: 'all' };
@@ -237,6 +245,8 @@
       categorySelect.value = state.category;
     }
     if (params.get('mailing')) { state.mailing = params.get('mailing'); mailingSelect.value = state.mailing; }
+    if (params.get('disposition')) { state.disposition = params.get('disposition'); dispSelect.value = state.disposition; }
+    if (params.get('q')) { state.q = params.get('q'); searchInput.value = state.q; }
     if (params.get('wg')) {
       state.wg = params.get('wg');
       wgBtns.forEach(b => b.classList.toggle('active', b.dataset.wg === state.wg));
@@ -261,7 +271,7 @@
       });
       countEl.textContent = `Showing ${filtered.length} of ${EDITORIALS.length} editorials`;
       if (!filtered.length) {
-        listEl.innerHTML = '<div class="archive-empty">No editorials match those filters. Try clearing one of the filters above.</div>';
+        listEl.innerHTML = '<div class="archive-empty">Zero editorials match the current filter selection. Click Reset to view all coverage.</div>';
         return;
       }
       listEl.innerHTML = filtered.map(item => {
@@ -285,7 +295,7 @@
             <h3><a href="${item.mailing}/${item.paperId}/">${escapeHtml(item.headline)}</a></h3>
             <p>${formatInlineMd(item.summary)}</p>
             <div class="archive-row-foot">
-              <span>Paper authors: ${formatAuthorLinks(item.authors)}</span>
+              <span>Paper authors: ${formatAuthorLinks(item.authors, item.authorSlugs)}</span>
               <span>Published: ${item.publishedAt}</span>
             </div>
           </article>`;

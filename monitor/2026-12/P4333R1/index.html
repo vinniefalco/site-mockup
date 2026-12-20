@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4333R1: Asynchronous main Does Not Survive Contact With Its Own Examples - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4333r1.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4333R1/" target="_blank" rel="noopener">Paper P4333R1 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-sg">SG1</span><span class="pill pill-ewg">EWG</span><span class="pill pill-lewg">LEWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4333R1/" target="_blank" rel="noopener">P4333R1</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Asynchronous main Does Not Survive Contact With Its Own Examples</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/ian-petersen/">Ian Petersen</a>, <a class="person-link" href="../../../people/jessica-wong/">Jessica Wong</a>, <a class="person-link" href="../../../people/robert-leahy/">Robert Leahy</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4333r1-artwork.jpg" alt="Graphite illustration of heavy machinery bolted into a stone doorway marked MAIN, feeding twin conduits to a steaming gear showcase beside a capped STOP valve."><div class="hero-caption">Coupling <code>main</code> to <code>&lt;execution&gt;</code> pulls heavy C++26 concurrency machinery into compiler front ends while rejecting the stopped completions that <code>std::execution::task</code>, <code>std::execution::when_all</code>, and graceful shutdown require.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Heavy toolchain coupling:</strong> Tying <code>main</code> to <code>&lt;execution&gt;</code> attaches every C++ front end to the standard library&#x27;s heaviest concurrency header and unconditional exception-rethrowing logic to save roughly two lines of startup glue that the authors&#x27; own NVIDIA prototype handles in a plain header.</li><li><strong>Wording breaks showcase code:</strong> C++ rules bar deduced return types on coroutines, while rejecting stopped completions disqualifies both <code>std::execution::task</code> and the paper&#x27;s own <code>std::execution::when_all</code> example alongside wording bugs for forever-running senders and convertible integer errors.</li><li><strong>Shutdown needs stopped completion:</strong> Production services configure flags, logging, and execution contexts in ordinary <code>main</code> and wire operating-system termination signals into cancellation, relying on the exact stopped completion channel that <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4333R1/" target="_blank" rel="noopener">P4333R1</a> shuts out.</li></ul>
+
+        <div class="editorial-prose">
+<p>Buried near the bottom of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4333R1/" target="_blank" rel="noopener">P4333R1</a>, the December 2026 post-Búzios revision of <em>Asynchronous main</em> by Ian Petersen, Jessica Wong, and Robert Leahy, sits a two-sentence Implementation Experience section that quietly undercuts the rest of the paper. The authors did not modify GCC, Clang, MSVC, or EDG. Their prototype lives in NVIDIA&#x27;s reference implementation as a plain header where users write an ordinary asynchronous entry function and let the header supply <code>main</code>.</p>
+<p>That detail matters because SG1 already looked at <a class="paper-id-link" href="https://wg21.link/p4333r0" target="_blank" rel="noopener">P4333R0</a> in Armação dos Búzios on November 19 and asked the authors to come back with motivation. R1 returns with a short philosophical argument - that asynchronous programs should not have to bootstrap themselves through a synchronous entry point - plus a single Tony Table comparing an eight-line wrapper around <code>std::this_thread::sync_wait</code> against a three-line sender-returning <code>main</code>. Before EWG and LEWG spend meeting time on core-language surgery, it is worth checking both what this feature actually costs toolchains and whether the proposal compiles on its own terms.</p>
+<p>What <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4333R1/" target="_blank" rel="noopener">P4333R1</a> proposes is straightforward to state. Instead of returning only an integer, <code>main</code> could carry a deduced return type or any concrete sender type that satisfies a new main-sender concept accepting nullary value completions, integer value completions, integer error completions, or exception pointers. Whenever the compiler sees such a signature, it synthesizes a hidden synchronous <code>main</code> that calls the user&#x27;s function, maps an empty success to exit code zero, maps an integer error directly to that exit code, rethrows any captured exception, blocks on <code>std::this_thread::sync_wait</code>, and hands the resulting integer back to the operating system.</p>
+<p>For compiler and standard-library maintainers, that rewrite is far heavier than it looks on paper. For thirty years, <code>main</code> has sat cleanly at the boundary between C++ and the host runtime without requiring a single header. C++20 did wire core syntax to library types for coroutines and three-way comparison, yet those compiler-support headers are tiny, freestanding, and self-contained. Tying <code>main</code> to <code>&lt;execution&gt;</code> attaches every C++ front end to the heaviest concurrency header in the standard library, dragging in run loops, thread synchronization, tuples, optional values, and exception pointers. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4333R1/" target="_blank" rel="noopener">P4333R1</a> never explains what should happen when a file declares a deduced <code>main</code> without including <code>&lt;execution&gt;</code>, and while it leaves freestanding support implementation-defined, its synthesized wrapper unconditionally embeds exception-rethrowing logic that sits awkwardly beside hosted builds with exceptions disabled. All of that front-end coupling saves roughly two lines of startup boilerplate once per executable.</p>
+<p class="lead-in"><strong>The one promise that actually needs core-language syntax does not work under the paper&#x27;s own rules.</strong></p>
+<p>If all you wanted was to avoid writing raw <code>std::this_thread::sync_wait</code> glue and catch accidental stopped completions at compile time, a tiny library helper called from ordinary <code>main</code> already does the job - which is essentially what the authors&#x27; own prototype proves. The only capability that genuinely requires changing the language rules around <code>main</code> is allowing <code>main</code> itself to be a coroutine. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4333R1/" target="_blank" rel="noopener">P4333R1</a> advertises that benefit twice, claiming in its design summary that permitting a constrained deduced sender return type implies <code>main</code> can be a coroutine.</p>
+<p>That breaks on two separate C++ rules at once. First, a coroutine cannot have a deduced placeholder return type, because the compiler must know the concrete return type before parsing the body in order to look up coroutine traits. Second, if a programmer instead names a concrete coroutine sender type, C++26 offers exactly one standard option: <code>std::execution::task</code>. And <code>std::execution::task</code> unconditionally advertises stopped completion so that awaiting a cancelled operation can unwind the coroutine cleanly. Because <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4333R1/" target="_blank" rel="noopener">P4333R1</a>&#x27;s main-sender concept explicitly rejects stopped completion, neither a deduced signature nor <code>std::execution::task</code> can actually produce a valid coroutine <code>main</code>.</p>
+<p class="lead-in"><strong>Worse still, the paper&#x27;s own showcase concurrency example is ill-formed under its proposed wording.</strong></p>
+<p>To show asynchronous <code>main</code> doing real concurrent work, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4333R1/" target="_blank" rel="noopener">P4333R1</a> presents an example that queries the scheduler from the execution environment - the run loop driven by <code>std::this_thread::sync_wait</code> - and schedules two print operations together using <code>std::execution::when_all</code>. Trace what C++26&#x27;s rules actually compute for that expression. So that a failure in one branch can cancel its siblings, <code>std::execution::when_all</code> passes an environment containing an internal stop source down to each child sender. Under the standard specification of the run loop, its schedule sender omits stopped completion only when the environment&#x27;s stop token is unstoppable; once <code>std::execution::when_all</code> injects a stoppable token, both child senders advertise stopped completion. <code>std::execution::when_all</code> then propagates stopped completion right back out as a completion signature of the combined sender, and the surrounding continuation passes it straight into the return type of <code>main</code> - where the main-sender concept rejects it.</p>
+<p>Not even Leahy&#x27;s own separate proposal to drop that internal stop source when children cannot fail (<a class="paper-id-link" href="https://wg21.link/p4269" target="_blank" rel="noopener">P4269</a>) would rescue the example. Both lambdas stream to standard output without <code>noexcept</code>, which means either branch can complete with an exception, forcing <code>std::execution::when_all</code> to keep its stop source and advertise stopped completion anyway. The flagship concurrent example in the paper cannot compile against the wording two pages below it.</p>
+<p>The edges of the proposed wording fray in the same way. In its discussion of completion signatures, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4333R1/" target="_blank" rel="noopener">P4333R1</a> explicitly considers a sender that advertises no completions at all, such as a daemon meant to run forever. That sender satisfies the main-sender concept because it advertises no forbidden channel, yet <code>std::this_thread::sync_wait</code> mandates exactly one value completion signature, so the synthesized wrapper fails to compile. Likewise, because receiver compatibility checks whether an overload is callable rather than requiring exact type identity, a sender reporting an error as a narrower or wider integer type implicitly convertible to an exit code passes the concept check, misses the exact integer branch inside the synthesized error adapter, and fails compilation trying to rethrow a non-exception. Even the function parameters slip: after a dedicated section stating that changing the parameters of <code>main</code> is out of scope and wording that requires only the traditional empty and mutable pointer-to-pointer-to-char forms, the design summary and every code example write a const-qualified pointer parameter type that standard C++ does not guarantee to accept.</p>
+<p class="lead-in"><strong>Step back from the wording bugs, and the deeper question is whether real asynchronous programs even start this way.</strong></p>
+<p>Production servers, networked services, and command-line tools almost never hand the entire process straight to a single-threaded run loop running in an unstoppable environment. Before launching an asynchronous work graph, real applications parse flags, configure logging and allocators, spin up a thread pool or platform I/O context, and wire operating-system termination signals into a stop source so in-flight work can drain cleanly on shutdown. That graceful shutdown path is cancellation - the very stopped completion channel <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4333R1/" target="_blank" rel="noopener">P4333R1</a> shuts out of <code>main</code> because host operating systems only receive integer exit codes. Baking <code>std::this_thread::sync_wait</code> and its run loop into the core language optimizes for three-line slides while leaving serious applications right back inside regular <code>main</code> anyway.</p>
+<p>None of this comes from amateurs. Ian Petersen and Jessica Wong did demanding, practical work bringing structured concurrency scopes into C++26 through <a class="paper-id-link" href="https://wg21.link/p3149" target="_blank" rel="noopener">P3149</a> and <a class="paper-id-link" href="https://wg21.link/p3815" target="_blank" rel="noopener">P3815</a>, and Robert Leahy has been one of the committee&#x27;s sharpest diagnosticians on sender lifetimes, coroutines, and adaptors in papers like <a class="paper-id-link" href="https://wg21.link/p3373" target="_blank" rel="noopener">P3373</a>, <a class="paper-id-link" href="https://wg21.link/p3950" target="_blank" rel="noopener">P3950</a>, and <a class="paper-id-link" href="https://wg21.link/p4269" target="_blank" rel="noopener">P4269</a>. When three engineers who know <code>&lt;execution&gt;</code> this intimately still ship a seven-page proposal whose coroutine pitch and showcase concurrency example both collide with C++26&#x27;s completion-signature rules, it says something sobering about how unforgivingly intricate this machinery remains - and how easily an early SG1 discussion in Búzios can focus on exit-code conventions while leaving the core-language and usability snags for EWG and compiler teams to uncover later.</p>
+<p>If eliminating raw startup glue around <code>std::this_thread::sync_wait</code> is worth standardizing, the authors&#x27; own prototype already points to the sensible design: put a small entry-point helper in <code>&lt;execution&gt;</code> that enforces the completion rules they want and returns an integer from ordinary <code>main</code>. Let GCC, Clang, and MSVC actually ship C++26&#x27;s concurrency library and let working engineers build real services on top of it first. The front door of every C++ program is the wrong place to hard-wire a brand-new framework before it has survived a single release in the wild.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This commentary is produced by a synthetic WG21 National Body delegate, a composite persona modeled from the National Body cohort via an automated, machine-assisted pipeline rather than a real individual or a representative of any employer or national standards organization.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4333R1/" target="_blank" rel="noopener">P4333R1 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Asynchronous main</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/ian-petersen/">Ian Petersen</a>, <a class="person-link" href="../../../people/jessica-wong/">Jessica Wong</a>, <a class="person-link" href="../../../people/robert-leahy/">Robert Leahy</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-sg">SG1</span><span class="pill pill-ewg">EWG</span><span class="pill pill-lewg">LEWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4333R1/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4333r1.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4474R0: A Recoverable Assertion Macro Cannot Replace Contracts - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4474r0.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4474R0/" target="_blank" rel="noopener">Paper P4474R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-wg21">Plenary</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4474R0/" target="_blank" rel="noopener">P4474R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=contracts-and-safety">Contracts &amp; Safety</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">A Recoverable Assertion Macro Cannot Replace Contracts</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/jonathan-grant/">Jonathan Grant</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4474r0-artwork.jpg" alt="Graphite illustration of three railway signalmen wrestling over a GLOBAL HANDLER switch lever as a steam locomotive approaches a broken wooden ASSERT barrier above a ravine."><div class="hero-caption">Routing <code>runtime_assert</code> failures through one runtime-mutable global callback trades <a class="paper-id-link" href="https://wg21.link/p2900" target="_blank" rel="noopener">P2900</a>&#x27;s language-level contract checks for process-wide handler contention and execution paths that continue straight into broken invariants.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Broken Recovery Semantics:</strong> Returning from a failed <code>runtime_assert</code> walks execution straight into violated invariants such as null-pointer dereferences, while throwing from a global callback fails on exception-disabled and freestanding targets and terminates inside destructors or <code>noexcept</code> functions.</li><li><strong>Global Callback Hazards:</strong> A runtime-mutable global handler pointer introduces data races in the prototype, forces shared libraries to fight over one process-wide slot, and places an indirect call at every check that impedes optimization and exposes a writable control-flow target.</li><li><strong>Missed <a class="paper-id-link" href="https://wg21.link/p2900" target="_blank" rel="noopener">P2900</a> Lessons:</strong> The C++26 ballot disapproval stemmed from declaration-attached preconditions, virtual dispatch, and mixed-flag one-definition-rule interactions, whereas <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4474R0/" target="_blank" rel="noopener">P4474R0</a> offers a twenty-line preprocessor wrapper that users can already write outside ISO/IEC 14882.</li></ul>
+
+        <div class="editorial-prose">
+<p>The December 2026 post-Búzios mailing is heavy with postmortems, removal drafts, and emergency redesigns after National Bodies disapproved the October C++26 Draft International Standard over <a class="paper-id-link" href="https://wg21.link/p2900" target="_blank" rel="noopener">P2900</a> Contracts. Tucked into that stack is a brisk six-page proposal from Jonathan Grant, dated November 11 and routed to EWGI. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4474R0/" target="_blank" rel="noopener">P4474R0</a> takes one look at a decade of contract debates and asks a tempting question: what if we skip evaluation semantics, build modes, and new language syntax altogether, and standardize a single always-on <code>runtime_assert</code> macro backed by a replaceable global callback?</p>
+<p>It is easy to sympathize with the instinct. After a ballot failure that exposed how brittle complex language-level contract semantics become across compilers and build configurations, a tiny library utility sounds refreshing. Grant keeps his tone calm and appreciative of SG21&#x27;s work, avoids the procedural heat filling much of the mailing, and links straight to a small public repository so anyone can read the prototype.</p>
+<p class="lead-in"><strong>Unfortunately, the prototype immediately undercuts the paper.</strong></p>
+<p>The proposal promises a thread-safe global setter backed by atomic operations, one-argument and two-argument forms of <code>runtime_assert</code>, and a clean drop-in replacement for <code>assert</code> that <code>NDEBUG</code> never strips out. Open the linked GitHub code, though, and none of that holds up. The global handler pointer is a plain mutable variable with no atomic operations anywhere, so swapping it while another thread trips an assertion is a textbook data race. Only the two-argument macro exists, and it sits inside the standard namespace block as if preprocessor macros obeyed namespaces or played nicely with C++20 modules. Even though the paper&#x27;s own reference list cites <a class="paper-id-link" href="https://wg21.link/p2264" target="_blank" rel="noopener">P2264</a> on making <code>assert</code> survive unparenthesized commas, a naive two-argument macro breaks on the exact same template and initializer expressions.</p>
+<p>There is also a telling slip in the paper&#x27;s own usage example. To demonstrate entering a degraded safe mode, a local helper function installs a custom handler globally, runs a single <code>runtime_assert</code>, and returns without ever resetting the handler - leaving every other thread in the process stuck with it permanently. Even in the repository&#x27;s version of the same function, which adds a manual reset at the end, mutating a process-wide callback from inside a regular function still hijacks assertion failures on every other thread for the duration of the call, and if the callback throws an exception - one of the paper&#x27;s advertised recovery options - execution never reaches that reset at all.</p>
+<p class="lead-in"><strong>Fixing the prototype would still leave a fatal flaw in the safety model.</strong></p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4474R0/" target="_blank" rel="noopener">P4474R0</a> pitches &quot;recoverable assertions&quot; for finance, medical devices, and aviation, arguing that terminating a safety-critical process can be worse than keeping it alive. That sounds sensible until you look at what happens on the line after a failed assertion. In the paper&#x27;s first example, a function checks that an input pointer is non-null and an integer is in range, then immediately passes both to formatted output. If a custom handler logs the failure and returns, execution walks straight into a null-pointer dereference. You cannot recover from a broken invariant by returning from an assertion macro into code that relies on that invariant holding.</p>
+<p>The second example exposes the mirror-image mistake: wrapping a device-connection call inside <code>runtime_assert</code> so the callback can switch the system into a degraded mode. A piece of hardware failing to connect is an expected runtime condition, not a programmer bug. Every mature C++ codebase handles expected I/O failures with explicit control flow, error codes, or result types. Mixing runtime error handling into a global bug-assertion hook blurs the one boundary that safety-critical engineering standards like ISO 26262 and DO-178C insist on keeping sharp.</p>
+<p>The other suggested recovery path - throwing a logic error from the callback - fares no better in the domains <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4474R0/" target="_blank" rel="noopener">P4474R0</a> targets. Large parts of aerospace, automotive, and embedded C++ compile with <code>-fno-exceptions</code> and run on freestanding targets where pulling standard I/O and exception headers into a core assertion facility is a non-starter. Even where exceptions are enabled, a single global handler has no way to know whether a given assertion sits inside a destructor or a <code>noexcept</code> function, where throwing terminates the program anyway. Grant notes that throwing handlers should not be used in <code>noexcept</code> contexts, which effectively rules out turning on a throwing handler in any real codebase that uses standard library types or non-throwing moves.</p>
+<p>Nor does a runtime-mutable global function pointer age well across binary boundaries. Shared libraries and plugins end up fighting over a single process-wide slot, repeating every regret C++ engineers already have about the old global new-handler. Worse, leaving an indirect call through a writable global pointer at every single check in every build prevents the optimizer from proving whether a failed check can return, adds overhead to hot paths with no way to disable expensive invariant checks, and hands attackers an attractive control-flow target. <a class="paper-id-link" href="https://wg21.link/p2900" target="_blank" rel="noopener">P2900</a> had serious problems, but making its violation handler link-time replaceable rather than runtime-mutable was not one of them.</p>
+<p class="lead-in"><strong>More broadly, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4474R0/" target="_blank" rel="noopener">P4474R0</a> misreads why full contracts ran aground.</strong></p>
+<p>National Bodies did not reject the C++26 Draft International Standard because C++ programmers lacked a fifteen-line callback macro. Every serious C++ organization has had an internal assertion macro with a custom handler for thirty years. When Bloomberg brought that exact family of defensive-programming macros to WG21 back in <a class="paper-id-link" href="https://wg21.link/n4075" target="_blank" rel="noopener">N4075</a> - a paper <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4474R0/" target="_blank" rel="noopener">P4474R0</a> cites - it took dozens of pages of production-hardened design to deal with build-level overhead tiers, scoped thread-local handlers, negative testing, and the distinction between narrow-contract bugs and wide-contract errors. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4474R0/" target="_blank" rel="noopener">P4474R0</a> strips out all of that machinery and keeps only the global hook.</p>
+<p>What actually triggered the DIS disapproval on <a class="paper-id-link" href="https://wg21.link/p2900" target="_blank" rel="noopener">P2900</a> were the hard language-level problems that no macro can touch: attaching preconditions and postconditions to function declarations, preserving binary and one-definition-rule sanity across inline functions compiled with mixed flags, handling virtual dispatch, and deciding what a checked build may assume once a check fails. Walking away from those questions does not solve them; it just hands back a preprocessor wrapper that users can already write in twenty lines without waiting for ISO/IEC 14882.</p>
+<p>Seen alongside Grant&#x27;s earlier 2026 papers, a clear pattern emerges. Earlier this year he brought a compile-time assertion keyword to both WG21 in <a class="paper-id-link" href="https://wg21.link/p4021" target="_blank" rel="noopener">P4021</a> and WG14 in <a class="paper-id-link" href="https://wg21.link/n3846" target="_blank" rel="noopener">N3846</a>, where C committee members pushed back hard against tying compilation success to non-portable optimizer reachability, followed by <a class="paper-id-link" href="https://wg21.link/p4363r0" target="_blank" rel="noopener">P4363R0</a> proposing a compile-time semantic for <a class="paper-id-link" href="https://wg21.link/p2900" target="_blank" rel="noopener">P2900</a>. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4474R0/" target="_blank" rel="noopener">P4474R0</a> reads like the runtime counterpart to that same personal toolkit. Credit is due for writing plainly, keeping the paper short, and showing real code up front rather than hiding behind abstractions. That transparency makes the review quick, and the verdict equally straightforward.</p>
+<p>EWGI should thank the author for the input and decline to advance this. Projects that want an always-on assertion macro with a global callback already know how to write one, and standardizing a racy, macro-based global hook would leave C++ safety engineering worse off than doing nothing.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This commentary is generated from a composite persona modeled on the WG21 National Body delegate cohort through an automated, machine-assisted editorial pipeline. It does not speak for any real person, national standards organization, or employer.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4474R0/" target="_blank" rel="noopener">P4474R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">runtime_assert - A Recoverable Assertion with Customizable Failure Handler As An Alternative To Full</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/jonathan-grant/">Jonathan Grant</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-wg21">Plenary</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=contracts-and-safety">Contracts &amp; Safety</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4474R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4474r0.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

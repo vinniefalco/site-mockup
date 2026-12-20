@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4199R1: A Reviewer&#x27;s Guide That Only Reads One Author - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4199r1.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">Paper P4199R1 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-wg21">Plenary</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">P4199R1</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">A Reviewer&#x27;s Guide That Only Reads One Author</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/vinnie-falco/">Vinnie Falco</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4199r1-artwork.jpg" alt="Graphite illustration of a civic archive reviewer measuring structural blueprints beside a GUIDE lectern, one identical stack of volumes, a LATER tray, and a BALLOT box."><div class="hero-caption">Billed as a C++26 National Body ballot compass, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">P4199R1</a> indexes 23 papers authored or co-authored by <a class="person-link" href="../../../people/vinnie-falco/">Vinnie Falco</a> spanning Contracts and <code>std::execution::task</code> defect audits alongside C++29 coroutine plans.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Single Portfolio Scope:</strong> Every one of the twenty-three summarized papers in the 154-document mailing was authored or co-authored by Vinnie Falco, who places his C++ Alliance disclosure at the end and bundles six C++29 coroutine-reactor papers into a C++26 ballot guide.</li><li><strong>ABI and Allocation Audits:</strong> Tracks 1 and 2 direct reviewers to companion audits in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4510R0/" target="_blank" rel="noopener">P4510R0</a> on <code>&lt;contracts&gt;</code> declaration lookup, caller-side elision, and violation-handler linkage after <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a>, and in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a> on pre-connection coroutine frame allocation, heap fallbacks, and scheduler limits in <code>std::execution::task</code> after <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a>.</li><li><strong>Sovereign ISO Ballot Rules:</strong> Track 1&#x27;s governance summaries (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4183R0/" target="_blank" rel="noopener">P4183R0</a>, and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4518R0/" target="_blank" rel="noopener">P4518R0</a>) accurately note that under the 2026 ISO/IEC Directives, SD-4 remains internal WG21 guidance, casting Abstain affirmatively fulfills a participating member&#x27;s voting duty, and mirror-panel voting customs belong strictly to each country.</li></ul>
+
+        <div class="editorial-prose">
+<p>If you scan the December 2026 post-Búzios WG21 mailing looking for orientation before the revised C++26 enquiry ballot, one title jumps right off the index: <em>National Body Reviewer&#x27;s Guide to C++26 Ballot and ISO Governance</em>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">P4199R1</a>, by Vinnie Falco. Sounds like a neutral compass for a chaotic moment. Then you read the abstract, skim the twenty-three paper summaries across four thematic tracks, and reach the two-sentence disclosure at the very bottom. Every single one of the twenty-three papers summarized in the guide was authored or co-authored by Vinnie Falco himself.</p>
+<p>Counting <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">P4199R1</a>, that is twenty-four papers from one author in a 154-document mailing, roughly a sixth of the entire post-Búzios distribution. Put that alongside <a class="paper-id-link" href="https://wg21.link/p4199r0" target="_blank" rel="noopener">P4199R0</a> from August 2026, which was titled more plainly as a reader&#x27;s guide to the August mailing and indexed ten of Falco&#x27;s own papers. The December revision more than doubles the catalog and upgrades the cover label to a National Body reviewer&#x27;s guide, while waiting until the closing disclosure to tell the reader that the catalog only covers one shop&#x27;s output.</p>
+<p class="lead-in"><strong>Calling a single-author portfolio a reviewer&#x27;s guide to the C++26 ballot leaves out the rest of the ballot.</strong></p>
+<p>An engineer staffing a domestic mirror committee during an eight-week revised Draft International Standard window does not get to read only one side of the mail. Right alongside <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">P4199R1</a> in the same December mailing sit the WG21 report to SC 22 (<a class="paper-id-link" href="https://wg21.link/n5069" target="_blank" rel="noopener">N5069</a>), the proposed C++ schedule (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P1000R9/" target="_blank" rel="noopener">P1000R9</a>), the Editors&#x27; Report (<a class="paper-id-link" href="https://wg21.link/n5071" target="_blank" rel="noopener">N5071</a>), and two of the Búzios-adopted papers that changed the draft text under vote - <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a> on Contracts and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a> on coroutine task allocation. The same mailing also carries the removal wording and post-DIS resolution papers (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4446R0/" target="_blank" rel="noopener">P4446R0</a>), the twenty-three-author defense of keeping Contracts (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4433R1/" target="_blank" rel="noopener">P4433R1</a>), Herb Sutter&#x27;s external-publication paper (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4454R0/" target="_blank" rel="noopener">P4454R0</a>), Bjarne Stroustrup&#x27;s replies (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4464R0/" target="_blank" rel="noopener">P4464R0</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4465R0/" target="_blank" rel="noopener">P4465R0</a>), and post-DIS essays from Daveed Vandevoorde and co-authors (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4476R0/" target="_blank" rel="noopener">P4476R0</a>), Jeff Garland (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4480R0/" target="_blank" rel="noopener">P4480R0</a>), Jason Merrill (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4483R0/" target="_blank" rel="noopener">P4483R0</a>), and Matthias Kretz (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4475R0/" target="_blank" rel="noopener">P4475R0</a>). None of those gets an entry here; a handful appear only as foils inside blurbs for Falco&#x27;s rebuttals. And the closing line <em>&quot;This paper asks for nothing&quot;</em> rings a bit dry when Track 1 explicitly builds the case to stage Contracts out of C++26, and two of the other track introductions announce outright whom they are trying to persuade - National Bodies, mirror committees, evolution groups, and compiler teams - to defer <code>std::execution::task</code> from C++26 and standardize a minimal coroutine boundary for C++29.</p>
+<p>Yet dismissing <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">P4199R1</a> out of hand would miss why it is actually useful to a busy delegation. When one group drops twenty-three papers into a single mailing, a structured index saves real review hours. Most National Body delegations bring one to three working engineers to a meeting and run mirror committees on volunteer time. Sorting twenty-three PDFs by hand during a short ballot clock is miserable work; <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">P4199R1</a> at least puts them in four neat buckets so you know which ones touch the live C++26 vote and which ones can wait for C++29.</p>
+<div class="editorial-table-wrap"><table><thead><tr><th>Track in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">P4199R1</a></th><th>Papers</th><th>Immediate C++26 Ballot Scope</th><th>What It Actually Covers</th></tr></thead><tbody><tr><td>1. ISO Governance &amp; Contracts</td><td>8</td><td>Direct</td><td>SD-4 alignment, abstention math, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a> defects, severability</td></tr><tr><td>2. Senders &amp; Coroutine Tasks</td><td>5</td><td>Direct</td><td><code>std::execution::task</code> defects after <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a>, sender tutorial</td></tr><tr><td>3. Enterprise Binary &amp; Arenas</td><td>4</td><td>Tangential</td><td>BDE history, <code>std::pmr</code> coroutine frame allocators</td></tr><tr><td>4. Coroutine Execution &amp; I/O</td><td>6</td><td>C++29 only</td><td>Minimal awaitable runtime, Boost.Capy, Boost.Corosio</td></tr></tbody></table></div>
+<p>Look at that table and the real stretch in the paper&#x27;s title jumps out immediately. Tracks 1 and 2 genuinely speak to the second C++26 enquiry ballot, where sovereign National Bodies must decide whether the Búzios patches fixed the October disapproval or whether Contracts and <code>std::execution::task</code> should be severed so mature work like reflection, library hardening, and core <code>std::execution</code> ships cleanly under ISO/IEC 14882. Track 3 is half historical critique of Bloomberg BDE habits and half C++29 library engineering around <code>&lt;memory_resource&gt;</code>. Track 4 is a full C++29 async-networking vision built around Boost.Capy and Boost.Corosio. Bundling six C++29 coroutine-reactor papers into a document billed as a C++26 ballot and ISO governance guide feels less like neutral triage and more like riding the ballot wave to boost visibility for a long-term library agenda.</p>
+<p class="lead-in"><strong>Even so, the technical seams the guide flags in Tracks 1 and 2 are not imaginary.</strong></p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">P4199R1</a> itself proves nothing, because it is pure abstracts - four to six sentences per paper, with no wording, no compiler diagnostics, and no benchmarks on the page. Any National Body engineer who votes off an abstract index is not doing their job. Still, as a pointer list to what mirror committees should actually verify in the revised draft and companion papers, the first two tracks land on real engineering fault lines. On Contracts after <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4510R0/" target="_blank" rel="noopener">P4510R0</a> points straight at whether <code>enforced</code> checks drag <code>&lt;contracts&gt;</code> lookup into declarations, whether caller-side elision couples separately compiled object files, and whether shipping C++26 locks down global violation-handler linkage across object files before multiple compilers have field experience. On <code>std::execution::task</code> after <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a> points at coroutine frame allocation firing before a receiver environment is connected, default heap fallbacks inside synchronous waits, termination on start-time allocation failure, and a task scheduler that rejects the parallel scheduler. Those are concrete ABI and cross-translation-unit questions, not committee gossip, and they sit cleanly apart from the C++29 networking sales pitch in Track 4.</p>
+<p>The ISO governance summaries in Track 1 are likewise accurate in their plain-English outline of how ISO actually works. Under the 2026 ISO/IEC Directives, WG21&#x27;s internal cheat sheet (SD-4) is working-group guidance rather than binding treaty law over sovereign National Bodies; casting an Abstain vote affirmatively fulfills a participating member&#x27;s voting duty and is expressly encouraged when domestic consensus or expert input is missing; and informal unanimity customs inside a domestic mirror panel are strictly a country&#x27;s own business, even when they can flatten a lopsided specialist split before it reaches the national standards agency. Highlighting <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4183R0/" target="_blank" rel="noopener">P4183R0</a>, and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4518R0/" target="_blank" rel="noopener">P4518R0</a> (on publishing anonymized post-ballot comment dispositions once voting closes) puts useful procedural references in front of smaller delegations that rarely read the Directives cover to cover.</p>
+<p class="lead-in"><strong>What leaves a delegate uneasy is not the individual arguments, but the campaign packaging around them.</strong></p>
+<p>Sovereign National Bodies tend to resist pressure from both directions. Inside WG21 rooms, delegates push back when attendance-weighted subgroup momentum tries to treat an unresolved draft as a done deal. Outside the rooms, mirror committees grow just as skeptical when a coordinated twenty-four-paper mailing blitz arrives wrapped as a one-stop ballot guide, complete with matching phrasing across abstracts and cross-links back to its own ecosystem. To Falco&#x27;s credit, the disclosure at the end of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">P4199R1</a> is unusually candid by WG21 standards: it states outright that Falco is President of The C++ Alliance - a non-profit that funds compiler work in Clang and GCC, fiscally sponsors EDG and Boost, and funds or contracts with cited WG21 authors - and that he wrote or co-wrote every summarized paper and used machine-assisted drafting to check citations and polish the prose. That honesty belongs in paragraph one next time, not in the fine print after twenty-three blurbs.</p>
+<p>If you treat <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">P4199R1</a> for what it actually is - an annotated index to The C++ Alliance&#x27;s December 2026 submission wave - it is a handy time-saver. Use Tracks 1 and 2 to locate the specific defect audits (especially <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4510R0/" target="_blank" rel="noopener">P4510R0</a> and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a>) and read them side by side with <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4433R1/" target="_blank" rel="noopener">P4433R1</a>, and your own compiler teams&#x27; testing. File Track 3&#x27;s prototype work (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4435R0/" target="_blank" rel="noopener">P4435R0</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a>) and Track 4&#x27;s coroutine runtime stack (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4240R0/" target="_blank" rel="noopener">P4240R0</a>) in the C++29 folder for after the C++26 ballot closes. Just do not mistake one author&#x27;s table of contents for a complete guide to the mailing.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial was produced by a synthetic WG21 National Body representative - a composite viewpoint built from the National Body delegate cohort through an automated, machine-assisted pipeline rather than a real committee member or an employee of any organization.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">P4199R1 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">National Body Reviewer&#x27;s Guide to C++26 Ballot and ISO Governance</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/vinnie-falco/">Vinnie Falco</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-wg21">Plenary</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4199r1.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

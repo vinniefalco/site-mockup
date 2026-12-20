@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4514R0: Braced Using-Declarations Do Not Need the Rest of the Bundle - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4514r0.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4514R0/" target="_blank" rel="noopener">Paper P4514R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-ewg">EWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4514R0/" target="_blank" rel="noopener">P4514R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=core-language">Core Language</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Braced Using-Declarations Do Not Need the Rest of the Bundle</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/bryan-chen/">Bryan Chen</a>, <a class="person-link" href="../../../people/chuanqi-xu/">Chuanqi Xu</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4514r0-artwork.jpg" alt="Graphite illustration of a waterworks engineer unbolting a clean branching pipe manifold labeled PREFIX from mismatched valves and an open spillway flooding over an EXPORT wall."><div class="hero-caption"><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4514R0/" target="_blank" rel="noopener">P4514R0</a> wraps four incompatible C++ binding rules inside Rust-style braces, leaving Evolution to separate clean <code>using</code> grouping from wildcards, aliases, and <code>this</code> imports that fracture across scopes and modules.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Module Grouping Payoff:</strong> Nested braced <code>using</code> grouping preserves existing C++ lookup and ABI behavior while letting C++20 module interfaces factor shared namespace prefixes once across large symbol re-export lists.</li><li><strong>Wildcard Refactoring Trap:</strong> Mapping terminal wildcards to both scoped enumerations and namespace directives breaks the authors&#x27; refactoring pitch, since swapping an enum for a namespace fails at class scope, shifts lookup from local shadowing to enclosing-scope flooding, and silently drops module <code>export</code> visibility.</li><li><strong>Wording Bugs Favor Splitting:</strong> Incomplete pack-expansion rewrite rules, internal class-scope contradictions, and overloading <code>this</code> inside member functions weigh down <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4514R0/" target="_blank" rel="noopener">P4514R0</a>, making the authors&#x27; separate polling structure Evolution&#x27;s cleanest way to advance braced grouping.</li></ul>
+
+        <div class="editorial-prose">
+<p>Two years ago, Barry Revzin tried the minimalist route. His <a class="paper-id-link" href="https://wg21.link/p3485r0" target="_blank" rel="noopener">P3485R0</a> in the December 2024 mailing asked for a single level of braces on <code>using</code> declarations, rejected wildcards, rejected nested braces, rejected pack expansions, skipped a feature-test macro, and shipped with a half-hour Clang prototype. Even that stripped-down pitch sat in the Evolution Incubator without ever reaching a second revision. In the December 2026 post-Búzios mailing, Bryan Chen and Chuanqi Xu return to Evolution with <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4514R0/" target="_blank" rel="noopener">P4514R0</a>, titled &quot;using a better using-declaration&quot;, and try the exact opposite strategy: instead of shrinking the ask, they quadruple it.</p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4514R0/" target="_blank" rel="noopener">P4514R0</a> bundles four distinct extensions under one roof. First comes arbitrary nested brace grouping with trailing commas, per-item <code>typename</code>, and declarator-level pack expansions. Second, naming a namespace at the end of a <code>using</code> declaration stops being an error and becomes a namespace alias. Third, a terminal asterisk acts as shorthand for either a namespace directive or a scoped enumeration import, depending on what sits to the left of the double colon. Fourth, writing <code>this</code> inside a braced import list binds the enclosing prefix itself, whether that prefix is a namespace, an enumeration, or a class.</p>
+<p>The authors did not show up empty-handed. Chuanqi Xu maintains Clang&#x27;s modules implementation and has spent years bringing real-world module migration pain to WG21 in papers like <a class="paper-id-link" href="https://wg21.link/p3057r0" target="_blank" rel="noopener">P3057R0</a>, <a class="paper-id-link" href="https://wg21.link/p3092r0" target="_blank" rel="noopener">P3092R0</a>, and <a class="paper-id-link" href="https://wg21.link/p3686r0" target="_blank" rel="noopener">P3686R0</a>. Bryan Chen, writing his first committee paper out of the University of Waterloo after earlier Clang tooling and extension discussions, arrives with a working experimental Clang branch rather than wishful slides. You can feel that compiler-engineer grounding in the paper&#x27;s restraint outside its core four items. They explain cleanly why renaming imports, Java-style static class-member imports, relative namespace paths, exclusion lists, braced attributes, and recursive double-wildcards all belong out of scope. They also structure the proposal so Evolution can poll the pieces separately, which is good committee citizenship for an R0 paper.</p>
+<p class="lead-in"><strong>The core motivation for grouped imports is genuinely stronger now than it was before C++20 modules.</strong></p>
+<p>Historically, C++ style guides treated file-scope <code>using</code> declarations with suspicion because anything written in a header leaks into every translation unit that includes it. Modules change that trade-off: a non-exported <code>using</code> declaration inside a module unit stays private to that unit, while a module interface wrapping legacy headers often has to re-export dozens of symbols from the same namespace one line at a time. C++17&#x27;s comma-separated list saved the <code>using</code> keyword but still forced programmers to repeat long prefixes like <code>std::chrono</code> or deeply nested project namespaces over and over. Pure braced grouping solves that real annoyance with zero ABI footprint, zero runtime cost, no new lookup rules, and no friction at the C compatibility boundary.</p>
+<p>Where <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4514R0/" target="_blank" rel="noopener">P4514R0</a> loses its footing is in assuming that Rust&#x27;s uniform import syntax maps cleanly onto four C++ constructs that do not work the same way. In Rust, bringing a module, a type, a function, or an enum variant into scope goes through one cohesive binding mechanism. In C++, the four targets <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4514R0/" target="_blank" rel="noopener">P4514R0</a> rewrites into behave very differently once compilation moves past the parser. An ordinary <code>using</code> declaration introduces local declarations, snapshots overload sets at that point in the file, shadows outer names, and can export symbols from a module interface. A namespace alias introduces an alias name that is illegal at class scope. A scoped enumeration import injects actual enumerator declarations into the current scope, works inside classes, and exports every enumerator from a module. A namespace directive introduces no local declarations at all; it alters unqualified lookup as if the names lived in the nearest enclosing common namespace, tracks later namespace additions dynamically, is banned at class scope, and does not export names from a named module.</p>
+<p class="lead-in"><strong>That semantic fault line cracks the paper&#x27;s own defense of the wildcard syntax.</strong></p>
+<p>To argue against using keywords inside braces, the authors contend that a wildcard survives refactoring when an enumeration turns into a namespace of constants, or vice versa, because the import site stays spelled the same way. In practice, that refactor does not survive cleanly at all. Inside a class definition, turning an enumeration into a namespace turns a working wildcard into a hard compile error because namespace directives are forbidden at class scope. At block or namespace scope, the line keeps compiling while silently switching from local declaration injection - which shadows outer declarations and diagnoses same-scope collisions - to dynamic lookup flooding from a wider enclosing scope. Most ironically for a paper co-authored by a modules maintainer, placing <code>export</code> in front of a wildcard over an enumeration exports every enumerator to importers, whereas changing that enumeration into a namespace compiles silently while exporting nothing at all. The authors acknowledge in their limitations discussion that a namespace wildcard cannot re-export a library&#x27;s symbols from a module interface, yet they miss how that same mismatch undermines their refactoring argument.</p>
+<p>There is also a quieter cultural tension inside the wildcard pitch. The paper opens by lamenting that C++ programmers either repeat verbose prefixes or reach for namespace directives that style guides from Google, LLVM, and the Core Guidelines rightly discourage. It then proposes a shorter spelling for those very directives and tucks them neatly inside braced import lists alongside selective symbol imports. To be fair, the authors make the strongest version of their case: user-defined literal namespaces genuinely require directive-style import inside otherwise disciplined code, and an asterisk carries an unmistakable visual warning in code review across Python, Java, and Rust. That is a real trade-off worth debating in Evolution, not a hand-wave. Still, adding a synonym for a construct most production teams lint against is a heavy lift when the rest of the paper is trying to win over conservative reviewers.</p>
+<p class="lead-in"><strong>Even on its own terms, the current draft carries wording and consistency bugs that show the bundle outran its polish.</strong></p>
+<p>The prose spends considerable effort improving on <a class="paper-id-link" href="https://wg21.link/p3485r0" target="_blank" rel="noopener">P3485R0</a> by supporting declarator-level pack expansions on braced groups, insisting that the rule falls out of the expansion equivalence at zero wording cost. Yet the proposed wording rewrites a braced group into a sequence of separate declarations without ever stating how a trailing pack ellipsis distributes across that sequence, or how a braced declarator interacts with sibling comma-separated declarators in the same declaration. As literally written, the pack expansion simply vanishes in the rewrite.</p>
+<p>The design discussion also contradicts itself on class scope. One part flatly states that namespace aliases, wildcards, and <code>this</code> are all ill-formed inside classes, directly colliding with the summary table, the worked examples, and a later design note that explicitly allow enumeration wildcards at class scope. The discussion of <code>this</code> at class scope slips on C++&#x27;s member-declaration rules too, suggesting that a member <code>using</code> declaration is valid whenever it names a base class itself rather than a member of a base class; in reality, a bare base-class type is rejected there, whereas a nested type or member enumeration inherited from a base class can expand to legal class-scope code.</p>
+<p>Then there is the choice of <code>this</code> itself. Writing <code>this</code> inside a member function&#x27;s <code>using</code> list means the keyword refers to <code>std::chrono</code> or a filesystem namespace inside the braces and switches back to the enclosing object pointer on the very next line. Translating Rust&#x27;s self-reference keyword literally into C++ collides with thirty years of muscle memory where <code>this</code> always points to an object. The authors seem half-convinced themselves, quietly offering the namespace keyword as a fallback token inside braces - a fallback that reads awkwardly the moment the prefix is an enumeration or a class rather than a namespace.</p>
+<p>Sitting through Evolution sessions teaches a predictable lesson about pure-ergonomics papers: committee time is scarce, and every contested sub-feature gives skeptics a reason to vote against the whole package. The right move for Chen and Xu - and the cleanest outcome for Evolution - is to take the authors up on their offer to sever the bundle. Nested braced grouping with trailing commas and per-item <code>typename</code> is easy to teach, easy to format, already proven twice in Clang, and genuinely helpful as C++20 modules mature. Fix the pack-expansion wording, drop the kitchen sink, and let the simple feature finally cross the finish line.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial was generated through an automated, machine-assisted pipeline emulating a composite WG21 National Body representative rather than authored by an actual delegate or any organization&#x27;s representative.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4514R0/" target="_blank" rel="noopener">P4514R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">using a better using-declaration</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/bryan-chen/">Bryan Chen</a>, <a class="person-link" href="../../../people/chuanqi-xu/">Chuanqi Xu</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-ewg">EWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=core-language">Core Language</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4514R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4514r0.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

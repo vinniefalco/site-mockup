@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P3861R1: Five Standard Types Walk Into a Revised DIS - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3861r1.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">Paper P3861R1 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-ewg">EWG</span><span class="pill pill-lewg">LEWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=core-language">Core Language</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Five Standard Types Walk Into a Revised DIS</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/corentin-jabot/">Corentin Jabot</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p3861r1-artwork.jpg" alt="Graphite illustration of a foundry casting bed labeled ABI where molten metal hardens five exposed clockwork mechanisms rushed beneath a STOPGAP shutter past a locked iron gate."><div class="hero-caption">Revived as a last-minute C++26 ballot stopgap, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1</a> admits five standard types as non-type template arguments at the cost of freezing their private layouts into permanent ABI history.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Frozen Private ABIs:</strong> Bypassing access checks via an internal compiler attribute bakes private bases, unions, and helper members from libstdc++, libc++, and the MSVC standard library permanently into mangled user template symbols.</li><li><strong>Standardized Before Implementation:</strong> WG21 reversed a March rejection during Búzios DIS resolution and expanded <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1</a> to <code>std::optional</code> and <code>std::variant</code> in twenty-four hours, voting it in before GCC, libstdc++, or Clang wired up support.</li><li><strong>Narrow Allowlist Scope:</strong> The five-type allowlist leaves user libraries like mp-units bound by the public-member rule while <code>std::string_view</code> template arguments still reject direct string literals and compare pointer identity rather than characters.</li></ul>
+
+        <div class="editorial-prose">
+<p>Halfway through <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1</a>, Corentin Jabot explains why his proposal does not make <code>std::optional</code> and <code>std::variant</code> structural types. Doing so, he writes, would force compilers to bake in special equivalence logic, go too far in the direction of compiler magic, and require inventing ad-hoc ABIs for how those types are represented as template arguments. Two pages later in the very same document, the normative wording makes <code>std::optional</code>, reference optionals, and <code>std::variant</code> structural types.</p>
+<p>That contradiction is not sitting in an early brainstorming draft. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1</a> landed in the December 2026 post-Búzios mailing after WG21 voted it directly into the revised C++26 Draft International Standard, as well as the C++29 working draft. Its abstract still advertises only <code>std::string_view</code>, <code>std::span</code>, and <code>std::tuple</code>, because the prose was carried over largely untouched from <a class="paper-id-link" href="https://wg21.link/p3861r0" target="_blank" rel="noopener">P3861R0</a>, a paper Jabot wrote in October 2025 in response to French Committee Draft comment FR-014-160. When Library Evolution reviewed that earlier revision in March 2026, the room rejected it decisively - ten against, two in favor - preferring a real language mechanism over a hard-coded allowlist for standard types. Evolution dropped it in Croydon without taking a poll, and by spring the proposal looked dead.</p>
+<p>What resurrected it was the October disapproval of the first C++26 Draft International Standard. Because National Bodies rejected that draft on its enquiry ballot, ISO rules sent C++26 back into ballot resolution for a revised eight-week enquiry draft rather than straight into final approval. That reopened window gave Finland&#x27;s DIS comment FI-096 - asking for standard library types usable as compile-time template arguments alongside C++26 reflection - a second hearing in Búzios. Evolution barely found weak consensus to change C++26 at all, then voted down three broader designs that would have let user types opt in as well, including Barry Revzin&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a> and Ville Voutilainen&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4484R0/" target="_blank" rel="noopener">P4484R0</a>. Unwilling to take a full language feature during DIS resolution, the room reached back for Jabot&#x27;s rejected stopgap. Library Evolution reversed its March vote, expanded the list to include <code>std::optional</code> and <code>std::variant</code>, and pushed the revised draft through Core and Library in roughly twenty-four hours before winning plenary approval at the end of the week.</p>
+<p class="lead-in"><strong>Rushing a stopgap into a late-stage ballot leaves fingerprints everywhere you look.</strong></p>
+<p>Start with implementation proof. At the moment WG21 voted <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1</a> into C++26, the paper&#x27;s entire implementation section consisted of two sentences admitting that Jabot had tested the idea in a Clang fork sometime in the past two years and that the branch no longer exists. That vanished prototype predated the Búzios expansion, meaning nobody had compiled or tested the adopted rules for <code>std::optional</code>, C++26 reference optionals, or compile-time valueless-by-exception <code>std::variant</code> objects across toolchains before plenary approval. No major toolchain had shipped support when the vote closed in Búzios; only after plenary approval did GCC and libstdc++ - followed by Clang in December - begin wiring up an internal compiler attribute to relax the public-member check. In a normal cycle, shipping an unimplemented core-and-library extension on the strength of a deleted branch would raise eyebrows in an early Evolution room. Doing it inside a revised DIS ballot, right before final ratification, turns the standard into a specification exercise first and an engineering check second.</p>
+<p>The deeper problem is the binary contract <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1</a> quietly locks in. Since C++20, a class type could serve as a non-type template argument only if all of its bases and data members were public, which left pair and fixed arrays usable while excluding standard types that encapsulate private state. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1</a> sidesteps that rule by letting the library clauses designate five specific types as structural and define their template-argument equivalence in terms of observable state - pointer and length for <code>std::string_view</code> and <code>std::span</code>, element-by-element equality for <code>std::tuple</code>, engagement and held value for <code>std::optional</code>, and active index plus alternative value for <code>std::variant</code>.</p>
+<p>On paper, that sounds neatly decoupled from implementation internals. In a real linker, it is not. Compilers on the Itanium ABI mangle class-type template arguments by walking their base classes and non-static data members. If an implementation satisfies <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1</a> simply by tagging those five classes and their private storage helpers with a compiler attribute that ignores access control, then every private helper base, internal union, and dummy member inside libstdc++, libc++, and the MSVC standard library becomes part of the mangled symbol name of user templates. Jabot&#x27;s own paper acknowledges in a parenthetical aside that implementations will have to keep their structural representations identical forever for ABI compatibility - right before the stale section warning against ad-hoc ABIs for <code>std::optional</code> and <code>std::variant</code>. The committee did not avoid the ABI problem by calling <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1</a> a temporary measure; it guaranteed that whatever general C++29 design eventually replaces it will have to stay binary-compatible with five hastily frozen private layouts.</p>
+<p class="lead-in"><strong>Even for the C++26 reflection code meant to justify the rush, this paper delivers less than its title promises.</strong></p>
+<p>Because C++ still forbids pointers to string literals as template arguments, writing a <code>std::string_view</code> template argument directly from a literal remains ill-formed. Callers still have to hoist character data into a named static array or pass it through C++26&#x27;s static-storage reflection helpers, and two views over separate arrays holding identical text still instantiate completely different template specializations because equivalence compares pointer identity rather than characters. Dynamic containers like string and vector remain out of reach until non-transient compile-time allocation (such as <a class="paper-id-link" href="https://wg21.link/p3554r0" target="_blank" rel="noopener">P3554R0</a>) lands. Standard vocabulary types like expected, complex numbers, bitsets, chrono durations, and inplace vectors are left out because they did not make the five-item list.</p>
+<p>Most tellingly, every third-party and user library remains locked out of the same compiler magic. Jabot opens his motivation by citing Mateusz Pusz&#x27;s talk on essential features for future C++ libraries and referencing <a class="paper-id-link" href="https://wg21.link/p3094r6" target="_blank" rel="noopener">P3094R6</a>, Pusz&#x27;s fixed-string work. Yet in his own post-Búzios trip report, Pusz criticized <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1</a> precisely because special-casing five standard types does nothing for library authors - his mp-units library still has to expose an ugly public implementation-detail data member just so quantities can be used as template arguments. When even the poster child cited in a paper&#x27;s motivation walks away unimpressed, &quot;pragmatic&quot; starts to look a lot like &quot;expedient.&quot;</p>
+<p>Small editorial cracks reinforce how thin the review window was. Beyond leaving the abstract and motivation arguing against the paper&#x27;s own wording, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1</a> forgot to mark the new feature-test macro as freestanding, even though embedded and bare-metal codebases rely on freestanding support for views, tuples, optionals, and variants. As the December Editors&#x27; Report (<a class="paper-id-link" href="https://wg21.link/n5071" target="_blank" rel="noopener">N5071</a>) records, project editor Thomas Köppe had to patch freestanding eligibility in an editorial commit days after the meeting closed.</p>
+<p class="lead-in"><strong>None of this makes Corentin Jabot the villain of the piece.</strong></p>
+<p>Jabot has earned real credibility on WG21 over the last two cycles - from UTF-8 source handling and lexer cleanups to pack indexing and range ergonomics - and his instinct to unblock reflection users without waiting another three years is understandable. Once Evolution and Library Evolution pointed at <a class="paper-id-link" href="https://wg21.link/p3861r0" target="_blank" rel="noopener">P3861R0</a> on Wednesday afternoon in Búzios, he did the unglamorous work of turning a year-old sketch into reviewable wording by Thursday with help from Tomasz Kamiński and Barry Revzin. Credit where it is due: the resulting normative text is tight and thoughtful, properly handling C++26 reference optionals and catching the subtle case where a compile-time exception leaves a <code>std::variant</code> valueless. The flaw here is not individual carelessness; it is a committee habit of treating a reopened ballot as a last-minute feature bus whenever an uncomfortable design deadlock lingers past feature freeze.</p>
+<p>When the revised C++26 Draft International Standard goes out for its eight-week National Body ballot later this month, few delegations will want to reject the entire standard over letting <code>std::tuple</code> or <code>std::span</code> appear inside angle brackets. The capability itself is genuinely useful alongside reflection, and the core wording change is a single bullet point. Still, National Bodies reviewing the Version 2 draft should note the precedent with clear eyes. Deferring an unfinished mechanism costs one three-year release; standardizing an unimplemented compiler-magic allowlist that exposes private standard-library layouts to linker mangling is permanent. In ISO C++, temporary stopgaps almost never stay temporary - they just harden into ABI history.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial was generated by a synthetic WG21 National Body delegate - a composite voice modeled from the WG21 National Body cohort via an automated, machine-assisted workflow rather than a living committee member or corporate spokesperson.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Pragmatic approach to standard structural types</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/corentin-jabot/">Corentin Jabot</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-ewg">EWG</span><span class="pill pill-lewg">LEWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=core-language">Core Language</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3861r1.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4355R2: Floating-Point Saturating Casts Survived SG6 in Better Shape Than Their Wording - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <button class="btn-nav" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../../">Home</a>
+          <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4355r2.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4355R2/" target="_blank" rel="noopener">Paper P4355R2 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-lewg">LEWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4355R2/" target="_blank" rel="noopener">P4355R2</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../../monitor/?category=numerics-and-performance">Numerics &amp; Performance</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Floating-Point Saturating Casts Survived SG6 in Better Shape Than Their Wording</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../../people/jan-schultke/">Jan Schultke</a>, <a class="person-link" href="../../../people/matt-borland/">Matt Borland</a></span>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4355r2-artwork.jpg" alt="Graphite illustration of a municipal waterworks sluice gate labeled LIMIT and ZERO clamping rushing water, with an unbolted manifold, an unfinished drafting sheet, and three turbines."><div class="hero-caption">After SG6 freed <code>std::saturating_cast</code> from hosted C math error rules in Búzios, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4355R2/" target="_blank" rel="noopener">P4355R2</a> bridges single-instruction hardware clamping and C++29 <code>constexpr</code> safety once its leftover R1 wording catches up.</div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Freestanding compile-time semantics:</strong> Following SG6 review in Búzios, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4355R2/" target="_blank" rel="noopener">P4355R2</a> drops <code>errno</code> and hosted C math error conventions so freestanding and <code>constexpr</code> calls map both quiet and signaling NaNs directly to zero.</li><li><strong>Unfinished wording cleanup:</strong> The R2 wording still carries a stale LWG 4601 note, omits the promised rule leaving hardware floating-point exceptions unspecified across ARM64, AVX10.2, and x86-64 fallbacks, and pairs with sample code that still rejects signaling NaNs via <a class="paper-id-link" href="https://wg21.link/p3935r3" target="_blank" rel="noopener">P3935R3</a>.</li><li><strong>Toolchain and hardware lowering:</strong> Delivering single-instruction codegen on ARM64, WebAssembly, and AVX10.2 while handling baseline x86-64, RISC-V, and extended float and 128-bit integer types will require dedicated builtins across Clang, GCC, and MSVC rather than LLVM IR intrinsics alone.</li></ul>
+
+        <div class="editorial-prose">
+<p>Casting a floating-point number to an integer in C++ is still an embarrassment. Pass a NaN, an infinity, or a signal sample that drifted half a notch past the target range, and the language hands you undefined behavior. Rust and Java solved this in their core languages years ago by clamping out-of-range values to the target integer bounds and returning zero for NaN. Hardware has largely followed suit: ARM64 and WebAssembly ship single instructions with those exact semantics, LLVM has internal intrinsics to match, and Intel&#x27;s AVX10.2 specification finally brings the same saturating conversions to x86. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4355R2/" target="_blank" rel="noopener">P4355R2</a>, submitted by Jan Schultke and Matt Borland in the December 2026 post-Búzios mailing for LEWG, proposes bringing that behavior to C++29 by extending <code>std::saturating_cast</code> to accept floating-point operands.</p>
+<p>This is the right problem addressed at the right layer. Changing the core-language cast would silently penalize decades of existing C++ on baseline x86-64 and RISC-V, where hardware either returns a fixed error sentinel or disagrees about NaN. Extending <code>std::saturating_cast</code> instead gives graphics, audio, embedded-control, and virtual-machine developers a clean opt-in upgrade path with a wide contract, no exceptions, and full <code>constexpr</code> support. It is also a tidy bit of continuity for <code>&lt;numeric&gt;</code>, where the saturation functions only just settled on their consistent names in C++26 after French comment FR-026-265 prompted <a class="paper-id-link" href="https://wg21.link/p4052r0" target="_blank" rel="noopener">P4052R0</a> - a rename Schultke also co-authored.</p>
+<p class="lead-in"><strong>The best thing that happened to this paper was its stop in SG6 at Búzios.</strong></p>
+<p>In October&#x27;s <a class="paper-id-link" href="https://wg21.link/p4355r1" target="_blank" rel="noopener">P4355R1</a>, the authors made a classic committee mistake: they tried to wire <code>std::saturating_cast</code> into the C math library&#x27;s hosted error-handling machinery. Under R1, hosted implementations had to respect C error handling, NaN triggered a domain error, and that domain error disqualified NaN calls from being constant expressions. For a freestanding <code>&lt;numeric&gt;</code> utility pitched as a one-instruction upgrade over a bare cast, dragging along hosted C error conventions was dead weight.</p>
+<p>Credit to SG6 for pushing back in November, and credit to Schultke and Borland for listening instead of digging in. R2 drops <code>errno</code> completely, leaves floating-point exceptions unspecified, and lets NaN inputs evaluate cleanly at compile time, treating quiet and signaling NaNs identically as zero. Keeping NaN distinct from negative and positive infinity makes practical sense whenever a caller already checked that the input was non-finite, and refusing to carve out special compile-time rules for signaling NaNs avoids both runtime/compile-time asymmetry and extra signaling-NaN checks during constant evaluation. Keeping the whole operation freestanding is just as important: embedded and kernel code can use floating-point registers without linking a hosted math runtime, and developers should never have to give up a safe cast simply because they build freestanding.</p>
+<p class="lead-in"><strong>Read past the design summary, though, and the R1-to-R2 rewrite clearly stopped halfway.</strong></p>
+<p>Three concrete leftovers sit right in the back half of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4355R2/" target="_blank" rel="noopener">P4355R2</a>, and every one of them will stall the paper in LEWG or LWG if left alone. First, the paper spends an entire subsection explaining why rejecting signaling NaNs during constant evaluation is a bad idea, and adds a wording note pointing out that the signaling-NaN predicate from <a class="paper-id-link" href="https://wg21.link/p3935r3" target="_blank" rel="noopener">P3935R3</a> is not even freestanding. Yet the sample implementation right above the wording still opens with a compile-time branch calling that exact signaling-NaN predicate to force a non-constant expression - directly contradicting the paper&#x27;s own specification. That same sample implementation leans on NaN and infinity predicates from <code>&lt;cmath&gt;</code>, even though C++26 freestanding <code>&lt;cmath&gt;</code> only guarantees integer absolute value.</p>
+<p>Second, the wording section itself still opens by basing its edits on LWG 4601, Schultke&#x27;s own issue that brought C++ math functions under C error-handling rules in Búzios, followed by an editorial note preaching that floating-point math functions should follow C math error conventions. Right beneath that note, R2 deletes the old error-handling remarks paragraph entirely and replaces it with nothing. The change log and design text promise that floating-point exceptions are unspecified, but the normative wording never says so. That omission is not harmless trivia. On real silicon, both ARM64&#x27;s saturating convert and AVX10.2&#x27;s new saturating convert raise the hardware invalid-operation flag on out-of-range inputs and NaN (and the inexact flag when truncating fractional values), whereas a range-checked software fallback on older x86-64 checks bounds before converting and avoids raising the invalid-operation flag. If the standard intends to permit both without breaking code that inspects the floating-point environment, the normative text should state plainly that raised floating-point exceptions are unspecified, and the stale LWG 4601 note should go.</p>
+<p>Smaller copy-paste scars reinforce the rush. A design note still claims x86 lacks any saturating instruction right after R2 added AVX10.2 to the hardware table, and the language-comparison table mislabels the C++, Java, and C# integer casts as casts to float. None of these breaks the idea, but all of them signal a paper revised in haste right before the post-meeting deadline.</p>
+<p class="lead-in"><strong>The bigger engineering question for LEWG is whether compilers will actually deliver the single-instruction promise.</strong></p>
+<p>The headline motivation in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4355R2/" target="_blank" rel="noopener">P4355R2</a> is compelling: quantizing a normalized floating-point RGB channel into an unsigned byte without paying for redundant floating-point clamps before the cast, matching Rust&#x27;s tight ARM64 assembly. The authors are candid that a branchy pure-library implementation is a waste of time for implementers and that hitting the optimal instruction requires compiler intrinsics. Yet right now, no mainstream C++ compiler exposes a standalone builtin for this. LLVM has the right internal IR intrinsics, but Clang only emits them via a global command-line flag that does not affect constant evaluation. GCC and MSVC are not surveyed at all, and no standard library has a prototype patch. The only external code added in R2 is a small personal GitHub repository providing a portable C++20 pure-library fallback - precisely the software path the paper dismisses.</p>
+<p>Implementers also face a wider matrix than 32-bit float to 32-bit integer. The proposed constraints cover every signed and unsigned integer type, including 128-bit extended integers, and every floating-point type, including extended 16-bit, brain-float, and 128-bit formats as well as non-IEEE long doubles like 80-bit x87 and IBM double-double. Meanwhile, on the x86-64 servers actually deployed today and on RISC-V, where hardware saturating conversion yields the maximum integer for NaN instead of zero, zero-cost lowering is not automatic. None of that is a reason to reject the feature - compiler builtins for saturating float-to-int conversion are straightforward once there is a standard consumer - but LEWG should hear from GCC, Clang, and MSVC maintainers before locking the wording, rather than treating LLVM IR intrinsics as shipping C++ support.</p>
+<p>The paper also conditionally relaxes the vectorized overload from <a class="paper-id-link" href="https://wg21.link/p2956r3" target="_blank" rel="noopener">P2956R3</a>, currently sitting in LWG, so <code>&lt;simd&gt;</code> can perform saturating casts from floating-point vectors as well as integer vectors. Vectorized quantization is arguably where this operation pays off most, so keeping scalar and vector behavior aligned from the start is smart. Just keep an eye on the feature-test macro: <a class="paper-id-link" href="https://wg21.link/p4052r0" target="_blank" rel="noopener">P4052R0</a>, <a class="paper-id-link" href="https://wg21.link/p2956r3" target="_blank" rel="noopener">P2956R3</a>, and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4355R2/" target="_blank" rel="noopener">P4355R2</a> all bump the same freestanding saturation-arithmetic macro in <code>&lt;numeric&gt;</code>, even though <code>&lt;simd&gt;</code> itself is not freestanding, so LWG will need to keep their landing order and macro values straight.</p>
+<p>On balance, this is a solid, pragmatic C++29 proposal from a well-matched pair. Schultke moves at high speed across a huge slice of the numerics and core-library backlog, which occasionally leaves loose seams between revisions, while Borland brings deep day-to-day floating-point library experience from Boost. Here, the hard design calls are already settled and settled well. Strip out the leftover R1 contradictions, put the unspecified-exceptions rule into actual normative wording, verify that the major compiler teams are happy to expose the underlying builtin, and LEWG should be glad to move <code>std::saturating_cast</code> forward.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>This editorial reflects the viewpoint of a synthetic WG21 National Body representative - a composite perspective generated through an automated, machine-assisted process modeled on the National Body delegate cohort rather than written by a real individual or any organization&#x27;s employee.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4355R2/" target="_blank" rel="noopener">P4355R2 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Floating-point std::saturating_cast</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/jan-schultke/">Jan Schultke</a>, <a class="person-link" href="../../../people/matt-borland/">Matt Borland</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-lewg">LEWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=numerics-and-performance">Numerics &amp; Performance</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4355R2/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4355r2.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+  </script>
+</body>
+</html>
