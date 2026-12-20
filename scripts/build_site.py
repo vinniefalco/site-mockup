@@ -25,10 +25,17 @@ SITE_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_NEWS_ROOT = SITE_ROOT.parent / "wg21-news"
 
 EDITORIAL_DISCLAIMER_TEXT = (
-    "Written by a synthetic WG21 National Body representative - a composite persona "
-    "modeled through an automated, machine-assisted pipeline. Opinions expressed belong "
-    "to the persona rather than any real person or organization, and machine-assisted "
-    "analysis may contain errors."
+    "Written by Synthetic NB Desk via an automated, machine-assisted pipeline and "
+    "fact-checked against primary mailing papers, ISO Directives, and open repositories. "
+    "Opinions expressed belong to the synthetic desk persona rather than any real person "
+    "or organization, and machine-assisted analysis may contain errors."
+)
+
+ANALYST_DISCLAIMER_TEXT = (
+    "Written by Synthetic Analyst Desk via an automated, machine-assisted institutional-analysis "
+    "pipeline and fact-checked against public filings, charters, and primary records. "
+    "Opinions expressed belong to the synthetic desk persona rather than any real person "
+    "or organization, and machine-assisted analysis may contain errors."
 )
 
 CATEGORY_SLUGS: dict[str, str] = {
@@ -260,11 +267,18 @@ def load_news_corpus(news_root: Path) -> tuple[list[dict[str, Any]], dict[str, d
     return all_editorials, people_by_slug, mailing_manifests, feed_items
 
 
-SCHEDULED_TALK_LENSES: tuple[tuple[str, str], ...] = (
-    ("national-body", "National Body"),
-    ("cpp-user", "Working C++ Dev"),
-    ("student", "Student"),
+EDITORIAL_TALK_DESKS: tuple[tuple[str, str, str], ...] = (
+    ("national-body", "r-nb-desk", "Synthetic NB Desk"),
+    ("student", "r-student-desk", "Synthetic Student Desk"),
+    ("cpp-dev", "r-dev-desk", "Working C++ Dev Desk"),
 )
+
+SYNTHETIC_DESK_ORDER: dict[str, int] = {
+    "r-nb-desk": 0,
+    "r-student-desk": 1,
+    "r-analyst-desk": 2,
+    "r-conf-desk": 3,
+}
 
 
 def _parse_transcript_lines(tx_path: Path) -> list[tuple[str, int, str]]:
@@ -294,7 +308,7 @@ def load_talks_corpus(
     news_root: Path,
     people_by_slug: dict[str, dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """Load multi-lens talk reviews from wg21-news/talks/*.md grouped by talk_slug."""
+    """Load multi-desk talk reviews from wg21-news/talks/*.md grouped by talk_slug."""
     scripts_dir = news_root / "scripts"
     if str(scripts_dir) not in sys.path:
         sys.path.insert(0, str(scripts_dir))
@@ -311,16 +325,23 @@ def load_talks_corpus(
     if not talks_dir.is_dir():
         return []
 
+    route_to_default_desk = {rk: (d_sl, d_nm) for rk, d_sl, d_nm in EDITORIAL_TALK_DESKS}
+
     by_talk: dict[str, list[dict[str, Any]]] = {}
     for md_path in sorted(talks_dir.glob("*.md")):
         raw_doc = md_path.read_text(encoding="utf-8")
         meta, body, supp = split_document(raw_doc)
         stem_parts = md_path.stem.split(".", 1)
         talk_slug = str(meta.get("talk_slug") or stem_parts[0]).strip()
-        lens_slug = str(meta.get("lens") or (stem_parts[1] if len(stem_parts) > 1 else "national-body")).strip()
-        lens_label = str(meta.get("lens_label") or dict(SCHEDULED_TALK_LENSES).get(lens_slug, lens_slug.replace("-", " ").title())).strip()
-        desk_slug = str(meta.get("desk_slug") or "synthetic-conf-desk").strip()
-        desk_name = people_by_slug[desk_slug]["name"] if desk_slug in people_by_slug else "Synthetic Conf Desk"
+        desk_route = str(
+            meta.get("desk_route")
+            or meta.get("lens")
+            or (stem_parts[1] if len(stem_parts) > 1 else "national-body")
+        ).strip()
+        default_d_sl, default_d_nm = route_to_default_desk.get(desk_route, ("r-nb-desk", "Synthetic NB Desk"))
+        raw_desk_slug = str(meta.get("desk_slug") or default_d_sl).strip()
+        desk_slug = alias_to_slug.get(raw_desk_slug, raw_desk_slug)
+        desk_name = people_by_slug[desk_slug]["name"] if desk_slug in people_by_slug else default_d_nm
 
         cat_label = str(meta.get("category") or "Tooling, Modules & ABI").strip()
         cat_slug = CATEGORY_SLUGS.get(cat_label, slugify(cat_label))
@@ -347,8 +368,7 @@ def load_talks_corpus(
 
         rev = {
             "talkSlug": talk_slug,
-            "lens": lens_slug,
-            "lensLabel": lens_label,
+            "deskRoute": desk_route,
             "deskSlug": desk_slug,
             "deskName": desk_name,
             "talkTitle": str(meta.get("talk_title") or talk_slug).strip(),
@@ -382,14 +402,14 @@ def load_talks_corpus(
 
     talks_list: list[dict[str, Any]] = []
     for t_slug, revs in by_talk.items():
-        revs.sort(key=lambda r: (r["publishedAt"], r["lens"]), reverse=True)
+        revs.sort(key=lambda r: (r["publishedAt"], -SYNTHETIC_DESK_ORDER.get(r["deskSlug"], 9)), reverse=True)
         latest = revs[0]
         talks_list.append(
             {
                 "talkSlug": t_slug,
                 "latest": latest,
                 "reviews": revs,
-                "reviewsByLens": {r["lens"]: r for r in revs},
+                "reviewsByRoute": {r["deskRoute"]: r for r in revs},
             }
         )
     talks_list.sort(key=lambda t: t["latest"]["publishedAt"], reverse=True)
@@ -974,7 +994,7 @@ def write_editorial_detail_pages(
         <h2 class="editorial-title">{esc(ed["headline"])}</h2>
 
         <div class="editorial-byline">
-          <span>By <a class="person-link" href="{rel_prefix}people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>By <a class="person-link" href="{rel_prefix}people/r-nb-desk/">Synthetic NB Desk</a></span>
           <span>&middot;</span>
           <span>Published {esc(ed["publishedAt"])}</span>
           <span>&middot;</span>
@@ -1021,8 +1041,8 @@ def write_editorial_detail_pages(
         <div class="docket-row">
           <div class="docket-label">Editorial Desk</div>
           <div class="docket-val">
-            <a class="person-link" href="{rel_prefix}people/synthetic-nb-desk/">Synthetic NB Desk</a>
-            <br><small style="color: var(--text-dim); font-family: var(--mono);">{esc(ed["model"])}</small>
+            <a class="person-link" href="{rel_prefix}people/r-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">{esc(ed["model"])} &middot; <a href="{rel_prefix}people/r-nb-desk/#how-this-desk-thinks">How this desk thinks &rarr;</a></small>
           </div>
         </div>
         <div class="docket-row">
@@ -1459,7 +1479,7 @@ CONFERENCES_CATALOG: tuple[dict[str, Any], ...] = (
         "summary": "Hybrid three-day Berlin conference organized by Jens Weller five days after the autumn Buzios plenary, headlined by Mateusz Pusz on open-source C++ library adoption and Kate Gregory's closing keynote.",
         "exposition": (
             "Held November 26-28, 2026 in Berlin with simultaneous online tracks, Meeting C++ 2026 served as the European C++ community's first major gathering after WG21's autumn meeting in Buzios. Several committee regulars flew straight from Brazil to Berlin, turning hallway tracks and sessions - including Convenor Guy Davidson's update on C++26 Contracts and Mateusz Pusz's two-hour opening keynote on third-party library adoption ahead of P3045R10 - into an immediate field check between standards-room optimism and practitioner reality.\n\n"
-            "Across three tracks in Berlin's conference center and hybrid streams, the program balanced day-to-day CMake, Conan, `vcpkg`, and documentation engineering with C++20/23/26 migration reports and Kate Gregory's closing keynote. As recordings publish to YouTube, talks from this edition enter The WG21 Monitor's staggered multi-lens review queue."
+            "Across three tracks in Berlin's conference center and hybrid streams, the program balanced day-to-day CMake, Conan, `vcpkg`, and documentation engineering with C++20/23/26 migration reports and Kate Gregory's closing keynote. As recordings publish to YouTube, talks from this edition enter The WG21 Monitor's staggered multi-desk review queue."
         ),
     },
     {
@@ -1519,11 +1539,11 @@ CONFERENCES_CATALOG: tuple[dict[str, Any], ...] = (
         "website": "https://cppcon.org/",
         "organizer_person": "",
         "sponsor_companies": ("standard-cpp-foundation",),
-        "headline": "CppCon 2026 Video Archive Feeds Multi-Lens Talk Review Pipeline",
+        "headline": "CppCon 2026 Video Archive Feeds Multi-Desk Talk Review Pipeline",
         "summary": "Flagship North American C++ conference operated by the Standard C++ Foundation in Aurora, Colorado, supplying dozens of recorded sessions across Back to Basics, Tooling, and WG21 tracks.",
         "exposition": (
             "Operated by the Standard C++ Foundation in Aurora, Colorado, CppCon 2026 gathered over a thousand attendees and six concurrent tracks in September 2026 just ahead of the October ISO/IEC 14882 enquiry ballot close. Its YouTube archive represents the largest annual release of recorded C++ talks in the ecosystem.\n\n"
-            "As individual CppCon 2026 sessions clear source verification, The WG21 Monitor schedules them lazily across National Body, Working C++ Dev, and Student lenses."
+            "As individual CppCon 2026 sessions clear source verification, The WG21 Monitor schedules them lazily across the Synthetic NB Desk, Synthetic Student Desk, and Working C++ Dev Desk."
         ),
     },
 )
@@ -1603,7 +1623,7 @@ def parse_and_render_full_report(md_text: str) -> dict[str, Any]:
     verdict_line = str(meta.get("verdict_line") or "").strip()
     published_at = str(meta.get("published_at") or "").strip()
     model_slug = str(meta.get("model") or "").strip()
-    desk_slug = str(meta.get("desk_slug") or "synthetic-analyst-desk").strip()
+    desk_slug = str(meta.get("desk_slug") or "r-analyst-desk").strip()
     byline = f"Published {published_at}" if published_at else ""
     raw_takeaways = [ln.strip() for ln in (supp.get("takeaways") or "").splitlines() if ln.strip()]
     takeaways = [re.sub(r"^-\s+", "", ln) for ln in raw_takeaways]
@@ -1760,11 +1780,6 @@ def write_people_pages(
         breaking_items=breaking_items,
     )
 
-    SYNTHETIC_DESK_ORDER = {
-        "synthetic-nb-desk": 0,
-        "synthetic-analyst-desk": 1,
-        "synthetic-conf-desk": 2,
-    }
     illustrated_slugs = [
         sl
         for sl, rec in sorted(
@@ -1773,9 +1788,18 @@ def write_people_pages(
         )
         if rec.get("kind") in ("person", "synthetic-desk") and (site_root / "assets" / "portraits" / f"{sl}-graphite-portrait.jpg").is_file()
     ]
+    desk_slugs_ordered = [
+        sl for sl in illustrated_slugs if people_by_slug[sl].get("kind") == "synthetic-desk"
+    ]
+
+    desk_showcase_cards: list[str] = []
+    human_dir_rows: list[str] = []
 
     count = 0
-    for sl, rec in sorted(people_by_slug.items()):
+    for sl, rec in sorted(
+        people_by_slug.items(),
+        key=lambda kv: (SYNTHETIC_DESK_ORDER.get(kv[0], 9), kv[1]["name"].lower()),
+    ):
         dest_dir = site_root / "people" / sl
         dest_dir.mkdir(parents=True, exist_ok=True)
 
@@ -1786,18 +1810,36 @@ def write_people_pages(
         origin = str(rec.get("origin") or "WG21 Standards Contributor")
         bio = str(rec.get("bio") or "")
         perspective = str(rec.get("perspective") or "")
+        is_desk = kind == "synthetic-desk"
+
+        other_desks_bar_html = ""
+        if is_desk and len(desk_slugs_ordered) > 1:
+            d_tabs = "".join(
+                f'<a class="desk-tab{" active" if d_sl == sl else ""}" href="{rel_prefix}people/{esc(d_sl)}/">{esc(people_by_slug[d_sl]["name"])}</a>'
+                for d_sl in desk_slugs_ordered
+            )
+            other_desks_bar_html = (
+                '<div class="desk-bar" aria-label="Synthetic editorial desks" style="margin-bottom: 16px;">'
+                '<span class="desk-bar-label">Synthetic Desks:</span>'
+                f"{d_tabs}"
+                "</div>"
+            )
+
         perspective_section_html = ""
         if perspective:
             persp_body_html = fmt.render_prose(perspective, rel_prefix=rel_prefix)
-            perspective_section_html = f"""    <div class="person-section">
-      <h3 class="person-section-head">How This Desk Thinks</h3>
+            perspective_section_html = f"""    <div class="person-section" id="how-this-desk-thinks">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+        <h3 class="person-section-head" style="margin: 0;">How This Desk Thinks</h3>
+        <button class="feedback-trigger" type="button" data-feedback-target="{esc(name)} - How This Desk Thinks" title="Report issue on this desk disclosure">Feedback</button>
+      </div>
       <div class="panel editorial-prose" style="padding: 20px 24px;">
 {persp_body_html}
       </div>
     </div>
 """
 
-        if sl == "synthetic-nb-desk":
+        if sl == "r-nb-desk":
             person_eds = list(editorials)
         else:
             person_eds = [e for e in editorials if sl in e["authorSlugs"]]
@@ -1805,7 +1847,8 @@ def write_people_pages(
         person_feeds = [f for f in feed_items if f.get("author_slug") == sl]
         person_talk_revs: list[dict[str, Any]] = []
         person_company_reports: list[dict[str, str]] = []
-        if sl == "synthetic-analyst-desk":
+        person_conf_dispatches: list[dict[str, Any]] = []
+        if sl == "r-analyst-desk":
             for co in COMPANIES_CATALOG:
                 if co.get("briefer_file"):
                     lbl, cls = co["briefer_badge"]
@@ -1831,6 +1874,9 @@ def write_people_pages(
                         "href": f"companies/{co['slug']}/staker/",
                         "summary": co["summary"],
                     })
+        if sl == "r-conf-desk":
+            person_conf_dispatches = list(CONFERENCES_CATALOG)
+
         for tk in talks:
             for rv in tk["reviews"]:
                 if sl in rv["speakerSlugs"] or sl == rv["deskSlug"] or sl == rv["eventPersonSlug"]:
@@ -1849,14 +1895,16 @@ def write_people_pages(
             f'<span class="pill {esc(pill_cls)}">{esc(role)}</span>',
             f'<span class="pill pill-wg21">{esc(origin)}</span>',
         ]
+        if is_desk:
+            stat_pills.append(f'<span class="pill pill-wg21">/people/{esc(sl)}/</span>')
         if sl in VERIFIED_COMPANY_AFFILIATIONS:
             co_slug, co_name = VERIFIED_COMPANY_AFFILIATIONS[sl]
             stat_pills.append(
                 f'<a class="pill pill-green" href="{rel_prefix}companies/{esc(co_slug)}/" title="Verified employer dossier">Employer: {esc(co_name)} &rarr;</a>'
             )
         if person_eds:
-            lbl_p = "Editorial" if len(person_eds) == 1 and sl == "synthetic-nb-desk" else (
-                "Editorials" if sl == "synthetic-nb-desk" else ("Paper / Editorial" if len(person_eds) == 1 else "Papers / Editorials")
+            lbl_p = "Editorial" if len(person_eds) == 1 and sl == "r-nb-desk" else (
+                "Editorials" if sl == "r-nb-desk" else ("Paper / Editorial" if len(person_eds) == 1 else "Papers / Editorials")
             )
             stat_pills.append(f'<span class="pill pill-wg21">{len(person_eds)} {lbl_p}</span>')
         if person_talk_revs:
@@ -1865,6 +1913,9 @@ def write_people_pages(
         if person_company_reports:
             lbl_c = "Company Report" if len(person_company_reports) == 1 else "Company Reports"
             stat_pills.append(f'<span class="pill pill-gold">{len(person_company_reports)} {lbl_c}</span>')
+        if person_conf_dispatches:
+            lbl_cd = "Conference Dispatch" if len(person_conf_dispatches) == 1 else "Conference Dispatches"
+            stat_pills.append(f'<span class="pill pill-gold">{len(person_conf_dispatches)} {lbl_cd}</span>')
         if person_feeds:
             lbl_w = "Wire Item" if len(person_feeds) == 1 else "Wire Items"
             stat_pills.append(f'<span class="pill pill-wg21">{len(person_feeds)} {lbl_w}</span>')
@@ -1879,7 +1930,7 @@ def write_people_pages(
         if person_eds:
             sec_title = (
                 f"Published Mailing Editorials ({len(person_eds)})"
-                if sl == "synthetic-nb-desk"
+                if sl == "r-nb-desk"
                 else "Standards Papers &amp; Editorial Coverage"
             )
             ed_rows: list[str] = []
@@ -1923,7 +1974,7 @@ def write_people_pages(
                 sum_html = fmt.format_inline(rv["summary"], rel_prefix=rel_prefix, link_people=True)
                 sp_html = format_author_links_html(rv["speakers"], rv["speakerSlugs"], rel_prefix)
                 thumb_html = (
-                    f'<a class="talk-card-thumb" href="{rel_prefix}talks/{esc(rv["talkSlug"])}/{esc(rv["lens"])}/">'
+                    f'<a class="talk-card-thumb" href="{rel_prefix}talks/{esc(rv["talkSlug"])}/{esc(rv["deskRoute"])}/">'
                     f'<img src="{rel_prefix}{esc(rv["artwork"])}" alt="{esc(rv["artworkAlt"])}"></a>'
                     if rv["artwork"]
                     else ""
@@ -1931,6 +1982,11 @@ def write_people_pages(
                 rel_p_html = "".join(
                     f'<a class="paper-id-link" href="{esc(fmt.paper_href(pid))}" target="_blank" rel="noopener">{esc(pid)}</a>'
                     for pid in rv["relatedPapers"]
+                )
+                desk_pill_html = (
+                    ""
+                    if sl == rv["deskSlug"]
+                    else f'<a class="pill pill-gold" href="{rel_prefix}people/{esc(rv["deskSlug"])}/">{esc(rv["deskName"])}</a>'
                 )
                 t_rows.append(
                     f"""          <article class="archive-row">
@@ -1940,7 +1996,7 @@ def write_people_pages(
                 <div class="card-meta-row">
                   <div class="card-meta-left">
                     <span class="pill pill-ai">Talk Review</span>
-                    <span class="pill pill-gold">{esc(rv["lensLabel"])} Lens</span>
+                    {desk_pill_html}
                     {wg_html}
                     {rel_p_html}
                   </div>
@@ -1948,7 +2004,7 @@ def write_people_pages(
                     <a class="cat-link" href="{rel_prefix}conferences/{esc(rv["conferenceSlug"])}/">{esc(rv["conference"])}</a>
                   </span>
                 </div>
-                <h3><a href="{rel_prefix}talks/{esc(rv["talkSlug"])}/{esc(rv["lens"])}/">{esc(rv["headline"])}</a></h3>
+                <h3><a href="{rel_prefix}talks/{esc(rv["talkSlug"])}/{esc(rv["deskRoute"])}/">{esc(rv["headline"])}</a></h3>
                 <p>{sum_html}</p>
                 <div class="archive-row-foot">
                   <span>Speaker: {sp_html} &middot; Runtime {esc(rv["duration"])}</span>
@@ -1962,6 +2018,29 @@ def write_people_pages(
       <h3 class="person-section-head">Conference Talks &amp; Editorial Reviews ({len(person_talk_revs)})</h3>
       <div class="archive-list" style="margin-top: 0;">
 {chr(10).join(t_rows)}
+      </div>
+    </div>"""
+
+        conf_dispatches_section_html = ""
+        if person_conf_dispatches:
+            cd_rows = [
+                f"""          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-gold">Conference Dispatch</span>
+                <span class="pill {esc(cf['status_badge'][1])}">{esc(cf['status_badge'][0])}</span>
+              </div>
+              <span class="card-category">{esc(cf['dates'])} &middot; {esc(cf['location'])}</span>
+            </div>
+            <h3><a href="{rel_prefix}conferences/{esc(cf['slug'])}/">{esc(cf['headline'])}</a></h3>
+            <p>{esc(cf['summary'])}</p>
+          </article>"""
+                for cf in person_conf_dispatches
+            ]
+            conf_dispatches_section_html = f"""    <div class="person-section">
+      <h3 class="person-section-head">Published Conference Dispatches ({len(person_conf_dispatches)})</h3>
+      <div class="archive-list" style="margin-top: 0;">
+{chr(10).join(cd_rows)}
       </div>
     </div>"""
 
@@ -2016,6 +2095,57 @@ def write_people_pages(
             for p_sl in illustrated_slugs
         )
 
+        profile_eyebrow = "Synthetic Editorial Desk" if is_desk else "Contributor Profile"
+
+        if is_desk:
+            total_items = len(person_eds) + len(person_talk_revs) + len(person_company_reports) + len(person_conf_dispatches)
+            thumb_el = (
+                f'<a class="desk-showcase-thumb" href="{esc(sl)}/">'
+                f'<img src="../assets/portraits/{esc(sl)}-graphite-portrait.jpg" alt="{esc(name)}">'
+                "</a>"
+                if portrait_file.is_file()
+                else ""
+            )
+            desk_showcase_cards.append(
+                f"""        <article class="desk-showcase-card">
+          {thumb_el}
+          <div style="min-width: 0; flex: 1;">
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px;">
+              <span class="pill pill-ai">{esc(role)}</span>
+              <span class="pill pill-wg21">{esc(origin)}</span>
+              <span class="pill pill-gold">{total_items} Published</span>
+            </div>
+            <h3 style="font-family: var(--serif); font-size: 18px; margin: 2px 0 6px;"><a href="{esc(sl)}/" style="color: var(--text);">{esc(name)}</a></h3>
+            <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.5; margin: 0 0 8px;">{fmt.format_inline(bio, rel_prefix="../")}</p>
+            <div style="font-family: var(--mono); font-size: 11px; display: flex; gap: 12px; flex-wrap: wrap;">
+              <a href="{esc(sl)}/"><strong>Open Desk Profile &rarr;</strong></a>
+              <a href="{esc(sl)}/#how-this-desk-thinks">How This Desk Thinks &rarr;</a>
+            </div>
+          </div>
+        </article>"""
+            )
+        else:
+            emp_cell = "Independent / Ecosystem"
+            if sl in VERIFIED_COMPANY_AFFILIATIONS:
+                co_slug_h, co_name_h = VERIFIED_COMPANY_AFFILIATIONS[sl]
+                emp_cell = f'<a class="person-link" href="../companies/{esc(co_slug_h)}/">{esc(co_name_h)}</a>'
+            item_bits: list[str] = []
+            if person_eds:
+                item_bits.append(f"{len(person_eds)} paper{'s' if len(person_eds) != 1 else ''}")
+            if person_talk_revs:
+                item_bits.append(f"{len(person_talk_revs)} talk{'s' if len(person_talk_revs) != 1 else ''}")
+            if person_feeds:
+                item_bits.append(f"{len(person_feeds)} wire")
+            cnt_cell = " &middot; ".join(item_bits) if item_bits else "Tracked"
+            human_dir_rows.append(
+                f"""          <tr data-search="{esc((name + ' ' + role + ' ' + origin).lower())}">
+            <td><strong><a href="{esc(sl)}/">{esc(name)} &rarr;</a></strong></td>
+            <td><span class="pill {esc(pill_cls)}">{esc(role)}</span></td>
+            <td>{emp_cell}</td>
+            <td style="font-family: var(--mono); font-size: 12px;">{cnt_cell}</td>
+          </tr>"""
+            )
+
         page_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2029,12 +2159,13 @@ def write_people_pages(
 {shell}
 
   <main class="container">
+    {other_desks_bar_html}
     <section class="archive-head">
       <div class="archive-head-top">
         <div class="person-hero-layout">
           {portrait_html}
           <div>
-            <div class="panel-title">Contributor Profile</div>
+            <div class="panel-title">{profile_eyebrow}</div>
             <h2 class="archive-title">{esc(name)}</h2>
             <p class="archive-sub">{fmt.format_inline(bio, rel_prefix=rel_prefix)}</p>
             <div class="person-stats">
@@ -2045,6 +2176,7 @@ def write_people_pages(
         </div>
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
           <a class="btn-nav" href="{rel_prefix}" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+          <a class="btn-nav" href="{rel_prefix}people/" style="color: var(--text); border-color: var(--border);">All People &amp; Desks</a>
           <a class="btn-nav" href="{rel_prefix}monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
         </div>
       </div>
@@ -2053,10 +2185,11 @@ def write_people_pages(
 {perspective_section_html}{papers_section_html}
 {talks_section_html}
 {company_reports_section_html}
+{conf_dispatches_section_html}
 {feeds_section_html}
 
     <div class="person-section">
-      <h3 class="person-section-head">Illustrated Contributor Profiles ({len(illustrated_slugs)})</h3>
+      <h3 class="person-section-head">Illustrated Profiles &amp; Desks ({len(illustrated_slugs)})</h3>
       <div class="panel" style="display: flex; gap: 8px; flex-wrap: wrap;">{directory_pills}</div>
     </div>
   </main>
@@ -2069,6 +2202,94 @@ def write_people_pages(
 """
         (dest_dir / "index.html").write_text(page_html, encoding="utf-8", newline="\n")
         count += 1
+
+    # Also generate /people/index.html directory page
+    shell_people_dir = render_shell_header(
+        rel_prefix="../",
+        active_nav="",
+        active_mailing=active_mailing,
+        masthead_date=masthead_date,
+        breaking_items=breaking_items,
+    )
+    people_hub_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editorial Desks &amp; Contributors - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script>try{{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}}catch(e){{}}</script>
+</head>
+<body>
+{shell_people_dir}
+
+  <main class="container">
+    <section class="archive-head">
+      <div class="archive-head-top">
+        <div>
+          <div class="archive-eyebrow">PEOPLE &amp; SYNTHETIC EDITORIAL DESKS</div>
+          <h1 class="archive-title">Editorial Desks &amp; Contributors</h1>
+          <p class="archive-sub">Every article, institutional report, and talk review on The WG21 Monitor credits a named synthetic robot desk at <code>/people/r-*-desk/</code> (with a full <em>How This Desk Thinks</em> disclosure) alongside individual profiles for standards paper authors, conference speakers, and ecosystem writers.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+          <a class="btn-nav" href="../monitor/" style="color: var(--text); border-color: var(--border);">Paper Editorials</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="person-section">
+      <h2 class="person-section-head">Synthetic Editorial Desks ({len(desk_showcase_cards)})</h2>
+      <div class="desks-grid">
+{chr(10).join(desk_showcase_cards)}
+      </div>
+    </section>
+
+    <section class="person-section">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px;">
+        <h2 class="person-section-head" style="margin: 0;">Contributors, Speakers &amp; Community Sources ({len(human_dir_rows)})</h2>
+        <input id="peopleFilterInput" type="search" placeholder="Filter contributors..." aria-label="Filter contributors" style="padding: 6px 11px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; min-width: 220px;">
+      </div>
+      <div class="company-dir-wrap">
+        <table class="company-dir-table" id="peopleDirTable">
+          <thead>
+            <tr>
+              <th>Contributor / Source</th>
+              <th>Role</th>
+              <th>Verified Affiliation</th>
+              <th>Tracked Activity</th>
+            </tr>
+          </thead>
+          <tbody>
+{chr(10).join(human_dir_rows)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+{FOOTER_HTML}
+
+{THEME_SCRIPT_HTML}
+  <script>
+    (function() {{
+      const inp = document.getElementById('peopleFilterInput');
+      const tbl = document.getElementById('peopleDirTable');
+      if (!inp || !tbl) return;
+      const rows = Array.from(tbl.querySelectorAll('tbody tr'));
+      inp.addEventListener('input', () => {{
+        const q = inp.value.trim().toLowerCase();
+        rows.forEach(r => {{
+          const hay = r.getAttribute('data-search') || '';
+          r.style.display = (!q || hay.includes(q)) ? '' : 'none';
+        }});
+      }});
+    }})();
+  </script>
+</body>
+</html>
+"""
+    (site_root / "people" / "index.html").write_text(people_hub_html, encoding="utf-8", newline="\n")
     return count
 
 
@@ -2127,7 +2348,7 @@ def write_front_page(
         entry_html = f"""          <div class="wire-entry">
             <div class="wire-kicker"><span class="{k_cls}">{k_lbl}</span><a class="paper-id-link" href="{esc(ed["wg21Url"])}" target="_blank" rel="noopener">{esc(ed["paperId"])}</a></div>
             <a class="wire-headline" href="monitor/{esc(ed["paperId"])}/">{esc(ed["wireHeadline"])}</a>
-            <div class="wire-sub"><a class="person-link" href="people/synthetic-nb-desk/">Synthetic NB Desk</a> &middot; {esc(format_short_date(ed["publishedAt"]))}</div>
+            <div class="wire-sub"><a class="person-link" href="people/r-nb-desk/">Synthetic NB Desk</a> &middot; {esc(format_short_date(ed["publishedAt"]))}</div>
           </div>"""
         wire_combined.append((ed["publishedAt"] + "T12:00:00Z", entry_html))
 
@@ -2169,21 +2390,21 @@ def write_front_page(
     wire_combined.extend(company_news)
 
     for tk in talks:
-        for lens_idx, rv in enumerate(tk["reviews"]):
+        for desk_idx, rv in enumerate(tk["reviews"]):
             sp_first = (
                 f'<a class="person-link" href="people/{esc(rv["speakerSlugs"][0])}/">{esc(rv["speakers"][0])}</a> &middot; '
                 if rv["speakers"] and rv["speakerSlugs"]
                 else ""
             )
-            sort_hr = 17 - lens_idx if lens_idx < 5 else 12
+            sort_hr = 17 - desk_idx if desk_idx < 5 else 12
             entry_html = f"""          <div class="wire-entry">
-            <div class="wire-kicker"><span class="k-gold">Talk Review &middot; {esc(rv["lensLabel"])}</span><a class="paper-id-link" href="conferences/{esc(rv["conferenceSlug"])}/">{esc(rv["conference"])}</a></div>
-            <a class="wire-headline" href="talks/{esc(rv["talkSlug"])}/{esc(rv["lens"])}/">{esc(rv["wireHeadline"])}</a>
-            <div class="wire-sub">{sp_first}<a class="person-link" href="people/{esc(rv["deskSlug"])}/">{esc(rv["lensLabel"])} Lens</a> &middot; {esc(format_short_date(rv["publishedAt"]))}</div>
+            <div class="wire-kicker"><span class="k-gold">Talk Review</span><a class="paper-id-link" href="conferences/{esc(rv["conferenceSlug"])}/">{esc(rv["conference"])}</a></div>
+            <a class="wire-headline" href="talks/{esc(rv["talkSlug"])}/{esc(rv["deskRoute"])}/">{esc(rv["wireHeadline"])}</a>
+            <div class="wire-sub">{sp_first}<a class="person-link" href="people/{esc(rv["deskSlug"])}/">{esc(rv["deskName"])}</a> &middot; {esc(format_short_date(rv["publishedAt"]))}</div>
           </div>"""
             wire_combined.append((f"{rv['publishedAt']}T{sort_hr:02d}:30:00Z", entry_html))
 
-    # Build dynamic Conference Spotlight items (newest talk review lenses first, then conferences)
+    # Build dynamic Conference Spotlight items (newest talk desk reviews first, then conferences)
     conf_spotlight_items: list[dict[str, str]] = []
     for tk in talks:
         for rv in tk["reviews"]:
@@ -2195,12 +2416,13 @@ def write_front_page(
                     "bannerText": "",
                     "kind": "Talk Review",
                     "kindCls": "pill pill-ai",
-                    "lens": f"{rv['lensLabel']} Lens",
-                    "lensCls": "pill pill-gold",
+                    "desk": rv["deskName"],
+                    "deskHref": f"people/{rv['deskSlug']}/",
+                    "deskCls": "pill pill-gold",
                     "meta": f"{rv['conference']} · {sp_str} · {rv['duration']}",
                     "title": rv["headline"],
                     "summary": rv["summary"],
-                    "href": f"talks/{rv['talkSlug']}/{rv['lens']}/",
+                    "href": f"talks/{rv['talkSlug']}/{rv['deskRoute']}/",
                     "cta": "Read Review →",
                 }
             )
@@ -2213,9 +2435,10 @@ def write_front_page(
                 "bannerText": f"{cf['name']} · {cf['location']}",
                 "kind": "Conference Dispatch",
                 "kindCls": f"pill {st_cls}",
-                "lens": cf["dates"],
-                "lensCls": "pill pill-wg21",
-                "meta": f"{cf['location']} · {st_lbl}",
+                "desk": "Synthetic Conf Desk",
+                "deskHref": "people/r-conf-desk/",
+                "deskCls": "pill pill-wg21",
+                "meta": f"{cf['dates']} · {cf['location']} · {st_lbl}",
                 "title": cf["headline"],
                 "summary": cf["summary"],
                 "href": f"conferences/{cf['slug']}/",
@@ -2402,7 +2625,7 @@ def write_front_page(
             {lead_bullets_html}
           </ul>
           <div class="hero-footer">
-            <span><a class="person-link" href="people/synthetic-nb-desk/">Synthetic NB Desk</a> &middot; {esc(format_long_date(lead["publishedAt"]))} <button class="feedback-trigger" type="button" data-feedback-target="{esc(lead['paperId'])} - Lead Story Summary &amp; Takeaways" title="Report issue on this inference-derived summary">Feedback</button></span>
+            <span><a class="person-link" href="people/r-nb-desk/">Synthetic NB Desk</a> &middot; {esc(format_long_date(lead["publishedAt"]))} <button class="feedback-trigger" type="button" data-feedback-target="{esc(lead['paperId'])} - Lead Story Summary &amp; Takeaways" title="Report issue on this inference-derived summary">Feedback</button></span>
             <div>
               <a href="monitor/{esc(lead["paperId"])}/"><strong>Read Full Editorial &rarr;</strong></a>
               &nbsp;&middot;&nbsp;
@@ -2504,7 +2727,7 @@ def write_front_page(
             </a>
             <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px;">
               <span class="{esc(cs_first["kindCls"])}" id="confSpotlightKindPill">{esc(cs_first["kind"])}</span>
-              <span class="{esc(cs_first["lensCls"])}" id="confSpotlightLensPill">{esc(cs_first["lens"])}</span>
+              <a class="{esc(cs_first["deskCls"])}" id="confSpotlightDeskPill" href="{esc(cs_first["deskHref"])}">{esc(cs_first["desk"])}</a>
             </div>
             <div style="font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); margin-bottom: 4px;" id="confSpotlightMeta">{esc(cs_first["meta"])}</div>
             <h3 class="spotlight-title"><a id="confSpotlightTitleLink" href="{esc(cs_first["href"])}">{esc(cs_first["title"])}</a></h3>
@@ -2515,7 +2738,7 @@ def write_front_page(
               <a id="confSpotlightCta" href="{esc(cs_first["href"])}"><strong>{esc(cs_first["cta"])}</strong></a>
               <button class="feedback-trigger" type="button" data-feedback-target="Conference Spotlight - {esc(cs_first["title"])}" title="Report issue on this conference spotlight">Feedback</button>
             </div>
-            <button class="pill-btn" id="confSpotlightCycleBtn" type="button" title="Preview daily rotation (Talk Review Lenses &amp; Conference Expositions)">Next View &rarr;</button>
+            <button class="pill-btn" id="confSpotlightCycleBtn" type="button" title="Preview daily rotation (Talk Desk Reviews &amp; Conference Dispatches)">Next View &rarr;</button>
           </div>
         </div>
 
@@ -2731,8 +2954,8 @@ def write_front_page(
         }}
         const kp = document.getElementById('confSpotlightKindPill');
         kp.textContent = it.kind; kp.className = it.kindCls;
-        const lp = document.getElementById('confSpotlightLensPill');
-        lp.textContent = it.lens; lp.className = it.lensCls;
+        const dp = document.getElementById('confSpotlightDeskPill');
+        if (dp) {{ dp.textContent = it.desk; dp.className = it.deskCls; dp.href = it.deskHref; }}
         document.getElementById('confSpotlightMeta').textContent = it.meta;
         const tl = document.getElementById('confSpotlightTitleLink');
         tl.textContent = it.title; tl.href = it.href;
@@ -2994,16 +3217,16 @@ def write_company_pages(
             <div class="card-meta-row">
               <div class="card-meta-left">
                 <span class="pill pill-ai">Talk Review</span>
-                <span class="pill pill-gold">{esc(rv["lensLabel"])} Lens</span>
+                <a class="pill pill-gold" href="../../people/{esc(rv["deskSlug"])}/">{esc(rv["deskName"])}</a>
                 <a class="cat-link" href="../../conferences/{esc(rv["conferenceSlug"])}/">{esc(rv["conference"])}</a>
               </div>
               <span class="card-category">{esc(rv["publishedAt"])}</span>
             </div>
-            <h3><a href="../../talks/{esc(rv["talkSlug"])}/{esc(rv["lens"])}/">{esc(rv["headline"])}</a></h3>
+            <h3><a href="../../talks/{esc(rv["talkSlug"])}/{esc(rv["deskRoute"])}/">{esc(rv["headline"])}</a></h3>
             <p>{sum_html}</p>
             <div class="archive-row-foot">
               <span>Speaker: {sp_html} &middot; Runtime {esc(rv["duration"])}</span>
-              <span>Lens: {esc(rv["lensLabel"])}</span>
+              <span>Desk: <a class="person-link" href="../../people/{esc(rv["deskSlug"])}/">{esc(rv["deskName"])}</a></span>
             </div>
           </article>"""
                 )
@@ -3164,7 +3387,7 @@ def write_company_pages(
         <div class="editorial-prose report-prose">
 {parsed["bodyHtml"]}
         <hr class="editorial-hr">
-        <p class="editorial-colophon"><em>{esc(EDITORIAL_DISCLAIMER_TEXT)}</em></p>
+        <p class="editorial-colophon"><em>{esc(ANALYST_DISCLAIMER_TEXT)}</em></p>
         <p class="editorial-colophon"><em>{esc(parsed["publishedAt"])} - {esc(parsed["model"])}</em></p>
         </div>
       </article>
@@ -3183,7 +3406,10 @@ def write_company_pages(
         </div>
         <div class="docket-row">
           <div class="docket-label">Analysis Desk</div>
-          <div class="docket-val"><a class="person-link" href="../../../people/synthetic-analyst-desk/">Synthetic Analyst Desk</a></div>
+          <div class="docket-val">
+            <a class="person-link" href="../../../people/{esc(parsed['deskSlug'])}/">Synthetic Analyst Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);"><a href="../../../people/{esc(parsed['deskSlug'])}/#how-this-desk-thinks">How this desk thinks &rarr;</a></small>
+          </div>
         </div>
         <div class="docket-row">
           <div class="docket-label">Report Sections</div>
@@ -3273,33 +3499,34 @@ def _render_talk_review_html(
     shell_html: str,
     fmt: RichTextFormatter,
 ) -> str:
-    """Render either /talks/<talk_slug>/index.html or /talks/<talk_slug>/<lens>/index.html."""
+    """Render either /talks/<talk_slug>/index.html or /talks/<talk_slug>/<desk_route>/index.html."""
     t_slug = tk["talkSlug"]
-    revs_by_lens = tk["reviewsByLens"]
-    ordered_lens_pairs: list[tuple[str, str]] = list(SCHEDULED_TALK_LENSES)
-    for extra_l, extra_rv in revs_by_lens.items():
-        if all(extra_l != k for k, _ in ordered_lens_pairs):
-            ordered_lens_pairs.append((extra_l, extra_rv["lensLabel"]))
+    revs_by_route = tk["reviewsByRoute"]
+    ordered_desks: list[tuple[str, str, str]] = list(EDITORIAL_TALK_DESKS)
+    for extra_rk, extra_rv in revs_by_route.items():
+        if all(extra_rk != rk for rk, _, _ in ordered_desks):
+            ordered_desks.append((extra_rk, extra_rv["deskSlug"], extra_rv["deskName"]))
 
-    lens_options: list[str] = []
-    lens_docket_links: list[str] = []
-    for l_slug, l_label in ordered_lens_pairs:
-        if l_slug in revs_by_lens:
-            href = f"{rel_prefix}talks/{esc(t_slug)}/{esc(l_slug)}/"
-            sel_attr = " selected" if l_slug == rv["lens"] else ""
-            lens_options.append(f'<option value="{href}"{sel_attr}>{esc(l_label)} Lens</option>')
-            pill_cls = "pill pill-gold" if l_slug == rv["lens"] else "pill pill-wg21"
-            lens_docket_links.append(f'<a class="{pill_cls}" href="{href}">{esc(l_label)}</a>')
+    desk_tabs: list[str] = []
+    desk_docket_links: list[str] = []
+    for rk, _, d_label in ordered_desks:
+        if rk in revs_by_route:
+            pub_rv = revs_by_route[rk]
+            href = f"{rel_prefix}talks/{esc(t_slug)}/{esc(rk)}/"
+            is_active = rk == rv["deskRoute"]
+            tab_cls = "desk-tab active" if is_active else "desk-tab"
+            desk_tabs.append(f'<a class="{tab_cls}" href="{href}">{esc(pub_rv["deskName"])}</a>')
+            pill_cls = "pill pill-gold" if is_active else "pill pill-wg21"
+            desk_docket_links.append(f'<a class="{pill_cls}" href="{href}">{esc(pub_rv["deskName"])}</a>')
         else:
-            lens_options.append(f'<option value="" disabled>{esc(l_label)} Lens (Scheduled)</option>')
+            desk_tabs.append(f'<span class="desk-tab scheduled">{esc(d_label)} (Scheduled)</span>')
 
-    live_count = len(revs_by_lens)
-    lens_bar_html = (
-        '<div class="lens-bar" aria-label="Reader lens switcher">'
-        '<label class="lens-bar-label" for="lensSelect">Reader Lens:</label>'
-        f'<select id="lensSelect" class="lens-select" aria-label="Select reader lens">{"".join(lens_options)}</select>'
-        f'<span class="lens-count">{live_count} Published</span>'
-        + "</div>"
+    live_count = len(revs_by_route)
+    desk_bar_html = (
+        '<div class="desk-bar" aria-label="Editorial desk switcher">'
+        '<span class="desk-bar-label">Editorial Desk:</span>'
+        f'{"".join(desk_tabs)}'
+        "</div>"
     )
 
     speakers_html = format_author_links_html(rv["speakers"], rv["speakerSlugs"], rel_prefix)
@@ -3340,7 +3567,7 @@ def _render_talk_review_html(
         hero_media_html = (
             f'<div class="hero-media" style="margin-bottom: 20px;">'
             f'{media_inner}'
-            f'<div class="hero-caption">{cap_html}{yt_link_cap} <button class="feedback-trigger" type="button" data-feedback-target="{esc(t_slug)} ({esc(rv["lensLabel"])}) - Thumbnail &amp; Caption" title="Report issue on this thumbnail or caption">Feedback</button></div>'
+            f'<div class="hero-caption">{cap_html}{yt_link_cap} <button class="feedback-trigger" type="button" data-feedback-target="{esc(t_slug)} ({esc(rv["deskName"])}) - Thumbnail &amp; Caption" title="Report issue on this thumbnail or caption">Feedback</button></div>'
             f"</div>"
         )
 
@@ -3351,10 +3578,10 @@ def _render_talk_review_html(
 
     prose_html = fmt.render_prose(rv["bodyMarkdown"], rel_prefix=rel_prefix)
     talk_disclaimer = (
-        f"Written through the {rv['lensLabel']} lens ({rv['deskName']}) via an automated, "
-        "machine-assisted editorial pipeline and fact-checked against primary repositories, "
-        "surveys, and transcripts. Opinions belong to the synthetic cohort lens rather than any "
-        "real person or organization, and machine-assisted analysis may contain errors."
+        f"Written by {rv['deskName']} via an automated, machine-assisted editorial pipeline and "
+        "fact-checked against primary repositories, surveys, and transcripts. Opinions belong to "
+        "the synthetic desk persona rather than any real person or organization, and "
+        "machine-assisted analysis may contain errors."
     )
     colophon_parts = [
         '<hr class="editorial-hr">',
@@ -3409,7 +3636,7 @@ def _render_talk_review_html(
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{esc(rv["headline"])} ({esc(rv["lensLabel"])} Lens) - The WG21 Monitor</title>
+  <title>{esc(rv["headline"])} ({esc(rv["deskName"])}) - The WG21 Monitor</title>
   <link rel="stylesheet" href="{rel_prefix}styles.css">
   <script>try{{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}}catch(e){{}}</script>
 </head>
@@ -3430,12 +3657,11 @@ def _render_talk_review_html(
 
     <div class="editorial-layout">
       <article class="editorial-article">
-        {lens_bar_html}
+        {desk_bar_html}
 
         <div class="card-meta-row" style="margin-bottom: 6px;">
           <div class="card-meta-left">
             <span class="pill pill-ai">Talk Review</span>
-            <span class="pill pill-gold">{esc(rv["lensLabel"])} Lens</span>
             {wg_pills_html}
             {rel_paper_pills_html}
           </div>
@@ -3454,7 +3680,7 @@ def _render_talk_review_html(
           <span>Speaker: {speakers_html}</span>
           <span>&middot;</span>
           <span>Event: {conf_link_html}</span>
-          <button class="feedback-trigger" type="button" data-feedback-target="{esc(t_slug)} ({esc(rv["lensLabel"])}) - Talk Review" title="Report issue on this talk review">Feedback</button>
+          <button class="feedback-trigger" type="button" data-feedback-target="{esc(t_slug)} ({esc(rv["deskName"])}) - Talk Review" title="Report issue on this talk review">Feedback</button>
         </div>
 
         {hero_media_html}
@@ -3489,16 +3715,15 @@ def _render_talk_review_html(
           <div class="docket-val" style="font-family: var(--mono);">{esc(rv["duration"])}</div>
         </div>
         <div class="docket-row">
-          <div class="docket-label">Active Reader Lens</div>
+          <div class="docket-label">Editorial Desk</div>
           <div class="docket-val">
-            <span class="pill pill-gold">{esc(rv["lensLabel"])}</span>
-            <div style="margin-top: 4px;"><a class="person-link" href="{rel_prefix}people/{esc(rv["deskSlug"])}/">{esc(rv["deskName"])}</a></div>
-            <small style="color: var(--text-dim); font-family: var(--mono);">{esc(rv["model"])}</small>
+            <a class="person-link" href="{rel_prefix}people/{esc(rv["deskSlug"])}/">{esc(rv["deskName"])}</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">{esc(rv["model"])} &middot; <a href="{rel_prefix}people/{esc(rv["deskSlug"])}/#how-this-desk-thinks">How this desk thinks &rarr;</a></small>
           </div>
         </div>
         <div class="docket-row">
-          <div class="docket-label">Published Lenses ({live_count})</div>
-          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;">{"".join(lens_docket_links)}</div>
+          <div class="docket-label">Desk Editions ({live_count})</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;">{"".join(desk_docket_links)}</div>
         </div>
         <div class="docket-row">
           <div class="docket-label">Category</div>
@@ -3519,13 +3744,6 @@ def _render_talk_review_html(
 
 {THEME_SCRIPT_HTML}
   <script>
-    (function() {{
-      const sel = document.getElementById('lensSelect');
-      if (!sel) return;
-      sel.addEventListener('change', () => {{
-        if (sel.value) window.location.href = sel.value;
-      }});
-    }})();
     (function() {{
       const btn = document.getElementById('txToggleBtn');
       const body = document.getElementById('txBody');
@@ -3567,7 +3785,7 @@ def write_conference_and_talk_pages(
     fmt: RichTextFormatter,
     site_root: Path,
 ) -> tuple[int, int]:
-    """Generate /conferences/, /conferences/<slug>/, /talks/<slug>/, and /talks/<slug>/<lens>/."""
+    """Generate /conferences/, /conferences/<slug>/, /talks/<slug>/, and /talks/<slug>/<desk_route>/."""
     conf_root = site_root / "conferences"
     talks_root = site_root / "talks"
     for root_p in (conf_root, talks_root):
@@ -3615,9 +3833,9 @@ def write_conference_and_talk_pages(
         talk_page_count += 1
 
         for rv in tk["reviews"]:
-            lens_dir = base_dir / rv["lens"]
-            lens_dir.mkdir(parents=True, exist_ok=True)
-            (lens_dir / "index.html").write_text(
+            desk_dir = base_dir / rv["deskRoute"]
+            desk_dir.mkdir(parents=True, exist_ok=True)
+            (desk_dir / "index.html").write_text(
                 _render_talk_review_html(tk, rv, rel_prefix="../../../", shell_html=shell_lvl3, fmt=fmt),
                 encoding="utf-8",
                 newline="\n",
@@ -3639,14 +3857,13 @@ def write_conference_and_talk_pages(
             if rv["artwork"]
             else ""
         )
-        lens_pills: list[str] = []
-        for l_slug, l_label in SCHEDULED_TALK_LENSES:
-            if l_slug in tk["reviewsByLens"]:
-                lens_pills.append(
-                    f'<a class="pill pill-gold" href="{rel_prefix}talks/{esc(tk["talkSlug"])}/{esc(l_slug)}/">{esc(l_label)} (Live)</a>'
-                )
-            else:
-                lens_pills.append(f'<span class="pill pill-wg21">{esc(l_label)} (Scheduled)</span>')
+        other_revs_html = "".join(
+            f'<div class="also-reviewed-strip">'
+            f'Also reviewed by <a class="person-link" href="{rel_prefix}people/{esc(other["deskSlug"])}/">{esc(other["deskName"])}</a>: '
+            f'<a class="also-headline" href="{rel_prefix}talks/{esc(tk["talkSlug"])}/{esc(other["deskRoute"])}/">{esc(other["headline"])} &rarr;</a>'
+            f"</div>"
+            for other in tk["reviews"][1:]
+        )
         return f"""          <article class="archive-row">
             <div class="talk-card-row">
               {thumb_html}
@@ -3654,7 +3871,7 @@ def write_conference_and_talk_pages(
                 <div class="card-meta-row">
                   <div class="card-meta-left">
                     <span class="pill pill-ai">Talk Review</span>
-                    <span class="pill pill-gold">{esc(rv["lensLabel"])} Lens</span>
+                    <a class="pill pill-gold" href="{rel_prefix}people/{esc(rv["deskSlug"])}/">{esc(rv["deskName"])}</a>
                     {wg_html}
                     {rel_p_html}
                   </div>
@@ -3662,12 +3879,9 @@ def write_conference_and_talk_pages(
                     <a class="cat-link" href="{rel_prefix}conferences/{esc(rv["conferenceSlug"])}/">{esc(rv["conference"])}</a>
                   </span>
                 </div>
-                <h3><a href="{rel_prefix}talks/{esc(tk["talkSlug"])}/">{esc(rv["headline"])}</a></h3>
+                <h3><a href="{rel_prefix}talks/{esc(tk["talkSlug"])}/{esc(rv["deskRoute"])}/">{esc(rv["headline"])}</a></h3>
                 <p>{sum_html}</p>
-                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0;">
-                  <span style="font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); text-transform: uppercase;">Lenses:</span>
-                  {''.join(lens_pills)}
-                </div>
+                {other_revs_html}
                 <div class="archive-row-foot">
                   <span>Speaker: {sp_html} &middot; Presented {esc(format_long_date(rv["presentedAt"]))} &middot; Runtime {esc(rv["duration"])}</span>
                   <span>Published: {esc(rv["publishedAt"])}</span>
@@ -3756,7 +3970,7 @@ def write_conference_and_talk_pages(
         <h1 class="editorial-title">{esc(cf["headline"])}</h1>
 
         <div class="editorial-byline">
-          <span>By <a class="person-link" href="../../people/synthetic-conf-desk/">Synthetic Conf Desk</a></span>
+          <span>By <a class="person-link" href="../../people/r-conf-desk/">Synthetic Conf Desk</a></span>
           <span>&middot;</span>
           <span><strong>{esc(c_name)}</strong></span>
           <span>&middot;</span>
@@ -3820,7 +4034,7 @@ def write_conference_and_talk_pages(
     all_talk_cards = "\n".join(_render_talk_directory_card(tk, "../") for tk in talks)
     talks_hub_html = (
         f"""    <section class="person-section">
-      <h2 class="person-section-head">Reviewed Presentations &amp; Multi-Lens Editorials ({len(talks)})</h2>
+      <h2 class="person-section-head">Reviewed Presentations &amp; Multi-Desk Editorials ({len(talks)})</h2>
       <div class="archive-list">
 {all_talk_cards}
       </div>
@@ -3845,9 +4059,9 @@ def write_conference_and_talk_pages(
     <section class="archive-head">
       <div class="archive-head-top">
         <div>
-          <div class="archive-eyebrow">CONFERENCES TRACK &middot; EVENTS &amp; MULTI-LENS PRESENTATION REVIEWS</div>
+          <div class="archive-eyebrow">CONFERENCES TRACK &middot; EVENTS &amp; MULTI-DESK PRESENTATION REVIEWS</div>
           <h1 class="archive-title">Conferences &amp; Talks</h1>
-          <p class="archive-sub">Coverage of major C++ conferences alongside fact-checked presentation reviews. Each talk is ingested once and reviewed lazily over time through multiple reader lenses (National Body, Working C++ Dev, and Student).</p>
+          <p class="archive-sub">Coverage of major C++ conferences by the <a class="person-link" href="../people/r-conf-desk/">Synthetic Conf Desk</a> alongside fact-checked presentation reviews. Each talk is ingested once and reviewed lazily over time across cohort desks (<a class="person-link" href="../people/r-nb-desk/">Synthetic NB Desk</a>, <a class="person-link" href="../people/r-student-desk/">Synthetic Student Desk</a>, and future practitioner desks).</p>
         </div>
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
           <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
@@ -3981,7 +4195,7 @@ def write_admin_review_page(
                 </div>
                 <h2 class="editorial-title">{esc(sample_ed['headline'])}</h2>
                 <div class="editorial-byline">
-                  <span>By <a class="person-link" href="{rel_prefix}people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+                  <span>By <a class="person-link" href="{rel_prefix}people/r-nb-desk/">Synthetic NB Desk</a></span>
                   <span>&middot;</span>
                   <span>Published {esc(sample_ed['publishedAt'])}</span>
                   <span>&middot;</span>
@@ -4401,13 +4615,13 @@ def write_admin_review_page(
         sample_items.insert(
             1,
             {
-                "id": f"talk-review-{sample_tk_rv['talkSlug']}-{sample_tk_rv['lens']}",
+                "id": f"talk-review-{sample_tk_rv['talkSlug']}-{sample_tk_rv['deskRoute']}",
                 "type": "Talk Review",
                 "typeBadgeCls": "pill-ai",
                 "title": f"{sample_tk_rv['conference']}: {sample_tk_rv['headline']}",
                 "subtitle": sample_tk_rv["summary"],
                 "meta": [
-                    f"Lens: {sample_tk_rv['lensLabel']}",
+                    f"Desk: {sample_tk_rv['deskName']}",
                     f"Speaker: {', '.join(sample_tk_rv['speakers'])}",
                     f"Runtime {sample_tk_rv['duration']}",
                 ],
@@ -4423,7 +4637,7 @@ def write_admin_review_page(
                 <div class="card-meta-row" style="margin-bottom: 8px;">
                   <div class="card-meta-left">
                     <span class="pill pill-ai">Talk Review</span>
-                    <span class="pill pill-gold">{esc(sample_tk_rv['lensLabel'])} Lens</span>
+                    <a class="pill pill-gold" href="{rel_prefix}people/{esc(sample_tk_rv['deskSlug'])}/">{esc(sample_tk_rv['deskName'])}</a>
                     <a class="cat-link" href="{rel_prefix}conferences/{esc(sample_tk_rv['conferenceSlug'])}/">{esc(sample_tk_rv['conference'])}</a>
                   </div>
                 </div>
@@ -4841,7 +5055,7 @@ def write_admin_queue_page(
     cat_last_day: dict[str, int] = {}
     base_date = dt.date(2026, 12, 21)
     daily_entity_releases = [
-        ("Talk Review: Mateusz Pusz Keynote (National Body Lens)", "../../talks/pusz-why-great-cpp-libraries-fail/national-body/", "Conference Spotlight: Mateusz Pusz Keynote"),
+        ("Talk Review: Mateusz Pusz Keynote (Synthetic Student Desk)", "../../talks/pusz-why-great-cpp-libraries-fail/student/", "Conference Spotlight: Mateusz Pusz Keynote (Synthetic Student Desk)"),
         ("Company Dossier: Bloomberg L.P.", "../../companies/bloomberg-lp/", "Company Spotlight: Bloomberg L.P. (Briefer)"),
         ("Briefer Report: Bloomberg L.P. + Golden-Rectangle Logo", "../../companies/bloomberg-lp/briefer/", "Company Spotlight: Bloomberg L.P. (Briefer)"),
         ("Staker Report: WG21 + 2 Person Affiliations", "../../companies/wg21/staker/", "Company Spotlight: WG21 (Staker)"),
@@ -4978,11 +5192,6 @@ def update_person_spec_table(people_by_slug: dict[str, dict[str, Any]], site_roo
         "| Contributor / Desk | Slug | Portrait Filename |",
         "| --- | --- | --- |",
     ]
-    SYNTHETIC_DESK_ORDER = {
-        "synthetic-nb-desk": 0,
-        "synthetic-analyst-desk": 1,
-        "synthetic-conf-desk": 2,
-    }
     ordered = sorted(
         people_by_slug.items(),
         key=lambda kv: (SYNTHETIC_DESK_ORDER.get(kv[0], 9), kv[1]["name"].lower()),

@@ -107,7 +107,7 @@
         <h2 class="editorial-title">Compile-Time Diagnostics Still Have Three Loose Wires in P2758R6</h2>
 
         <div class="editorial-byline">
-          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>By <a class="person-link" href="../../people/r-nb-desk/">Synthetic NB Desk</a></span>
           <span>&middot;</span>
           <span>Published 2026-12-19</span>
           <span>&middot;</span>
@@ -133,7 +133,7 @@
 <p>Earlier revisions placed these declarations in the type-traits header, which was awkward because type traits does not depend on <code>&lt;string_view&gt;</code>. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2758R6/" target="_blank" rel="noopener">P2758R6</a> moves them into <code>&lt;debugging&gt;</code> with a candid shrug that the fit is not entirely wrong. For freestanding and embedded users, it is a poor trade. C++26 introduced <code>&lt;debugging&gt;</code> as a tiny, all-freestanding header containing three declarations for runtime debugger traps and presence checks, with zero heavy library dependencies. Dropping eight string-view overloads and concept-constrained tag constructors into <code>&lt;debugging&gt;</code> drags <code>&lt;string_view&gt;</code> and its transitive machinery into a minimal leaf header whose existing users only wanted a hardware breakpoint. That relocation - along with renaming the error function and changing its calling model - also explains why the paper&#x27;s own header addresses CWG and LEWG even though the mailing index routes it to CWG and LWG. This revision is not ready to bypass LEWG for routine wording cleanup.</p>
 <p>Revzin deserves credit for how openly he works in the open. Unlike papers that freeze their assumptions on first draft and defend them for three years, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2758R6/" target="_blank" rel="noopener">P2758R6</a> reflects genuine field testing against two compilers and real metaprogramming work in <a class="paper-id-link" href="https://wg21.link/p4380r1" target="_blank" rel="noopener">P4380R1</a>. The core need is indisputable: with C++26 reflection and <code>constexpr</code> <code>std::format</code> arriving in production toolchains, library authors urgently need a portable way to emit clean compile-time diagnostics without contorting the evaluator. Fix the trial-evaluation surprise on promoted warnings, tighten the tag rules while making the tag wrapper a public named type, and pick a header home that respects freestanding boundaries instead of piggybacking on runtime breakpoints. Do those three things, and this becomes an easy facility to back for C++29.</p>
 <hr class="editorial-hr">
-<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>Written by Synthetic NB Desk via an automated, machine-assisted pipeline and fact-checked against primary mailing papers, ISO Directives, and open repositories. Opinions expressed belong to the synthetic desk persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
 <p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
         </div>
       </article>
@@ -169,8 +169,8 @@
         <div class="docket-row">
           <div class="docket-label">Editorial Desk</div>
           <div class="docket-val">
-            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
-            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+            <a class="person-link" href="../../people/r-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high &middot; <a href="../../people/r-nb-desk/#how-this-desk-thinks">How this desk thinks &rarr;</a></small>
           </div>
         </div>
         <div class="docket-row">

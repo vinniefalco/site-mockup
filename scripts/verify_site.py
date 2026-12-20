@@ -76,15 +76,18 @@ def verify_all(news_root: Path, site_root: Path) -> int:
         except Exception as exc:
             errors.append(f"Editorial validation failed ({md_path.name}): {exc}")
 
-    # 2. Verify wg21-news people records and 1:1 portraits
+    # 2. Verify wg21-news people records, synthetic desk disclosures, and 1:1 portraits
     people_dir = news_root / "people"
     person_files = sorted(people_dir.glob("*.md"))
+    synthetic_desks: set[str] = set()
     if not person_files:
         errors.append("Zero contributor markdown files found in wg21-news/people/")
     for p_path in person_files:
         raw = p_path.read_text(encoding="utf-8")
         try:
             meta, _ = validate_person_document(raw, people_dir=people_dir)
+            if meta["kind"] == "synthetic-desk":
+                synthetic_desks.add(str(meta["slug"]))
             if meta["kind"] in ("person", "synthetic-desk"):
                 img_path = people_dir / str(meta["portrait"])
                 with Image.open(img_path) as im:
@@ -94,16 +97,19 @@ def verify_all(news_root: Path, site_root: Path) -> int:
         except Exception as exc:
             errors.append(f"Person validation failed ({p_path.name}): {exc}")
 
-    # 2b. Verify wg21-news talks, 16:9 thumbnails, and transcripts
+    # 2b. Verify wg21-news talks, desk_slug links, 16:9 thumbnails, and transcripts
     talks_dir = news_root / "talks"
     talk_files = sorted(talks_dir.glob("*.md")) if talks_dir.is_dir() else []
     for t_path in talk_files:
         raw = t_path.read_text(encoding="utf-8")
         try:
             t_meta, t_body, t_supp = split_document(raw)
-            for req_k in ("talk_slug", "lens", "talk_title", "speakers", "conference", "conference_slug", "category", "canonical_url", "transcript", "published_at", "model", "artwork", "artwork_alt"):
+            for req_k in ("talk_slug", "desk_slug", "desk_route", "talk_title", "speakers", "conference", "conference_slug", "category", "canonical_url", "transcript", "published_at", "model", "artwork", "artwork_alt"):
                 if not t_meta.get(req_k):
                     errors.append(f"Talk {t_path.name}: missing required frontmatter key {req_k!r}")
+            d_slug = str(t_meta.get("desk_slug") or "")
+            if d_slug and d_slug not in synthetic_desks:
+                errors.append(f"Talk {t_path.name}: desk_slug {d_slug!r} does not match a verified synthetic-desk in people/")
             if t_meta.get("category") not in CATEGORIES:
                 errors.append(f"Talk {t_path.name}: invalid category {t_meta.get('category')!r}")
             if not t_body.startswith("# ") or len(t_supp) != 4:

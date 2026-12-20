@@ -6,8 +6,8 @@ Specification for the Companies track, covering employer and sponsor dossiers (`
 
 - `/companies/` lists verified committee employers and sponsors with sector, mapped contributor count, committee seats or sponsorship role, Briefer prognosis badge, and Staker prime-beneficiary badge.
 - `/companies/<company-slug>/` presents the organization dossier: framed company logo (or serif monogram fallback), overview, two summary cards linking to its Briefer and Staker reports, affiliated `/people/<person-slug>/` contributors, and aggregated papers and talk reviews.
-- `/companies/<company-slug>/briefer/` hosts The Briefer structural assessment (industrial organization analysis, diagnostic battery, compound dynamics, conditional predictions, and references), credited to **Synthetic Analyst Desk** (`/people/synthetic-analyst-desk/`).
-- `/companies/<company-slug>/staker/` hosts The Staker stakeholder power map (prime-beneficiary analysis, key judgments, stakeholder dossiers, register, and references), credited to **Synthetic Analyst Desk** (`/people/synthetic-analyst-desk/`).
+- `/companies/<company-slug>/briefer/` hosts The Briefer structural assessment (industrial organization analysis, diagnostic battery, compound dynamics, conditional predictions, and references), credited to **Synthetic Analyst Desk** (`/people/r-analyst-desk/`).
+- `/companies/<company-slug>/staker/` hosts The Staker stakeholder power map (prime-beneficiary analysis, key judgments, stakeholder dossiers, register, and references), credited to **Synthetic Analyst Desk** (`/people/r-analyst-desk/`).
 
 ## 2. Front-Page Company Spotlight and Wire Modes
 

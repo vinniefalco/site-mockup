@@ -2,12 +2,12 @@
 
 Layout and component specification for the `wg21.org` front page. Palette, URL design, track rules, human review, and morning scheduling inherit from `principles.md`. Companion specs live alongside this file:
 
-- `principles.md` - master architecture, URL rules, tracks, multi-lens scheduling, and review model
+- `principles.md` - master architecture, URL rules, tracks vs. synthetic desks, mandatory desk disclosures, and review model
 - `links.md` - canonical route inventory and slug normalization rules
 - `monitor.md` and `editorial.md` - Papers track archive (`/monitor/`) and editorial detail page
 - `company.md` - Companies track (`/companies/`), logos, Company Spotlight, Briefers, and Stakers
-- `conference.md` - Conferences track (`/conferences/`, `/talks/`), Conference Spotlight, and lens switcher
-- `person.md` - Contributor and synthetic desk profiles (`/people/<slug>/`)
+- `conference.md` - Conferences track (`/conferences/`, `/talks/`), Conference Spotlight, and multi-desk talk switcher
+- `person.md` - Contributor and `r-*-desk` synthetic desk profiles (`/people/`, `/people/<slug>/`)
 - `admin.md` and `backend.md` - human review console, publication queue, and Django implementation blueprint
 
 ## 1. Visual Restraint on the Front Page
@@ -41,14 +41,14 @@ Reverse-chronological news ticker merging newly published items across all four 
 
 ### Center Column: Lead Story and Two Sub-Leads
 
-- Lead Story: anchors the active mailing with working-group and draft pills, linked paper ID, serif headline, uncropped 16:9 graphite illustration and `<artwork-caption>`, summary deck (`<summary>`), three-bullet takeaways box (`<takeaways>`), linked Synthetic NB Desk byline, full-article link, and primary paper link.
+- Lead Story: anchors the active mailing with working-group and draft pills, linked paper ID, serif headline, uncropped 16:9 graphite illustration and `<artwork-caption>`, summary deck (`<summary>`), three-bullet takeaways box (`<takeaways>`), linked Synthetic NB Desk (`/people/r-nb-desk/`) byline, full-article link, and primary paper link.
 - Sub-Leads (two across): text-only companion cards showing working-group and status pills, linked paper ID, clickable category link, serif headline, and inline-formatted `<summary>`.
 
 ### Right Column: Calendar, Track Spotlights, Stewardship, and Debate Rank
 
 1. Next 2 Meetings & Cons: upcoming event panel combining confirmed ISO plenaries and major C++ conferences with venue banners, day countdowns, next paper cutoff timestamp, `/community/events/` link, and tentative future plenary cities.
 2. Company Spotlight: daily-rotating box featuring newly published or least-recently-shown company dossiers, Briefers, and Stakers, paired with an All Companies link to `/companies/` (`company.md`).
-3. Conference Spotlight: daily-rotating box featuring newly published or least-recently-shown talk reviews (with active lens badge and 16:9 thumbnail) and conference dispatches, paired with an All Conferences link to `/conferences/` (`conference.md`).
+3. Conference Spotlight: daily-rotating box featuring newly published or least-recently-shown talk reviews (with a clickable gold desk badge linking to `/people/r-<name>-desk/` and 16:9 thumbnail) and conference dispatches, paired with an All Conferences link to `/conferences/` (`conference.md`).
 4. Top Meeting Donors: stewardship panel highlighting ISO C++ Meeting Fund leads, recent plenary hosts and sponsors, and the Corporate Participation dashboard (`/corporate-participation/`).
 5. Most Debated in Active Mailing: ranked 1-to-5 list of the cycle's most contested or consequential proposals with linked paper IDs and authors.
 

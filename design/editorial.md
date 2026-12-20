@@ -14,7 +14,7 @@ On desktop the page pairs a wide left reading column with a sticky right docket 
 
 1. Editorial column (left):
    - Metadata strip with Synthetic Editorial badge, working-group pills, disposition pill, linked paper ID, and top-right category link.
-   - Serif headline (`# {Title}`) and byline strip linking Synthetic NB Desk (`/people/synthetic-nb-desk/`), publication date, and each paper author (`/people/<slug>/`).
+   - Serif headline (`# {Title}`) and byline strip linking Synthetic NB Desk (`/people/r-nb-desk/`), publication date, and each paper author (`/people/<slug>/`).
    - Uncropped 16:9 monochrome graphite illustration inside a gold-bordered mat with its `<artwork-caption>` underneath whenever artwork exists for the paper.
    - Recessed three-bullet takeaways box rendered from `<takeaways>`.
    - Body prose set at comfortable reading measure: flowing paragraphs, sparse bold lead-in lines, monospace inline code chips, optional single compact callout list or table, and sanitized C++ angle brackets (`std::optional<T>`, `<type_traits>`) so template syntax always renders as text.

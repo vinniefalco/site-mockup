@@ -31,14 +31,14 @@ Approval and rejection buttons use unmistakable high-contrast colors distinct fr
 
 Clicking any row opens its full rendered preview:
 
-- Paper editorials, conference articles, and talk reviews render in their full broadsheet reader layout with thumbnail or graphite artwork, takeaways, lens badge, and colophon.
-- Contributor profiles show the generated 1:1 graphite portrait and bio beside the 1 to 2 private reference photos (`/admin/review/portrait-ref/<uuid>/`), with a one-click Use Shadowed Fallback action when likeness is uncertain.
+- Paper editorials, conference dispatches, and talk reviews render in their full broadsheet reader layout with thumbnail or graphite artwork, takeaways, linked `r-*-desk` byline, and colophon.
+- Contributor and synthetic desk profiles show the generated 1:1 graphite portrait, bio, and (for `r-*-desk` personas) the mandatory `How This Desk Thinks` disclosure beside the 1 to 2 private reference photos (`/admin/review/portrait-ref/<uuid>/`) on human contributors, with a one-click Use Shadowed Fallback action when human likeness is uncertain.
 - Employer affiliations preview independently of the contributor profile so holding an unconfirmed employer leaves the contributor page free to publish.
 - Company logos preview inside Golden Rectangle (1.618:1) mats across both Archival Light and Sovereign Dark surfaces, with a toggle between light and dark contrast plates before sign-off.
 
 ## 3. Publication Queue Preview (`/admin/queue/`)
 
-Displays the upcoming 8:00 AM Pacific daily release slates chosen automatically by the deterministic scheduler (`backend.md`): 3 to 4 mailing editorials per day (governance first, then rotating categories), plus all queued entity, report, conference, and talk-lens releases and that morning's Company and Conference Spotlight selections.
+Displays the upcoming 8:00 AM Pacific daily release slates chosen automatically by the deterministic scheduler (`backend.md`): 3 to 4 mailing editorials per day (governance first, then rotating categories), plus all queued entity, report, conference, and talk-desk releases and that morning's Company and Conference Spotlight selections.
 
 ## 4. Reader Feedback Triage and Missing-Info Todos
 
