@@ -58,7 +58,7 @@ Reverse-chronological news ticker merging newly published items across all four 
 
 Three-column preview of 6 to 9 curated editorials from the active mailing, filterable in place by working-group pills (All, EWG, LEWG, CWG / LWG, Adopted) and headed by a synthetic-persona transparency bar linking to `/monitor/` and the raw mailing index.
 
-### Shelf 2: Community Wire
+### Shelf 3: Community Wire
 
 Four-column directory of external C++ ecosystem links (Blogs & Articles, Podcasts & Video, Compilers & Products, Standardization & Events) polled in the background every 15 to 20 minutes from `isocpp.org`, CppWeekly, and CppCast feeds. When an `isocpp.org` item lists generic staff authorship, split the feed title on its author separator to credit and link the real contributor on `/people/<slug>/`.
 

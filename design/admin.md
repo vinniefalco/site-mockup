@@ -36,9 +36,11 @@ Clicking any row opens its full rendered preview:
 - Employer affiliations preview independently of the contributor profile so holding an unconfirmed employer leaves the contributor page free to publish.
 - Company logos preview inside Golden Rectangle (1.618:1) mats across both Archival Light and Sovereign Dark surfaces, with a toggle between light and dark contrast plates before sign-off.
 
-## 3. Publication Queue Preview (`/admin/queue/`)
+## 3. Publication Queue Preview (`/admin/queue/`) and Staging Cooldown Controls
 
-Displays the upcoming 8:00 AM Pacific daily release slates chosen automatically by the deterministic scheduler (`backend.md`): 3 to 4 mailing editorials per day (governance first, then rotating categories), plus all queued entity, report, conference, and talk-desk releases and that morning's Company and Conference Spotlight selections.
+Displays the upcoming 8:00 AM Pacific daily release slates chosen by the deterministic scheduler (`backend.md`): 3 to 4 mailing editorials per day (governance first, then rotating categories), alongside queued entity, report, conference, and talk-desk releases and that morning's Company and Conference Spotlight selections. Note: whether queued non-paper tracks (Conferences, Talk Reviews, Companies, Briefers, Stakers) drip at 1 per day per track, flush together at 8:00 AM PT, or wait for a manual release button in `/admin/queue/` is tracked as an open design decision in `principles.md` Section 6.
+
+**Staging-only cooldown fast-forward (`MONITOR_ALLOW_COOLDOWN_BYPASS=1`, disabled on `wg21.org`).** Because every environment enforces the non-bypassable human approval gate (`principles.md` Section 5), staging and local checkouts expose a dedicated staging action bar in `/admin/review/` and `/admin/queue/` for `wg21_monitor_review` members. Pressing **Expire Cooldowns & Publish Approved** advances only items that already hold a human `ReviewSignOff` approval (`approved_countdown` -> `queued`) and runs the publication step on `queued` items so QA can verify live pages immediately after approving them in `/admin/review/`. Items in `pending_review`, `rejected_collecting`, or `withheld` stay untouched until a human reviewer approves them.
 
 ## 4. Reader Feedback Triage and Missing-Info Todos
 

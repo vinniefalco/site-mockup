@@ -78,11 +78,13 @@ Source material is captured once up front when an item enters the system: metada
 
 When a talk (or paper) has multiple desk reviews or scheduled desks, a single compact segmented `Editorial Desk` bar sits at the top of the article so readers can switch directly between viewpoints with minimal UI chrome, while each edition's byline and docket link straight to that desk's `/people/r-<name>-desk/` profile and `How This Desk Thinks` disclosure.
 
-## 5. Human Review, Graceful Fallbacks, and Reader Feedback
+## 5. Non-Bypassable Human Review, Graceful Fallbacks, and Reader Feedback
 
-Every machine-generated item - prose, graphite illustration, contributor or robot portrait, company logo, employer link, conference dispatch, or talk review - clears human review in `/admin/review/` before going public. External RSS items publish directly from background cache refresh with third-party attribution.
+Every machine-generated or enriched item - prose, graphite illustration, contributor or robot portrait, contributor bio, employer affiliation, company summary, company logo, Briefer, Staker, conference dispatch, or talk review - must pass human review in `/admin/review/` before reaching public pages or public media storage. External RSS items publish from background cache refresh with third-party source attribution.
 
-Review runs on two 24-hour clocks: the first reviewer approval starts a 24-hour countdown into the publication queue, while any rejection opens a 24-hour comment window so reviewer notes bundle into one targeted regeneration. Drafts sit in immutable revisions so a rejected regeneration leaves any live version untouched until a replacement passes review.
+**Hard structural gate across every environment.** Every pipeline worker, webhook, and CLI import command writes candidate revisions exclusively into `pending_review` with candidate images staged in private reviewer storage (`backend.md`). Public pages read exclusively through a `PublicationSlot` record that PostgreSQL foreign keys tie to a human reviewer's `ReviewSignOff` approval on that exact revision, and candidate images copy into public `/media/` storage strictly when that `PublicationSlot` commits. Even on staging and local checkouts, every item enters through `/admin/review/` first.
+
+Review runs on two 24-hour clocks: the first reviewer approval starts a 24-hour countdown into the publication queue, while any rejection opens a 24-hour comment window so reviewer notes bundle into one targeted regeneration. Drafts sit in immutable revisions so a rejected regeneration leaves any live version untouched until a replacement passes review. On staging and local environments (never on production `wg21.org`), reviewers get an explicit admin button that expires the 24-hour cooldown on already-approved items and publishes the approved queued slate immediately so end-to-end publishing can be tested after real human sign-off (`admin.md`, `backend.md`).
 
 Secondary facts verify independently so primary pages publish early with clean fallbacks:
 
@@ -96,7 +98,15 @@ Every public surface showing generated content includes a small feedback button 
 
 Public updates go live once a day at 8:00 AM Pacific time.
 
-When a monthly mailing arrives, the pipeline generates the full batch into review up front, then releases approved paper editorials at 3 to 4 articles per day across the month. Governance coverage takes the first slot whenever queued, and remaining slots rotate across the ten technical categories so every morning brings varied topics. Newly approved people, companies, Briefers, Stakers, conference dispatches, and staggered talk-review desk editions go live on the same 8:00 AM tick alongside the daily paper slate and claim their track's Spotlight box for that day.
+When a monthly mailing arrives, the pipeline generates the full batch into review up front, then releases approved paper editorials at 3 to 4 articles per day across the month. Governance coverage takes the first slot whenever queued, and remaining slots rotate across the ten technical categories so every morning brings varied topics. Newly approved people and affiliations go live on the 8:00 AM tick alongside the daily paper slate.
+
+### Open Design Decision: Release Cadence for Non-Paper Tracks
+
+Unlike monthly paper mailings (which arrive in ~130-paper drops that require daily drip pacing), Conference dispatches, Talk Review desk editions, Company dossiers, Briefers, and Stakers enter the queue in smaller batches or bursts (for instance, after a conference wraps or an initial seed batch is approved). Before locking the scheduler in `backend.md`, choose one of three release rules for queued non-paper tracks:
+
+1. **Per-track daily drip (for example, 1 item per track per morning at 8:00 AM PT):** Guarantees every newly published talk review, conference dispatch, or company report gets a dedicated day in its front-page Spotlight box and a distinct Wire beat rather than releasing several in one morning.
+2. **Immediate next-morning flush at 8:00 AM PT:** Publishes all queued non-paper items as soon as the next 8:00 AM Pacific tick arrives, relying on natural upstream generation spacing to keep volume modest and using Spotlight rotation across newly launched items.
+3. **Manual release button in `/admin/queue/` (optional hybrid with daily drip):** Keeps automated 3-to-4-per-day drip pacing on monthly paper editorials while letting staff press an explicit Publish button (or pick target dates) on queued conference dispatches, talk reviews, or company reports when timely event coverage matters.
 
 ## 7. Deduplication and the Inference Ledger
 

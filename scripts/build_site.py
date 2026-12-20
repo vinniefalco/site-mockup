@@ -2561,7 +2561,7 @@ def write_front_page(
     conf_spotlight_json = json.dumps(conf_spotlight_items, ensure_ascii=False).replace("</", "<\\/")
 
     wire_combined.sort(key=lambda pair: pair[0], reverse=True)
-    wire_list_html = "\n".join(html_frag for _, html_frag in wire_combined[:10])
+    wire_list_html = "\n".join(html_frag for _, html_frag in wire_combined[:13])
 
     # Lead Story
     lead_wg_html = render_wg_pills_html(lead["groups"])
@@ -2795,60 +2795,6 @@ def write_front_page(
           </div>
         </div>
 
-        <div class="panel" id="company-spotlight">
-          <div class="panel-head gold-rule">
-            <h2 class="panel-title">Company Spotlight</h2>
-            <a class="panel-link" href="companies/">All Companies &rarr;</a>
-          </div>
-          <div id="spotlightBody">
-            <div class="spotlight-top">
-              <div class="spotlight-logo-box"><img id="spotlightLogoImg" src="assets/logos/bloomberg-lp.svg" alt="Bloomberg L.P."></div>
-              <div style="min-width: 0;">
-                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                  <span class="pill pill-green" id="spotlightModePill">Briefer</span>
-                  <span class="pill pill-wg21" id="spotlightVerdictPill">Functional</span>
-                </div>
-                <div style="font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); margin-top: 3px;" id="spotlightSubMeta">Rotates daily at 08:00 AM PT</div>
-              </div>
-            </div>
-            <h3 class="spotlight-title"><a id="spotlightTitleLink" href="companies/bloomberg-lp/briefer/">Bloomberg L.P.: A Fortress in Succession</a></h3>
-            <p class="spotlight-summary" id="spotlightSummary">The most structurally defended company in financial infrastructure is testing whether its defenses substitute for adaptive leadership following its first-ever CEO transition.</p>
-          </div>
-          <div class="spotlight-foot">
-            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <a id="spotlightCta" href="companies/bloomberg-lp/briefer/"><strong>Read Briefer &rarr;</strong></a>
-              <button class="feedback-trigger" type="button" data-feedback-target="Company Spotlight - Bloomberg L.P." title="Report issue on this company spotlight">Feedback</button>
-            </div>
-            <button class="pill-btn" id="spotlightCycleBtn" type="button" title="Preview daily rotation modes (Company / Briefer / Staker)">Next View &rarr;</button>
-          </div>
-        </div>
-
-        <div class="panel" id="conference-spotlight">
-          <div class="panel-head gold-rule">
-            <h2 class="panel-title">Conference Spotlight</h2>
-            <a class="panel-link" href="conferences/">All Conferences &rarr;</a>
-          </div>
-          <div id="confSpotlightBody">
-            <a class="conf-spotlight-thumb" id="confSpotlightThumbLink" href="{esc(cs_first["href"])}">
-              {cs_thumb_inner}
-            </a>
-            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px;">
-              <span class="{esc(cs_first["kindCls"])}" id="confSpotlightKindPill">{esc(cs_first["kind"])}</span>
-              <a class="{esc(cs_first["deskCls"])}" id="confSpotlightDeskPill" href="{esc(cs_first["deskHref"])}">{esc(cs_first["desk"])}</a>
-            </div>
-            <div style="font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); margin-bottom: 4px;" id="confSpotlightMeta">{esc(cs_first["meta"])}</div>
-            <h3 class="spotlight-title"><a id="confSpotlightTitleLink" href="{esc(cs_first["href"])}">{esc(cs_first["title"])}</a></h3>
-            <p class="spotlight-summary" id="confSpotlightSummary">{esc(cs_first["summary"])}</p>
-          </div>
-          <div class="spotlight-foot">
-            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <a id="confSpotlightCta" href="{esc(cs_first["href"])}"><strong>{esc(cs_first["cta"])}</strong></a>
-              <button class="feedback-trigger" type="button" data-feedback-target="Conference Spotlight - {esc(cs_first["title"])}" title="Report issue on this conference spotlight">Feedback</button>
-            </div>
-            <button class="pill-btn" id="confSpotlightCycleBtn" type="button" title="Preview daily rotation (Talk Desk Reviews &amp; Conference Dispatches)">Next View &rarr;</button>
-          </div>
-        </div>
-
         <div class="panel" id="donors">
           <div class="panel-head gold-rule">
             <h2 class="panel-title">Top Meeting Donors</h2>
@@ -2904,6 +2850,70 @@ def write_front_page(
           </ol>
         </div>
       </aside>
+    </section>
+
+    <section class="shelf" id="spotlights" aria-label="Track spotlights">
+      <div class="spotlight-shelf">
+        <div class="panel" id="company-spotlight">
+          <div>
+            <div class="panel-head gold-rule">
+              <h2 class="panel-title">Company Spotlight</h2>
+              <a class="panel-link" href="companies/">All Companies &rarr;</a>
+            </div>
+            <div id="spotlightBody">
+              <div class="spotlight-top">
+                <div class="spotlight-logo-box"><img id="spotlightLogoImg" src="assets/logos/bloomberg-lp.svg" alt="Bloomberg L.P."></div>
+                <div style="min-width: 0;">
+                  <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                    <span class="pill pill-green" id="spotlightModePill">Briefer</span>
+                    <span class="pill pill-wg21" id="spotlightVerdictPill">Functional</span>
+                  </div>
+                  <div style="font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); margin-top: 3px;" id="spotlightSubMeta">Rotates daily at 08:00 AM PT</div>
+                </div>
+              </div>
+              <h3 class="spotlight-title"><a id="spotlightTitleLink" href="companies/bloomberg-lp/briefer/">Bloomberg L.P.: A Fortress in Succession</a></h3>
+              <p class="spotlight-summary" id="spotlightSummary">The most structurally defended company in financial infrastructure is testing whether its defenses substitute for adaptive leadership following its first-ever CEO transition.</p>
+            </div>
+          </div>
+          <div class="spotlight-foot">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <a id="spotlightCta" href="companies/bloomberg-lp/briefer/"><strong>Read Briefer &rarr;</strong></a>
+              <button class="feedback-trigger" type="button" data-feedback-target="Company Spotlight - Bloomberg L.P." title="Report issue on this company spotlight">Feedback</button>
+            </div>
+            <button class="pill-btn" id="spotlightCycleBtn" type="button" title="Preview daily rotation modes (Company / Briefer / Staker)">Next View &rarr;</button>
+          </div>
+        </div>
+
+        <div class="panel" id="conference-spotlight">
+          <div>
+            <div class="panel-head gold-rule">
+              <h2 class="panel-title">Conference Spotlight</h2>
+              <a class="panel-link" href="conferences/">All Conferences &rarr;</a>
+            </div>
+            <div id="confSpotlightBody" class="conf-spotlight-body-grid">
+              <a class="conf-spotlight-thumb" id="confSpotlightThumbLink" href="{esc(cs_first["href"])}">
+                {cs_thumb_inner}
+              </a>
+              <div style="min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px;">
+                  <span class="{esc(cs_first["kindCls"])}" id="confSpotlightKindPill">{esc(cs_first["kind"])}</span>
+                  <a class="{esc(cs_first["deskCls"])}" id="confSpotlightDeskPill" href="{esc(cs_first["deskHref"])}">{esc(cs_first["desk"])}</a>
+                </div>
+                <div style="font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); margin-bottom: 4px;" id="confSpotlightMeta">{esc(cs_first["meta"])}</div>
+                <h3 class="spotlight-title"><a id="confSpotlightTitleLink" href="{esc(cs_first["href"])}">{esc(cs_first["title"])}</a></h3>
+                <p class="spotlight-summary" id="confSpotlightSummary">{esc(cs_first["summary"])}</p>
+              </div>
+            </div>
+          </div>
+          <div class="spotlight-foot">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <a id="confSpotlightCta" href="{esc(cs_first["href"])}"><strong>{esc(cs_first["cta"])}</strong></a>
+              <button class="feedback-trigger" type="button" data-feedback-target="Conference Spotlight - {esc(cs_first["title"])}" title="Report issue on this conference spotlight">Feedback</button>
+            </div>
+            <button class="pill-btn" id="confSpotlightCycleBtn" type="button" title="Preview daily rotation (Talk Desk Reviews &amp; Conference Dispatches)">Next View &rarr;</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="shelf" id="mailing-desk">
