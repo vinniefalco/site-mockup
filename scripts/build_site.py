@@ -24,6 +24,13 @@ import yaml
 SITE_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_NEWS_ROOT = SITE_ROOT.parent / "wg21-news"
 
+EDITORIAL_DISCLAIMER_TEXT = (
+    "Written by a synthetic WG21 National Body representative - a composite persona "
+    "modeled through an automated, machine-assisted pipeline. Opinions expressed belong "
+    "to the persona rather than any real person or organization, and machine-assisted "
+    "analysis may contain errors."
+)
+
 CATEGORY_SLUGS: dict[str, str] = {
     "Core Language": "core-language",
     "Standard Library": "standard-library",
@@ -631,6 +638,19 @@ def write_editorial_detail_pages(
             takeaways_html = f'<ul class="hero-bullets" style="margin-bottom: 20px;">{lis}</ul>'
 
         prose_html = fmt.render_prose(ed["bodyMarkdown"], rel_prefix=rel_prefix)
+        colophon_parts = [
+            '<hr class="editorial-hr">',
+            f'<p class="editorial-colophon"><em>{esc(EDITORIAL_DISCLAIMER_TEXT)}</em></p>',
+        ]
+        if ed["publishedAt"] and ed["model"]:
+            colophon_parts.append(
+                f'<p class="editorial-colophon"><em>{esc(ed["publishedAt"])} - {esc(ed["model"])}</em></p>'
+            )
+        elif ed["publishedAt"] or ed["model"]:
+            colophon_parts.append(
+                f'<p class="editorial-colophon"><em>{esc(ed["publishedAt"] or ed["model"])}</em></p>'
+            )
+        prose_with_colophon_html = prose_html + "\n" + "\n".join(colophon_parts)
         authors_html = format_author_links_html(ed["authors"], ed["authorSlugs"], rel_prefix)
         wg_pills_html = render_wg_pills_html(ed["groups"])
         title_html = fmt.format_inline(ed["paperTitle"], rel_prefix=rel_prefix)
@@ -687,7 +707,7 @@ def write_editorial_detail_pages(
         {takeaways_html}
 
         <div class="editorial-prose">
-{prose_html}
+{prose_with_colophon_html}
         </div>
       </article>
 

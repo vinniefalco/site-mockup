@@ -86,9 +86,9 @@ model: gemini-4-neon-1m-high
 ---
 ```
 
-2. **Unwrapped Editorial Markdown Body** starting at `# {Title}` and ending at `*YYYY-MM-DD - model*`.
+2. **Unwrapped Editorial Markdown Body** starting at `# {Title}` and ending cleanly on the final prose paragraph (with `published_at` and `model` stored in YAML frontmatter, and the website attaching the standardized disclaimer and `{published_at} - {model}` colophon at render time).
 
-3. **Trailing 4-Tag XML Supplement** appended below `*YYYY-MM-DD - model*` by a fresh post-editorial subagent (`data/write-supplement.md`):
+3. **Trailing 4-Tag XML Supplement** appended below the editorial prose by a fresh post-editorial subagent (`data/write-supplement.md`):
 
 ```xml
 <wire-headline>

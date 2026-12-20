@@ -33,7 +33,7 @@ Desktop grid is `minmax(0, 1fr) 315px` (`24px` gap), collapsing to 1 column at `
      - Standalone bold lead-in paragraphs (`**...**`) styled as `.lead-in` (`color: var(--text); font-weight: 600; margin-top: 22px;`).
      - Inline code chips (`` `...` ``) styled in monospace with recessed `--surface-alt` background and hairline border.
      - Bullet lists (`- `) rendered in a recessed callout box (`background: var(--surface-alt); border: 1px solid var(--border);`).
-     - Closing `<hr class="editorial-hr">` followed by the italic synthetic-persona disclaimer and `<date> - <model>` colophon (`.editorial-colophon`).
+     - Closing `<hr class="editorial-hr">` attached at render time by the site builder, followed by the standardized italic synthetic-persona disclaimer and `<published_at> - <model>` colophon sourced from YAML frontmatter (`.editorial-colophon`).
 
 2. **Right Column - Paper Docket Sidebar (`.editorial-docket`, sticky `top: 96px`):**
    - **Panel head:** `Paper Docket` + linked `<PAPER_ID> ↗`.
