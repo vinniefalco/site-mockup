@@ -2950,3 +2950,163 @@ footer a {
   font-size: 11px;
   color: var(--text-dim);
 }
+
+/* Conferences & Talks Track (/conferences/, /talks/, #conference-spotlight) */
+.conf-spotlight-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 3px;
+  border: 1px solid var(--border-gold);
+  background: #0a1019;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.conf-spotlight-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.conf-spotlight-banner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px 14px;
+  background: linear-gradient(130deg, #0d1726 0%, #1d3557 100%);
+  color: #f8f5ec;
+}
+
+.lens-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 13px;
+  margin-bottom: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-gold);
+  border-radius: 4px;
+}
+
+.lens-bar-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  font-weight: 600;
+  margin-right: 2px;
+}
+
+.lens-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.lens-tab:hover {
+  border-color: var(--border-gold);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.lens-tab.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0b111c;
+  font-weight: 700;
+}
+
+.lens-tab.queued {
+  border-style: dashed;
+  color: var(--text-dim);
+  opacity: 0.85;
+  cursor: default;
+}
+
+.talk-card-row {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .talk-card-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.talk-card-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 3px;
+  border: 1px solid var(--border-gold);
+  overflow: hidden;
+  background: #0a1019;
+}
+
+.talk-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.transcript-panel {
+  margin-top: 24px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 14px 18px;
+}
+
+.transcript-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.transcript-body {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  max-height: 420px;
+  overflow-y: auto;
+  display: none;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.transcript-body.open {
+  display: block;
+}
+
+.transcript-line {
+  margin: 0 0 10px;
+}
+
+.transcript-ts {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gold);
+  margin-right: 6px;
+}
+

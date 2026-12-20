@@ -55,7 +55,7 @@ def verify_all(news_root: Path, site_root: Path) -> int:
     scripts_dir = news_root / "scripts"
     if str(scripts_dir) not in sys.path:
         sys.path.insert(0, str(scripts_dir))
-    from frontmatter import validate_frontmatter_document  # type: ignore
+    from frontmatter import CATEGORIES, split_document, validate_frontmatter_document  # type: ignore
     from people import validate_person_document  # type: ignore
 
     errors: list[str] = []
@@ -93,6 +93,31 @@ def verify_all(news_root: Path, site_root: Path) -> int:
                         errors.append(f"Invalid portrait dimensions/format on {img_path}: {im.format} {w}x{h}")
         except Exception as exc:
             errors.append(f"Person validation failed ({p_path.name}): {exc}")
+
+    # 2b. Verify wg21-news talks, 16:9 thumbnails, and transcripts
+    talks_dir = news_root / "talks"
+    talk_files = sorted(talks_dir.glob("*.md")) if talks_dir.is_dir() else []
+    for t_path in talk_files:
+        raw = t_path.read_text(encoding="utf-8")
+        try:
+            t_meta, t_body, t_supp = split_document(raw)
+            for req_k in ("talk_slug", "lens", "talk_title", "speakers", "conference", "conference_slug", "category", "canonical_url", "transcript", "published_at", "model", "artwork", "artwork_alt"):
+                if not t_meta.get(req_k):
+                    errors.append(f"Talk {t_path.name}: missing required frontmatter key {req_k!r}")
+            if t_meta.get("category") not in CATEGORIES:
+                errors.append(f"Talk {t_path.name}: invalid category {t_meta.get('category')!r}")
+            if not t_body.startswith("# ") or len(t_supp) != 4:
+                errors.append(f"Talk {t_path.name}: invalid body H1 or missing 4-tag XML supplement")
+            t_img = talks_dir / str(t_meta.get("artwork") or "")
+            with Image.open(t_img) as im:
+                w, h = im.size
+                if im.format != "JPEG" or abs((w / float(h)) - (16.0 / 9.0)) > 0.15:
+                    errors.append(f"Invalid talk thumbnail dimensions/format on {t_img}: {im.format} {w}x{h}")
+            t_tx = talks_dir / str(t_meta.get("transcript") or "")
+            if not t_tx.is_file():
+                errors.append(f"Talk {t_path.name}: missing paired transcript {t_tx}")
+        except Exception as exc:
+            errors.append(f"Talk validation failed ({t_path.name}): {exc}")
 
     # 3. Verify every HTML file in wg21-website-mockup (links, img srcs, boilerplate, C++ tag escaping)
     html_files = sorted(site_root.rglob("*.html"))
@@ -149,6 +174,7 @@ def verify_all(news_root: Path, site_root: Path) -> int:
 
     print(
         f"VERIFICATION PASSED: {len(ed_files)} editorials + artworks, "
+        f"{len(talk_files)} talk reviews + thumbnails, "
         f"{len(person_files)} people records, {len(html_files)} HTML pages (0 broken links, 0 boilerplate strings).",
         flush=True,
     )
