@@ -290,8 +290,8 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 15px 6px 14px;
-  flex-wrap: wrap;
+  padding: 15px 6px;
+  flex-wrap: nowrap;
 }
 
 .brand {
@@ -470,6 +470,206 @@ code {
 .nav-links a.active {
   color: #c9a456;
   text-decoration: none;
+}
+
+/* Progressive Masthead & Nav Breakpoints */
+@media (max-width: 1168px) {
+  .masthead-meta > span:nth-child(2),
+  .masthead-meta > span:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (max-width: 1056px) {
+  .masthead-meta > span:nth-child(4),
+  .masthead-meta > span:nth-child(5) {
+    display: none;
+  }
+}
+
+@media (max-width: 872px) {
+  .brand-tag,
+  .disclosure-end {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .nav-row {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .nav-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 15px;
+    min-width: 0;
+    padding-right: 8px;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links a {
+    white-space: nowrap;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+  }
+
+  .nav-row .btn-gold {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 740px) {
+  .nav-links {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent 100%);
+            mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent 100%);
+    padding-right: 14px;
+  }
+}
+
+@media (max-width: 712px) {
+  .masthead-meta > span:nth-child(1) {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .topbar {
+    position: static;
+  }
+
+  .masthead-frame {
+    inset: 4px 6px;
+  }
+
+  .masthead-wrap::after {
+    inset: 7px 9px;
+  }
+
+  .masthead-row {
+    padding: 11px 4px 12px;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand img {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-size: 17px;
+    white-space: nowrap;
+  }
+
+  .brand-disclosure {
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+
+  .masthead-meta {
+    gap: 6px;
+    font-size: 10px;
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+  }
+
+  .masthead-meta .btn-nav {
+    padding: 5px 9px;
+    font-size: 10.5px;
+  }
+
+  .masthead-meta .btn-icon {
+    padding: 5px 7px;
+  }
+
+  .nav-row {
+    padding: 5px 0;
+  }
+
+  .nav-links {
+    gap: 13px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .nav-row .btn-gold {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+}
+
+@media (max-width: 540px) {
+  .disclosure-pub {
+    display: none;
+  }
+}
+
+@media (max-width: 388px) {
+  .container {
+    padding: 0 8px;
+  }
+
+  .masthead-frame {
+    inset: 4px 3px;
+  }
+
+  .masthead-wrap::after {
+    inset: 7px 6px;
+  }
+
+  .masthead-row {
+    padding: 11px 3px 12px;
+    gap: 6px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .brand-name {
+    font-size: 15px;
+  }
+
+  .brand-disclosure {
+    font-size: 9.25px;
+  }
+
+  .masthead-meta {
+    gap: 5px;
+  }
+
+  .masthead-meta .btn-nav {
+    padding: 5px 7px;
+    font-size: 10px;
+  }
+
+  .masthead-meta .btn-icon {
+    padding: 4px 6px;
+  }
 }
 
 /* Front Page 3-column Layout with Breathing Room */

@@ -469,7 +469,7 @@ def render_shell_header(
                 <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
                 <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
               </div>
-              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a> &middot; No Endorsement, No Control</div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
             </div>
           </div>
           <div class="masthead-meta">
