@@ -31,7 +31,7 @@ Slim top bar displaying the active mailing badge alongside three urgent headline
 
 Sticky header presenting the gold wreath emblem, The WG21 Monitor: followed by italic *machine-assisted analysis of C++ standardization*, and the quiet disclosure line beneath (Independent of ISO & the Committee · Published by The C++ Alliance · No Endorsement, No Control). Right-hand telemetry shows today's date, the active C++29 draft target, the next paper submission cutoff countdown, a light/dark theme toggle, the Admin link (`/admin/review/`, shown to reviewers), and Sign In.
 
-The navigation bar pairs core Monitor tracks (Home, Editorials, Companies, Conferences) with shared `wg21.org` tabs (Papers, Discussion, Agora, Books, Community, About) and a gold Enhanced Mailings button on the right. On narrow screens the header scrolls cleanly without trapping viewport height, and secondary status labels collapse progressively.
+The navigation bar pairs core Monitor tracks (`Home`, `Editorials`, `Companies`, `Conferences`, `People`) with shared `wg21.org` tabs (`Papers`, `Discussion`, `Agora`, `Books`, `Community`, `About`) and a gold `Enhanced Mailings` button on the right. On narrow screens the header scrolls cleanly without trapping viewport height, and secondary status labels collapse progressively.
 
 ## 3. Three-Column Main Grid
 
@@ -44,21 +44,26 @@ Reverse-chronological news ticker merging newly published items across all four 
 - Lead Story: anchors the active mailing with working-group and draft pills, linked paper ID, serif headline, uncropped 16:9 graphite illustration and `<artwork-caption>`, summary deck (`<summary>`), three-bullet takeaways box (`<takeaways>`), linked Synthetic NB Desk (`/people/r-nb-desk/`) byline, full-article link, and primary paper link.
 - Sub-Leads (two across): text-only companion cards showing working-group and status pills, linked paper ID, clickable category link, serif headline, and inline-formatted `<summary>`.
 
-### Right Column: Calendar, Track Spotlights, Stewardship, and Debate Rank
+### Right Column: Calendar, Stewardship, and Debate Rank
 
 1. Next 2 Meetings & Cons: upcoming event panel combining confirmed ISO plenaries and major C++ conferences with venue banners, day countdowns, next paper cutoff timestamp, `/community/events/` link, and tentative future plenary cities.
-2. Company Spotlight: daily-rotating box featuring newly published or least-recently-shown company dossiers, Briefers, and Stakers, paired with an All Companies link to `/companies/` (`company.md`).
-3. Conference Spotlight: daily-rotating box featuring newly published or least-recently-shown talk reviews (with a clickable gold desk badge linking to `/people/r-<name>-desk/` and 16:9 thumbnail) and conference dispatches, paired with an All Conferences link to `/conferences/` (`conference.md`).
-4. Top Meeting Donors: stewardship panel highlighting ISO C++ Meeting Fund leads, recent plenary hosts and sponsors, and the Corporate Participation dashboard (`/corporate-participation/`).
-5. Most Debated in Active Mailing: ranked 1-to-5 list of the cycle's most contested or consequential proposals with linked paper IDs and authors.
+2. Top Meeting Donors: stewardship panel highlighting ISO C++ Meeting Fund leads, recent plenary hosts and sponsors, and the Corporate Participation dashboard (`/corporate-participation/`).
+3. Most Debated in Active Mailing: ranked 1-to-5 list of the cycle's most contested or consequential proposals with linked paper IDs and linked authors.
 
 ## 4. Lower Shelves and Footer
 
-### Shelf 1: Mailing Desk
+### Shelf 1: Track Spotlights (`#spotlights`)
 
-Three-column preview of 6 to 9 curated editorials from the active mailing, filterable in place by working-group pills (All, EWG, LEWG, CWG / LWG, Adopted) and headed by a synthetic-persona transparency bar linking to `/monitor/` and the raw mailing index.
+Full-width two-column shelf immediately below the three-column main grid so the top columns end on an aligned baseline:
 
-### Shelf 3: Community Wire
+- **Company Spotlight (`#company-spotlight`):** daily-rotating card featuring newly published or least-recently-shown company dossiers, Briefers, and Stakers, paired with an `All Companies ->` link to `/companies/` (`company.md`).
+- **Conference Spotlight (`#conference-spotlight`):** daily-rotating card featuring newly published or least-recently-shown talk reviews (with a clickable gold desk badge linking to `/people/r-<name>-desk/` and `16:9` thumbnail) and conference dispatches, paired with an `All Conferences ->` link to `/conferences/` (`conference.md`).
+
+### Shelf 2: Mailing Desk (`#mailing-desk`)
+
+Three-column preview of 6 to 9 curated editorials from the active mailing, filterable in place by working-group pills (All, EWG, LEWG, CWG / LWG, Adopted) and headed by a synthetic-persona transparency bar linking to `/monitor/`, `/people/` (`Editorial Desks & People ->`), and the raw mailing index.
+
+### Shelf 3: Community Wire (`#community-wire`)
 
 Four-column directory of external C++ ecosystem links (Blogs & Articles, Podcasts & Video, Compilers & Products, Standardization & Events) polled in the background every 15 to 20 minutes from `isocpp.org`, CppWeekly, and CppCast feeds. When an `isocpp.org` item lists generic staff authorship, split the feed title on its author separator to credit and link the real contributor on `/people/<slug>/`.
 

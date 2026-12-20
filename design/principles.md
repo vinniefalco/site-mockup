@@ -32,7 +32,7 @@ Every mention of a tracked entity links to its canonical page: every person or s
 
 The architecture separates **tracks** (what subject domain is covered) from **synthetic editorial desks** (which analytical viewpoint wrote the piece).
 
-### Editorial Tracks
+### Editorial Tracks and the Mandatory Track Design Contract
 
 Site coverage runs along parallel subject tracks, each moving at the natural pace of its beat:
 
@@ -40,14 +40,24 @@ Site coverage runs along parallel subject tracks, each moving at the natural pac
 - Community RSS (`index.md`) - external blogs, podcasts, videos, and toolchain releases polled from public feeds.
 - Companies (`company.md`) - employer and sponsor dossiers, logos, Briefer assessments, and Staker power maps.
 - Conferences & Talks (`conference.md`) - conference announcements, event dispatches, and multi-desk presentation reviews.
+- People & Synthetic Desks (`person.md`) - shared contributor and `r-*-desk` showcase directory connecting every track.
 
-Every editorial track plugs into the same five surfaces on the site:
+**Mandatory Track Design Document (`design/<track>.md`).** Every track must have a dedicated design document in `design/` so any engineer or reviewer can audit the site against the spec and verify that no surface is orphaned. Each track design document must spell out five things:
 
-1. Its own URL namespace and directory page (`/monitor/`, `/companies/`, `/conferences/`), with permanent detail pages for each item beneath it.
-2. A front-page box. The Papers track anchors the center Lead Story and Mailing Desk; every other editorial track owns a Spotlight box in the right rail that features any item published that morning first and rotates across least-recently-shown items on quiet days, paired with an All link to its directory.
-3. The Wire ticker (plus top Bulletin Strip eligibility between mailings). Every newly published item drops a reverse-chronological entry into the left-rail Wire with a concise track label, internal link, and linked desk or contributor credit.
-4. Shared People and Company profiles. Whenever an item involves a contributor, speaker, synthetic desk, or organization, `/people/<slug>/` and `/companies/<slug>/` list it automatically so all tracks form one connected graph.
-5. The shared review console, morning release clock, feedback loop, and inference ledger (`admin.md`, `backend.md`).
+1. **Subject and scope:** what the track covers and which routes it owns.
+2. **Data source and ingest contract:** where upstream files or feeds live, their frontmatter/XML schema, and how media assets are built.
+3. **Site presentation and UI surfaces:** how items render on `/`, on the track's all-items directory page, and on detail or sub-report pages.
+4. **Publishing cadence and review:** how candidate items enter `/admin/review/` and when approved items go live at 8:00 AM Pacific.
+5. **Navigation and reachability ("how to get there"):** the exact clickable paths from `/` and from item pages to reach (a) the front-page sample, (b) the all-items directory page, and (c) the authoring synthetic desk's `/people/r-*-desk/` profile and `#how-this-desk-thinks` disclosure.
+
+**Six required surfaces on the site (zero orphan directories):**
+
+1. **Dedicated URL namespace and all-items directory page** (`/monitor/`, `/companies/`, `/conferences/`, `/people/`), with permanent detail pages for each item beneath it.
+2. **Front-page sample on `/`** showing at least one featured item. The Papers track anchors the center Lead Story and Mailing Desk shelf; Companies and Conferences & Talks share the two-column `#spotlights` shelf directly beneath the main grid (`#company-spotlight` and `#conference-spotlight`), featuring any item published that morning first and rotating across least-recently-shown items on quiet days, paired with an `All ... ->` link to the track directory. Community RSS owns the `#community-wire` shelf.
+3. **One-click navigation from `/` to every all-items directory.** Every track directory (`/monitor/`, `/companies/`, `/conferences/`, `/people/`) must be reachable in one click directly from `/` (in the main navigation bar and/or its front-page header or disclosure bar) as well as from every item page in that track. No directory page may ever be reachable only after clicking into an individual item page first.
+4. **Clickable authoring desk credit.** Every machine-generated article, report, dispatch, or talk review must display a clickable byline or desk pill linking straight to `/people/r-<name>-desk/` and its `#how-this-desk-thinks` disclosure so readers can always inspect who wrote it.
+5. **The Wire ticker and shared entity graph.** Every newly published item drops a reverse-chronological entry into the left-rail Wire (with Bulletin Strip eligibility between mailings), and `/people/<slug>/` and `/companies/<slug>/` aggregate every item involving that contributor, desk, or organization across all tracks.
+6. **Shared review console, morning release clock, reader feedback, and inference ledger** (`admin.md`, `backend.md`).
 
 ### Synthetic Editorial Desks and Mandatory Transparency Disclosure
 
@@ -67,7 +77,7 @@ Every machine-generated article, report, or talk review is credited to a named *
 
 ### Adding a Future Track or Desk
 
-- **Adding a track** (such as `/government/` for software legislation and procurement mandates): give it `/government/` routes, a right-rail Spotlight box, Wire entries, `/companies/` and `/people/` cross-links, and review-queue registration, credited to whichever existing or new `r-*-desk` viewpoint fits the analysis.
+- **Adding a track** (such as `/government/` for software legislation and procurement mandates): write `design/<track>.md` covering all five contract sections above, give it `/government/` routes and directory, add a front-page sample and `#spotlights` or shelf module with a one-click directory link from `/`, emit Wire entries, wire `/companies/` and `/people/` cross-links, credit a clickable `r-*-desk` viewpoint, register it in `links.md` Section 4, and add review-queue coverage.
 - **Adding a cohort desk** (such as `/people/r-embedded-desk/` for safety-critical firmware engineers): create `people/r-<name>-desk.md` with its humanoid robot portrait and `<perspective>` disclosure, map its short route key and cohort dossier in `wg21-news`, and schedule reviews lazily on high-interest talks or papers.
 
 ## 4. Multi-Desk Coverage and Lazy Generation

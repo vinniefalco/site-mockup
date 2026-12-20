@@ -657,11 +657,13 @@ def render_shell_header(
     ed_cls = ' class="active"' if active_nav == "editorials" else ""
     co_cls = ' class="active"' if active_nav == "companies" else ""
     cf_cls = ' class="active"' if active_nav == "conferences" else ""
+    pe_cls = ' class="active"' if active_nav == "people" else ""
     admin_cls = "btn-nav btn-admin active" if active_nav == "admin" else "btn-nav btn-admin"
     home_href = "./" if rel_prefix == "" else rel_prefix
     ed_href = f"{rel_prefix}monitor/"
     co_href = f"{rel_prefix}companies/"
     cf_href = f"{rel_prefix}conferences/"
+    pe_href = f"{rel_prefix}people/"
     admin_href = f"{rel_prefix}admin/review/"
 
     b_links = "\n        &nbsp;&bull;&nbsp;\n        ".join(
@@ -723,6 +725,7 @@ def render_shell_header(
           <a href="{ed_href}"{ed_cls}>Editorials</a>
           <a href="{co_href}"{co_cls}>Companies</a>
           <a href="{cf_href}"{cf_cls}>Conferences</a>
+          <a href="{pe_href}"{pe_cls}>People</a>
           <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
           <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
           <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
@@ -1874,7 +1877,7 @@ def write_people_pages(
     rel_prefix = "../../"
     shell = render_shell_header(
         rel_prefix=rel_prefix,
-        active_nav="",
+        active_nav="people",
         active_mailing=active_mailing,
         masthead_date=masthead_date,
         breaking_items=breaking_items,
@@ -2313,7 +2316,7 @@ def write_people_pages(
     # Also generate /people/index.html directory page
     shell_people_dir = render_shell_header(
         rel_prefix="../",
-        active_nav="",
+        active_nav="people",
         active_mailing=active_mailing,
         masthead_date=masthead_date,
         breaking_items=breaking_items,
@@ -2931,6 +2934,8 @@ def write_front_page(
         <span><strong>Editorial Disclosure:</strong> Editorials below are generated from primary mailing papers by a synthetic National Body journalist pipeline and fact-checked against source text. <button class="feedback-trigger" type="button" data-feedback-target="Mailing Desk Card Summaries" title="Report issue on Mailing Desk summaries">Feedback</button></span>
         <div>
           <a href="monitor/"><strong>Browse All {len(editorials)} Editorials &rarr;</strong></a>
+          &nbsp;&middot;&nbsp;
+          <a href="people/"><strong>Editorial Desks &amp; People &rarr;</strong></a>
           &nbsp;&middot;&nbsp;
           <a href="https://wg21.org/mailing/{esc(active_mailing)}/" target="_blank" rel="noopener">Raw Mailing {esc(active_mailing)} &nearr;</a>
         </div>

@@ -11,7 +11,7 @@ Specification for the Companies track, covering employer and sponsor dossiers (`
 
 ## 2. Front-Page Company Spotlight and Wire Modes
 
-Following the track contract in `principles.md`, newly published Company dossiers, Briefers, and Stakers emit New Company, Briefer, or Staker entries into The Wire on release morning and take first priority in the right-rail Company Spotlight box.
+Following the track contract in `principles.md`, newly published Company dossiers, Briefers, and Stakers emit New Company, Briefer, or Staker entries into The Wire on release morning and take first priority in the `#company-spotlight` card inside the two-column `#spotlights` shelf directly below the main front-page grid.
 
 On mornings without a fresh company launch, Company Spotlight picks the least-recently-featured enriched company and cycles through its available modes (Company Dossier -> Briefer -> Staker) so returning readers see varied angles. Each Spotlight card shows the compact logo tile, company name, active mode pill, verdict badge, one-sentence thesis, contributor and finding counts, a direct link to the featured page, and an All Companies link to `/companies/`.
 
@@ -23,3 +23,10 @@ On mornings without a fresh company launch, Company Spotlight picks the least-re
 - Blank placeholder fallback: both company dossiers and Briefer/Staker report dockets render the organization's logo if available; until a logo clears review (or while a missing-logo todo awaits staff input), templates render a clean blank Golden Rectangle (1.618:1) placeholder inside the same framed plate so dossiers and reports publish without waiting on artwork.
 
 The static mockup reads existing public Briefer and Staker reports from `wg21-news/reports/` (normalized with YAML frontmatter, zero author-byline leaks, and trailing XML supplements `<wire-headline>`, `<summary>`, and `<takeaways>`) and shows Queued badges where reports are still pending; production models and enrichment workers live in `backend.md`.
+
+## 4. Publishing Cadence and Site Reachability
+
+- **Publishing cadence:** Company dossiers, transparent logos, Briefers, and Stakers pass human review independently in `/admin/review/` (`pending_review` -> 24-hour queue -> **8:00 AM Pacific** release). Dossiers and reports publish immediately with a blank Golden Rectangle placeholder if the logo is still in review.
+- **Front-page sample on `/`:** The `#company-spotlight` card in the `#spotlights` shelf (cycling across Company Dossier -> Briefer -> Staker modes) alongside Company / Briefer / Staker entries in The Wire.
+- **How to reach `/companies/`:** Click `Companies` in the top navigation bar on any page, click `All Companies ->` in the `#company-spotlight` header on `/`, or click `<- All Companies` on any company dossier or Briefer/Staker page. Individual dossiers are also linked from verified employer badges on `/people/<slug>/` and article dockets.
+- **How to reach the authoring desk:** Briefer and Staker report headers, sticky dockets, and Company Spotlight report views link directly to **Synthetic Analyst Desk** (`/people/r-analyst-desk/`) and its `#how-this-desk-thinks` disclosure.

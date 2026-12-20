@@ -32,3 +32,10 @@ Each source file at `wg21-news/output/<YYYY-MM>/<PAPER_ID>.md` (for default `r-n
 3. Four line-anchored XML supplement blocks appended after the prose (`<wire-headline>`, `<summary>`, `<takeaways>`, and `<artwork-caption>`). Because summaries and takeaways contain inline Markdown and C++ angle brackets like `<type_traits>`, parsers extract these blocks with line-anchored regular expressions rather than an XML DOM parser.
 
 Production database tables, lowercase internal paper ID storage, ingestion tasks, and the 3-to-4-per-day morning release algorithm live in `backend.md`.
+
+## 4. Publishing Cadence and Site Reachability
+
+- **Publishing cadence:** When a mailing batch arrives, `wg21-news` generates and fact-checks candidate editorials into `/admin/review/` (`pending_review`). Approved items enter the 24-hour queue and publish at **8:00 AM Pacific** at 3 to 4 articles per day across the month (governance first, then rotating across the ten technical categories).
+- **Front-page sample on `/`:** The Lead Story, two Sub-Leads, top Wire ticker entries, and the `#mailing-desk` filterable card shelf (`index.md`).
+- **How to reach `/monitor/`:** Click `Editorials` in the top navigation bar on any page, click `Browse All ... Editorials ->` in the `#mailing-desk` disclosure bar on `/`, or click `Editorials` in the header actions of paper and contributor pages.
+- **How to reach the authoring desk:** Click the linked desk byline (`Synthetic NB Desk` at `/people/r-nb-desk/`, or `r-dev-desk` / `r-student-desk` on multi-desk landmark papers) on the Lead Story, Wire entries, or article header and docket (`How this desk thinks ->`).

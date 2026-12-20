@@ -49,3 +49,10 @@ Each profile automatically aggregates every published item tied to that contribu
 Accents, punctuation, name spellings, and legacy desk slugs resolve through an alias list on each record (folding Gašper Ažman and Gasper Azman onto `gasper-azman`, and `synthetic-nb-desk` or `R. NB Desk` onto `r-nb-desk`) so committee headers, talk metadata, RSS titles, and `301` redirects merge cleanly onto one canonical profile.
 
 During human contributor portrait generation, up to two verified reference photos are stored in private admin storage (`backend.md`) for side-by-side human likeness check in `/admin/review/`, switching to the backlit shadowed silhouette in `make-portrait.md` whenever likeness or identity is uncertain.
+
+## 4. Publishing Cadence and Site Reachability
+
+- **Publishing cadence:** Contributor bios, portraits, robot desk art, and employer affiliations clear `/admin/review/` independently (`pending_review` -> 24-hour queue -> **8:00 AM Pacific** release) so profiles go live promptly while employer links attach once verified.
+- **Front-page sample on `/`:** Every track on `/` credits linked `/people/<slug>/` profiles - the Lead Story byline, Wire item credits, Most Debated author lists, Mailing Desk cards, `#conference-spotlight` desk pill, and Community Wire author links.
+- **How to reach `/people/`:** Click `People` in the top navigation bar on any page, click `Editorial Desks & People ->` in the `#mailing-desk` disclosure bar on `/`, or click `All People & Desks` in the header actions of any `/people/<slug>/` profile.
+- **How to reach `#how-this-desk-thinks`:** Open `/people/` and click any card in the **Synthetic Editorial Desks** showcase grid, or click any `r-*-desk` byline, Wire credit, or `How this desk thinks ->` docket link on an article, Briefer/Staker report, conference dispatch, or talk review.
