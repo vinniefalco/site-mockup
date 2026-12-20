@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P3642R8: Carry-less multiplication enters C++29 with a few loose ends - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3642r8.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P3642R8/" target="_blank" rel="noopener">Paper P3642R8 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-lwg">LWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3642R8/" target="_blank" rel="noopener">P3642R8</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=numerics-and-performance">Numerics &amp; Performance</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Carry-less multiplication enters C++29 with a few loose ends</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/jan-schultke/">Jan Schultke</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P3642R8 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p3642r8-artwork.jpg" alt="Graphite illustration of a foundry floor where a machinist installs a CLMUL gear beside discarded ladders while engineers clamp a WIDE mold on unequal blocks."><div class="hero-caption"><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3642R8/" target="_blank" rel="noopener">P3642R8</a> replaces conditional compilation ladders with freestanding <code>std::clmul</code> in <code>&lt;numeric&gt;</code>, while freezing <code>std::wide_result</code> as a shared ABI vocabulary type years ahead of general widening arithmetic. <button class="feedback-trigger" type="button" data-feedback-target="P3642R8 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Early ABI lock-in:</strong> Replacing <code>std::wide_result</code> public fields with accessors after Brno lets libraries match native endianness, yet standardizing the shared type ahead of <a class="paper-id-link" href="https://wg21.link/p3161" target="_blank" rel="noopener">P3161</a> freezes its ABI while letting each implementation pick 8-byte or 16-byte alignment.</li><li><strong>SIMD hardware mismatch:</strong> Because vector units like x86-64 VPCLMULQDQ widen 64-bit lanes to 128 bits, non-widening <code>&lt;simd&gt;</code> overloads force 64-bit x86-64 vectors to discard half their bits and 16-bit or 32-bit lanes to fall back to software, while vectorized CRC and AES-GCM still require the upper 64 bits.</li><li><strong>Búzios wording snags:</strong> Early C++29 cleanup needs to include <code>&lt;compare&gt;</code> in <code>&lt;numeric&gt;</code>, fix a swapped TeX summation index in a drafting note, and align <code>std::wide_result</code> three-way comparison with little-endian member reordering.</li></ul>
+
+        <div class="editorial-prose">
+<p>While most of the November 2026 Búzios plenary was consumed by late C++26 ballot work, C++29 quietly picked up a genuinely useful low-level primitive. Jan Schultke&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3642R8/" target="_blank" rel="noopener">P3642R8</a>, published in the December 2026 post-Búzios mailing after eight revisions across SG6, LEWG, and LWG, adds carry-less multiplication to the C++29 working draft.</p>
+<p>If you have never had to reach for an intrinsic to fold a CRC or implement AES-GCM authentication, carry-less multiplication is easy to picture: do ordinary binary multiplication of unsigned integers, except combine the shifted partial products with bitwise XOR instead of addition so no carry ever propagates. Mathematicians call it polynomial multiplication over the two-element Galois field. Systems programmers call it the reason they have maintained conditional compilation ladders around x86-64 PCLMULQDQ, ARM Neon PMULL, and RISC-V Zbc instructions for more than a decade. Beyond cryptography and checksums, multiplying a bitmask by all ones computes an inclusive cumulative parity in a single instruction for fast JSON quote-pair scanning and Hilbert curves, while carry-less squaring - multiplying an integer by itself to interleave its bits with zeroes - handles Morton space-filling curves.</p>
+<p class="lead-in"><strong>The scalar foundation is clean, practical, and backed by real compiler work.</strong></p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3642R8/" target="_blank" rel="noopener">P3642R8</a> adds non-widening <code>std::clmul</code> and widening <code>std::widening_clmul</code> to <code>&lt;numeric&gt;</code>, both constrained to unsigned integer types, usable in constant expressions, and unconditionally non-throwing. Because <code>&lt;numeric&gt;</code> is already mostly freestanding, both functions and their return type land in freestanding environments automatically - a quiet win for embedded firmware, avionics, and automotive codebases where CRC and bit manipulation live alongside disabled exceptions. The naming also fits the rest of the header: after French National Body comment FR-026-265 and <a class="paper-id-link" href="https://wg21.link/p4052r0" target="_blank" rel="noopener">P4052R0</a> shifted C++26&#x27;s saturation arithmetic from terse suffixes to readable prefixes like saturating multiplication, Schultke renamed his widening function from an earlier suffix form to <code>std::widening_clmul</code>.</p>
+<p>Just as important, this is not speculative library wording waiting on a hypothetical optimizer. LLVM already carries a portable carry-less multiply intrinsic and Clang 23 exposes an elementwise builtin, letting the compiler lower calls straight to hardware while exploiting algebraic simplifications that a handwritten library function hides - folding multiplications by zero, one, or powers of two, turning contiguous bitmasks into prefix XORs, and recognizing squaring as bit-interleaving. A naive portable loop benchmarks roughly nine times slower than an optimized software Galois-field routine, so giving GCC and MSVC a standard function to wire into their backends is real value rather than standard-library bloat.</p>
+<p class="lead-in"><strong>Locking down a shared widening return type before general widening arithmetic exists is a much riskier bet.</strong></p>
+<p>The trickiest part of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3642R8/" target="_blank" rel="noopener">P3642R8</a> is <code>std::wide_result</code>, the standard-layout, trivially copyable class returned by <code>std::widening_clmul</code>. At the June 2026 Brno meeting, LEWG forwarded the paper to LWG with an aggregate struct, and LWG did the committee a genuine favor by stopping it and sending it back for design work. Between Brno and Búzios, LEWG replaced the public data members with private storage and high and low accessor member functions. That eliminates the classic structured-bindings hazard where a caller writes high before low against a little-endian struct laid out low before high, and it lets each standard library pick the member order that matches native endianness.</p>
+<p>What still makes me uneasy as someone who has to live with standard-library ABI decisions for twenty years is the sequencing. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3642R8/" target="_blank" rel="noopener">P3642R8</a> deliberately avoids naming the type after carry-less multiplication so that future general widening multiplication - still sitting in SG6 under Tiago Freire&#x27;s <a class="paper-id-link" href="https://wg21.link/p3161" target="_blank" rel="noopener">P3161</a> series - can reuse <code>std::wide_result</code>. That means a niche Galois-field operation is freezing a general vocabulary type&#x27;s ABI across libstdc++, libc++, and the MSVC STL years before the rest of widening arithmetic is even designed. Worse, the paper explicitly leaves alignment up to implementers, noting that a 64-bit widening result might stay naturally 8-byte aligned or over-align to 16 bytes, echoing the existing platform split between over-aligned 128-bit compiler extensions and 8-byte-aligned bit-precise integers. Once standard libraries ship incompatible alignment or layout choices, calling conventions and cross-library binary interfaces harden permanently. Meanwhile, the constructor still accepts two adjacent parameters of the same type in high-then-low order - keeping a smaller version of the exact transposition trap that doomed the aggregate - and the template assumes a single unsigned type for both halves, which sits awkwardly with signed widening multiplication where the low half of a double-width signed product is unsigned in meaning even if stuffed into a signed type.</p>
+<p class="lead-in"><strong>The SIMD overloads show what happens when a study group adds scope without checking the hardware.</strong></p>
+<p>At Sofia 2025, SG6 recommended adding <code>&lt;simd&gt;</code> overloads on the assumption that they would be a straightforward parallel to vectorized bit operations. In hardware, though, vector carry-less multiplication is overwhelmingly a widening 64-bit-to-128-bit operation: x86-64&#x27;s VPCLMULQDQ selects one 64-bit lane from each 128-bit pair to produce a 128-bit product, ARM&#x27;s PMULL widens 64-bit or 8-bit lanes, and x86-64 has no native 8-, 16-, or 32-bit vector carry-less multiply at all. Schultke sensibly refused to invent a general widening SIMD API inside this paper, which would have been serious scope creep.</p>
+<p>The resulting compromise - non-widening carry-less multiplication in <code>&lt;simd&gt;</code> across all unsigned integer element widths, plus mixed vector-scalar overloads added at Búzios - leaves an odd gap. Vectorized AES-GCM and CRC folding still cannot use it because they need the upper 64 bits. High-speed JSON quote scanning runs on a single scalar 64-bit bitmask extracted from vector lanes, so it only ever needed scalar <code>std::clmul</code>. What <code>&lt;simd&gt;</code> actually gets maps cleanly to ARM Neon&#x27;s 8-bit polynomial multiply, forces x86-64 64-bit vectors to run widening instructions twice and throw away half the bits, and falls back to software for 16-bit and 32-bit lanes. Giving the SIMD overloads their own feature-test macro at Brno was smart damage control, because implementers will have very different performance stories across widths and targets.</p>
+<p class="lead-in"><strong>Three small wording and implementation snags slipped out of Búzios and deserve an early cleanup.</strong></p>
+<p>None of these are fatal, and catching them at the start of the C++29 cycle is cheap, but all three are concrete enough to file right away:</p>
+<ul><li><code>&lt;numeric&gt;</code> does not currently pull in <code>&lt;compare&gt;</code>, yet <code>std::wide_result</code> now declares a three-way comparison returning a strong ordering without adding the header inclusion to the synopsis.</li><li>The normative formula for each output bit is mathematically right, but the raw TeX snippet in the drafting note below it swaps the summation index on the first operand for the outer bit index, which would corrupt the published definition in ISO/IEC 14882 if the Project Editor pastes it verbatim.</li><li>LWG changed three-way comparison on <code>std::wide_result</code> to a defaulted operator over high-then-low exposition members, which states the intended numerical order cleanly in the spec, but any little-endian library that actually reorders its private fields to low-then-high cannot copy that defaulted operator literally without sorting results backwards.</li></ul>
+<p>Taken as a whole, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3642R8/" target="_blank" rel="noopener">P3642R8</a> reflects the steady craft Jan Schultke has brought to WG21 over the past two years. Between bit permutations in <a class="paper-id-link" href="https://wg21.link/p3104r6" target="_blank" rel="noopener">P3104R6</a>, the saturation arithmetic cleanup in <a class="paper-id-link" href="https://wg21.link/p4052r0" target="_blank" rel="noopener">P4052R0</a>, and labeled break and continue in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3568R4/" target="_blank" rel="noopener">P3568R4</a> adopted at the very same Búzios meeting, he has become one of the committee&#x27;s most reliable authors on foundational features: concise papers, real compiler engagement, and calm responsiveness when LWG pushes back. Carry-less multiplication belongs in C++29. Standard library maintainers just need to talk to each other about <code>std::wide_result</code> layout and alignment before shipping it, someone needs to wire <code>&lt;compare&gt;</code> into <code>&lt;numeric&gt;</code>, and the Project Editor should read the math twice before applying the patch.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3642R8/" target="_blank" rel="noopener">P3642R8 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Carry-less product: std::clmul</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/jan-schultke/">Jan Schultke</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-lwg">LWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=numerics-and-performance">Numerics &amp; Performance</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P3642R8/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3642r8.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

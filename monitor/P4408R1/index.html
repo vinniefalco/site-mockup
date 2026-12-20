@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4408R1: Fixing Silent Integer Wraparound in C++29 Quantities Costs Small Types Dearly - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4408r1.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4408R1/" target="_blank" rel="noopener">Paper P4408R1 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-sg">SG6</span><span class="pill pill-lewg">LEWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4408R1/" target="_blank" rel="noopener">P4408R1</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=numerics-and-performance">Numerics &amp; Performance</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Fixing Silent Integer Wraparound in C++29 Quantities Costs Small Types Dearly</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/mateusz-pusz/">Mateusz Pusz</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4408R1 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4408r1-artwork.jpg" alt="Graphite illustration of a measurement bureau counter with a width arch, wraparound dial, twin pouring cups over a cast press, stacked slips, and an equal-arm balance."><div class="hero-caption"><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4408R1/" target="_blank" rel="noopener">P4408R1</a> stops 100,000 metres from silently wrapping to -31,072 in <code>std::int16_t</code>, at the price of burying routine 16-bit sensor arithmetic under explicit <code>value_cast</code> calls. <button class="feedback-trigger" type="button" data-feedback-target="P4408R1 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Width beats conversion rank:</strong> Applying C++ list-initialization narrowing strictly between built-in integers preserves integer-to-floating-point ergonomics and keeps fixed-width aliases portable across Windows and 64-bit Linux, rejecting code only on platforms where truncation can actually happen.</li><li><strong>Small-integer promotion fallout:</strong> Because integer promotion widens every 8-bit and 16-bit addition to a signed int, routine <code>std::int16_t</code> sums and plain-literal initializations demand explicit <code>value_cast</code> calls while same-type unit-scaling wraparound still compiles silently.</li><li><strong>Exact comparison library snags:</strong> Adopting <code>std::cmp_less</code> mathematics fixes mixed-signedness ordering in Poll 3, but blocking signed-to-unsigned common types breaks <code>std::ranges::less</code> concepts and preventing cross-unit scaling overflow implies wider or division-heavy math on 32-bit targets.</li></ul>
+
+        <div class="editorial-prose">
+<p>Initialize a <code>std::int16_t</code> metre quantity with 100,000 metres in <a class="paper-id-link" href="https://wg21.link/p3045r10" target="_blank" rel="noopener">P3045R10</a>, the flagship quantities and units proposal targeting C++29, and the compiler will not blink. Your program compiles cleanly and quietly stores -31,072 metres. Compare minus one metre against one unsigned metre in the same draft, and the library happily reports that minus one is not less than one.</p>
+<p>That is the opening gut punch of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4408R1/" target="_blank" rel="noopener">P4408R1</a>, written by Mateusz Pusz for the post-Búzios 2026-12 mailing and aimed at SG6 and LEWG. <a class="paper-id-link" href="https://wg21.link/p3045" target="_blank" rel="noopener">P3045</a> already catches fractional truncation and non-integral unit scaling, so turning 1.5 metres into an integer metre quantity or squeezing 1,500 metres into integer kilometres is rejected at compile time. Yet when both representations are integers, <a class="paper-id-link" href="https://wg21.link/p3045r10" target="_blank" rel="noopener">P3045R10</a> simply copied <code>std::chrono::duration</code>, which checks the unit ratio and ignores the integer types completely. Aurora&#x27;s open-source Au library and Pusz&#x27;s own mp-units 2.x share the exact same blind spot.</p>
+<p>Pusz wants to close both holes now, without waiting for years on separate library traits. Earlier revisions of <a class="paper-id-link" href="https://wg21.link/p3045" target="_blank" rel="noopener">P3045</a> pointed to <a class="paper-id-link" href="https://wg21.link/p0870r8" target="_blank" rel="noopener">P0870R8</a> (a narrowing conversion trait recently forwarded toward LWG for C++29) and <a class="paper-id-link" href="https://wg21.link/p2509r1" target="_blank" rel="noopener">P2509R1</a> (a value-preservation trait still stalled in SG6). Neither fits out of the box anyway, because applying them across all representation types would reject converting an integer quantity to floating-point, breaking everyday code that initializes a double-precision quantity from an integer literal. Instead, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4408R1/" target="_blank" rel="noopener">P4408R1</a> applies C++&#x27;s existing list-initialization narrowing check strictly to pairs of built-in integer representations. If every value of the source integer type fits in the destination integer type on the compiling platform, the conversion stays implicit; otherwise, it is ill-formed and requires an explicit <code>value_cast</code> or rounding policy. Class-type representations, such as a range-checked safe integer wrapper, are left out of that gate and decide implicit versus explicit conversions through their own constructors.</p>
+<p class="lead-in"><strong>The width rule beats conversion rank on the exact point where cross-platform code hurts.</strong></p>
+<p>To his credit, Pusz does not pretend this buys free portability. Any rule that stops narrowing integer conversions will accept a program on one platform and reject it on another, because type aliases, literal types, and promoted arithmetic results vary across Windows, 64-bit Linux, and 16-bit embedded targets. Even banning every implicit conversion between distinct integer types fails portability, since a 64-bit fixed-width signed integer is long on 64-bit Linux and long long on Windows.</p>
+<p>That honesty makes his rejection of an integer-conversion-rank rule much more convincing than the usual committee hand-waving. A rank-based rule would reject converting an unsigned 16-bit integer to a signed long everywhere, even though no conforming implementation can lose a value there. Worse, for fixed-width standard integer aliases - the types cross-platform systems code actually uses - conversion rank is less portable than checking widths: converting long long to a 64-bit signed integer would fail on 64-bit Linux and pass on Windows under rank, while compiling cleanly on both under the width rule. Where widths genuinely diverge, such as converting long to int, the width rule compiles on Windows where both are 32 bits and breaks the build on 64-bit Linux where silent truncation could actually happen. If a build has to fail on a port, failing on the exact platform that would corrupt your data is the least bad failure mode available.</p>
+<p class="lead-in"><strong>The real bill lands on the very 8-bit and 16-bit code the paper sets out to protect.</strong></p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4408R1/" target="_blank" rel="noopener">P4408R1</a> motivates the change with sensor readings, hardware registers, and fixed-point formats stored in 8-bit and 16-bit integers. Read through to the costs, however, and you see how brutally C++&#x27;s own integer rules collide with that goal. Because C++ has no narrow integer literal suffixes and because integer promotion turns every 8-bit or 16-bit addition into a signed int, the proposed rule breaks routine small-integer code across the board. Initializing a 16-bit quantity from a plain literal like 42 metres stops compiling. Adding two 16-bit signed quantities and storing the sum back into a 16-bit signed quantity stops compiling. Adding two 16-bit unsigned quantities promotes to a signed int, which cannot be assigned back to any unsigned quantity without an explicit cast. Compound-assigning a plain integer literal fails, adding signed and unsigned quantities of the same width fails, and converting standard chrono seconds (guaranteed at least 35 bits wide) into a 32-bit integer seconds quantity fails too.</p>
+<p>Pusz flags the danger himself, and any veteran of safety-critical C++ will recognize it immediately: when the type system forces engineers to type <code>value_cast</code> on obviously benign lines, explicit casts stop serving as warning flags and turn into wallpaper. Worse, nobody should walk away thinking this makes small-integer quantities safe from wraparound. Converting 100 metres held in a <code>std::int16_t</code> into millimetres held in a <code>std::int16_t</code> still overflows silently, because the representation type did not change and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4408R1/" target="_blank" rel="noopener">P4408R1</a> leaves unit-scaling overflow untouched. Embedded and automotive teams get heavy cast friction on mundane arithmetic while still having to guard against scaling wraparound themselves.</p>
+<p class="lead-in"><strong>Exact integer comparisons are an easy yes, with two library snags SG6 and LEWG should not gloss over.</strong></p>
+<p>The cleanest part of the paper is its third straw poll, which Pusz wisely decouples from the conversion debate. Today, comparing two quantities converts both operands to their common type, which is why minus one metre compares not less than one unsigned metre and equal to 4,294,967,295 unsigned metres on 32-bit targets. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4408R1/" target="_blank" rel="noopener">P4408R1</a> proposes comparing integer-represented quantities, quantity points, and dimensionless numbers against raw integers as mathematical integers, matching the exact semantics of <code>std::cmp_less</code> and exact equality. Leaving a fresh C++29 library with broken mixed-signedness comparisons when C++20 already solved the integer problem would be indefensible.</p>
+<p>Two engineering edges in that comparison design still need real scrutiny before wording lands. First, once converting signed to unsigned quantities becomes ill-formed, mixed-signedness quantity pairs stop satisfying the standard cross-type comparison concepts, because those concepts require conversion to a common type. Direct less-than works and gives the right mathematical answer, yet <code>std::ranges::less</code> and standard Ranges algorithms reject the exact same operands. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4408R1/" target="_blank" rel="noopener">P4408R1</a> already had to work around that fallout for quantity points inside <a class="paper-id-link" href="https://wg21.link/p3045" target="_blank" rel="noopener">P3045</a> itself; every generic user library built on C++20 concepts will hit the same wall. Second, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4408R1/" target="_blank" rel="noopener">P4408R1</a> casually advertises that skipping operand conversion also prevents unit-scaling overflow during comparisons, so comparing three million kilometres against one metre in 32-bit integers produces the right answer even though three billion overflows 32 bits. Mathematically that is lovely, but for 64-bit integer representations across disparate unit prefixes it implies double-width multiplication or runtime division and remainder checks inside a basic comparison operator. Standard library maintainers and freestanding embedded users deserve to see the actual algorithm and codegen cost on 32-bit targets before promising overflow-free cross-unit comparisons in normative wording.</p>
+<p>As committee craft goes, this is the kind of paper you wish landed in every mailing. Pusz has spent nearly a decade building mp-units into a real multi-compiler reference implementation across GCC, Clang, and MSVC, discloses his backing from The C++ Alliance openly, and already implemented the breaking conversion rule on the mp-units v3 line rather than pitching untested theory. He also does the committee the favor of exposing <a class="paper-id-link" href="https://wg21.link/p3045r10" target="_blank" rel="noopener">P3045R10</a>&#x27;s missing helper concept definitions and laying out every ugly consequence of his own proposal in plain sight. A small piece of mid-cycle drift shows around the edges - <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4408R1/" target="_blank" rel="noopener">P4408R1</a> still targets <a class="paper-id-link" href="https://wg21.link/p3045r10" target="_blank" rel="noopener">P3045R10</a> while Pusz&#x27;s sibling units papers dated the same day already shifted to <a class="paper-id-link" href="https://wg21.link/p3045r11" target="_blank" rel="noopener">P3045R11</a> - and formal standardese still lies ahead.</p>
+<p>If I am sitting in SG6 or LEWG when these three polls come up, Poll 3 is an immediate yes once implementers confirm the cross-unit comparison cost and we accept the Ranges concept mismatch with eyes open. Polls 1 and 2 are genuinely hard. Silent wraparound from 100,000 metres to -31,072 is an ugly bug for a brand-new standard library to bless, yet burying 16-bit sensor arithmetic under reflexive <code>value_cast</code> calls is no free lunch either. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4408R1/" target="_blank" rel="noopener">P4408R1</a> deserves credit for putting the exact trade-off on the table without sugarcoating a single line of it.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4408R1/" target="_blank" rel="noopener">P4408R1 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Implicit Conversions Between Integer Representation Types</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/mateusz-pusz/">Mateusz Pusz</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-sg">SG6</span><span class="pill pill-lewg">LEWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=numerics-and-performance">Numerics &amp; Performance</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4408R1/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4408r1.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

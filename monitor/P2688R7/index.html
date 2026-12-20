@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P2688R7: Pattern Matching Finally Looks Like C++ - Now Comes the Systems Work - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p2688r7.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">Paper P2688R7 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-ewg">EWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">P2688R7</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=core-language">Core Language</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Pattern Matching Finally Looks Like C++ - Now Comes the Systems Work</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/michael-park/">Michael Park</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P2688R7 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p2688r7-artwork.jpg" alt="Graphite illustration of required and fallback pattern-matching valves in a greenhouse"><div class="hero-caption">Replacing postfix syntax with prefix <code>match</code> and ordinary declarations turned Hagenberg&#x27;s C++26 stall into a 33-11-2-0-0 Búzios consensus, shifting <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">P2688R7</a>&#x27;s C++29 test to headers, modules, and core wording. <button class="feedback-trigger" type="button" data-feedback-target="P2688R7 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Prefix Syntax Payoff:</strong> Placing contextual <code>match</code> up front and reusing ordinary C++ declarations with restricted initialization rules prevents silent <code>std::variant</code> conversion hijacking while passing Chromium and LLVM collision audits.</li><li><strong>Header and Protocol Drift:</strong> Housing reflection-backed customization traits inside <code>&lt;type_traits&gt;</code> risks pulling <code>&lt;meta&gt;</code> into freestanding builds, while <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">P2688R7</a> and library companion <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4688R0/" target="_blank" rel="noopener">P4688R0</a> already specify incompatible trait hooks and <code>std::variant</code> projections.</li><li><strong>Runtime and Toolchain Hurdles:</strong> Template-dependent <code>dynamic_cast</code> dispatch, residual states that fall through in void matches yet terminate in expressions, in-memory Clang tables that block C++20 module serialization, and unfinished core wording all require resolution before C++29.</li></ul>
+
+        <div class="editorial-prose">
+<p>Two winters ago in Hagenberg, EWG stopped <a class="paper-id-link" href="https://wg21.link/p2688r5" target="_blank" rel="noopener">P2688R5</a> from moving forward into C++26 on a split 20-11-6-13-5 vote. Most long-running language proposals respond to a setback like that by digging in, adding two pages of rationale, and trying again with the same syntax. Michael Park did the opposite. Between Hagenberg and Búzios he threw out the pieces that kept tripping everyone up - the postfix syntax, the dedicated binding keyword, the question-mark nullable shorthand, and the custom operator-precedence puzzles - rebuilt the feature around familiar prefix syntax and regular C++ declarations, brought the result to an open Clang design review in October 2026, and walked out of Búzios in November with a 33-11-2-0-0 EWG consensus. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">P2688R7</a>, landing in the December 2026 mailing, tightens that R6 reset and takes the first real swing at core-language wording for C++29.</p>
+<p>The redesign earns that turnaround. Code written against <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">P2688R7</a> actually reads like C++ instead of a borrowed functional language wedged into the grammar. Putting <code>match</code> out front lets the surrounding context distinguish a statement from an expression cleanly, so statement-style dispatches accept normal statements on the right side of the arrow, skip result-type deduction, and drop the awkward trailing semicolon that plagued R5. Keeping <code>match</code> as a contextual identifier rather than a reserved keyword also holds up better than many skeptics expected: an audit of Chromium and LLVM turned up no types named <code>match</code> and no existing code that collides with the new statement or expression forms, even with hundreds of ordinary functions sharing the name.</p>
+<p>Replacing the old binding keyword with ordinary C++ declarations is an even bigger win for anyone who cares about object lifetimes and value categories. C++ already has a precise vocabulary for copies, moves, references, forwarding, and concept constraints; inventing a second declaration syntax just for patterns was never going to age well. Pairing ordinary declarations with restricted initialization rules - rejecting arbitrary implicit conversions and narrowing promotions while allowing exact matches, qualification adjustments, and derived-to-base bindings - stops a <code>std::variant</code> holding both an integer and a floating-point number from silently hijacking later cases based on source order. Meanwhile, requiring braces whenever a pattern projects inside an alternative type draws a clean visual line between matching the wrapper object itself and matching the payload inside it, unifying raw pointers, smart pointers, optionals, expected values, and variants under one consistent rule.</p>
+<p>Several quiet adjustments in R7 show real sensitivity to day-to-day C++ maintenance. Downgrading redundant cases from hard language errors to recommended warnings removes a major footgun for generic code and evolving enumerations. Limiting the ban on non-trivial moves to guarded cases - where a failing guard would otherwise leave the subject moved-from before testing later cases - lets unguarded cases consume rvalues naturally. Suppressing argument-dependent lookup on predicate patterns closes a subtle lookup surprise, and separating required states from residual states handles a valueless <code>std::variant</code> with uncommon restraint: you are not forced to write boilerplate for an exceptional state on every match, yet if you do add a trailing wildcard to catch it, the compiler recognizes the fallback as useful rather than warning that it is dead code.</p>
+<p class="lead-in"><strong>Once you look past the cleaner surface syntax, however, four real systems-engineering problems stand between <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">P2688R7</a> and a shippable C++29 standard.</strong></p>
+<p>The first is a glaring header-graph problem. Customizing pattern matching for sum types and closed value domains runs through a new standard alternative-traits template whose state table stores reflection handles directly by value. In the Clang prototype, that traits template and its descriptor struct live inside <code>&lt;type_traits&gt;</code>. Pulling <code>&lt;meta&gt;</code> and reflection machinery into one of the most foundational, freestanding headers in the entire C++ ecosystem is a compile-time and dependency-graph red flag that library maintainers and freestanding users should push back on immediately. Even if the traits move to a dedicated header, every standard library header that supplies a specialization - from pointers and optionals to comparison categories and calendar types - will have to answer how it avoids dragging reflection overhead into translation units that never touch pattern matching.</p>
+<p>The second problem is already visible in this very mailing: the core-language paper and its brand-new library companion do not agree on the protocol they are standardizing. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">P2688R7</a> delegates library wording to <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4688R0/" target="_blank" rel="noopener">P4688R0</a>, co-authored with Zach Laine for LEWG in the same December mailing, yet the two documents describe incompatible contracts for open type-erased containers. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">P2688R7</a> splits explicit type selection and declaration initialization into two separate trait hooks and makes the empty-state query optional, whereas <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4688R0/" target="_blank" rel="noopener">P4688R0</a> defines only a single cast hook, declares the empty-state query mandatory, and still documents duplicate cases as hard errors under the older R6 rule. Even the <code>std::variant</code> specialization diverges in intent, with <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">P2688R7</a> promising an internal unchecked projection that adds no public library API while <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4688R0/" target="_blank" rel="noopener">P4688R0</a> calls a standard unchecked getter by name. Early-cycle drift is completely fixable, but splitting a tightly coupled language-library customization point across EWG and LEWG is one of WG21&#x27;s oldest ways of baking mismatches into the standard.</p>
+<p class="lead-in"><strong>The runtime semantics also hide sharp edges for regulated and resource-constrained codebases.</strong></p>
+<p>A bare class declaration pattern applied to a polymorphic object performs a runtime <code>dynamic_cast</code>, while pointer declaration patterns stay strictly static and require braced null projection before matching the pointee dynamically. The rationale for keeping pointers out of runtime casts is sound - mixing null pointer checks with failed downcasts in generic code creates genuine ambiguity - yet allowing bare declarations on references and values to silently cross from static dispatch to <code>dynamic_cast</code> carries its own cost. Inside a function template, the exact same pattern line changes from a zero-cost compile-time check to a runtime RTTI cast solely based on the argument type passed by a caller. Embedded, automotive, and game codebases that build with RTTI disabled need crisp, predictable behavior here, not generic helpers that silently require runtime type information on certain instantiations.</p>
+<p>Residual-state execution introduces a subtler trap. When a required domain is exhausted at compile time but a runtime value lands in a residual state - an out-of-range enumerator, an invalid calendar month, or a valueless <code>std::variant</code> - an unmatched void match silently falls through, while an unmatched value-producing match terminates the program. Calling out that difference clearly in prose is good, yet having the exact same missing runtime path silently continue in statement form and abort the process in expression form is the kind of behavioral cliff that safety-critical reviewers will probe hard. On top of that, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">P2688R7</a> carries a provisional non-returning handler syntax for expression matches purely as a workaround for diverging calls without exceptions, openly admitting it should be deleted if diverging expressions (<a class="paper-id-link" href="https://wg21.link/p3549r0" target="_blank" rel="noopener">P3549R0</a>) make C++29, while lean-handler ergonomics still assume do-expressions (<a class="paper-id-link" href="https://wg21.link/p2806r5" target="_blank" rel="noopener">P2806R5</a>) will arrive alongside it. Stacking tentative language features on top of two other unshipped proposals is a classic recipe for late-cycle snags.</p>
+<p>Then there is the gap between an impressive single-compiler prototype and multi-toolchain readiness. Having a live Clang branch on Compiler Explorer with Bruno Cardoso Lopes&#x27;s decision-tree codegen, Maranget-style exhaustiveness diagnostics, and real Chromium and LLVM parsing audits puts <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">P2688R7</a> miles ahead of most Evolution proposals. Credit where it is due: Michael Park does not hide what is still missing. Subject declarations are not implemented yet. Constant evaluation and tooling remain incomplete. The exception-pointer specialization is still an untested sketch. Most tellingly, AST serialization and C++20 module import do not work because multiple-subject products currently rely on an in-memory semantic table that cannot survive module boundaries or AST cloning. Meanwhile, GCC, MSVC, and EDG have not yet wrestled with the parsing lookahead, the case-local template instantiation model, or the operation-reuse rules across guards. And the proposed wording itself is barely off the starting line: it covers grammar productions and a handful of scope hooks, leaving the hardest normative specifications - usefulness-driven instantiation skipping, guarded lifetime rules, and side-effect-eliding projection reuse - completely unwritten.</p>
+<p class="lead-in"><strong>Still, it is hard not to respect how Michael Park has handled this marathon.</strong></p>
+<p>Pattern matching has been grinding through WG21 since <a class="paper-id-link" href="https://wg21.link/p1371r3" target="_blank" rel="noopener">P1371R3</a> and earlier, outlasting several committee cycles and multiple competing syntax camps. Watching an author absorb a tough C++26 defeat, walk away from years of sunk-cost syntax, keep an open compiler branch alive for peers to break, listen closely to frontend implementers outside WG21, and plainly list his own prototype&#x27;s module and wording holes is the exact engineering temperament a feature this large demands. Even the defense of choosing <code>match</code> over overloading <code>switch</code> is unusually fair-minded: it walks through how a dual-mode <code>switch</code> could theoretically defer implicit promotions, then shows cleanly why arbitrary lookahead, broken comma-subject habits, and hijacked loop breaks make a fresh contextual construct the lesser evil.</p>
+<p>C++ genuinely needs composable, exhaustive pattern matching, and for the first time in a decade the syntax on the page looks like something working C++ teams would gladly adopt rather than endure. Whether <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">P2688</a> actually ships in C++29 now depends on unglamorous systems work: getting <code>&lt;meta&gt;</code> out of <code>&lt;type_traits&gt;</code>, locking <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">P2688</a> and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4688R0/" target="_blank" rel="noopener">P4688</a> into one consistent protocol before EWG and LEWG drift apart, proving module serialization and non-RTTI behavior across more than one compiler frontend, and writing the thick stack of core wording that turns clean examples into an implementable specification. The design finally deserves the investment; now the engineering has to finish the job.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">P2688R7 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Pattern Matching with <code>match</code> and <code>case</code></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/michael-park/">Michael Park</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-ewg">EWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=core-language">Core Language</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p2688r7.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

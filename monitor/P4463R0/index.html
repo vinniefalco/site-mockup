@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4463R0: When Opting Into a C++ View Silently Hands Back a Dangling Reference - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4463r0.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4463R0/" target="_blank" rel="noopener">Paper P4463R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-sg">SG9</span><span class="pill pill-lewg">LEWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4463R0/" target="_blank" rel="noopener">P4463R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=standard-library">Standard Library</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">When Opting Into a C++ View Silently Hands Back a Dangling Reference</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/tomasz-kaminski/">Tomasz Kamiński</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4463R0 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4463r0-artwork.jpg" alt="Graphite illustration of a railway yard where an EXPRESS car dangles a broken chain on a BYPASS siding beside three parallel switch tracks."><div class="hero-caption">Checking <code>enable_view</code> in <code>viewable_range</code> turns C++26&#x27;s silent <code>ref_view</code> dangling trap into a compile-time error, once <code>views::all</code> aligns libc++ with libstdc++ and MSVC STL. <button class="feedback-trigger" type="button" data-feedback-target="P4463R0 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Dangling Optional Pipelines:</strong> Because <a class="paper-id-link" href="https://wg21.link/p3168r2" target="_blank" rel="noopener">P3168R2</a> unconditionally enabled <code>enable_view</code> for <code>std::optional</code> in C++26, optionals holding map entries or immutable values fail movability, reject rvalue adaptors, and silently wrap local lvalues in a dangling <code>ref_view</code>.</li><li><strong>Toolchain Wording Gap:</strong> Prototyping the <code>viewable_range</code> fix in libstdc++ caught a broken UTF transcoding view in GCC, yet the three-branch specification for <code>views::all</code> still lets LLVM&#x27;s libc++ accept and dangle on direct <code>views::all</code> calls that libstdc++ and MSVC STL reject.</li><li><strong>Backports and Optional Assignment:</strong> Backporting <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4463R0/" target="_blank" rel="noopener">P4463R0</a> as a C++20 and C++23 Defect Report breaks incomplete custom views while forcing awkward <code>ref_view</code> branches onto scoped helpers, and teaching <code>std::optional</code> destroy-and-emplace assignment in C++29 offers a cleaner follow-up than <a class="paper-id-link" href="https://wg21.link/p4346r1" target="_blank" rel="noopener">P4346R1</a>&#x27;s separate wrapper.</li></ul>
+
+        <div class="editorial-prose">
+<p>Try piping a temporary <code>std::optional</code> holding a standard map entry into a range adaptor under C++26, and the compiler rejects your code. Give that exact same optional a local variable name so you can inspect it on the line before returning the pipeline, and the compiler quietly accepts it - handing your caller a dangling reference and undefined behavior.</p>
+<p>That ugly asymmetry is the subject of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4463R0/" target="_blank" rel="noopener">P4463R0</a>, written by Tomasz Kamiński for the December 2026 post-Búzios mailing and paired with LWG 4639, which LWG triaged to LEWG at Búzios in November. It is a short, surgical library paper proposing a one-line change to the <code>viewable_range</code> concept, yet it exposes both a real hazard in C++26&#x27;s new optional-as-range support and an unexpected specification seam that still needs closing before the fix lands in the working draft.</p>
+<p class="lead-in"><strong>The bug lives in a quiet mismatch between opting into view semantics and actually satisfying them.</strong></p>
+<p>In C++ Ranges, range adaptors treat views and ordinary containers differently when building a pipeline. Views are meant to be cheap to move and copy, so adaptors store them by value; returning a view chain built from a local span or optional should never dangle. Ordinary containers like vectors are too expensive to copy implicitly, so when you pass an lvalue container into a pipeline, the library wraps it in a <code>ref_view</code> that holds a pointer back to the original object. Because cheapness and non-owning semantics cannot be deduced reliably from syntax alone, C++20 settled on an explicit opt-in trait, <code>enable_view</code> - tightened during C++20 ballot resolution after Germany&#x27;s DE 282 (LWG 3326) eliminated accidental false positives.</p>
+<p>The trouble is that <code>viewable_range</code> does not actually check <code>enable_view</code> on its fallback path. Instead, it asks whether the decayed type satisfies the full view concept, and if the answer is no, it falls straight through to the non-view rules: accept any lvalue by wrapping it in a <code>ref_view</code>, or accept a movable rvalue by moving it into an owning wrapper. A type satisfies the view concept only when it is a range, opts in via <code>enable_view</code>, and is movable. If a type opts into <code>enable_view</code> yet fails movability, the full view check returns false, sending it down the non-view branch. An rvalue is still rejected because it is not movable. An lvalue sails right through and silently gets borrowed by pointer.</p>
+<p>That flaw has been sitting quietly in the standard since C++20, mostly waiting for a user-defined view to miss a move operation. C++26 turned it into an everyday trap by adopting <a class="paper-id-link" href="https://wg21.link/p3168r2" target="_blank" rel="noopener">P3168R2</a>, which made every <code>std::optional</code> specialization a range and unconditionally set <code>enable_view</code> to true for all of them. In standard C++, movability requires move-assignment as well as move-construction. Any <code>std::optional</code> holding an immutable type or a struct with a constant member - including the key-value pair stored by an associative map - is move-constructible but not move-assignable. It therefore fails the view concept, rejects rvalue pipelines at compile time, and silently rewards the natural workaround of introducing a local variable with a dangling pointer.</p>
+<p class="lead-in"><strong>Prototyping on one standard library caught a real bug in GCC, yet left a subtle divergence across toolchains.</strong></p>
+<p>Kamiński&#x27;s proposed change replaces the negated view check on the fallback branch of <code>viewable_range</code> with a negated <code>enable_view</code> check. If a type explicitly claims view semantics, the library refuses to silently form a reference to it when it fails to be movable. Better yet, he did not stop at wording on paper: he prototyped the one-line patch in libstdc++ and ran GCC&#x27;s test suite against it. Beyond expected adjustments to the new optional range tests, the change immediately caught a real bug in libstdc++&#x27;s own internal UTF transcoding view, which had opted into view semantics while quietly failing movability. That is exactly the kind of empirical feedback that separates a real defect fix from armchair specification tuning.</p>
+<p>There is, however, a catch that a single-library prototype could not see. The standard specifies <code>views::all</code> through a three-branch rule: return a decayed copy if the decayed type models view, otherwise construct a <code>ref_view</code> if that expression is well-formed, otherwise construct an owning wrapper. Notice that the wording for <code>views::all</code> never mentions <code>enable_view</code>, and does not explicitly repeat a <code>viewable_range</code> requirement inside those three branches. Both libstdc++ and MSVC STL happen to constrain their <code>views::all</code> call operator on <code>viewable_range</code>, so the one-line patch makes both piped adaptors and direct <code>views::all</code> calls reject a non-movable <code>std::optional</code> lvalue on GCC and Microsoft&#x27;s standard library.</p>
+<p>LLVM&#x27;s libc++ does not. Its implementation of <code>views::all</code> follows the standard&#x27;s three branches literally, constraining the second overload only on the decayed type not modeling view and <code>ref_view</code> construction being well-formed - and <code>ref_view</code> itself deliberately stays unconstrained on <code>enable_view</code> because <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4463R0/" target="_blank" rel="noopener">P4463R0</a>&#x27;s own migration guide relies on explicit <code>ref_view</code> construction as the escape hatch. Ship <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4463R0/" target="_blank" rel="noopener">P4463R0</a> with only its current one-line edit, and a direct call to <code>views::all</code> on an lvalue <code>std::optional</code> holding a map entry becomes a compile error on libstdc++ and MSVC STL while continuing to compile and silently dangle on libc++. Before LEWG forwards this to LWG, the wording for <code>views::all</code> needs to be brought explicitly into lockstep with <code>viewable_range</code> so all three shipping standard libraries enforce the same boundary.</p>
+<p class="lead-in"><strong>The trickier question for SG9 and LEWG is not whether to fix C++26, but how far back to push the breakage and what comes next.</strong></p>
+<p>For C++26, applying this fix before optional range pipelines settle into production code is straightforward. Turning a silent dangling-reference bug into a compile-time diagnostic is the right default, especially when the language&#x27;s own error message on the rvalue form actively pushes programmers toward the dangling lvalue form. Backporting the change as a Defect Report to C++20 and C++23 carries a sharper trade-off. Any existing codebase with a custom view that accidentally omitted move-assignment - or any generic helper that pipes a local <code>std::optional</code> into an adaptor chain that never escapes the current scope - will stop compiling. In the custom-view case, breaking the build arguably does the user a favor by flagging a half-broken view, just as it did inside GCC. In the generic-helper case, the paper&#x27;s suggested workaround of explicitly wrapping non-movable optionals in a <code>ref_view</code> gets awkward fast: avoiding behavior changes for movable types means duplicating the pipeline behind a compile-time branch, and the standard library still lacks a dedicated reference adaptor in the views namespace.</p>
+<p>The most interesting architectural observation in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4463R0/" target="_blank" rel="noopener">P4463R0</a> actually sits near the end, in its brief survey of follow-up work. Most of the painful failures with <code>std::optional</code> happen not because the element type is truly immovable like a mutex, but because <code>std::optional</code> disables assignment whenever the contained type cannot be assigned, even when it is perfectly move-constructible. The Ranges library already solves that exact problem internally by destroying the old value and emplacing the new one, and <a class="paper-id-link" href="https://wg21.link/p4346r1" target="_blank" rel="noopener">P4346R1</a> proposes exposing that internal wrapper as a separate standard type. Kamiński points out that giving <code>std::optional</code> itself destroy-and-emplace assignment for non-assignable element types would keep existing assignable types untouched while making optionals of map entries and similar types genuine views without forcing users onto a second optional-like vocabulary type. That would still leave truly immovable types needing <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4463R0/" target="_blank" rel="noopener">P4463R0</a>, and any relaxation of optional assignment will need careful scrutiny around exception safety when emplacement throws after destruction, yet it is a far cleaner direction than multiplying near-duplicate wrapper types.</p>
+<p>This is classic Tomasz Kamiński work. As a Red Hat libstdc++ maintainer with a long run of concise, compiler-tested defect fixes like <a class="paper-id-link" href="https://wg21.link/p4144r1" target="_blank" rel="noopener">P4144R1</a> and <a class="paper-id-link" href="https://wg21.link/p4206r0" target="_blank" rel="noopener">P4206R0</a>, he writes short papers aimed at real bugs, tests them against a shipping standard library, and resists the temptation to bundle speculative redesigns into a bugfix. SG9 and LEWG should take the core fix for C++26, close the <code>views::all</code> specification gap so libc++ cannot diverge from libstdc++ and MSVC, and keep the optional-assignment follow-up cleanly separated for C++29.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4463R0/" target="_blank" rel="noopener">P4463R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">enable_view shouldn&#x27;t be ignored</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/tomasz-kaminski/">Tomasz Kamiński</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-sg">SG9</span><span class="pill pill-lewg">LEWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=standard-library">Standard Library</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4463R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4463r0.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

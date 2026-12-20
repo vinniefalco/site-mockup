@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4130R1: SD-4 Needs an Audit, and So Does P4130R1&#x27;s Rewrite - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4130r1.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">Paper P4130R1 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-wg21">Plenary</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">SD-4 Needs an Audit, and So Does P4130R1&#x27;s Rewrite</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4130R1 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4130r1-artwork.jpg" alt="Graphite illustration of an inspection desk where wax seals are pried from a manual beside a bound charter and jammed gears, overlooking an assembly chamber."><div class="hero-caption"><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a> holds WG21&#x27;s SD-4 orientation sheet against the 2026 ISO/IEC Directives, separating sovereign ballot rights from workshop habits while testing where prose rules meet room politics. <button class="feedback-trigger" type="button" data-feedback-target="P4130R1 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Authority and ballot rights:</strong> <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a> tags every SD-4 rule by its source of power and replaces misleading ballot warnings with the 2026 ISO/IEC Directives, affirming National Body negative votes, mandatory comment responses, and the eight-week JTC 1 appeal path.</li><li><strong>Plenary governance snags:</strong> The candidate text undercuts its own Saturday poll mandate by exempting items already approved by an explicit poll, while moving subgroup-chair confirmation to plenary Expert headcounts favors large employer delegations over SC 22&#x27;s one-country-one-vote balance.</li><li><strong>ISO media rule conflict:</strong> Permitting delegates to publish unattributed summaries of closed-session pros and cons in blog posts pushes directly against the 2026 Directives rule restricting public commentary on meeting discussions to leadership in official press contexts.</li></ul>
+
+        <div class="editorial-prose">
+<p>There is a peculiar piece of theater sitting on isocpp.org under a formal ISO/IEC WG21 document header. Standing Document SD-4 announces at the top that every participant in the C++ committee is expected to know its contents, then subtitles itself &quot;The &#x27;How We Work&#x27; Cheat Sheet&quot; and warns National Bodies that repeating an unsuccessful WG21 objection on a formal ISO ballot is &quot;out of harmony with the ISO Code of Conduct&#x27;s commitment to &#x27;accept group decisions&#x27;.&quot; Unlike SD-8 on standard library compatibility, which WG21 actually debated and passed by recorded plenary votes, SD-4 is maintained directly by the Convenor. Veterans treat it as an informal guide they can flex when convenient; newer delegates and smaller national delegations read its prohibitions as binding ISO law.</p>
+<p>In <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a>, &quot;Aligning SD-4 With ISO/IEC Directives&quot;, Vinnie Falco arrives in the December 2026 post-Búzios mailing to put that document under a bright light. Revised from an August R0 draft after sovereign National Bodies disapproved the first C++26 Draft International Standard in October and Herb Sutter&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4454R0/" target="_blank" rel="noopener">P4454R0</a> floated options that included stepping outside ISO altogether, the paper asks WG21 and its Convenor to separate binding international rules from local habits and offers drop-in replacement text across five parts of SD-4. It is a rare thing in a fraught mailing: a governance paper that brings concrete diffs instead of speeches, and invites the committee to adopt them in whole, in part, or with modifications.</p>
+<p class="lead-in"><strong>The core cleanup in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a> is overdue and hard to argue against.</strong></p>
+<p>Start with the authority tags. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a> proposes marking each rule in SD-4 according to where its power actually comes from: binding obligations from the 2026 ISO/IEC Directives, procedures adopted by a recorded WG21 plenary vote on an on-time paper, or non-binding guidance. That mirrors how WG21&#x27;s own Evolution policy documents already tell authors upfront what is advice and how to depart from it. More importantly, it stops an unvoted orientation sheet from borrowing the legal weight of ISO simply by wearing an official document number. Under ISO rules, deviations from official procedures require authorization from ISO leadership, not a quiet edit to a working group&#x27;s cheat sheet.</p>
+<p>The clearest win is ripping out SD-4&#x27;s lecture on National Body ballot comments. Under the unified 2026 edition of ISO/IEC Directives, Part 1, working-group sustained-opposition rules explicitly do not apply to National Body enquiry or approval ballots. Any sovereign country can vote negatively with technical comments, committees are required to respond to every comment received, and every attempt must be made to resolve negative votes - whether or not a WG21 subgroup previously voted the other way. Current SD-4 also omits formal ISO appeals altogether while warning delegates that escalating disagreements repeatedly erodes their credibility. Restating the real eight-week National Body appeal path up through JTC 1, the Technical Management Board, and the Council Board - including the real guardrails that individuals raise appeals through their National Body, draft appeals require questions of principle or institutional reputation, and technical work continues while an appeal is pending - simply replaces folklore with the actual rulebook.</p>
+<p>Two smaller fixes in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a> show practical judgment rather than ideological zeal. Instead of abolishing WG21&#x27;s 5pm evening-before cutoff for plenary objections, Falco keeps it - respecting ISO&#x27;s own principle that ambushing delegations with late tabled objections leaves no time to consult back home - and adds one narrow escape hatch: objections remain admissible after 5pm if they respond to a paper revision, motion text, or subgroup minutes that only appeared after 5pm. You cannot enforce a deadline against a document nobody was allowed to read before the clock ran out. Equally clean is requiring comparative survey or options papers to state plainly when one of their authors also co-authors a proposal being compared, rather than tucking shared authorship behind an &quot;et al.&quot; That costs two lines of prose and saves reviewers real time.</p>
+<p class="lead-in"><strong>Where <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a> trips is when it stops auditing SD-4 and starts redesigning WG21&#x27;s rooms.</strong></p>
+<p>Put Falco&#x27;s own candidate text under the same microscope he applies to current SD-4, and three mechanical snags show up right away. The sharpest sits in his replacement for closing-plenary unanimous consent. One sentence declares that unanimous consent applies only to editorial corrections, procedural motions, &quot;and items previously approved by an explicit poll.&quot; The very next sentence declares that substantive design, specification, and ballot-transmission motions require an explicit Favor, Against, and Neutral count. Nearly every substantive specification motion reaching Saturday closing plenary has already passed explicit polls in Evolution and Wording rooms. If &quot;previously approved by an explicit poll&quot; covers subgroup polls, the exception swallows the rule before the first Saturday lunch break; if it only means a prior plenary poll, the wording fails to say so.</p>
+<p>Even after fixing that drafting tangle, forcing explicit three-way counts on forty or fifty Saturday motions does not cure the parallel-track problem <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a> rightly diagnoses. A delegate who spent all week in Core or Library still has not read the papers coming out of five other rooms. Taking a formal show of hands does not turn an uninformed silence into informed consent; it turns silence into Neutral clicks and peer-following while chewing through plenary floor time. What actually helps cross-room delegates and domestic mirror panels is readable minutes documenting unresolved technical objections ahead of plenary - which <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a> also asks for, though relying on exhausted volunteer subgroup scribes to summarize technical dissent accurately every week is far easier to write into SD-4 than to sustain at a real meeting.</p>
+<p>The second snag is subtle and structural. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a> proposes moving subgroup chairs from indefinite Convenor appointments to open nomination and three-year renewable confirmation by WG21 plenary, while simultaneously demoting the familiar two-to-one subgroup advance threshold to a benchmark that a chair may depart from in either direction by writing a rationale in the minutes. Falco models the three-year cadence honestly on ISO&#x27;s rule for working-group Convenors, and he is careful to note that ISO leaves internal subgroups to WG21. What gets lost in translation is the electorate. SC 22 appoints the WG21 Convenor by one-country-one-vote, with confirmation from the Convenor&#x27;s National Body, and binds the Convenor to divest any national position. WG21 plenary runs on individual Expert headcounts under the Varna 2023 rule change. Handing subgroup-chair confirmation to plenary headcounts replaces Convenor discretion with periodic room-headcount elections - the exact attendance-weighted dynamic where large employer delegations already hold the most seats - while simultaneously widening a chair&#x27;s room discretion over what counts as consensus. Fixed terms are healthier than lifetime appointments, and opening up the Direction Group&#x27;s mandate is overdue, yet copying ISO&#x27;s calendar without its sovereign check can quietly create a new set of political incentives.</p>
+<p>The third snag is an outright blind spot in a Directives audit. Under protected materials, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a> proposes loosening SD-4 so delegates may publicly quote not just poll questions and numbers in papers and blog posts, but also &quot;unattributed summaries of technical pros and cons&quot; from closed minutes and reflectors. Unattributed technical trade-offs are genuinely helpful inside WG21 papers, mirror-committee briefs, and SC 22-cleared ballot dispositions. Yet the 2026 Directives include an explicit media rule forbidding participants from commenting publicly on the discussions, positions, or contributions made by others during meetings, reserving public statements on consensus to meeting leadership in official press contexts. Even current SD-4 lives uncomfortably close to that line. Inviting delegates to blog summaries of closed-session arguments under a plenary-voted rule pushes straight against an ISO restriction that <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a> never mentions, let alone tags.</p>
+<p class="lead-in"><strong>Editing the cheat sheet is worth doing, as long as nobody mistakes prose for governance.</strong></p>
+<p>Anyone reading <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a> in December 2026 has to read it with eyes open about where it comes from. Vinnie Falco is not a detached bystander filing a tidy editorial maintenance paper. To his credit, he lays his cards on the table in the disclosure: he leads The C++ Alliance, funds compiler work and fiscally sponsors EDG and Boost, runs wg21.org, and sits behind a massive wave of December papers challenging C++26 Contracts, coroutine tasks, and committee governance. National Bodies are rightly allergic to coordinated mailing blitzes, regardless of which faction runs them. Even so, judged strictly on what is on the page, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a> is far more disciplined than most committee reform proposals. It keeps its hands off domestic mirror-committee procedures, distinguishes genuine ISO rules from analogies instead of bluffing with clause citations, and softens its R0 posture into a modular menu WG21 can pick apart line by line.</p>
+<p>Just do not expect a cleaner SD-4 to fix the room by itself. SD-4 did not invent six concurrent tracks, unpaid dissent attrition, or single-company headcount concentration; it merely documented the workshop habits that hardened over thirty years of smooth publication ballots. Rewriting an orientation sheet removes bad excuses and stops smaller delegations from being misled about their sovereign rights on ballot, which is reason enough to take <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1</a> up on its invitation to adopt selectively. Strip out the improper claims about ballot comments, add the authority tags, document formal appeals, patch the post-5pm loophole, and require co-authorship disclosure. Then send the closing-plenary poll wording, the plenary-elected chair mechanism, and the public-blogging carve-out back for another pass before anyone stamps them as binding WG21 procedure.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">P4130R1 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Aligning SD-4 With ISO/IEC Directives</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-wg21">Plenary</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4130R1/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4130r1.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,141 +1,67 @@
-# The WG21 Monitor - Front Page Engineering Spec (`/`)
+# Front Page Specification (`/`)
 
-Engineering specification for the `wg21.org` front page (**The WG21 Monitor: _machine-assisted analysis of C++ standardization_**). Dedicated interior page specs live alongside this file:
+Layout and component specification for the `wg21.org` front page. Palette, URL design, track rules, human review, and morning scheduling inherit from `principles.md`. Companion specs live alongside this file:
 
-- `links.md` - Canonical link inventory, router map, and slug rules (`/` through `/companies/<slug>/{briefer,staker}/`)
-- `admin.md` - Human review console, 24h sign-off/rejection windows, portrait & logo verification, feedback re-evaluation, missing-info todos, and 8:00 AM PT daily publication queue
-- `company.md` - Companies directory, company dossiers, logos, front-page Company Spotlight, and Briefer/Staker report pages
-- `monitor.md` - All Editorials archive (`/monitor/`, `/monitor/<YYYY-MM>/`)
-- `editorial.md` - Full Editorial Detail page (`/monitor/<YYYY-MM>/<PAPER_ID>/`)
-- `person.md` - Contributor and synthetic desk profile pages (`/people/<slug>/`)
+- `principles.md` - master architecture, URL rules, tracks, multi-lens scheduling, and review model
+- `links.md` - canonical route inventory and slug normalization rules
+- `monitor.md` and `editorial.md` - Papers track archive (`/monitor/`) and editorial detail page
+- `company.md` - Companies track (`/companies/`), logos, Company Spotlight, Briefers, and Stakers
+- `conference.md` - Conferences track (`/conferences/`, `/talks/`), Conference Spotlight, and lens switcher
+- `person.md` - Contributor and synthetic desk profiles (`/people/<slug>/`)
+- `admin.md` and `backend.md` - human review console, publication queue, and Django implementation blueprint
 
----
+## 1. Visual Restraint on the Front Page
 
-## Visual System & Editorial Rules
+To keep 130-plus paper mailings scannable without visual clutter, imagery on `/` stays focused on four high-value places:
 
-- **Three-color discipline:** Midnight Navy/Slate (`#0a1019` / `#101826`), Antiqued Gold (`#c9a456` / `#8f6b22`), and Muted Rust (`#b55845` / `#963c2c`, reserved sparingly for the Lead Story top rule/pill, critical ballot/cutoff badges, and `1-5` ranked numerals). Light mode (archival parchment `#f3efe6` / `#fbf9f4` with dark-navy masthead) is the default; Dark mode (`[data-theme="dark"]`) uses the midnight-navy canvas with the same three-color discipline. Both themes set matching `color-scheme` and themed scrollbars (`#ece6d9` track / `#bfb6a2` thumb in light mode; `#0b111c` track / `#2b3c56` thumb in dark mode).
-- **Typography:** Georgia serif for headlines and the lowercase italic masthead subtitle (`machine-assisted analysis of C++ standardization`), system sans for body copy and the independence disclosure, and monospace for paper IDs, dates, working-group pills, and vote tallies.
-- **Working-group pills:** Match `wg21.org`'s existing `shared-vars.css` and `dark-theme.css` tokens (`pill-ewg`, `pill-lewg`, `pill-cwg`, `pill-lwg`, `pill-sg`, `pill-wg21`), scaled slightly smaller (`10px`, `padding: 1px 7px`, `border-radius: 5px`). Full-committee governance papers render as `Plenary` using `pill-wg21` styling rather than repeating `WG21`.
-- **Single-`WG21` rule:** `WG21` appears only once in the visible site chrome (inside `The WG21 Monitor`). Calendar cards (`Next Plenary`, `Istanbul Plenary`), the donors panel (`Top Meeting Donors`), disclosures, and footer copy refer to `ISO`, `the C++ Standards Committee`, or `Plenary`.
-- **Universal linking & deep-linking requirement:**
-  - **Independent URLs (no SPA view-switching):** Every page, editorial, archive filter state, contributor profile, company dossier, and full report MUST resolve to its own independent, shareable, crawlable URL (`/`, `/monitor/`, `/monitor/?category=<slug>`, `/monitor/<YYYY-MM>/<PAPER_ID>/`, `/people/<slug>/`, `/companies/`, `/companies/<slug>/`, `/companies/<slug>/briefer/`, `/companies/<slug>/staker/`) so readers can bookmark and deep-link directly into any piece of content.
-  - **Every paper number** anywhere on the page (`P2688R7`, `P2688R5`, `P4688R0`, `P4493R0`, etc.) links to its exact revision landing page: `/mailing/<YYYY-MM>/<PAPER_ID>/` (`target="_blank" rel="noopener"`).
-  - **Every author or editorial desk byline** (`Synthetic NB Desk`, paper authors, and `isocpp.org` community writers) links to an interior Contributor Profile page (`/people/<slug>/`, specified in `person.md`).
+- The Lead Story's 16:9 monochrome graphite illustration with a caption bar underneath.
+- Two narrow city or event banners inside the upcoming meetings calendar card.
+- The Company Spotlight logo tile (pure transparent graphic over a theme-aware contrast plate, or a serif monogram fallback).
+- The Conference Spotlight 16:9 talk or event thumbnail.
 
----
+Sub-lead cards, Mailing Desk cards, Most Debated rows, The Wire, and Community Wire stay text-only.
 
-## Image & Visual Asset Strategy
+## 2. Top Chrome
 
-Per-card thumbnails do not scale cleanly across 130+ papers per mailing. Images on the front page stay limited to two slots:
+### Bulletin Strip
 
-1. **Lead Story Hero (1 image per mailing cycle):**
-   - Bespoke 16:9 graphite editorial illustration (`static/img/artwork/<paper_id>-artwork.jpg`, prototyped with `assets/artwork/p2688r7-artwork.jpg`) framed in a subtle gold-bordered recessed mat (`.hero-media`) with a non-overlapping caption bar underneath.
-   - Alternative fallback: historical/committee archive photos or data-driven SVG/PNG telemetry visuals (for example an EWG poll breakdown bar or revision timeline).
-2. **Confirmed Meeting Banners (3 cities per year):** Static city/venue photos attached to `Meeting.image` (such as `meeting-3.jpg` for Istanbul).
+Slim top bar displaying the active mailing badge alongside three urgent headline links. Defaults to the current mailing's top curated dispatches, with flagship Company or Conference releases eligible between mailings.
 
-All secondary cards (Sub-leads, Mailing Desk, The Wire, Community Wire) remain text-only.
+### Masthead and Navigation
 
----
+Sticky header presenting the gold wreath emblem, The WG21 Monitor: followed by italic *machine-assisted analysis of C++ standardization*, and the quiet disclosure line beneath (Independent of ISO & the Committee · Published by The C++ Alliance · No Endorsement, No Control). Right-hand telemetry shows today's date, the active C++29 draft target, the next paper submission cutoff countdown, a light/dark theme toggle, the Admin link (`/admin/review/`, shown to reviewers), and Sign In.
 
-## Primary Data Sources
+The navigation bar pairs core Monitor tracks (Home, Editorials, Companies, Conferences) with shared `wg21.org` tabs (Papers, Discussion, Agora, Books, Community, About) and a gold Enhanced Mailings button on the right. On narrow screens the header scrolls cleanly without trapping viewport height, and secondary status labels collapse progressively.
 
-1. **`wg21-website` database & views** - `Mailing`, `Meeting`, `MeetingDate`, `EvalDocument`, `Organization`, `Donation`, `PaperAuthorship`, and `masthead_context()`.
-2. **`wg21-news` repository artifacts** - Monthly batch Markdown editorials at `output/<YYYY-MM>/<P####R#>.md`, generated by `scripts/generate_mailing.py`.
-3. **`isocpp.org` & ecosystem RSS feeds** - Public RSS/Atom feeds polled by a background worker and cached locally (never fetched during incoming HTTP requests).
+## 3. Three-Column Main Grid
 
----
+### Left Column: The Wire
 
-## Component Inventory (Front Page `/`)
+Reverse-chronological news ticker merging newly published items across all four tracks - mailing editorials (`<wire-headline>`), Company track launches (New Company, Briefer, Staker), Conference track launches (Conference, Talk Review), and cached external Community Wire posts. Each entry shows a two-part monospace label, a serif headline, and a linked author, desk, or organization byline with date.
 
-### 1. Bulletin Strip (`.breaking-bar`)
+### Center Column: Lead Story and Two Sub-Leads
 
-- **What it is:** A slim top bar aligned to the `.container` grid (`padding-top: 8px; padding-bottom: 8px;` so horizontal `24px` container padding is preserved) showing the active mailing badge and three headline links.
-- **Data shown:** Active mailing ID (`2026-12 Mailing`) and three short headline links (`P3097R4`, `P2688R7`, `P1000R9`).
-- **How to get it:** Query `Mailing.objects.published().order_by("-mailing_id").first()` and take the top three featured editorial headlines for that mailing.
+- Lead Story: anchors the active mailing with working-group and draft pills, linked paper ID, serif headline, uncropped 16:9 graphite illustration and `<artwork-caption>`, summary deck (`<summary>`), three-bullet takeaways box (`<takeaways>`), linked Synthetic NB Desk byline, full-article link, and primary paper link.
+- Sub-Leads (two across): text-only companion cards showing working-group and status pills, linked paper ID, clickable category link, serif headline, and inline-formatted `<summary>`.
 
-### 2. Masthead & Navigation (`.topbar`)
+### Right Column: Calendar, Track Spotlights, Stewardship, and Debate Rank
 
-- **What it is:** Sticky header establishing publication identity, explicit non-affiliation, cycle telemetry, and site navigation, with a `12px` `25%`-transparency (`75% var(--bg)`) bottom fade (`.topbar::after`) so scrolled content eases smoothly beneath the gold bottom border. On narrow viewports (`<= 620px`), `.topbar` switches to `position: static`, metadata drops progressively (`DRAFT: C++29` -> `JAN 14 CUTOFF` -> tagline & end-disclosure -> date -> publisher), and `.nav-links` scrolls horizontally on one row.
-- **Data shown:**
-  - **Masthead lockup:** Framed inside a thinner `1px` double-hairline scooped-corner gold border (`.masthead-wrap` / `.masthead-frame`, matching `wg21.org`'s `slim-banner.css` mask technique at `9px`/`7.5px` corner radii). Contains the WG21 gold wreath logo (`wg21-gold-logo.svg`), inline `The WG21 Monitor:` (`19px` serif) followed by italic *`machine-assisted analysis of C++ standardization`* (`14px` serif with `C++` capitalized), and the quiet disclosure line directly beneath (`Independent of ISO & the Committee · Published by The C++ Alliance · No Endorsement, No Control`, with `Independent of ISO & the Committee` at 75% white and `The C++ Alliance` linked to `https://cppalliance.org` with no underline).
-  - **Status & controls:** Current date, active Working Draft (`C++29`), next paper submission cutoff countdown (`JAN 14 CUTOFF (25D 19H)`), sun/moon icon theme toggle, `Admin` button (`/admin/review/`, visible only when `user.can_review`), and `Sign In`.
-  - **Navigation row (tightened vertical height, `padding: 5px 0`; `.btn-nav` and `.btn-gold` use `inline-flex` with `line-height: 1` for exact vertical centering):** Exact original site tabs plus `Editorials` and `Companies` (no anchor-scrolling section links):
-    - `Home` -> `/`
-    - `Editorials` -> `/monitor/`
-    - `Companies` -> `/companies/`
-    - `Papers` -> `/mailing/`
-    - `Discussion` -> `https://lists.wg21.org`
-    - `Agora` -> `/a/`
-    - `Books` -> `/books/`
-    - `Community` -> `/community/`
-    - `About` -> `/about/`
-    - Right-aligned CTA: `Enhanced Mailings ->` (`/mailing/`)
-- **How to get it:** Draft target and cutoff timestamp from site config or `MeetingDate`; auth state from existing `wg21_site` context.
+1. Next 2 Meetings & Cons: upcoming event panel combining confirmed ISO plenaries and major C++ conferences with venue banners, day countdowns, next paper cutoff timestamp, `/community/events/` link, and tentative future plenary cities.
+2. Company Spotlight: daily-rotating box featuring newly published or least-recently-shown company dossiers, Briefers, and Stakers, paired with an All Companies link to `/companies/` (`company.md`).
+3. Conference Spotlight: daily-rotating box featuring newly published or least-recently-shown talk reviews (with active lens badge and 16:9 thumbnail) and conference dispatches, paired with an All Conferences link to `/conferences/` (`conference.md`).
+4. Top Meeting Donors: stewardship panel highlighting ISO C++ Meeting Fund leads, recent plenary hosts and sponsors, and the Corporate Participation dashboard (`/corporate-participation/`).
+5. Most Debated in Active Mailing: ranked 1-to-5 list of the cycle's most contested or consequential proposals with linked paper IDs and authors.
 
-### 3. Left Column - The Wire (`.col-wire`)
+## 4. Lower Shelves and Footer
 
-- **What it is:** Reverse-chronological ticker mixing internal mailing coverage, newly published company intelligence (`NEW COMPANY`, `BRIEFER`, `STAKER`), and external C++ community posts.
-- **Data shown:** ~9-11 compact entries, each with a two-part monospace kicker (including linked `<PAPER_ID>` on mailing entries or `NEW COMPANY` / `BRIEFER` / `STAKER` on organization drops), serif headline, and clickable author/desk/company byline + date.
-- **How to get it:** Merge and sort by publication timestamp from cached `MonitorEditorial` records (using `wire_headline` parsed from `<wire-headline>`), newly published `Organization` / `CompanyReport` release events (`company.md`), and cached `ExternalFeedItem` records (`isocpp.org` + podcast feeds).
+### Shelf 1: Mailing Desk
 
-### 4. Center Column - Lead Story & Sub-Leads (`.hero-box`, `.sublead-grid`)
+Three-column preview of 6 to 9 curated editorials from the active mailing, filterable in place by working-group pills (All, EWG, LEWG, CWG / LWG, Adopted) and headed by a synthetic-persona transparency bar linking to `/monitor/` and the raw mailing index.
 
-- **What it is:** Flagship editorial analysis paired with two secondary dispatches directly underneath.
-- **Data shown:**
-  - **Lead Story:** Pills (`Lead Story`, `Synthetic Editorial`, WG pill + `C++29` pill), linked paper ID, title-case serif headline (`font-weight: 600`), uncropped 16:9 graphite artwork with caption underneath (`.hero-media`, populated from `<artwork-caption>` with inline Markdown + author/paper linking), summary deck (populated from `<summary>`), 3-bullet systems takeaways box (populated from `<takeaways>`), clickable `Synthetic NB Desk` byline, `Read Full Editorial ->`, and `Primary Paper` link.
-  - **Sub-Lead Cards (2-up):** Top row has WG/vote/editorial pills + linked paper ID on the left and a clickable category link (`/monitor/?category=<slug>`) on the right; below that, serif headline and 1-2 sentence `<summary>` rendered with inline Markdown (no bottom horizontal rule and no `Read ->` footer).
-- **How to get it:** Source prose, YAML frontmatter, and the four trailing XML supplement blocks (`<wire-headline>`, `<summary>`, `<takeaways>`, `<artwork-caption>`) from `wg21-news/output/<YYYY-MM>/<P####R#>.md` (schema in `monitor.md`), with a curation manifest or admin flag pinning the Lead Story and two Sub-Leads per mailing cycle.
+### Shelf 2: Community Wire
 
-### 5. Right Column - Next 2 Meetings & Cons (`#calendar`)
+Four-column directory of external C++ ecosystem links (Blogs & Articles, Podcasts & Video, Compilers & Products, Standardization & Events) polled in the background every 15 to 20 minutes from `isocpp.org`, CppWeekly, and CppCast feeds. When an `isocpp.org` item lists generic staff authorship, split the feed title on its author separator to credit and link the real contributor on `/people/<slug>/`.
 
-- **What it is:** Upcoming schedule box showing the next two upcoming events (mixing major C++ conferences and official ISO plenaries), paper cutoff countdown, and tentative 2027-2028 cities.
-- **Data shown:**
-  - Two uniform `82px`-banner event cards (`C++Online 2027` + `Istanbul Plenary` with `meeting-3.jpg` and high-contrast light-on-dark overlay pills) showing dates, venue/format, and `IN N DAYS` countdown.
-  - Paper cutoff strip (`Jan 14, 14:00 UTC` + remaining days/hours).
-  - Link to `/community/events/` and 1-line tentative schedule (`Sofia · Budapest · Kona`).
-- **How to get it:** Query `wg21_site.models.Meeting` (`status="confirmed"`, `start_date >= today`, ordered by `start_date`, plus `status="tentative"` for the summary line), merged with a lightweight `Conference` table or curated `isocpp.org/blog/rss/category/events` entries, sliced to `[:2]`.
+### Standards Track Strip and Footer
 
-### 6. Right Column - Company Spotlight (`#company-spotlight`)
-
-- **What it is:** Daily-rotating spotlight box (`08:00 AM PT`) showcasing one company dossier, **Briefer** report, or **Staker** report, paired with an **`All Companies ->`** (`/companies/`) springboard button (specified in `company.md`).
-- **Data shown:** Verified company logo (or monogram fallback), company name, active spotlight mode pill (`Company Dossier`, `Briefer`, or `Staker`), prognosis/verdict badge, one-sentence thesis, telemetry line, and direct link to the featured page.
-- **How to get it:** Prioritizes any newly published `Company`, `Briefer`, or `Staker` released on that morning's 08:00 AM PT tick; otherwise selects the least-recently-featured enriched company and rotates across its available showcase modes.
-
-### 7. Right Column - Top Meeting Donors (`#donors`)
-
-- **What it is:** Stewardship and funding panel spotlighting Meeting Fund contributors and linking to `/corporate-participation/` and organization dossiers (`/companies/cpp-alliance/`, `/companies/standard-cpp-foundation/`).
-- **Data shown:** Current featured fund lead (`2026 Meeting Fund` - `The C++ Alliance`, `$10,000`, displaying the pure transparent crest inside a Golden Rectangle `62x38` `.donor-hero-logo` plate linking to `/companies/cpp-alliance/`), recent meeting hosts/sponsors (`Mendel University`, `Phil Nash · Std C++ Foundation`, `Chaos · C++ Alliance`, `Woven by Toyota · Nokia · WorldQuant · EDG`), and Corporate Participation Tracker link.
-- **How to get it:** Combine `meeting_fund` contributor data (`wg21_site/views.py`) with `Organization`, `Donation`, and `PaperAuthorship` aggregations (`landing()` and `_render_corporate_participation()`). Confirm public vs. `can_access_committee_tools` visibility before exposing corporate tracker figures to anonymous visitors.
-
-### 8. Right Column - Most Debated in `2026-12` (`.ranked-list`)
-
-- **What it is:** Ranked `1-5` list of the highest-signal papers in the active mailing.
-- **Data shown:** Muted-rust rank numeral (`1-5`), editorial headline, and monospace meta line with linked paper ID (`/mailing/<YYYY-MM>/<PAPER_ID>/`) and clickable author name when present.
-- **How to get it:** Driven by mailing curation flags, Agora21/PaperLint heat scores, or editorial traffic counts.
-
-### 9. Shelf 1 - `2026-12` Mailing Desk (`#mailing-desk`)
-
-- **What it is:** Filterable 3-column preview of synthetic journalist paper analyses for the active mailing, headed by Working Group filter pills (`All`, `EWG`, `LEWG`, `CWG / LWG`, `Adopted`) and an AI editorial transparency bar linking to `/monitor/` (`Browse All 134 Editorials ->`) and `/mailing/<YYYY-MM>/`.
-- **Data shown:** Text-only cards matching the Sub-Lead layout: exact `wg21.org` WG/status pills + linked paper ID at top-left, clickable category link (`/monitor/?category=<slug>`) at top-right, serif headline, and `<summary>` rendered with inline Markdown (no horizontal footer rule or `Read ->`).
-- **How to get it:** Slice the top 6-9 curated or newest `MonitorEditorial` rows for the current mailing, enriched with `EvalDocument` / `Mailing.extra` WG tags.
-
-### 10. Shelf 2 - Community Wire (`#community-wire`)
-
-- **What it is:** A 4-column external link directory modeled on `isocpp.org` (`Blogs & Articles`, `Podcasts & Video`, `Compilers & Products`, `Standardization & Events`).
-- **Data shown:** 4-5 items per column showing external title, clickable author/source link (`/people/<slug>/`), and date.
-- **How to get it:** Poll and cache public RSS feeds on a 15-30 minute background schedule:
-  - `https://isocpp.org/blog/rss/category/articles-books` (and `/blog/rss/category/news`)
-  - `https://isocpp.org/blog/rss/category/video-on-demand`
-  - `https://feeds.feedburner.com/CppWeekly`
-  - `https://feeds.feedburner.com/CppChat`
-  - `https://isocpp.org/blog/rss/category/product-news`
-  - `https://isocpp.org/blog/rss/category/standardization` and `/blog/rss/category/events`
-- **Observed `isocpp.org` RSS parsing rules:**
-  - `<pubDate>` gives UTC timestamps; `<dc:subject>` gives categories.
-  - `<dc:creator>` frequently defaults to `Blog Staff`. Split `<title>` on ` -- ` (`&#45;&#45;`, e.g. `C++26: the new debugging header -- Sandor Dargo`) to extract `(clean_title, author)`, falling back to `<dc:creator>` when absent, and optionally extract the author's direct blog URL from `<description>` (`<blockquote><h3><a href="...">`).
-  - Deduplicate across feeds by `<guid>` or canonical link, respect `ETag` / `Last-Modified`, and serve stale-while-error from cache.
-
-### 11. Standards Track & Footer
-
-- **Standards Track (`.track-strip`):** Pills from `C++98` through `C++29` with the active working draft highlighted.
-- **Footer:** Non-affiliation notice (`This site is not affiliated with ISO or the C++ Standards Committee.`), copyright, and links to `/terms-of-service/`, `/privacy-policy/`, and `/terms-of-service/#attributions`.
+Chronological strip from C++98 through C++29 highlighting the active working draft, above a quiet footer with the non-affiliation notice, copyright, `/terms-of-service/`, `/privacy-policy/`, and `#attributions`.

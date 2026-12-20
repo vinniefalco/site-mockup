@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4423R1: Strict Contracts After the First Real Audit - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4423r1.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4423R1/" target="_blank" rel="noopener">Paper P4423R1 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-ewg">EWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4423R1/" target="_blank" rel="noopener">P4423R1</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=contracts-and-safety">Contracts &amp; Safety</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Strict Contracts After the First Real Audit</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4423R1 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4423r1-artwork.jpg" alt="Graphite illustration of a mechanic bolting flanges along a conduit labeled CONVEYOR beneath a lifted STRICT gauge while two inspectors debate unequal twin manometers."><div class="hero-caption"><a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a>&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4423R1/" target="_blank" rel="noopener">P4423R1</a> seals seven side-effect escape routes in GCC&#x27;s <code>conveyor</code> prototype, exposing the harder C++29 trade-off between declaration-checked contract proofs and portable compilation across toolchains. <button class="feedback-trigger" type="button" data-feedback-target="P4423R1 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Hardened library trial:</strong> Marking 204 declarations across 44 libstdc++ headers with <code>conveyor</code> converts 478 of 509 hardened checks into strict assertions and lifts 60 into caller-checked preconditions, while 31 checks in atomics, smart pointers, filesystem paths, futures, and latches stay behind.</li><li><strong>Viral liveness tax:</strong> Every <code>conveyor</code> call demands compile-time object-liveness proofs that push callers taking a <code>std::vector</code> reference to add <code>conveyor</code> or trust assertions just to query size, even as pass-by-value views like <code>std::span</code> still smuggle writes.</li><li><strong>Portability and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324</a> coupling:</strong> Leaving mandatory flow-proof boundaries &quot;To be supplied&quot; threatens cross-vendor portability across GCC, Clang, MSVC, and EDG, while tying strict predicates to <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324</a>&#x27;s replacement of C++26 contract evaluation raises the C++29 bar unnecessarily high.</li></ul>
+
+        <div class="editorial-prose">
+<p>The thirteen-bullet revision history at the top of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4423R1/" target="_blank" rel="noopener">P4423R1</a> reads like the aftermath of a hostile code review, because that is exactly what it is. Landing in the December 2026 post-Búzios mailing for EWG, Ville Voutilainen&#x27;s update on strict contracts and conveyor functions follows Joshua Berne&#x27;s pre-Búzios teardown in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4445R0/" target="_blank" rel="noopener">P4445R0</a>, which pointed a live snapshot of Voutilainen&#x27;s GCC prototype at a battery of nasty edge cases and watched it crack. In R0, a strict predicate could still mutate caller state through seven separate escape routes, crash on signed-integer division overflow, quietly invoke exempted GCC built-ins like printf and malloc, and slip past unsound disagreements between the prototype&#x27;s own static analyzers.</p>
+<p>To Voutilainen&#x27;s credit, he did not brush that off as prototype noise. Alongside his point-by-point response in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4520R0/" target="_blank" rel="noopener">P4520R0</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4423R1/" target="_blank" rel="noopener">P4423R1</a> narrows R0&#x27;s sweeping promise of total freedom from undefined behavior to a concrete list, closes the seven side-effect routes, locks down the allowed built-ins, adds overflow proofs for counted loops, and backs every claim with updated Compiler Explorer links. That turnaround makes R1 much more valuable to read than R0 ever was. Once the easy implementation bugs are gone, the remaining friction tells you what strict contracts actually cost in real C++.</p>
+<p class="lead-in"><strong>The core idea is straightforward to explain to any working engineer, even if the compiler machinery underneath is anything but.</strong></p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4423R1/" target="_blank" rel="noopener">P4423R1</a> implements the conveyor-function lineage introduced by Gabriel Dos Reis in <a class="paper-id-link" href="https://wg21.link/p2680" target="_blank" rel="noopener">P2680</a> and <a class="paper-id-link" href="https://wg21.link/p3285" target="_blank" rel="noopener">P3285</a> and championed for static analysis by Voutilainen in <a class="paper-id-link" href="https://wg21.link/p3362" target="_blank" rel="noopener">P3362</a>. Instead of adding dedicated predicate syntax to every contract assertion, it plugs strictness into the library control-object model of its companion paper <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324</a>: a control object declares at compile time that its predicate is strict, so strict and ordinary contracts can sit side by side without changing the surface grammar. A strict predicate may call only functions marked with the trailing <code>conveyor</code> specifier (or templates whose eligibility is deduced automatically, much like conditional exception specifications), plus a small allowlist of compiler built-ins.</p>
+<p>Inside a <code>conveyor</code> function or strict predicate, the compiler enforces two things. First, it runs flow analysis to rule out a named set of undefined behaviors - division and remainder by zero, minimum-integer signed division by minus one, out-of-range shifts, signed arithmetic overflow, out-of-range float-to-integer conversions, unsequenced writes, out-of-bounds indexing, invalid dereferences, and inactive union-member accesses - while openly excluding data races and unbounded recursion. Second, it enforces two declaration-only rules so side effects cannot leak across translation units: <code>const</code> becomes deep inside conveyor code (no writing through mutable members, pointer members of a const object, or casts that strip const), and a strict predicate may grant write access only to objects it created itself. Where the analyzer cannot prove a fact the programmer knows, a never-proven assertion lets the author declare the fact trusted while still checking that evaluating the predicate itself stays safe. For arithmetic, predicates lean on C++26&#x27;s saturating operations, which clamp instead of overflowing.</p>
+<p>What makes this paper stand out from years of abstract safety debates is the standard-library experiment backing it. On a public GCC fork applied to libstdc++, 204 functions and templates across 44 headers carry the <code>conveyor</code> specifier. Under an opt-in strict mode, 478 of the library&#x27;s 509 hardened checks become strict assertions without being rewritten, and 60 of them lift onto function declarations as preconditions that callers can be checked against. Guard an index check before subscripting a <code>std::vector</code>, and the compiler proves the call satisfies the precondition from declarations alone, even when the callee&#x27;s body lives in another translation unit.</p>
+<p class="lead-in"><strong>Once the R0 bugs are cleared out, four structural trade-offs are still sitting right in the middle of the room.</strong></p>
+<p>Each of them is a genuine design cost of bolting a sound, declaration-checked proof subset onto C++&#x27;s memory model rather than a leftover prototype slip:</p>
+<ul><li>Every <code>conveyor</code> function implicitly demands compile-time proof that its object and reference parameters refer to live objects, so in strict library mode an ordinary function taking a <code>std::vector</code> by reference cannot even query its size without either becoming <code>conveyor</code> itself or inserting an unchecked trust assertion.</li><li>Two soundness holes stay openly unclosed by design: pass-by-value views carrying non-const pointers such as <code>std::span</code> can still smuggle writes past declaration-only checking, and liveness tracking assumes a caller&#x27;s hidden aliases will not destroy an object behind an ordinary function call.</li><li>Building with wrapping-overflow flags like <code>-fwrapv</code> silently disables signed-overflow proofs because overflow ceases to be undefined behavior, while composing saturating arithmetic helpers can clamp intermediate terms and quietly change the mathematical condition the author meant to check.</li><li>Program well-formedness now depends on what a compiler&#x27;s flow analyzer can prove about value ranges, counted loops, and accessor comparisons, yet the wording section consists of three words (&quot;To be supplied&quot;) that leave GCC, Clang, MSVC, and EDG with no portable contract for where mandatory proofs end.</li></ul>
+<p>That last point is the sharpest red flag from a multi-toolchain and regulated-industry perspective. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4423R1/" target="_blank" rel="noopener">P4423R1</a> describes running two independent analysis engines inside GCC - one over front-end syntax trees and one over GCC&#x27;s middle-end intermediate representation - and testing them against each other across the suite. As a research technique, cross-checking two engines is smart; it caught real soundness bugs. As a candidate ISO specification, it exposes the core portability hazard. When two compilers disagree on an optional static-analysis warning, teams tune their CI and move on. When Clang or MSVC rejects a counted loop or range expression that GCC accepts as &quot;provably&quot; overflow-free, standard C++ stops compiling across vendors. Embedded forks, safety-certified automotive toolchains, and long-lived multi-platform codebases cannot afford compilation rules defined by whichever compiler has the cleverer range prover.</p>
+<p>The standard-library numbers deserve a cool second look as well. Converting 478 of 509 hardened macro assertions inside libstdc++ bodies shows that bounds and emptiness checks really are natural strict predicates. Even so, the 31 checks left behind live in atomics, smart pointers, filesystem paths, futures, and latches, and everyday predicates using iterators, sorting algorithms, or associative lookups remain unfinished work. Add the architectural coupling: <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4423R1/" target="_blank" rel="noopener">P4423R1</a> expresses strictness through <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324</a>&#x27;s control objects, which replace C++26&#x27;s core-language contract evaluation rather than extending it. With WG21 having just left Búzios sending a revised C++26 draft back out for an eight-week second enquiry ballot rather than discarding the contracts baseline, tying strict predicates to a wholesale rewrite of contract evaluation raises the political and technical bar unnecessarily high.</p>
+<p class="lead-in"><strong>Give Ville Voutilainen real credit for how he is playing this hand.</strong></p>
+<p>Voutilainen is no drive-by critic. He has represented Finland on WG21 for well over a decade, chaired EWG through five years of heavy language evolution, maintains real GCC and libstdc++ code, and co-authored the C++26 Contracts specification itself. Most arguments about safe C++ subsets burn meeting time in speculative slide decks for years without touching a compiler. Voutilainen built the branch, ran it across a production standard library, exposed it on Compiler Explorer so skeptics could try to break it, and when <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4445R0/" target="_blank" rel="noopener">P4445R0</a> succeeded in breaking it, he fixed the bugs and tightened his claims in public within weeks. That is how serious technical arguments ought to run in EWG.</p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4423R1/" target="_blank" rel="noopener">P4423R1</a> retires one lazy dismissal for good: strict, declaration-checked contract predicates are not an impossible dream, and a large slice of standard-library hardening fits them cleanly. What the paper has not yet demonstrated is that C++ should make flow-sensitive compiler proofs decide whether ordinary code compiles, or that ordinary callers will tolerate a viral lifetime annotation tax to reach basic container operations. Before EWG treats conveyor functions as a C++29 destination - and long before anyone points to them as a drop-in replacement for C++26 Contracts - the design needs concrete normative wording pinning down the exact minimum proof rules every vendor must honor, a second independent implementation outside GCC, and an honest look at whether strictness can stand on its own without requiring <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324</a>&#x27;s entire library-evaluation redesign. Today it is an unusually serious prototype that sharpens the C++29 debate, not a finished standard feature waiting on the shelf.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4423R1/" target="_blank" rel="noopener">P4423R1 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Strict contracts: conveyor functions and conveyor predicates</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-ewg">EWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=contracts-and-safety">Contracts &amp; Safety</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4423R1/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4423r1.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

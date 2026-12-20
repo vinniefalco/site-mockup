@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4168R2: A welcome fix for floating-point from_chars that breaks subnormals on the way out - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4168r2.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4168R2/" target="_blank" rel="noopener">Paper P4168R2 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-lewg">LEWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4168R2/" target="_blank" rel="noopener">P4168R2</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=numerics-and-performance">Numerics &amp; Performance</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">A welcome fix for floating-point from_chars that breaks subnormals on the way out</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/jan-schultke/">Jan Schultke</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4168R2 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4168r2-artwork.jpg" alt="Graphite illustration of a civic assay hall where three aligned balance scales stand above a sealed R2 decree and a shut return gate blocking a tiny weight."><div class="hero-caption">Forwarded 23 to 0 by LEWG in Búzios, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4168R2/" target="_blank" rel="noopener">P4168R2</a> aligns overflow handling in <code>std::from_chars</code> even as a same-day subnormal reversal breaks <code>std::to_chars</code> round-trips across all three major standard libraries. <button class="feedback-trigger" type="button" data-feedback-target="P4168R2 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Overflow behavior standardized:</strong> Writing signed zero on underflow and signed infinity on overflow resolves LWG 3081 and CWG 2723 while matching deployed behavior in MSVC STL, libc++, and Boost.CharConv.</li><li><strong>Subnormal round-trip breakage:</strong> Requiring <code>result_out_of_range</code> on subnormal underflow contradicts libstdc++, libc++, and MSVC STL and makes <code>std::from_chars</code> reject shortest-representation subnormal strings like &quot;1e-45&quot; produced by <code>std::to_chars</code>.</li><li><strong>Standalone grammar defects:</strong> Replacing C23 references with custom wording leaves LWG to fix rules that reject leading-dot strings like &quot;.5&quot;, break plain integers like &quot;42&quot; under literal syntax, and mishandle NaN edge cases.</li></ul>
+
+        <div class="editorial-prose">
+<p>For eight years, every major C++ standard library has shipped a floating-point <code>std::from_chars</code> that quietly ignores the standard - and disagrees with its neighbors. Give libstdc++ an overflowing input like &quot;1e100000&quot; for a 32-bit float and it leaves your variable untouched while reporting <code>result_out_of_range</code>. Give the exact same string to libc++ or MSVC STL and you get positive infinity alongside the same error code. Meanwhile, a literal reading of the current standard says all three libraries are wrong to report any error at all.</p>
+<p>Into that mess steps Jan Schultke&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4168R2/" target="_blank" rel="noopener">P4168R2</a> in the December 2026 post-Búzios mailing, aiming to resolve LWG 3081, LWG 3082, and LWG 3456 as a retroactive defect report back to C++17. On November 18 in Búzios, Library Evolution liked the draft well enough to forward it to LWG unanimously, 23 to 0, with a recommendation to apply it retroactively. That unanimous vote is easy to understand from the headline pitch, and genuinely worrying once you read what changed in the paper on the day of the meeting.</p>
+<p class="lead-in"><strong>Schultke&#x27;s diagnosis of the current specification is dead on.</strong></p>
+<p>The core problem has been festering since 2018, when LWG 3081 first pointed out that <code>std::from_chars</code> collapses overflow and underflow into a single error code with no way to tell them apart, unlike <code>std::strtod</code>. A 2023 attempt in <a class="paper-id-link" href="https://wg21.link/p2827r1" target="_blank" rel="noopener">P2827R1</a> stalled in LEWG after proposing synthetic sentinel values like 1 and -1 for overflow that nobody shipped and nobody wanted. Worse, CWG 2723 later defined the representable range of a floating-point type with infinities to cover all real numbers, which accidentally turned the existing <code>&lt;charconv&gt;</code> wording into nonsense: under that definition, neither overflow nor underflow is ever out of range.</p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4168R2/" target="_blank" rel="noopener">P4168R2</a> also catches real specification bugs that rarely get noticed until a library implementer hits a wall. The existing shortest-round-trip promise in <code>std::to_chars</code> technically requires <code>std::from_chars</code> to recover signaling NaNs bit-for-bit, which is impossible when the accepted grammar follows <code>std::strtod</code> and produces only quiet NaNs. The pattern rules themselves force readers through a multi-standard scavenger hunt across C23 prose and nested exceptions just to find out which characters are valid. And when picking between the two deployed behaviors on overflow and underflow, standardizing what MSVC STL, libc++, and Boost.CharConv already do - writing a correctly signed zero on underflow and a correctly signed infinity on overflow - is clearly the safer call. Code written against libstdc++ had no reason to read an unmodified output variable after an error, whereas code written against MSVC STL or libc++ may already rely on getting signed zero or infinity back.</p>
+<p class="lead-in"><strong>Then came a same-day reversal on subnormal numbers that turns a 2-to-1 library split into 0-for-3 conformance.</strong></p>
+<p>Tracing the revision history tells the whole story. In April&#x27;s R0, seen by SG6 in Brno, reporting <code>result_out_of_range</code> on subnormal results was left implementation-defined. In September&#x27;s R1, Schultke tightened that down and forbade reporting an error on subnormals, bringing the wording into exact alignment with MSVC STL and libc++. Then, on November 18 - the very day LEWG reviewed the draft in Búzios - R2 flipped 180 degrees. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4168R2/" target="_blank" rel="noopener">P4168R2</a> now mandates returning <code>result_out_of_range</code> whenever rounding underflows, explicitly extending the error to subnormal outputs.</p>
+<p>The paper&#x27;s own evidence contradicts that last-minute change. Schultke&#x27;s comparison table shows libstdc++, libc++, and MSVC STL all returning success with no error when parsing &quot;1e-45&quot; into a 32-bit float. He even quotes libc++&#x27;s source code explicitly clearing the range error on nonzero subnormal results. Yet the implementation-experience section was never updated from R1 and still claims that MSVC STL and libc++ already ship the proposed behavior apart from exotic non-IEEE edge cases. They do not. Nobody ships what R2 asks for.</p>
+<p>The practical fallout for real C++ code is worse than a stale paragraph. Take the smallest positive 32-bit subnormal float and serialize it with <code>std::to_chars</code> using the shortest representation. You get &quot;1e-45&quot;. That decimal value is not exact in binary floating-point and its magnitude sits below the smallest normal float, so under IEEE 754 rules it triggers underflow. Under <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4168R2/" target="_blank" rel="noopener">P4168R2</a>, feeding a string that <code>std::to_chars</code> just wrote straight back into <code>std::from_chars</code> returns <code>result_out_of_range</code>. Every JSON parser, CSV reader, telemetry pipeline, or scientific loader that checks for a clean conversion would suddenly reject valid subnormal numbers across all three standard libraries - retroactively, back to C++17.</p>
+<p>Even the wording used to impose that rule falls apart under inspection. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4168R2/" target="_blank" rel="noopener">P4168R2</a> never normatively defines what &quot;underflows&quot; means in C++. Instead, it tucks a pointer to ISO C23 inside a non-normative note - and transposes two digits in the reference, sending readers to the C23 subclause for the unreachable macro rather than math error handling. Follow the intended C23 rule instead and the mismatch gets even sharper: C23 treats every nonzero result below the minimum normal value as underflow, exact or not, and deliberately makes reporting a range error optional for <code>std::strtod</code> because of that breadth. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4168R2/" target="_blank" rel="noopener">P4168R2</a> imports the broad trigger and throws away the opt-out.</p>
+<p class="lead-in"><strong>The self-contained grammar rewrite also drops valid inputs that every implementation accepts today.</strong></p>
+<p>Replacing the cross-reference to C23 with standalone wording is the right instinct, and LWG will be glad to have a starting point. Before anything reaches plenary, though, four concrete wording defects in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4168R2/" target="_blank" rel="noopener">P4168R2</a> need to be scrubbed out:</p>
+<ul><li>Requiring digits both before and after every decimal point silently rejects leading-dot strings like &quot;.5&quot; and stops early at the dot on trailing-dot inputs like &quot;1.&quot; or &quot;1.e2&quot; (and their hexadecimal counterparts), even though <code>std::strtod</code>, all three standard libraries, and Jonathan Wakely&#x27;s earlier draft in LWG 3456 accept them.</li><li>Computing the parsed mathematical value by reinterpreting the matched characters as a C++ floating-point literal breaks on plain integers like &quot;42&quot; and exponent-less hexadecimal strings like &quot;1a&quot;, because C++ decimal floating-point literals require a dot or an exponent and hexadecimal floating-point literals require a binary exponent.</li><li>Matching &quot;nan&quot; on a hypothetical floating-point type without quiet NaNs advances the end pointer, reports an invalid argument, and overwrites the output variable with zero, violating the function&#x27;s own rule two paragraphs earlier that invalid-argument failures leave the output untouched.</li><li>Matching &quot;-nan&quot; on ordinary IEEE types accepts the leading minus sign in the grammar and then ignores it in the value specification, unlike the careful sign preservation required for zeros and infinities.</li></ul>
+<p class="lead-in"><strong>None of this means <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4168R2/" target="_blank" rel="noopener">P4168R2</a> should be binned, only that a 23-0 room vote is not a substitute for reading the diff.</strong></p>
+<p>Jan Schultke has become one of the committee&#x27;s most productive younger authors, with real adopted fixes behind him and a welcome appetite for cleaning up dusty C-compatibility and numerics corners that everyone else walks past. That reputation - combined with eight years of fatigue over LWG 3081 - made it all too easy for a Búzios LEWG session of 28 people to wave through a same-day R2 without catching a reversal on subnormals or a hand-rolled grammar missing leading dots.</p>
+<p>LWG now inherits the cleanup. Rolling the subnormal rule back to R1 so that only underflow to zero reports <code>result_out_of_range</code> restores agreement with MSVC STL, libc++, and Boost.CharConv while keeping <code>std::to_chars</code> round-trips intact. Reusing the language&#x27;s existing fractional-constant grammar and decoupling the mathematical value rule from literal syntax will close the remaining holes cleanly. Do those two things, and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4168R2/" target="_blank" rel="noopener">P4168</a> becomes the crisp, overdue fix C++17 has needed for nearly a decade. Ship R2 as written as a retroactive defect report, and the committee will break far more working code than it heals.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4168R2/" target="_blank" rel="noopener">P4168R2 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Fix defects in floating-point std::from_chars (LWG3081, LWG3082, LWG3456)</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/jan-schultke/">Jan Schultke</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-lewg">LEWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=numerics-and-performance">Numerics &amp; Performance</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4168R2/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4168r2.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

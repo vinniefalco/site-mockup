@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4286R0: Two Scheduling Domains and One Throwing Trapdoor - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4286r0.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4286R0/" target="_blank" rel="noopener">Paper P4286R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-wg21">Plenary</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4286R0/" target="_blank" rel="noopener">P4286R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Two Scheduling Domains and One Throwing Trapdoor</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4286R0 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4286r0-artwork.jpg" alt="Graphite illustration of a railway yard separating a gated timber freight siding from an elevated HOME LOOP railcar track where a machinist bolts a NOEXCEPT trapdoor shut."><div class="hero-caption">Separating fallible <code>std::execution</code> work queues from affinity-bound <code>co_await</code> event loops in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4286R0/" target="_blank" rel="noopener">P4286R0</a> reveals why companion proposal <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a> must enforce <code>noexcept</code> continuation submission at compile time. <button class="feedback-trigger" type="button" data-feedback-target="P4286R0 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Inline Fallback Data Races:</strong> Resuming a suspended coroutine inline with a <code>std::error_code</code> when rescheduling fails runs error handling after <code>co_await</code> and local RAII destructors off-context, repeating the affinity collision that forced <a class="paper-id-link" href="https://wg21.link/p3941r4" target="_blank" rel="noopener">P3941R4</a> to mandate an infallible scheduler for the C++26 task.</li><li><strong>Throwing Continuation Submission Hazard:</strong> <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a> permits potentially throwing submission behind its type-erased executor reference for allocating bridges like <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4435R0/" target="_blank" rel="noopener">P4435R0</a>, turning allocation or queue failures inside <code>noexcept</code> I/O callbacks into <code>std::terminate</code> and forcing structured-concurrency scopes to maintain manual rollback code.</li><li><strong>Intrusive Loop Lifecycle Rules:</strong> Unbounded intrusive loops enforce backpressure through explicit pre-launch admission gates and awaited compute offloads, while tearing down leftover queued chains via destructors after worker threads join so shutdown cleanup belongs in RAII guards.</li></ul>
+
+        <div class="editorial-prose">
+<p>Seeing Vinnie Falco and Ville Voutilainen share a byline on <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4286R0/" target="_blank" rel="noopener">P4286R0</a> in the December 2026 post-Búzios mailing is enough to make anyone who sat through the 2021 executor debates look twice. Five years ago, within a single week that autumn, those two names anchored opposite ends of the room. Voutilainen&#x27;s <a class="paper-id-link" href="https://wg21.link/p2464r0" target="_blank" rel="noopener">P2464R0</a> argued that Networking TS executors lacked any channel to report scheduling failures of their own, helping tip LEWG toward <a class="paper-id-link" href="https://wg21.link/p2300" target="_blank" rel="noopener">P2300</a>. Six days later, Falco co-authored <a class="paper-id-link" href="https://wg21.link/p2469r0" target="_blank" rel="noopener">P2469R0</a> pointing out that trying to report a rescheduling failure back onto an affinity-bound context is circular. Now both authors have sat down together to write a short, calm informational note for SG1 and LEWG, and the result is a welcome sign that this argument has finally moved past slogans into actual engineering boundaries.</p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4286R0/" target="_blank" rel="noopener">P4286R0</a> addresses the first question any seasoned reviewer raises when reading <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a>, the companion coroutine execution model behind Boost.Capy and Boost.Corosio: why does its continuation executor return nothing when you submit work instead of exposing three completion channels? The authors&#x27; answer is direct and long overdue. Asynchronous C++ covers two genuinely different operations that earlier executor proposals tried to collapse into one interface. General work submission in <code>std::execution</code> hands an unstarted task to a bounded thread pool, a remote queue, or an accelerator that can drop a device link or hit capacity limits before execution begins, so callers need structured value, error, and cancellation channels. Hosted coroutine event loops - an I/O reactor loop, a serialization strand, or an owning GUI thread - solve a narrower problem. They resume an already-admitted coroutine that suspended at <code>co_await</code> and must continue on its home context.</p>
+<p>Where <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4286R0/" target="_blank" rel="noopener">P4286R0</a> earns its keep is showing why you cannot rescue thread-confined coroutines on a fallible scheduler simply by trading exceptions for a stack-resident <code>std::error_code</code>. At the C++20 coroutine boundary, a suspended function cannot inspect any error value until some execution agent actually resumes its frame. Picture a coroutine suspended on a serialization strand or a UI thread while the operating system finishes a socket read on a background worker thread. If posting the continuation back to the home loop fails and that background thread falls back to resuming the coroutine inline with a scheduling error code, both the error-handling branch right after <code>co_await</code> and every local RAII destructor execute on the wrong thread. Unsynchronized strand-owned session members and thread-pinned widgets suffer silent data races on the very path written to handle failures safely.</p>
+<p>The authors test this directly with a minimal single-thread event loop that reports shutdown refusal through a value-level <code>std::error_code</code> and zero heap allocation. Even with exceptions out of the picture, running the error completion inline while the loop thread is still draining its active item races the coroutine&#x27;s error branch and local destructors off-context.</p>
+<p class="lead-in"><strong>The clearest evidence for this split is sitting inside the C++26 working draft itself.</strong></p>
+<p>When WG21 added the standard coroutine task via <a class="paper-id-link" href="https://wg21.link/p3552r3" target="_blank" rel="noopener">P3552R3</a> in June 2025, its rescheduling adapter originally specified fallback error completion on an unspecified execution agent whenever scheduling failed. Within weeks, Dietmar Kühl flagged in <a class="paper-id-link" href="https://wg21.link/p3796r0" target="_blank" rel="noopener">P3796R0</a> that fallback resumption breaks thread and strand affinity for UI resources and strand-serialized destructors. At Croydon in March 2026, WG21 adopted <a class="paper-id-link" href="https://wg21.link/p3941r4" target="_blank" rel="noopener">P3941R4</a> to mandate an infallible scheduler inside the standard task machinery. That change protected affinity at a telling cost: as <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a> documents, the default standard task now rejects the standard parallel scheduler because that scheduler can complete with an error. You do not have to buy every piece of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a> to recognize what that working-draft collision proved. Forcing general fallible compute scheduling and affinity-bound continuation resumption through one scheduler concept breaks at least one of them.</p>
+<p>Scoping continuation loops to unbounded, intrusive, in-process queues does not mean giving up bounded memory or backpressure. Because each admitted coroutine chain embeds a single preallocated queue node and reuses it across every <code>co_await</code>, servers can enforce capacity limits at explicit pre-launch admission gates that return a boolean or a <code>std::error_code</code> before a coroutine ever launches. When a hosted application needs to offload CPU or GPU work to a bounded pool or a <code>std::execution</code> scheduler, that offload becomes an awaited operation rather than the coroutine&#x27;s home executor. If the compute pool rejects the job, the awaiter records a <code>std::error_code</code> and posts the suspended chain back onto its unbounded home loop, where error handling runs on the right thread.</p>
+<p class="lead-in"><strong>The catch is that <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a> does not actually enforce the invariant this paper just proved.</strong></p>
+<p>After four sections demonstrating why post-I/O continuation resumption must be unbounded, intrusive, and infallible, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4286R0/" target="_blank" rel="noopener">P4286R0</a> surfaces a real crack in its companion specification. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a> leaves work submission potentially throwing on both its executor concept and its two-pointer type-erased executor reference. It does that so synchronous inline drivers and allocating foreign-pool bridges - like the Bloomberg BDE thread-pool adapter in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4435R0/" target="_blank" rel="noopener">P4435R0</a>, which allocates a shared wrapper on every submission to fit copyable callback queues - can hide behind the same type-erased reference. Look at what happens across the rest of the protocol when that door stays unlocked. Awaiter suspension, operating-system reactor callbacks, and coroutine-chain abandonment paths are <code>noexcept</code>. Pass an allocating or bounded adapter through a type-erased executor reference, and a runtime allocation failure or queue refusal on a background I/O thread does not deliver a clean error path; it slams into a <code>noexcept</code> boundary and calls <code>std::terminate</code>.</p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4286R0/" target="_blank" rel="noopener">P4286R0</a> presents the fix neutrally as an open choice for <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a>: keep the shared potentially throwing signature and rely on documentation to forbid post-I/O failure, or require <code>noexcept</code> submission on continuation executors and move synchronous drivers and allocating bridges to separate launch and offload interfaces. From a systems engineering standpoint, that is not a toss-up. If SG1 and LEWG accept a narrower continuation-executor abstraction precisely because hosted intrusive loops cannot fail after suspension, the static type system should enforce that guarantee rather than smuggling bounded or allocating queues through a type-erased runtime crash trap. Leaving submission potentially throwing also shuts <code>-fno-exceptions</code> configurations - common in embedded, automotive, and game codebases - out of the refusal story and forces dynamic structured-concurrency scopes to wrap ordinary resumptions in manual rollback code just in case a bridge throws. Requiring <code>noexcept</code> on continuation submission is the only option faithful to the paper&#x27;s own argument.</p>
+<p>There is one smaller operational trade-off tucked into a parenthetical that also deserves louder billing before anyone standardizes this contract. Trading away shutdown refusal means an intrusive loop links nodes unconditionally while running and tears down leftover unresumed chains via destructors only after worker threads join. Engineers accustomed to callback-based networking where stopping an event loop delivers an aborted error code need to put shutdown-critical cleanup into RAII guards rather than post-<code>co_await</code> branches, because those branches will never execute once the loop stops. Even then, thread affinity still follows you to the exit door: if UI-affine guards remain queued when a GUI execution context shuts down, destroying that context from a non-UI thread will still run widget destructors off-context. That is a manageable rule, provided specifications state it prominently instead of hiding it in an aside.</p>
+<p class="lead-in"><strong>As committee craft goes, this is the kind of paper WG21 could use a lot more of.</strong></p>
+<p>Aside from one visibly spliced sentence in the abstract where a clause dropped out during pre-mailing edits, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4286R0/" target="_blank" rel="noopener">P4286R0</a> is concise, tests its own concurrency claims with real C++20 code, and cools down a debate that has burned years of subgroup time. Its disclosure section is refreshingly candid - noting upfront that The C++ Alliance, which Falco leads, contracts with Voutilainen, cataloguing the authors&#x27; companion papers, acknowledging machine-assisted drafting, and asking for no poll. Voutilainen brings firsthand Qt and sender-adaptation experience alongside Falco&#x27;s networking work, and neither author pretends one scheduling model should swallow the entire language. If <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4003R4/" target="_blank" rel="noopener">P4003R4</a> takes the obvious next step and closes its throwing trapdoor with a <code>noexcept</code> continuation contract, SG1 and LEWG will finally have a clean, honest boundary to evaluate alongside <code>std::execution</code>.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4286R0/" target="_blank" rel="noopener">P4286R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Scoping Continuation Executors to Hosted Coroutine Event Loops</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-wg21">Plenary</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4286R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4286r0.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

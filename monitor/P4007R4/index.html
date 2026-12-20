@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4007R4: Shipping a Coroutine Task That Cannot Run on the Parallel Scheduler - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4007r4.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">Paper P4007R4 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-wg21">Plenary</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Shipping a Coroutine Task That Cannot Run on the Parallel Scheduler</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/mungo-gill/">Mungo Gill</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4007R4 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4007r4-artwork.jpg" alt="Graphite illustration of a railway engineer pulling an unfinished suspended carriage clear of parallel tracks as an official stands beside a single ballot lever."><div class="hero-caption">C++26&#x27;s default <code>std::execution::task</code> rejects its own parallel scheduler at compile time, pressing National Bodies during an eight-week ISO ballot to separate unfinished coroutine wording from a ready sender foundation. <button class="feedback-trigger" type="button" data-feedback-target="P4007R4 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Scheduler and allocation traps:</strong> Default <code>std::execution::task</code> rejects the standard parallel scheduler over exception completions, while <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a>&#x27;s patch for IE-133 still hits global allocation in synchronous waits and terminates on out-of-memory inside <code>noexcept</code> start paths.</li><li><strong>Uncompiled text and ABI:</strong> Both standalone prototypes diverge from the draft wording, where a mutable schedule method breaks <code>const</code> task schedulers and freezes mangled symbols alongside interim <code>co_yield</code> hooks that <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a> replaces with <code>co_return</code> for C++29.</li><li><strong>Clean cut, rigid ballot:</strong> Core senders (<a class="paper-id-link" href="https://wg21.link/p2300r10" target="_blank" rel="noopener">P2300R10</a>), the parallel scheduler (<a class="paper-id-link" href="https://wg21.link/p2079r10" target="_blank" rel="noopener">P2079R10</a>), and counting scopes (<a class="paper-id-link" href="https://wg21.link/p3149r11" target="_blank" rel="noopener">P3149R11</a>) stand independent of <code>std::execution::task</code>, yet unconditional ISO voting rules force National Bodies to weigh technical comments against failing a C++26 ballot already tied to Contracts and ISO&#x27;s three-year clock.</li></ul>
+
+        <div class="editorial-prose">
+<p>Four days after ISO circulated the revised C++26 enquiry draft in December 2026, Vinnie Falco and Mungo Gill published <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a> with an awkward engineering fact sitting in the middle of its audit: you cannot start C++26&#x27;s default <code>std::execution::task</code> on C++26&#x27;s own parallel scheduler. The type-erased task scheduler was narrowed to schedulers that cannot fail with an error, while the standard parallel scheduler can report an exception, making the obvious combination ill-formed out of the box.</p>
+<p>That single detail captures why <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a> lands differently from the usual post-meeting complaints. After sovereign National Bodies disapproved the first C++26 Draft International Standard in October 2026, WG21 spent November in Búzios assembling a second enquiry draft built around five late technical patches. One of them, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a>, answered Ireland&#x27;s comment IE-133 on uncontrolled memory allocation in the coroutine task machinery. The editors merged it, patched a missing synopsis variable declaration that <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a> had accidentally left out, and sent the revised draft out for an eight-week ballot on December 8. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a> audits that exact text and argues that three task-related subclauses should be pulled from C++26 before they calcify.</p>
+<p>Any delegate sitting on a national mirror committee should open this paper with healthy skepticism. Vinnie Falco&#x27;s name appears on roughly two dozen papers in this single December mailing, spanning ISO governance, mirror-committee voting habits, BDE allocator history, and competing coroutine designs. As the disclosure section candidly notes, he leads The C++ Alliance, which employs Mungo Gill and backs Boost.Capy and Boost.Corosio as an alternative coroutine-native async stack. When a paper from that corner ends with the deadpan ritual line &quot;This paper asks for nothing&quot; right after urging National Bodies to defer three library subclauses on an open ballot, seasoned reviewers instinctively reach for the salt shaker.</p>
+<p>Credit where it is due, though: <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a> is far more disciplined than its earlier revisions. Falco and Gill drop weaker complaints they once pressed - acknowledging that movable task types are normal for general-purpose code and that explicit allocator parameters remain necessary on freestanding systems without thread-local storage. They credit the Kona and Croydon fixes that resolved lazy start, stop-source lifetimes, frame cleanup order, and unary scheduler affinity. Most importantly, they draw a clean boundary around core senders (<a class="paper-id-link" href="https://wg21.link/p2300r10" target="_blank" rel="noopener">P2300R10</a>), the parallel scheduler (<a class="paper-id-link" href="https://wg21.link/p2079r10" target="_blank" rel="noopener">P2079R10</a>), and counting scopes (<a class="paper-id-link" href="https://wg21.link/p3149r11" target="_blank" rel="noopener">P3149R11</a>), explicitly endorsing all three to ship on schedule. That narrows the argument from an ideological battle over sender-receiver architecture to a plain verification question: does the coroutine task specification in the second enquiry draft actually hold together?</p>
+<p class="lead-in"><strong>Separating real binary lock-in from deliberate design tradeoffs makes the paper&#x27;s core case harder to dismiss.</strong></p>
+<div class="editorial-table-wrap"><table><thead><tr><th>Area audited in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a></th><th>What breaks in the second enquiry draft</th><th>Engineering verdict</th></tr></thead><tbody><tr><td>Allocation and failure paths</td><td>Synchronous waiting still falls back to global allocation, and out-of-memory inside a <code>noexcept</code> start path terminates.</td><td>Incomplete fix for IE-133 with a real crash hazard.</td></tr><tr><td>Type and scheduler boundary</td><td>Custom environment parameters split ABI across libraries, while the default strips queries and rejects the parallel scheduler.</td><td>Permanent header and compatibility trap once shipped.</td></tr><tr><td>Error syntax and stack growth</td><td><code>co_yield</code> errors are banned in catch blocks and slated for replacement by <code>co_return</code>, while awaited tasks lack guaranteed constant-stack transfer.</td><td>Freezes interim promise hooks and state layout one cycle early.</td></tr><tr><td>Wording and vendor readiness</td><td>The task scheduler&#x27;s schedule method lacks <code>const</code>, storage lifetimes are unspecified, references decay or fail, and no standard library ships it.</td><td>Permanent mangling mistake and uncompiled specification text.</td></tr></tbody></table></div>
+<p>Start with what Búzios just tried to fix. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a> added a new scheduler-allocator query on receiver environments so constrained targets could keep the task scheduler off the default global heap. Yet the standard synchronous wait helper was never updated to supply that query, so waiting synchronously on a task still instantiates the default allocator fallback. Worse, constructing the task&#x27;s scheduler still happens inside a <code>noexcept</code> start operation rather than during connection. When exceptions are enabled and allocation throws, the process goes straight to terminate instead of surfacing the failure through the sender error channel. On top of that, a default task drops the new scheduler-allocator query when a child coroutine launches on a different scheduler type. For a patch rushed through Búzios specifically to satisfy embedded allocation requirements, that is a remarkably leaky repair.</p>
+<p>The error-handling story is even harder to defend on schedule grounds. <code>std::execution::task</code> originally used <code>co_yield</code> with an error wrapper only because C++20 forbade declaring both value and void return hooks on the same coroutine promise. Core Working Group already lifted that language ban as a Defect Report in Brno via <a class="paper-id-link" href="https://wg21.link/p3950r1" target="_blank" rel="noopener">P3950R1</a>, and SG1 forwarded Robert Leahy&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a> at Búzios for C++29 to switch error and stopped completions over to <code>co_return</code>. Because <code>co_yield</code> is illegal inside catch handlers, C++26 users cannot even catch an exception and yield a typed error directly; meanwhile, awaiting a child task that completes with a non-exception error still converts it into an exception or terminates under <code>-fno-exceptions</code> unless callers wrap every await expression in sender adapters. Shipping the old syntax one release before its replacement means standard libraries must carry both promise interfaces forever, while locking down an operation-state layout that <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4282R3/" target="_blank" rel="noopener">P4282R3</a> already needs to reshape - and whose prototype only just uncovered a bug on the final day of Búzios where returning an empty braced initializer inside an optional or string task silently canceled the coroutine instead of returning an empty value.</p>
+<p>Not every critique in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a> carries the same weight. On symmetric transfer, LEWG weighed the stack-overflow warning from <a class="paper-id-link" href="https://wg21.link/p3801r0" target="_blank" rel="noopener">P3801R0</a> against non-coroutine and GPU receiver overhead and deliberately rejected returning coroutine handles from general sender completion functions at Croydon. Demanding handle-returning completions across every sender adapter relitigates a settled tradeoff. The narrower defect Falco and Gill surface, however, still stings: because even direct task-to-task awaiting lowers through adapters whose suspension returns void, C++26 offers zero normative constant-stack guarantee even between two standard tasks, turning synchronous coroutine loops into quiet stack-overflow risks. Similarly, putting an environment policy in a template parameter is a classic C++ zero-overhead tradeoff familiar from allocator-aware containers, though shipping it without C++29&#x27;s type-erased execution wrapper (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4223R2/" target="_blank" rel="noopener">P4223R2</a>) while the default instantiation strips standard scheduler and domain queries leaves library authors choosing between mangling incompatibilities and broken context propagation.</p>
+<p class="lead-in"><strong>The sharpest indictment has nothing to do with coroutine philosophy and everything to do with uncompiled text.</strong></p>
+<p>Core senders shipped in mature standalone libraries before St. Louis. By contrast, none of libstdc++, libc++, or MSVC STL ships a frozen <code>std::execution::task</code> implementation today, and the two standalone prototypes that do exist both diverge from the second-ballot wording - one silently drops member-coroutine allocator tags and recently added a non-standard virtual hook to work around the task scheduler backend, while the other skips affinity elision on direct awaits and allocates unconditionally.</p>
+<p>That lack of a conforming build shows right through the draft text. The task scheduler declares its schedule method without <code>const</code>, so a <code>const</code> task scheduler does not even model a scheduler, and fixing that qualifier after C++26 freezes changes its mangled symbol name across every binary boundary. Its backend schedule routine constructs an operation state inside a <code>noexcept</code> call without specifying where that object lives or for how long, ignoring the preallocated buffer passed to it. Task specializations for rvalue references claim to model a sender while instantiating an ill-formed optional, and lvalue-reference tasks silently decay to copies across awaitable adapters. Throw in wording passages that call undeclared member names, apply pointer dereferences to value stop tokens, and leave five open library issues (LWG 4635 and LWG 4656 through LWG 4659) questioning everything from affinity behavior to whether the only two single-threaded schedulers able to start a default task even model schedulers, and you are no longer looking at a difference of taste. You are looking at specification prose that has not survived contact with a compiler.</p>
+<p class="lead-in"><strong>Technically, the three task subclauses pull out cleanly; procedurally, an ISO ballot offers no line-item veto.</strong></p>
+<p>On the technical boundary, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a> has done its homework. Neither core senders, nor the parallel scheduler, nor counting scopes has a single reverse dependency on <code>std::execution::task</code>, its type-erased scheduler, or the brand-new scheduler-allocator query. WG21 already proved this exact surgical maneuver works when Kona voted overwhelmingly for <a class="paper-id-link" href="https://wg21.link/p3920r0" target="_blank" rel="noopener">P3920R0</a> to defer trivial relocation to C++29 so mature C++26 work could move forward cleanly. Pulling an unfinished coroutine wrapper back to C++29 costs one three-year cycle; publishing a missing <code>const</code> on a type-erased scheduler and an interim <code>co_yield</code> promise interface creates binary debt that outlives the engineers who voted for it.</p>
+<p>Where national delegations face a real squeeze is in how ISO ballots actually operate. While the eight-week revised enquiry ballot is open, official ISO channels and meetings cannot formally debate balloted clauses, leaving domestic mirror committees to evaluate <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a>&#x27;s evidence on their own before instructing their National Bodies. More awkwardly, ISO ballots do not permit conditional approval: a country cannot vote Yes on condition that WG21 strips out three library subclauses. Forcing removal requires either enough negative votes with technical comments to fail the ballot - crossing more than one-quarter negative overall or dragging P-member approval below two-thirds - or convincing WG21 to act voluntarily on technical comments before advancing to the final approval stage, where technical edits become strictly forbidden.</p>
+<p>And <code>std::execution::task</code> is not alone on that ballot. The revised enquiry draft still contains Contracts after Búzios declined to remove it, opting instead to add an always-enforced label. Any National Body weighing a negative vote now has to factor in ISO&#x27;s three-year project clock, under which a standard that misses the final approval stage faces automatic cancellation unless SC 22 secures its single twelve-month extension. Another failed enquiry ballot does not gently excise three library subclauses; it puts the entire C++26 release back under emergency surgery.</p>
+<p>Still, blaming the messenger or the calendar does not make broken wording compile. You do not need to endorse Falco&#x27;s broader library ecosystem, nor enjoy sifting through twenty-four papers from one shop during an active ballot, to verify that a default task unable to run on the parallel scheduler and carrying an ABI-breaking missing <code>const</code> is not ready for ISO/IEC 14882. Whatever National Bodies decide on the larger Contracts deadlock this winter, every mirror committee should read the five technical defects in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4</a> carefully and submit pointed technical comments on <code>std::execution::task</code>. WG21 knew at Kona that deferring half-baked work protects the standard; it is a pity Búzios did not apply the same standard to coroutine tasks before locking the second enquiry draft.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">P4007R4 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Open Issues in std::execution::task</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a>, <a class="person-link" href="../../people/mungo-gill/">Mungo Gill</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-wg21">Plenary</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=concurrency-and-async">Concurrency &amp; Async</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4007R4/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4007r4.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4488R0: Forty Core Fixes Landed in Búzios, and Only Two Made C++26 - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4488r0.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4488R0/" target="_blank" rel="noopener">Paper P4488R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-cwg">CWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4488R0/" target="_blank" rel="noopener">P4488R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=core-language">Core Language</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Forty Core Fixes Landed in Búzios, and Only Two Made C++26</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/jens-maurer/">Jens Maurer</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4488R0 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4488r0-artwork.jpg" alt="Graphite illustration of a railway switchman diverting heavy gear-laden flatcars to a C++29 siding while two tiny handcars pass through a stone C++26 arch."><div class="hero-caption">Búzios plenary triage splits <a class="person-link" href="../../people/jens-maurer/">Jens Maurer</a>&#x27;s forty <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4488R0/" target="_blank" rel="noopener">P4488R0</a> Core Language fixes, sending two ballot-linked style cleanups into the revised C++26 draft while thirty-eight substantive repairs land in C++29 alone. <button class="feedback-trigger" type="button" data-feedback-target="P4488R0 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>C++26 Defect Reports:</strong> Eight substantive fixes for Contracts, Reflection, and expansion statements, covering throwing postcondition cleanup in CWG 3240 and qualified <code>std::meta::info</code> initialization in CWG 3201, landed in C++29 as Defect Reports that GCC, Clang, MSVC, and EDG will apply retroactively in C++26 mode.</li><li><strong>Portable representation guarantees:</strong> CWG 3197 matches C23 by guaranteeing that all-zero value bits represent zero for every integer type and false for <code>bool</code> after <code>memset</code> or zero-filled allocation, while CWG 3144 requires consistent <code>sizeof</code> and padding placement between compile-time evaluation and runtime.</li><li><strong>Toolchain and wording repairs:</strong> Targeted resolutions close real compiler divergences across constrained <code>explicit</code> copy constructors in CWG 3234, composite pointer-to-member types in CWG 3137, and nested lambda pack expansions in CWG 3218, alongside paper-only bugs like CWG 3222 deleting module fragments after preprocessing.</li></ul>
+
+        <div class="editorial-prose">
+<p>While the November 2026 meeting in Búzios spent most of its oxygen fighting over the disapproved C++26 Draft International Standard ballot, the Core Language Working Group kept its head down and cleared forty issues. Jens Maurer&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4488R0/" target="_blank" rel="noopener">P4488R0</a>, published in the post-Búzios mailing and adopted at the closing plenary, is the kind of workhorse document that rarely makes headlines on social media yet does more for day-to-day C++ portability than half the feature papers in the same folder.</p>
+<p>What makes this batch unusual is not its size, nor even the variety of bugs it patches. It is the way plenary had to slice the paper into three pieces when applying it. As recorded in the post-meeting Editors&#x27; Report (<a class="paper-id-link" href="https://wg21.link/n5071" target="_blank" rel="noopener">N5071</a>), only two of the forty issues went into the revised Version 2 of the C++26 Draft International Standard heading back out to National Bodies for an eight-week ballot. Thirty-six went into the C++29 working draft as Defect Reports, and the remaining two patched regressions introduced just five months earlier at the June meeting in Brno.</p>
+<div class="editorial-table-wrap"><table><thead><tr><th>Búzios Disposition</th><th>Count</th><th>What It Covers</th></tr></thead><tbody><tr><td>C++26 revised DIS and C++29 (Defect Reports)</td><td>2</td><td>ISO Central Secretariat drafting comments on static-variable elimination (CWG 3241) and overlapping assignment wording (CWG 3242)</td></tr><tr><td>C++29 only (Defect Reports, C++26 features)</td><td>8</td><td>Missing wording in Contracts, Reflection, and expansion statements (CWG 3201, 3204, 3210, 3211, 3223, 3235, 3238, 3240)</td></tr><tr><td>C++29 only (Defect Reports, general core)</td><td>28</td><td>C compatibility fixes, layout consistency, module fragments, parser ambiguities, and compiler-divergence patches</td></tr><tr><td>C++29 only (direct fixes)</td><td>2</td><td>Brno regressions in pointer-subtraction overflow (CWG 3232) and pure virtual function contracts (CWG 3233)</td></tr></tbody></table></div>
+<p class="lead-in"><strong>The split leaves a revealing gap in the draft heading back to National Bodies.</strong></p>
+<p>Under ISO enquiry procedures, changes made to a revised Draft International Standard are supposed to trace directly to ballot comments. Inside <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4488R0/" target="_blank" rel="noopener">P4488R0</a>, only CWG 3241 and CWG 3242 carried ballot tickets, both filed by the ISO Central Secretariat on October 31. One complained that a sentence about static-duration variables with side effects packed two separate rules into one clause; CWG resolved it with dry economy by converting the entire sentence into a non-normative note. The other cleaned up awkward phrasing around undefined behavior on partially overlapping assignments. Both are tidy editorial improvements. Neither changes what any compiler does.</p>
+<p>Meanwhile, sitting right above them in the very same paper are eight Defect Reports fixing real specification holes in flagship C++26 features that did not make it into the revised C++26 text. Four of them hit Contracts. Under the wording currently sitting in the C++26 draft, a lambda that explicitly captures a local variable cannot legally name that variable in its own precondition (CWG 3211). If a postcondition assertion exits by throwing an exception, the standard forgets to require destroying the already-constructed return object (CWG 3240). Calling a virtual function or runtime type check on an object under construction was accidentally marked undefined behavior during any constructor&#x27;s precondition, rather than only the constructor of that object (CWG 3223), and two parts of the text disagreed on whether a postcondition result binding is a declaration (CWG 3238).</p>
+<p>Reflection and expansion statements show similar fresh-paint smudges. Zero-initialization and default-initialization failed to account for const- or volatile-qualified <code>std::meta::info</code> (CWG 3201), and convoluted legacy rules accidentally barred passing a reflection value through a C-style variadic ellipsis (CWG 3204). Two more issues patch empty destructuring and range lookup in expansion statements (CWG 3210, CWG 3235). And CWG 3144 finally states in normative text something every systems programmer assumed was already true: for any complete object type, its <code>sizeof</code> and the placement of its padding cannot vary within a single program, including between compile-time evaluation and runtime. That hole existed for years, yet pointer equality and compile-time reflection made it directly observable.</p>
+<p>In practice, designating all thirty-six of these fixes as Defect Reports means GCC, Clang, MSVC, and EDG will apply them retroactively in C++26 mode anyway. That is how the ecosystem survives late wording churn without stalling compilers. Still, from a National Body desk reviewing a revised DIS on an eight-week clock, it is hard to miss the irony: the committee could ship ISO style cleanups into C++26, while leaving a forgotten return-object destructor on throwing postconditions parked across the border in C++29.</p>
+<p class="lead-in"><strong>Look past the Búzios triage, though, and the bulk of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4488R0/" target="_blank" rel="noopener">P4488R0</a> is genuinely cheering news for working engineers.</strong></p>
+<p>Smaller National Bodies often share the same handful of specialists across the C and C++ mirror panels, so four quiet C-alignment fixes in this paper jump off the page. Best of the lot is CWG 3197. Jiang An noticed that C23 guarantees all-zero value bits represent zero for every integer type, whereas C++ technically did not. The initial draft resolution simply added another compatibility footnote telling C programmers to stop using <code>memset</code> and zero-filled allocation. To its credit, CWG threw that footnote away and eliminated the divergence instead: if all bits in the value representation of an integer object are zero, its value is now guaranteed to be zero, or false for <code>bool</code>.</p>
+<p>Three more C gaps close alongside it. CWG 3199 finally defines the standard UTF-16 and UTF-32 feature macros to 1, closing an oversight that Jason Merrill originally filed in January 2013 as LWG 2237 - thirteen years in the queue for a two-line fix. CWG 3237 gives normative teeth to the wide-character encoding compatibility macro that C++ had predefined for years without ever writing the rule its absence promises. And CWG 3221 at last documents in the compatibility annex that shadowing a loop-header variable in the outer block of a loop is valid C since C99 and ill-formed in C++. None of these will win conference keynote applause, yet every one of them removes a real trap for polyglot codebases.</p>
+<p>The compiler-divergence fixes are just as concrete. Jason Merrill&#x27;s CWG 3234 tracks down a real GCC bug where adding a more-constrained <code>explicit</code> copy constructor accidentally made an unconstrained public copy constructor ineligible and deleted. Brian Bi&#x27;s CWG 3137 repairs composite pointer-to-member type rules where GCC needed a workaround and EDG rejected valid code outright. CWG 3218 tightens nested pack expansion rules so an outer expansion cannot swallow a pack introduced inside an inner lambda - a corner case where the issue text drily notes that some implementations fail spectacularly. CWG 3121 clarifies that zero-size array parameters are ill-formed before array-to-pointer decay runs, while CWG 3192 stops forbidding out-of-line definitions of enumerations inside local classes, matching what every major compiler already accepts.</p>
+<p>There are also a few gems that read like museum pieces of C++ specification folklore. CWG 3222 discovers that, strictly on paper, global and private module fragments were still classified as preprocessing directives and therefore deleted at the end of preprocessing. CWG 3194 makes sure an include directive whose header name happens to spell the three-way comparison operator lexes as a header name rather than a punctuator. CWG 3225 clarifies how converting <code>bool</code> to a one-bit signed integer wraps true to negative one modulo two. CWG 3160 and CWG 3163 untangle parser ambiguities around parenthesized class members and out-of-line constructor declarations, CWG 3208 threads the clean concept of a transitively virtual base class through lifetime and cast rules, and CWG 3229 plugs a One Definition Rule gap for optionally overloaded comma and address-of operators.</p>
+<p class="lead-in"><strong>This paper is also a quiet reminder of what disciplined working-group stewardship looks like.</strong></p>
+<p>Jens Maurer has chaired Core through some of the noisier years in WG21&#x27;s history without letting the issue backlog rot. Look at the timestamps scattered across <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4488R0/" target="_blank" rel="noopener">P4488R0</a>: CWG approvals on June 26, September 1, September 11, September 22, October 6, October 16, October 27, and November 19, bridged by summer reflector reviews. Nothing in here was rushed onto the table at midnight in Brazil, and the Editors&#x27; Report notes that every single motion applied cleanly without conflict. Credit also belongs to the independent readers who keep stress-testing the text line by line - Jay Ghiron alone submitted eight of the forty issues in this paper, catching edge cases from pack expansions to wide-character macros that would otherwise lurk in the standard for a decade.</p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4488R0/" target="_blank" rel="noopener">P4488R0</a> does not settle the big arguments from Búzios, nor was it meant to. It does the steadier job of keeping the language honest across compilers, closer to C, and slightly less hostile to the people who have to implement and certify it. If anything, the only real regret attached to this paper is procedural: when the Core group has already verified thirty-eight Defect Reports in clean wording, having thirty-six of them sit outside the revised C++26 ballot draft is a reminder that our schedule and our wording maturity are still running slightly out of phase.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4488R0/" target="_blank" rel="noopener">P4488R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Core Language Working Group &quot;ready&quot; Issues for the November, 2026 meeting</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/jens-maurer/">Jens Maurer</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-cwg">CWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=core-language">Core Language</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4488R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4488r0.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

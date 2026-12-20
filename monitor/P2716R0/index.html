@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P2716R0: The White Paper Train Runs Out of Track at ISO - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p2716r0.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P2716R0/" target="_blank" rel="noopener">Paper P2716R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-ewg">EWG</span><span class="pill pill-wg21">Plenary</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2716R0/" target="_blank" rel="noopener">P2716R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">The White Paper Train Runs Out of Track at ISO</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/rene-ferdinand-rivera-morell/">René Ferdinand Rivera Morell</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P2716R0 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p2716r0-artwork.jpg" alt="Graphite illustration of a small White Paper rail sidecar pulling overloaded cars of folios and gears past five halt signals into a Year 6 Enquiry wall."><div class="hero-caption"><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2716R0/" target="_blank" rel="noopener">P2716R0</a>&#x27;s annual White Paper train rolls past National Body disapprovals for five years, piling unresolved design defects, ABI disputes, and ISO formatting debt onto a single Year 6 Enquiry ballot. <button class="feedback-trigger" type="button" data-feedback-target="P2716R0 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>White Paper legal limits:</strong> SC 22 White Papers like <a class="paper-id-link" href="https://wg21.link/n5036" target="_blank" rel="noopener">N5036</a> are experimental, non-normative committee documents bound by ISO&#x27;s all-rights-reserved copyright, blocking <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2716R0/" target="_blank" rel="noopener">P2716R0</a>&#x27;s plan to publish the 2,000-page C++ specification outside ISO&#x27;s paywall.</li><li><strong>Compounded Enquiry ballot risk:</strong> Tripling formal SC 22 votes taxes volunteer national mirror committees while letting unresolved technical objections and formatting debt accumulate for five years ahead of a mandatory 12-week Enquiry ballot.</li><li><strong>Vendor ABI realities:</strong> GCC, Clang, and MSVC already ship draft features behind preview flags within months of plenary polls, yet permanent ABI lock-in across Itanium and MSVC symbol mangling and object layouts governs production stability while six-year standards delay regulated users.</li></ul>
+
+        <div class="editorial-prose">
+<p>When an International Standard ballot fails, someone always reaches for the timetable. In the December 2026 post-Búzios mailing, René Ferdinand Rivera Morell dusted off an old reserved paper number to publish <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2716R0/" target="_blank" rel="noopener">P2716R0</a>, a three-page pitch to rebuild how WG21 ships C++. His proposal is simple on paper: stop publishing ISO/IEC 14882 every three years, turn the entire C++ working draft into an annual SC 22 White Paper that keeps rolling even when National Bodies vote No, and once every six years &quot;rebrand&quot; a chosen White Paper into a real International Standard by jumping straight to the Enquiry stage.</p>
+<p>You do not have to guess where this paper comes from. René spent nearly three years pushing the C++ Ecosystem International Standard (<a class="paper-id-link" href="https://wg21.link/p2656r4" target="_blank" rel="noopener">P2656R4</a>) and trying to publish it under an open license (<a class="paper-id-link" href="https://wg21.link/p3339r1" target="_blank" rel="noopener">P3339R1</a>) before pulling the plug on the whole effort in December 2024 after ISO legal refused to entertain the license and EWG never called the vote. Those scars show on every page of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2716R0/" target="_blank" rel="noopener">P2716R0</a>, right down to the open-access pitch and the impatience with ISO formatting rules. To his credit, he also names two genuine ailments in WG21&#x27;s three-year cadence: the scramble to shove features onto the departing train before a three-year wait, and the chronic shortage of real multi-vendor implementation experience before wording freezes.</p>
+<p>The problem is that the proposed cure misunderstands what an SC 22 White Paper is, how ISO ballots actually fail, and why compiler vendors hesitate to lock down C++ features in the first place.</p>
+<p class="lead-in"><strong>An SC 22 White Paper is not a backdoor International Standard.</strong></p>
+<p>Search the unified 2026 ISO/IEC Directives from cover to cover and you will not find a White Paper deliverable anywhere. Inside SC 22, a White Paper is a lightweight, committee-level public document that ISO staff suggested as an escape valve for experimental Technical Specifications. So far, SC 22 has posted exactly one of them: the June 2026 Transactional Memory Version 2 White Paper (<a class="paper-id-link" href="https://wg21.link/n5036" target="_blank" rel="noopener">N5036</a>), whose opening scope explicitly declares the document non-normative, warns that conformance is not required, and tells readers that any part of it may change substantially or never be standardized.</p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2716R0/" target="_blank" rel="noopener">P2716R0</a> proposes using that experimental sidecar to publish the entire 2,000-page C++ specification every twelve months, explicitly celebrating that the language would no longer sit behind ISO&#x27;s paywall. That collides head-on with ISO&#x27;s copyright over all drafts, International Standards, and committee publications - and with the National Bodies whose domestic budgets rely on standards sales. Even SC 22&#x27;s public documents page stamps a strict all-rights-reserved copyright notice beneath its lone White Paper. The same ISO legal apparatus that declined to bless a CC-BY license for a brand-new tooling specification in 2024 is not going to wave through an annual free-edition bypass for ISO/IEC 14882.</p>
+<p class="lead-in"><strong>Skipping stages every six years does not shrink risk; it concentrates it.</strong></p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2716R0/" target="_blank" rel="noopener">P2716R0</a> argues that turning an approved White Paper into ISO/IEC 14882 every six years would let WG21 skip all the early ISO stages and start directly at the Enquiry stage with minimal friction. Under the 2026 Directives, a revision of an existing standard already skips the preliminary and proposal stages, and the SC 22 Chair can indeed omit the Committee Draft consultation on a case-by-case basis - but only when doing so will not compromise consensus or document quality. Skipping Committee Draft review on six years of accumulated language and library changes is the exact opposite of a low-risk choice.</p>
+<p>More importantly, the October 2026 C++26 Enquiry ballot did not fail because National Bodies lacked an annual preview or felt surprised at the finish line. National Bodies had already filed removal requests against Contracts during the Committee Draft consultation, and WG21 forwarded the draft anyway with those objections unresolved. Ten countries pushed back, and the Enquiry ballot missed both mandatory ISO thresholds, falling short of the two-thirds majority among SC 22 participating members and blowing past the one-quarter negative cap across all voting countries.</p>
+<p>Look at how <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2716R0/" target="_blank" rel="noopener">P2716R0</a> handles a National Body disapproval on its annual White Paper train: the train does not stop, and WG21 simply rolls the comments into next year&#x27;s cycle. That does not resolve a contested ABI or design defect; it lets unresolved objections compound for five years until the mandatory 12-week Enquiry ballot arrives. At that point, voting opens to every ISO member body worldwide, the committee is still obligated to respond to every comment and make every attempt to resolve negative votes, and ISO&#x27;s 36-month automatic cancellation clock starts ticking the moment the revision project opens. Nor does five years of dodging ISO editing rules save work - it merely piles half a decade of formatting debt onto Year 6, right when ISO&#x27;s central secretariat can bounce a non-conforming text before registering the ballot.</p>
+<p class="lead-in"><strong>The workload and toolchain math runs backward too.</strong></p>
+<p>Calling an annual White Paper vote &quot;less bureaucracy&quot; sounds plausible only from inside a WG21 subgroup room. Outside the United States, most active national mirror committees are five to fifteen volunteer engineers who review C, C++, and vulnerability documents alongside day jobs. Asking those panels to vet a full C++ working draft and cast a formal SC 22 ballot every single year does not amortize administrative overhead; it triples ballot cadence. Worse, when a National Body knows that voting No on Year 3&#x27;s White Paper merely means the train rolls on to Year 4 anyway, exhausted delegations will stop investing serious review effort and default to abstaining - eliminating the early feedback the paper promises.</p>
+<p>The engineering assumption about compiler vendors is just as inverted. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2716R0/" target="_blank" rel="noopener">P2716R0</a> claims implementers struggle to commit to anything except official releases today, yet will eagerly ship incremental White Papers so the committee can harvest real-world feedback and fix design errors a year later. In practice, GCC, Clang, and MSVC already ship draft features behind flags like <code>-std=c++2c</code> and <code>/std:c++latest</code> within months of plenary polls. What stops them from promising production stability is not the absence of an annual SC 22 banner on the cover. It is permanent ABI lock-in across Itanium and MSVC symbol mangling, standard-library object layouts, and shared library boundaries.</p>
+<p>If an annual White Paper stays genuinely non-normative and subject to breaking changes, cautious vendors and users will treat it the way they treated most Technical Specifications and wait for the real standard. If users treat an annual White Paper as a de facto C++ release anyway, WG21 gets the worst of both worlds: breaking changes become politically impossible on a twelve-month cadence, while regulated automotive, aerospace, medical, and defense teams whose contracts bind them to ISO/IEC 14882 are forced to wait six years instead of three for mature, uncontroversial improvements.</p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2716R0/" target="_blank" rel="noopener">P2716R0</a> is easy to respect on a human level. It is brief, blunt, and refreshingly free of committee euphemism - René even notes in his acknowledgements that he discarded an earlier automated draft, rewrote every word with his own ten fingers, and kept co-authors off the header so nobody else takes the blame. As a provocation after a bruised autumn in Búzios, it asks an honest question about whether our three-year rhythm encourages rushed features.</p>
+<p>Still, the October 2026 ballot did not fail because ISO&#x27;s publication vehicle was too heavy. It failed because WG21 declined to defer a contested, unready feature the way it successfully deferred Concepts, C++20 Contracts, and trivial relocation in November 2025. Moving the entire C++ language onto a non-normative White Paper conveyor belt will not cure premature standardization; it only tries to route around the one constitutional brake that actually did its job.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2716R0/" target="_blank" rel="noopener">P2716R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">C++ White Paper Train</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/rene-ferdinand-rivera-morell/">René Ferdinand Rivera Morell</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-ewg">EWG</span><span class="pill pill-wg21">Plenary</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P2716R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p2716r0.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

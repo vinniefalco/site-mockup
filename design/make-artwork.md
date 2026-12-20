@@ -1,36 +1,24 @@
-# Make WG21 Editorial Artwork
+# Make Editorial Graphite Artwork
 
-Produce a single wide landscape (`16:9`) stately black-and-white graphite pencil editorial illustration for `<EDITORIAL_FILE>`, designed for outside institutional journalism on WG21.
+Produce one wide landscape (16:9) monochrome graphite pencil illustration for the target editorial file, matching the visual system in `principles.md`.
 
-## 1. Extract and Generalize Six Core Phrases
+## 1. Distill Six Core Phrases
 
-- Read `<EDITORIAL_FILE>` in full, from frontmatter to closing paragraph, to grasp its central argument, technical trade-offs, and committee stakes.
-- Extract the **3 most important noun phrases** and the **3 most important verb phrases** that anchor the editorial.
-- Distill each of the six phrases down to its most general two-to-three-word core concept, keeping only universal nouns and actions (for example, `"Ordinary declaration"`, `"Systems problem"`, `"Residual execution"`, `"Rebuild around prefix"`, `"Pull into foundation"`, and `"Lock into protocol"`).
-- Write out both the concrete extracted phrases and the six generalized phrases before designing any scenes.
+- Read the editorial in full, from frontmatter through closing paragraph, to grasp its central argument, technical trade-offs, and institutional stakes.
+- Extract the three most important noun phrases and the three most important verb phrases anchoring the piece.
+- Generalize each of those six phrases into a universal two-to-three-word physical concept (for example, Ordinary declaration, Systems problem, Residual execution, Rebuild around prefix, Pull into foundation, and Lock into protocol), listing both sets before drafting scenes.
 
-## 2. Draft Ten Metaphorical Scenes
+## 2. Draft Ten Physical Scenes
 
-- Write **10 short single-paragraph scene descriptions** set in varied physical workshops, civic spaces, or engineering sites (such as an architect's drafting table, a railway switching yard, a watchmaker's bench, a stone bridge construction site, a civic library reading room, a shipbuilder's drydock, a botanical conservatory, a theatrical stage, a municipal waterworks, or a cartographer's desk).
-- Give **all 6 generalized phrases** a concrete visual counterpart inside every scene so each paragraph weaves all three nouns and all three verbs into one unified physical moment.
-- Include **between 0 and 3 short uppercase serif text labels** per scene, integrated naturally onto physical plaques, valves, signposts, ledgers, or margin callouts where a brief word sharpens the visual metaphor.
+- Write ten short single-paragraph scene descriptions set across varied workshops, civic interiors, and engineering sites (such as a drafting table, railway switching yard, watchmaker's bench, stone bridge site, civic reading room, drydock, conservatory, stagehouse, waterworks, or cartographer's desk).
+- Give all six generalized phrases a clear physical counterpart inside every scene so each paragraph unifies the three nouns and three verbs in one moment.
+- Include between zero and three brief uppercase serif labels per scene on physical plaques, valves, signposts, or ledgers where a short word sharpens the metaphor.
 
-## 3. Generate Ten 16:9 Graphite Candidate Images
+## 3. Render, Inspect, and Select
 
-Generate all 10 scenes as `16:9` landscape **scratch** candidate images named `<paper-id-lower>-scene-01-<slug>.png` through `<paper-id-lower>-scene-10-<slug>.png`, expanding each paragraph with rich physical and architectural detail matching every specification below:
+Generate all ten 16:9 **scratch** candidate images (`<paper-id-lower>-scene-01-<slug>.png` through `scene-10`):
 
-- **Medium and contrast:** Unmistakably hand-drawn black-and-white graphite pencil editorial illustration on textured off-white drawing paper. Build rich contrast across the focal elements using deep 4B/6B graphite shadows, crisp directional pencil strokes, delicate diagonal cross-hatching, and bright untouched paper highlights. Render every tone and texture purely in monochrome hand-drawn graphite on paper grain.
-- **Framing and staging:** Wide `16:9` landscape framing with clear foreground-to-midground depth so all six visual elements and their structural, mechanical, or human interactions read clearly at hero-banner scale.
-- **Integrated labels (0 to 3):** Render between zero and three brief uppercase serif labels directly on physical objects in the scene as specified by the paragraph, keeping every other surface purely visual.
-- **Background (light and varied):** Surround the central action with a light, airy 2H-pencil architectural or environmental line sketch that fades softly into bright untouched paper toward the outer edges so the core visual metaphor dominates.
+- Hand-drawn monochrome graphite pencil on textured off-white drawing paper, pairing deep 4B/6B focal shadows, directional hatching, and bright paper highlights with an airy 2H-pencil background sketch that fades softly into clean paper toward the edges.
+- Clear foreground-to-midground staging that reads immediately at wide banner scale, keeping labels limited to the zero-to-three physical inscriptions in the scene prompt.
 
-## 4. Review Each Image and Pick the Winner
-
-- Inspect all 10 generated images directly and write a concise review for each one describing how its rendered visual details relate to and illustrate the concrete arguments in `<EDITORIAL_FILE>`.
-- Weigh all 10 candidates on immediate metaphorical clarity, composition at wide hero-banner scale, graphite craftsmanship, and the legibility and restraint of any text labels.
-- Select the single best-fitting image for `<EDITORIAL_FILE>` and explain clearly why it outperforms the other nine, ending the choice with a confidence level (`high`, `medium`, or `low`) and a one-phrase reason.
-
-## 5. File the Winner and Trash the Rejects
-
-- Move the winning image into `assets/artwork/` named `<paper-id-lower>-artwork.jpg` (matching its generated image extension).
-- Move the 9 rejected candidate images to the trash, announcing each move beforehand so every rejected candidate stays recoverable.
+Inspect all ten rendered candidates directly, write a short note on how each illustrates the editorial's argument, and choose the single strongest winner (stating a high, medium, or low confidence level with a one-phrase reason). Save the normalized 16:9 winner to `assets/artwork/<paper-id-lower>-artwork.jpg` and move the nine unused candidates to trash so they remain recoverable.

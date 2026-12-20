@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4426R1: Function-Pointer Contracts That Vanish on First Copy - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4426r1.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4426R1/" target="_blank" rel="noopener">Paper P4426R1 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-ewg">EWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4426R1/" target="_blank" rel="noopener">P4426R1</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=contracts-and-safety">Contracts &amp; Safety</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Function-Pointer Contracts That Vanish on First Copy</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4426R1 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4426r1-artwork.jpg" alt="Graphite illustration of a slotted dispatch rack with a bolted caliper and tethered seal tag while a hand drops an unmarked token into a forwarding bin."><div class="hero-caption"><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4426R1/" target="_blank" rel="noopener">P4426R1</a> checks direct calls through C-style function-pointer structs at zero ABI cost, yet copying or forwarding a pointer into <code>qsort</code> or <code>std::invoke</code> leaves its contract behind at the declaration. <button class="feedback-trigger" type="button" data-feedback-target="P4426R1 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>ABI-Neutral Call Checking:</strong> Keeping contracts outside the type system preserves pointer layout, C ABI compatibility, and C++ symbol mangling for C-style dispatch structs, trading away the signature-level propagation offered by Lisa Lippincott&#x27;s <a class="paper-id-link" href="https://wg21.link/p3271" target="_blank" rel="noopener">P3271</a> usage types.</li><li><strong>Lexical Forwarding Gaps:</strong> Checking fires only when a call expression syntactically names the pointer declaration, so copying a pointer or passing it through <code>qsort</code>, <code>std::invoke</code>, or <code>std::function</code> drops the contract while <code>typedef</code> aliases and callback arrays force manual declarator expansion.</li><li><strong>Toolchain and ODR Risks:</strong> Because contracts stay out of mangled symbols, cross-translation-unit redeclaration mismatches await specification for EWG, while the GCC prototype&#x27;s mismatch warning ships disabled by default and relies on compiler-specific exact-match comparisons across GCC, Clang, and MSVC.</li></ul>
+
+        <div class="editorial-prose">
+<p>The motivating example in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4426R1/" target="_blank" rel="noopener">P4426R1</a> gives away the entire tension of the paper in three lines of code. Ville Voutilainen attaches a non-null precondition to a comparator pointer initialized from a comparison function, and then notes what happens when you hand that pointer to <code>qsort</code>: none of the calls made inside <code>qsort</code> are checked, and the only consolation prize is an optional compiler warning at the call site. For a proposal titled <em>Contracts for (member) function pointers</em>, landing in the December 2026 post-Búzios mailing for EWG as a revision of October&#x27;s <a class="paper-id-link" href="https://wg21.link/p4426r0" target="_blank" rel="noopener">P4426R0</a>, that is a remarkably blunt way to open.</p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4426R1/" target="_blank" rel="noopener">P4426R1</a> arrives as one piece of a five-paper contracts exploration suite built on Voutilainen&#x27;s experimental GCC branch, alongside his library-oriented control-object model in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> and his configurable virtual-function contracts in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4427R1/" target="_blank" rel="noopener">P4427R1</a>. Yet unlike its siblings, the core proposal in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4426R1/" target="_blank" rel="noopener">P4426R1</a> does not depend on <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324</a>&#x27;s control objects at all. It layers plain preconditions and postconditions directly onto function-pointer, function-reference, and member-function-pointer declarations, with a runnable Compiler Explorer prototype already live and normative wording still to be supplied.</p>
+<p class="lead-in"><strong>On the surface, the trade-off looks refreshingly pragmatic.</strong></p>
+<p>Anyone who has maintained a binary-stable C++ library or shipped across C and C++ boundaries knows why turning function-pointer contracts into fat pointers or compiler-generated thunks is a non-starter. Voutilainen sidesteps that entire mess by refusing to put the contract into the type system. A contracted pointer keeps its ordinary function-pointer type, generates the exact same mangled symbol, triggers no new conversions or overload sets, and imposes zero layout cost. When a call names that pointer declaration, the compiler evaluates the pointer&#x27;s precondition before the callee&#x27;s own precondition, and unwinds postconditions in reverse order. Member function pointers work the same way, binding the object expression to the receiver with its const and reference qualifiers intact.</p>
+<p>That buys something genuinely useful in at least one corner of real-world systems code: C-style dispatch structs and driver interfaces. If a struct holds non-static function-pointer data members and callers invoke them directly through an object or pointer to that struct, attaching preconditions to those member declarations checks every direct call without changing a single byte of struct layout or breaking C ABI compatibility. For embedded, kernel-adjacent, or plugin-heavy codebases that already live inside tables of raw function pointers, getting call-site checks with zero representation change is no small thing.</p>
+<p class="lead-in"><strong>The problem is that declaration-local checking leaks at almost every seam of real C++.</strong></p>
+<p>Between October&#x27;s R0 and December&#x27;s R1, review feedback forced an illuminating correction. R0 claimed that a pointer&#x27;s contract &quot;governs every call made through that pointer&quot; while its GCC prototype only checked plain direct calls and missed dereferenced ones. R1 drops the overclaim and states what the design actually does: a contract is checked only on call expressions that syntactically name the pointer&#x27;s declaration, now extended to dereferenced calls and to conditional expressions where both branches happen to name the same pointer. That kind of ad-hoc syntactic pattern matching is already a warning sign for Core wording, and it leaves four practical holes wide open:</p>
+<ul><li><strong>Aliases and pointer arrays are out of scope.</strong> Real C and C++ codebases almost never repeat raw function-pointer declarators inline; they wrap them in <code>typedef</code> or alias declarations and store them in jump tables or callback arrays, neither of which can carry a contract under this design, forcing programmers to expand every declarator and duplicate the contract text by hand.</li><li><strong>Generic C++ idioms silently bypass checking.</strong> Copying the pointer into a local variable, binding a reference to it, passing it through <code>std::invoke</code>, or storing it in <code>std::function</code> drops the pointer&#x27;s contract immediately because the eventual call no longer names the original declaration.</li><li><strong>Separate compilation invites silent ODR mismatches.</strong> Because contracts stay out of mangled symbol names and the paper says nothing about redeclarations, nothing in the specification yet tells you what happens when a header puts a precondition on a function-pointer parameter while the separately compiled definition omits or alters it, or when two translation units declare the same extern pointer with conflicting contracts.</li><li><strong>The safety net is off by default and non-portable.</strong> Voutilainen leans heavily on a quality-of-implementation mismatch warning whenever a copy, return, reference binding, or aggregate initializer drops or alters a contract, yet in his own GCC branch that warning is disabled by default - not even turned on by <code>-Wall</code> or standard extra warning tiers - and relies on unspecified &quot;exact match&quot; comparison that GCC, Clang, and MSVC have no standard rule to agree on.</li></ul>
+<p>Look back at <code>qsort</code> through that lens. If your callback function already carries its own precondition, ordinary callee-side contracts check it inside the callback regardless of who invoked it through a raw pointer. What function-pointer contracts are supposed to add is a <em>caller-side</em> guarantee when a higher-level component receives arbitrary callbacks and invokes them indirectly. If the receiving API is a C library you cannot recompile, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4426R1/" target="_blank" rel="noopener">P4426R1</a> checks nothing inside it; if it is modern C++ that forwards callables through templates or <code>std::invoke</code>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4426R1/" target="_blank" rel="noopener">P4426R1</a> silently loses the contract at the first forwarding layer; and if you pass a contracted pointer into <code>std::function</code>, you trip the reference-binding warning and still lose the contract.</p>
+<p class="lead-in"><strong>To his credit, Voutilainen is unusually candid about both the trade-offs and the competition.</strong></p>
+<p>Where R0 brushed off Lisa Lippincott&#x27;s function usage types in <a class="paper-id-link" href="https://wg21.link/p3271" target="_blank" rel="noopener">P3271</a> in two sentences, R1 gives them a fair comparison. <a class="paper-id-link" href="https://wg21.link/p3271" target="_blank" rel="noopener">P3271</a> keeps pointer representation identical at runtime, yet introducing distinct named types still changes C++ symbol mangling and forces APIs and callers to rewrite signatures and conversions around those types. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4426R1/" target="_blank" rel="noopener">P4426R1</a> avoids all API and ABI churn, and pays for it with lexical fragility. Voutilainen explicitly acknowledges that the two designs are not mutually exclusive: code that can change its signatures can get real type-level propagation from usage types, while frozen interfaces get local checking on the declarations they control.</p>
+<p>Less convincing is the closing &quot;not proposed&quot; sketch extending the syntax to class-type callables like lambdas and <code>std::function</code>. Because a variable of class type has no parameter list to anchor the grammar, the prototype introduces empty angle brackets to disambiguate parsing and positional binder lists where a single identifier names the return value for non-void callables, but flips to naming the sole parameter when the callable returns void. Excluding that section from the proposal was the right instinct; it mainly serves as a reminder of how quickly contract syntax contorts once it leaves ordinary function declarators.</p>
+<p>As a longtime GCC contributor and former EWG chair, Voutilainen did the real work here that too many contracts papers skip: he built the feature in a compiler, posted a live example, absorbed R0&#x27;s review hits without getting defensive, and documented his own escape hatches plainly. That honesty makes <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4426R1/" target="_blank" rel="noopener">P4426R1</a> valuable to EWG, just not in the way an advocate might hope. It proves that ABI-neutral function-pointer contracts are straightforward to implement, and at the same time exposes how thin the resulting guarantee is once a pointer travels past the line where it was declared. Before EWG invests wording time in this direction, it needs hard answers on cross-translation-unit redeclarations, alias ergonomics, and whether a lexical check backed by an opt-in warning is worth standardizing alongside - rather than instead of - a real type-level design.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4426R1/" target="_blank" rel="noopener">P4426R1 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Contracts for (member) function pointers</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-ewg">EWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=contracts-and-safety">Contracts &amp; Safety</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4426R1/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4426r1.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

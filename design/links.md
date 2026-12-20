@@ -1,12 +1,8 @@
-# Link Inventory & Router Map
+# Link Inventory and Router Map
 
-Canonical URL map for every artifact on **The WG21 Monitor** (`wg21.org`), including slug rules, static build paths, upstream `wg21-news` data sources, and planned company intelligence routes. Keep this file updated whenever a route, slug convention, or query parameter changes.
-
----
+Canonical route and asset map for The WG21 Monitor (`wg21.org`), following the hand-typable URL and universal cross-linking rules in `principles.md`. Update this file whenever a route, slug rule, or query parameter changes.
 
 ## 1. Router Map
-
-Every artifact lives at a short, predictable, trailing-slash URL. No content hides behind modal-only or single-page-app state.
 
 ```mermaid
 flowchart LR
@@ -18,93 +14,70 @@ flowchart LR
     Companies --> Company["Company"]
     Company --> Briefer["Briefer"]
     Company --> Staker["Staker"]
+    Home --> Confs["Conferences"]
+    Confs --> Talk["Talk & Lens"]
     Home --> Mailing["Mailing"]
     Mailing --> Paper["Paper"]
 ```
 
-- **Papers (primary standard):** `/mailing/<YYYY-MM>/<PAPER_ID>/` (plus short alias `https://wg21.link/<paper-id-lower>`).
-- **Editorials (journalism):** `/monitor/` for the archive and `/monitor/<YYYY-MM>/<PAPER_ID>/` for each full article.
-- **People (authors & desks):** `/people/<person-slug>/` for every committee author, community contributor, and `synthetic-nb-desk`.
-- **Companies & Reports:** `/companies/` for the organization directory, `/companies/<company-slug>/` for the company dossier, `/companies/<company-slug>/briefer/` for **The Briefer**, and `/companies/<company-slug>/staker/` for **The Staker**.
+## 2. Canonical Routes
 
----
+### Front Page and Papers Track
 
-## 2. Canonical Route Inventory
+| Route Pattern | Example URL | Surface | Static Mockup Path |
+| --- | --- | --- | --- |
+| `/` | `/` | Front page | `index.html` |
+| `/monitor/` | `/monitor/?category=core-language&wg=EWG` | Paper editorials archive (`q`, `mailing`, `category`, `disposition`, `wg`) | `monitor/index.html` |
+| `/monitor/<YYYY-MM>/` | `/monitor/2026-12/` | Mailing-scoped editorial archive (`^\d{4}-\d{2}$`) | `monitor/<YYYY-MM>/index.html` |
+| `/monitor/<PAPER_ID>/` | `/monitor/P2688R7/` | Paper editorial detail page (lowercase redirects/normalizes; `/monitor/<YYYY-MM>/<PAPER_ID>/` `301`s here) | `monitor/<PAPER_ID>/index.html` |
+| `/monitor/<BASE_ID>/` | `/monitor/P2688/` | Shortcut `302` redirecting to the latest published editorial revision (`/monitor/P2688R7/`) | Server redirect |
+| `/monitor/<PAPER_ID>/<lens-slug>/` | `/monitor/P2688R7/student/` | Optional alternate reader-lens editorial for landmark papers | `monitor/<PAPER_ID>/<lens-slug>/index.html` |
 
-### Core & Editorial Routes
+### People, Companies, and Conferences Tracks
 
-| Route Pattern | Example URL | Artifact | Slug / Param Source | Static Output Path | Status |
-| --- | --- | --- | --- | --- | --- |
-| `/` | `/` | Front page | - | `index.html` | Live |
-| `/monitor/` | `/monitor/` | All Editorials archive | - | `monitor/index.html` | Live |
-| `/monitor/?<filters>` | `/monitor/?category=core-language&wg=EWG` | Filtered archive view | `q`, `mailing`, `category`, `disposition`, `wg` | `monitor/index.html` | Live |
-| `/monitor/<YYYY-MM>/` | `/monitor/2026-12/` | Mailing-scoped archive | Mailing month (`YYYY-MM`) | `monitor/<YYYY-MM>/index.html` | Spec |
-| `/monitor/<YYYY-MM>/<PAPER_ID>/` | `/monitor/2026-12/P2688R7/` | Permanent Editorial Detail | `mailing` + uppercase `paper_id` | `monitor/<YYYY-MM>/<PAPER_ID>/index.html` | Live |
+| Route Pattern | Example URL | Surface | Static Mockup Path |
+| --- | --- | --- | --- |
+| `/people/` | `/people/` | Contributor and desk directory | `people/index.html` |
+| `/people/<person-slug>/` | `/people/michael-park/` | Contributor or synthetic desk profile (known aliases `301` to canonical slug) | `people/<person-slug>/index.html` |
+| `/companies/` | `/companies/` | Tracked companies directory | `companies/index.html` |
+| `/companies/<company-slug>/` | `/companies/bloomberg-lp/` | Company dossier and committee footprint (known aliases `301` to canonical slug) | `companies/<company-slug>/index.html` |
+| `/companies/<company-slug>/briefer/` | `/companies/bloomberg-lp/briefer/` | Dedicated Briefer structural assessment | `companies/<company-slug>/briefer/index.html` |
+| `/companies/<company-slug>/staker/` | `/companies/bloomberg-lp/staker/` | Dedicated Staker stakeholder assessment | `companies/<company-slug>/staker/index.html` |
+| `/conferences/` | `/conferences/` | Conferences and reviewed talks directory | `conferences/index.html` |
+| `/conferences/<series-slug>/` | `/conferences/cppcon/` | Series shortcut `302` redirecting to the latest or upcoming edition (`/conferences/cppcon-2026/`) | Server redirect |
+| `/conferences/<conference-slug>/` | `/conferences/meeting-cpp-2026/` | Annual conference edition overview, exposition, and talks | `conferences/<conference-slug>/index.html` |
+| `/talks/<talk-slug>/` | `/talks/pusz-why-great-cpp-libraries-fail/` | Talk page (latest published lens + switcher) | `talks/<talk-slug>/index.html` |
+| `/talks/<talk-slug>/<lens-slug>/` | `/talks/pusz-why-great-cpp-libraries-fail/student/` | Talk review for a specific reader lens | `talks/<talk-slug>/<lens-slug>/index.html` |
 
-### People & Company Routes
+### Staff Console and Shared `wg21.org` Routes
 
-| Route Pattern | Example URL | Artifact | Slug / Param Source | Static Output Path | Status |
-| --- | --- | --- | --- | --- | --- |
-| `/people/` | `/people/` | Contributor & desk directory | - | `people/index.html` | Planned |
-| `/people/<person-slug>/` | `/people/michael-park/` | Contributor or desk profile | `people/<slug>.md` (`slug`) | `people/<person-slug>/index.html` | Live |
-| `/companies/` | `/companies/` | Tracked companies directory | - | `companies/index.html` | Live (Prototype) |
-| `/companies/<company-slug>/` | `/companies/bloomberg-lp/` | Company dossier & footprint | `companies/<slug>.md` (`slug`) | `companies/<company-slug>/index.html` | Live (Prototype) |
-| `/companies/<company-slug>/briefer/` | `/companies/bloomberg-lp/briefer/` | Dedicated Briefer report | `company-slug` + `briefer` | `companies/<company-slug>/briefer/index.html` | Live (Prototype) |
-| `/companies/<company-slug>/staker/` | `/companies/bloomberg-lp/staker/` | Dedicated Staker report | `company-slug` + `staker` | `companies/<company-slug>/staker/index.html` | Live (Prototype) |
+| Route Pattern | Example URL | Notes |
+| --- | --- | --- |
+| `/admin/review/` | `/admin/review/` | Human sign-off, affiliation/logo check, feedback triage, and todos (`wg21_monitor_review` group) |
+| `/admin/review/portrait-ref/<uuid>/` | `/admin/review/portrait-ref/<uuid>/` | Private portrait reference photo served via internal redirect (`backend.md`) |
+| `/admin/queue/` | `/admin/queue/` | Deterministic upcoming 8:00 AM Pacific publication slate |
+| `/mailing/<YYYY-MM>/<PAPER_ID>/` | `/mailing/2026-12/P2688R7/` | Upstream `wg21.org` paper page (with `https://wg21.link/<id>` short redirect) |
+| `/a/`, `/books/`, `/community/`, `/about/` | `/community/events/` | Shared `wg21.org` forum, books, events calendar, and site info pages |
+| `/meeting-fund/`, `/corporate-participation/` | `/meeting-fund/` | ISO C++ Meeting Fund and Papers-vs-Funding dashboard |
+| `/privacy-policy/`, `/terms-of-service/` | `/terms-of-service/#attributions` | Legal and attribution pages |
 
-### Mailing, Governance & Site Routes (`wg21.org`)
+### Static Media and Data Assets
 
-| Route Pattern | Example URL | Artifact | Notes | Status |
-| --- | --- | --- | --- | --- |
-| `/mailing/` | `/mailing/` | Enhanced Mailings index | Upstream `wg21.org` papers portal | External |
-| `/mailing/<YYYY-MM>/` | `/mailing/2026-12/` | Raw mailing index | Linked from `/monitor/` topbar | External |
-| `/mailing/<YYYY-MM>/<PAPER_ID>/` | `/mailing/2026-12/P2688R7/` | Paper landing page | Linked from every paper pill | External |
-| `https://wg21.link/<paper-id>` | `https://wg21.link/p2688r5` | Short paper redirect | Used when paper ID is outside active mailings | External |
-| `/a/` | `/a/` | Agora discussion forum | Top navigation tab | External |
-| `/books/` | `/books/` | C++ books catalog | Top navigation tab | External |
-| `/community/` | `/community/` | Community hub | Top navigation tab | External |
-| `/community/events/` | `/community/events/` | Meetings & conferences calendar | Linked from `#calendar` panel | External |
-| `/meeting-fund/` | `/meeting-fund/` | ISO C++ Meeting Fund | Linked from `#donors` panel | External |
-| `/corporate-participation/` | `/corporate-participation/` | Papers vs. Funding dashboard | Linked from `#donors` panel | External |
-| `/about/` | `/about/` | About page | Top navigation tab | External |
-| `/privacy-policy/` | `/privacy-policy/` | Privacy policy | Footer link | External |
-| `/terms-of-service/` | `/terms-of-service/` | Terms & `#attributions` | Footer links | External |
+| Asset Path Pattern | Example Path | Contents |
+| --- | --- | --- |
+| `/styles.css`, `/editorials-data.js` | `/styles.css` | Shared stylesheet and client archive filter dataset |
+| `/assets/artwork/<paper-id-lower>-artwork.jpg` | `/assets/artwork/p2688r7-artwork.jpg` | `16:9` monochrome graphite paper illustration |
+| `/assets/portraits/<person-slug>-graphite-portrait.jpg` | `/assets/portraits/michael-park-graphite-portrait.jpg` | `1:1` monochrome graphite contributor portrait |
+| `/assets/logos/<company-slug>.{svg,png}` | `/assets/logos/cpp-alliance.svg` | Transparent company logo mark rendered over theme contrast plates |
+| `/assets/talks/<talk-slug>.jpg` | `/assets/talks/pusz-why-great-cpp-libraries-fail.jpg` | `16:9` conference talk thumbnail |
+| `/data/reports/{briefer,staker}-<company-slug>.md` | `/data/reports/staker-wg21.md` | Verbatim Briefer and Staker Markdown report sources |
 
-### Staff Administrative Routes
+## 3. Slug Normalization
 
-| Route Pattern | Example URL | Artifact | Notes | Status |
-| --- | --- | --- | --- | --- |
-| `/admin/review/` | `/admin/review/` | Human sign-off, affiliation, logo & todo console | `review` account property required (`admin.md`); interactive prototype live in mockup | Live (Prototype) |
-| `/admin/queue/` | `/admin/queue/` | Ordered 08:00 AM PT release slate | Staff-only (`admin.md`); previews governance-first + category-mixed daily drops | Live (Prototype) |
-
-### Static Data & Media Assets
-
-| Asset Path Pattern | Example Path | Artifact | Resolution Key | Status |
-| --- | --- | --- | --- | --- |
-| `/styles.css` | `/styles.css` | Shared site stylesheet | - | Live |
-| `/editorials-data.js` | `/editorials-data.js` | Client archive filter dataset | - | Live |
-| `/assets/artwork/<paper-id-lower>-artwork.jpg` | `/assets/artwork/p2688r7-artwork.jpg` | 16:9 editorial graphite art | `paper_id.lower()` | Live |
-| `/assets/portraits/<person-slug>-graphite-portrait.jpg` | `/assets/portraits/michael-park-graphite-portrait.jpg` | 1:1 contributor portrait | `person-slug` | Live |
-| `/assets/logos/<company-slug>.{svg,png}` | `/assets/logos/cpp-alliance.svg` | Pure transparent logo graphic rendered on template Golden Rectangle (`1.618:1`) contrast plate (`--logo-plate` / `--logo-plate-dark`) | `company-slug` | Live (Prototype) |
-| `/data/reports/{briefer,staker}-<company-slug>.md` | `/data/reports/staker-wg21.md` | Full verbatim Briefer / Staker Markdown report source rendered into `.../briefer/` and `.../staker/` | `company-slug` | Live (Prototype) |
-
----
-
-## 3. Slug & Normalization Rules
-
-- **`<YYYY-MM>` (Mailing month):** Four-digit year and two-digit month (`2026-12`), matching `wg21-news/output/<YYYY-MM>/`.
-- **`<PAPER_ID>` (Paper revision):** Uppercase `P` or `N` document ID with revision (`P2688R7`, `P0085R5`, `N5040`). Routers should accept lowercase input (`/monitor/2026-12/p2688r7/` or `/mailing/2026-12/p2688r7/`) and normalize or redirect to uppercase.
-- **`<person-slug>` (Contributor or desk):** Lowercase ASCII kebab-case derived via NFD accent folding (`Gašper Ažman` -> `gasper-azman`, `René Ferdinand Rivera Morell` -> `rene-ferdinand-rivera-morell`, apostrophes stripped so `Arthur O'Dwyer` -> `arthur-odwyer`), with alias resolution in `people/<slug>.md`.
-- **`<company-slug>` (Organization):** Short, memorable lowercase ASCII kebab-case canonical name without punctuation (`Bloomberg L.P.` -> `bloomberg-lp`, `The C++ Alliance` -> `cpp-alliance`, `Standard C++ Foundation` -> `standard-cpp-foundation`, `Citadel Securities` -> `citadel-securities`, `think-cell` -> `think-cell`).
-- **`<category-slug>` (Locked 10-category filter):** `core-language`, `standard-library`, `concurrency-and-async`, `contracts-and-safety`, `reflection-and-compile-time`, `unicode-and-text`, `numerics-and-performance`, `tooling-modules-and-abi`, `committee-and-iso-process`, `c-compatibility`.
-
----
-
-## 4. Cross-Link Map
-
-- **Front page (`/`)** links to `/monitor/`, `/monitor/<YYYY-MM>/<PAPER_ID>/`, `/people/<person-slug>/`, `/mailing/<YYYY-MM>/<PAPER_ID>/`, `/companies/`, `/companies/<company-slug>/` (from `#company-spotlight`, `#donors`, and The Wire), `/companies/<company-slug>/{briefer,staker}/`, and `/admin/review/` (when `user.can_review`).
-- **Editorial page (`/monitor/<YYYY-MM>/<PAPER_ID>/`)** links to `/`, `/monitor/`, `/monitor/?category=<category-slug>`, `/people/<person-slug>/`, `/mailing/<YYYY-MM>/<PAPER_ID>/`, and `canonical_url` (`open-std.org`).
-- **Person page (`/people/<person-slug>/`)** links to `/`, `/monitor/`, `/monitor/<YYYY-MM>/<PAPER_ID>/`, `/people/<coauthor-slug>/`, external author links, and `/companies/<company-slug>/` via the clickable verified employer badge.
-- **Company page (`/companies/<company-slug>/`)** links to `/companies/`, `/companies/<company-slug>/briefer/`, `/companies/<company-slug>/staker/`, affiliated `/people/<person-slug>/` profiles, and aggregated `/monitor/<YYYY-MM>/<PAPER_ID>/` editorials.
-- **Report pages (`.../briefer/` and `.../staker/`)** link back to `/companies/<company-slug>/`, `/companies/`, and straight across to each other (`briefer` <-> `staker`).
-- **Staff console (`/admin/review/` and `/admin/queue/`)** cross-links between the randomized review queue (including Logo verification, User Feedback curation, and Missing Info / Todos) and the ordered 08:00 AM PT daily publication slate.
+- Mailing month (`<YYYY-MM>`): four-digit year and two-digit month (`2026-12`).
+- Paper ID (`<PAPER_ID>` and `<BASE_ID>`): uppercase `P` or `N` identifier (`P2688R7`, `P2688`, `N5069`); routers accept lowercase input and normalize to uppercase, and bare base IDs (`P2688`) `302` redirect to the latest published editorial revision.
+- Person or desk (`<person-slug>`): lowercase ASCII kebab-case with accents folded and apostrophes removed (`gasper-azman`, `rene-ferdinand-rivera-morell`, `arthur-odwyer`), backed by alias tables in `people/<slug>.md` whose alternate slugs `301` redirect to the canonical page.
+- Company (`<company-slug>`): short canonical organization name in lowercase kebab-case without punctuation (`bloomberg-lp`, `cpp-alliance`, `standard-cpp-foundation`, `citadel-securities`, `think-cell`), with known aliases (`bloomberg`, `isocpp`) `301` redirecting to the canonical slug.
+- Conference (`<conference-slug>` and `<series-slug>`): annual editions append the year (`meeting-cpp-2026`, `cppcon-2026`); bare series slugs (`meeting-cpp`, `cppcon`) `302` redirect to the latest or upcoming edition.
+- Talk and lens (`<talk-slug>`, `<lens-slug>`): speaker surname plus concise topic words (`pusz-why-great-cpp-libraries-fail`) paired with short cohort slugs (`national-body`, `cpp-user`, `student`, `reddit`).
+- Category (`<category-slug>`): locked ten-category filter slugs: `core-language`, `standard-library`, `concurrency-and-async`, `contracts-and-safety`, `reflection-and-compile-time`, `unicode-and-text`, `numerics-and-performance`, `tooling-modules-and-abi`, `committee-and-iso-process`, `c-compatibility`.

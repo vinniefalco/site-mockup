@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4507R0: Putting Guardrails Back on Null-Terminated Ranges - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4507r0.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4507R0/" target="_blank" rel="noopener">Paper P4507R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-sg">SG9</span><span class="pill pill-lewg">LEWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4507R0/" target="_blank" rel="noopener">P4507R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=standard-library">Standard Library</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Putting Guardrails Back on Null-Terminated Ranges</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/tomasz-kaminski/">Tomasz Kamiński</a>, <a class="person-link" href="../../people/jonathan-wakely/">Jonathan Wakely</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4507R0 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4507r0-artwork.jpg" alt="Graphite illustration of a railway inspection car halted by a riveted buffer stop on a measured stone pier beside a locked gate marked UNBOUNDED."><div class="hero-caption">In <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4507R0/" target="_blank" rel="noopener">P4507R0</a>, wrapping an end sentinel inside <code>null_sentinel</code> stops unterminated buffers at their capacity boundary instead of decaying fixed arrays into unbounded C++29 pointer scans. <button class="feedback-trigger" type="button" data-feedback-target="P4507R0 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Bounded range normalization:</strong> Wrapping an end sentinel inside <code>null_sentinel</code> halts unterminated buffers at capacity, forces raw-pointer scans to pass <code>std::unreachable_sentinel</code>, and collapses contiguous sized borrowed buffers into a dynamic-extent <code>std::span</code> to avoid template bloat.</li><li><strong>Logical negation trade-offs:</strong> Testing logical negation aligns optional and expected sequences while skipping per-step default construction, though it rejects <code>std::byte</code> buffers and zero-terminated scoped enums that rely on value-initialized equality.</li><li><strong>First-revision wording defects:</strong> Before advancing, the specification needs fixes for reversed <code>std::sentinel_for</code> arguments, iterator-pair overloads that clash with range-adaptor piping, and omitted header synopsis, freestanding, and feature-test macro entries.</li></ul>
+
+        <div class="editorial-prose">
+<p>In June 2025 at Sofia, Eddie Nolan&#x27;s <a class="paper-id-link" href="https://wg21.link/p3705r2" target="_blank" rel="noopener">P3705R2</a> sailed through the Ranges Study Group unanimously and cleared Library Evolution the very next day on a 20-0 vote straight to LWG for C++29. Its pitch was easy to like: a lightweight <code>null_sentinel</code> and a <code>views::null_term</code> helper so C++ ranges could walk null-terminated strings lazily without scanning the whole buffer up front. A year later, LWG quietly put the paper on hold over design concerns. Now, in the December 2026 post-Búzios mailing, GCC libstdc++ maintainers Tomasz Kamiński and Jonathan Wakely have landed <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4507R0/" target="_blank" rel="noopener">P4507R0</a> to explain why, and to redesign the facility before it ever reaches the C++29 working draft.</p>
+<p>Their objection is hard to argue with once you see the comparison table on page one. Under <a class="paper-id-link" href="https://wg21.link/p3705r2" target="_blank" rel="noopener">P3705R2</a>, passing a fixed-size character array into <code>views::null_term</code> decays the array to a raw pointer and throws away its known length. If the buffer happens to lack a null terminator, any range algorithm marches straight past the end into undefined behavior, reproducing the exact buffer over-read bugs that pushed C programmers away from strlen and strcpy decades ago. Worse, passing a <code>std::span</code> to <a class="paper-id-link" href="https://wg21.link/p3705r2" target="_blank" rel="noopener">P3705R2</a>&#x27;s adaptor does not even compile, nudging callers to strip off the bound by calling its data pointer accessor just to get the code past the compiler. A standard library utility scheduled for C++29 should not force you to discard bounds information you already have.</p>
+<p class="lead-in"><strong>Turning a stateless tag into a bounded adaptor fixes the real hazard without losing the escape hatch.</strong></p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4507R0/" target="_blank" rel="noopener">P4507R0</a> turns <code>null_sentinel</code> into a class template that wraps an underlying end sentinel and checks the range boundary before dereferencing the current element. Because the logical check short-circuits on the end sentinel, an unterminated buffer stops cleanly at its capacity instead of reading out of bounds. Meanwhile, <code>views::null_term</code> becomes a view adaptor that accepts bounded ranges directly - fixed-size character arrays, spans, vectors, and even owning views like reference-counted buffers whose lifetime it now extends instead of dangling - along with iterator-plus-sentinel and iterator-plus-count pairs.</p>
+<p>Passing a bare pointer or raw iterator to <code>views::null_term</code> becomes ill-formed. If you genuinely need an unbounded walk over a raw C pointer or a POSIX environment array, you have to pass <code>std::unreachable_sentinel</code> explicitly as the second argument. That breaks <a class="paper-id-link" href="https://wg21.link/p3705r2" target="_blank" rel="noopener">P3705R2</a>&#x27;s slick one-argument examples for command-line arguments and environment tables, though for command-line arguments you already have the count in hand anyway. In return, every unbounded scan leaves a loud, greppable marker at the call site while compiling down to the same single-pointer loop as <a class="paper-id-link" href="https://wg21.link/p3705r2" target="_blank" rel="noopener">P3705R2</a> once the constant sentinel check folds away.</p>
+<p>Two smaller engineering details in the first half of the paper deserve quiet applause. First, for any contiguous, sized, borrowed range - whether a stack array of 16 bytes, a stack array of 256 bytes, a standard array, or a vector - <code>views::null_term</code> normalizes the wrapped range to a dynamic-extent <code>std::span</code>. Without that step, every distinct buffer size in a codebase stamps out its own view specialization and bloats object files for no gain. Second, the authors include a grounded reality check on C interoperability: short lengthless C strings from environment or error calls are usually better wrapped in a string view anyway, where a single vectorized length scan unlocks contiguous sized algorithms, while serious C APIs returning large buffers (such as SQLite or PostgreSQL column accessors) already provide explicit lengths so they can handle embedded nulls. That leaves truly lazy unbounded pointer scans as a narrow niche rather than the default path.</p>
+<p class="lead-in"><strong>The second half of the paper, switching the termination test to logical negation, is a closer call.</strong></p>
+<p><a class="paper-id-link" href="https://wg21.link/p3705r2" target="_blank" rel="noopener">P3705R2</a> terminated a range whenever an element compared equal to a value-initialized object of the iterator&#x27;s value type. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4507R0/" target="_blank" rel="noopener">P4507R0</a> proposes testing logical negation of the dereferenced element instead, and wisely asks SG9 and LEWG to poll this change separately. For character types, integers, and pointers, both rules behave identically. Where negation shines is on standard vocabulary wrappers: under <a class="paper-id-link" href="https://wg21.link/p3705r2" target="_blank" rel="noopener">P3705R2</a>, a sequence of optionals stops on an empty element, while a sequence of expected values constructs a default value object on every iteration and stops on a zero-valued success rather than an error, failing to compile altogether if the success type is not default-constructible. Negation treats both consistently and constructs nothing per step.</p>
+<p>The authors candidly note one trade-off: ranges of strings, string views, or spans no longer stop on an empty element because those types do not convert to bool, pushing those cases onto predicate views or Hewill Kang&#x27;s proposed take-before view in <a class="paper-id-link" href="https://wg21.link/p3220r3" target="_blank" rel="noopener">P3220R3</a>. What <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4507R0/" target="_blank" rel="noopener">P4507R0</a> does not mention is a subtler systems-programming casualty: scoped enumerations, including <code>std::byte</code>. A buffer of <code>std::byte</code> values or a table terminated by a zero-valued scoped enum works cleanly under value-initialized equality, yet fails under logical negation because scoped enums neither convert to bool nor define unary negation. For embedded, networking, and protocol code that adopted <code>std::byte</code> specifically to stop treating raw buffers as characters, SG9 should think twice before closing that door silently.</p>
+<p class="lead-in"><strong>The design instinct is sound, yet the first-revision wording still needs a pass through a real compiler.</strong></p>
+<p>Reading the proposed specification line by line turns up four concrete rough edges that would trip any implementation trying to follow the text as written:</p>
+<ul><li>The comparison constraint reverses the template parameters of <code>std::sentinel_for</code>, passing the iterator first and the sentinel second, which evaluates to false whenever the sentinel is not itself an iterator and breaks the default unbounded <code>null_sentinel</code> out of the box.</li><li>The proposed changes to the ranges header synopsis omit <code>views::null_term</code> entirely, and the wording drops both a feature-test macro and freestanding annotations even though fixed-size character buffers are daily fare in freestanding code.</li><li>The overview declares <code>views::null_term</code> a range adaptor object, yet its two-argument forms accept an iterator paired with a sentinel or count rather than a range paired with a parameter, creating a direct collision with standard piping and partial-application rules.</li><li>Turning <code>null_sentinel</code> from a tag object into a class template breaks symmetry with the standard library&#x27;s default and unreachable sentinels, forcing callers to write empty parentheses even for the unbounded form.</li></ul>
+<p>None of those four defects undermines the direction of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4507R0/" target="_blank" rel="noopener">P4507R0</a>; they are ordinary first-revision slips that an afternoon against a real libstdc++ branch will shake out cleanly. SG9 and LEWG should also examine the resulting boundary with <a class="paper-id-link" href="https://wg21.link/p3220r3" target="_blank" rel="noopener">P3220R3</a>, where LEWG already asked the take-before adaptor to drop single-iterator unbounded overloads in June 2026. Once both views require bounded ranges by default, the main remaining advantages of <code>views::null_term</code> over take-before with a compile-time zero constant are conciseness and normalizing contiguous buffers to a span, which is still plenty of reason to keep it if the wording stays lean.</p>
+<p>Kamiński and Wakely have spent much of 2026 writing short, surgical papers - removing <code>std::span</code>&#x27;s silently breaking initializer-list constructor in <a class="paper-id-link" href="https://wg21.link/p4144r1" target="_blank" rel="noopener">P4144R1</a>, reverting string support in constant wrappers in <a class="paper-id-link" href="https://wg21.link/p4206r0" target="_blank" rel="noopener">P4206R0</a> - that catch library sharp edges before they harden into permanent ABI and API regrets. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4507R0/" target="_blank" rel="noopener">P4507R0</a> is more of the same welcome discipline. It is also a quiet reminder that a unanimous 20-0 afternoon poll in an evolution room is never a guarantee that an interface is safe to ship, and that LWG pausing a paper to let implementers push back is the safety valve working exactly as it should.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4507R0/" target="_blank" rel="noopener">P4507R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Against unbounded null-termination in null_sentinel</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/tomasz-kaminski/">Tomasz Kamiński</a>, <a class="person-link" href="../../people/jonathan-wakely/">Jonathan Wakely</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-sg">SG9</span><span class="pill pill-lewg">LEWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=standard-library">Standard Library</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4507R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4507r0.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

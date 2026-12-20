@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4503R0: Why `get_ptr` Is Still the Least Bad Name on `std::optional` - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4503r0.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4503R0/" target="_blank" rel="noopener">Paper P4503R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-lewg">LEWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4503R0/" target="_blank" rel="noopener">P4503R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=standard-library">Standard Library</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Why `get_ptr` Is Still the Least Bad Name on `std::optional`</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/tomasz-kaminski/">Tomasz Kamiński</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4503R0 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4503r0-artwork.jpg" alt="Graphite illustration of a civic library catalogue drawer labeled GET_PTR beside an ink-wet sealed ledger, while calipers test rival POINTER and DATA plates jamming against uniform dividers."><div class="hero-caption">Weighing every rival name on <code>std::optional</code> confirms why <code>get_ptr</code> won at Brno and Búzios: <code>data</code> hijacks contiguous ranges, <code>address</code> implies a void pointer, and <code>pointer</code> clashes with member type aliases. <button class="feedback-trigger" type="button" data-feedback-target="P4503R0 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Library Naming Collisions:</strong> Standard views like span and string view join containers, iterators, and allocators in reserving <code>pointer</code> for nested type aliases, while <code>address</code> on coroutine handles and atomic references returns an untyped void pointer.</li><li><strong>Ranges Customization Trap:</strong> Adding a null-returning <code>data</code> member to <code>std::optional</code>, a contiguous range since C++26 under <a class="paper-id-link" href="https://wg21.link/p3168r2" target="_blank" rel="noopener">P3168R2</a>, would hijack the ranges data customization point and add a branch where empty non-reference optionals can return uninitialized storage without branching.</li><li><strong>Settled Precedent Holds:</strong> LEWG already rejected renaming <code>get_ptr</code> at Brno before advancing <a class="paper-id-link" href="https://wg21.link/p4189r0" target="_blank" rel="noopener">P4189R0</a> on a 20-to-2 vote, and keeping the two-decade Boost.Optional name preserves drop-in migration while leaving committee time for Nevin Liber&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4289R0/" target="_blank" rel="noopener">P4289R0</a>.</li></ul>
+
+        <div class="editorial-prose">
+<p>Barely nine days after the Búzios plenary voted Nevin Liber&#x27;s <a class="paper-id-link" href="https://wg21.link/p4189r0" target="_blank" rel="noopener">P4189R0</a> into C++29, Tomasz Kamiński came back to LEWG with <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4503R0/" target="_blank" rel="noopener">P4503R0</a> to rename the new member function before the ink could dry. <a class="paper-id-link" href="https://wg21.link/p4189r0" target="_blank" rel="noopener">P4189R0</a> had given <code>std::optional</code> a <code>get_ptr</code> method that returns a raw pointer to the contained object or a null pointer when empty, covering both value optionals and the optional references added in C++26. Kamiński wants to call it <code>pointer</code> instead, or <code>address</code> if the room prefers, while firmly ruling out <code>data</code>.</p>
+<p>In fairness, December 2026 is the right moment to have second thoughts if you are going to have them at all. C++29 is years from freezing, and questioning a name while implementers are still opening their editors beats litigating it in a late-cycle ballot comment three years from now. Even so, the timing is awkward. At Brno in June 2026, LEWG already polled whether to explore names other than <code>get_ptr</code> and failed to find consensus, with ten attendees opposed and only seven in favor before forwarding <a class="paper-id-link" href="https://wg21.link/p4189r0" target="_blank" rel="noopener">P4189R0</a> to LWG on a 20-to-2 vote. LWG approved it unanimously at Búzios, and libc++ merged <code>get_ptr</code> under C++29 mode a week after <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4503R0/" target="_blank" rel="noopener">P4503R0</a> was dated. Reopening a settled name this quickly takes a stronger case than a gut preference.</p>
+<p class="lead-in"><strong>The trouble with <code>pointer</code> is that it collides with one of the oldest naming invariants in the C++ standard library.</strong></p>
+<p>Kamiński makes his case on local symmetry. Existing observers on <code>std::optional</code> use plain nouns for the contained value and pair them with a fallback form, so <code>pointer</code> lines up neatly next to the value accessor and leaves room for a hypothetical &quot;pointer-or&quot; helper later. He acknowledges that containers and iterators already use <code>pointer</code> as a nested type alias, then waves the concern aside by noting that no other standard view provides a <code>pointer</code> member type.</p>
+<p>That assurance does not survive a quick check of the standard. Two of the most widely used views in the library, span and string view, both model standard views and both define <code>pointer</code> as a nested type alias. Look beyond views and the pattern is universal: across containers, iterators, allocators, and unique pointers, a member named <code>pointer</code> always designates a type, never a function. The existing value accessor avoided that collision only because the nested type on <code>std::optional</code> is spelled with a type suffix rather than bare &quot;value.&quot; Turning <code>pointer</code> into an overloaded member function on a standard vocabulary type breaks thirty years of uniform library spelling, and the main payoff offered in exchange is a cleaner name for a fallback-pointer helper that nobody has actually proposed yet.</p>
+<p>Nor does the fallback name hold up much better. Kamiński credits Jonathan Wakely for convincing him that <code>address</code> is a reasonable alternative, yet undermines the name immediately after introducing it. Where <code>address</code> already appears as a member function in the standard library - on coroutine handles and atomic references - it deliberately returns an untyped void pointer specifically because dereferencing it directly is either meaningless or a data race. Giving <code>std::optional</code> an <code>address</code> method that hands back a typed, ready-to-dereference pointer would teach readers two opposite safety contracts under the same name.</p>
+<p class="lead-in"><strong>To his credit, Kamiński&#x27;s best technical argument in the paper is the one explaining why <code>data</code> is a trap.</strong></p>
+<p>Since C++26 turned <code>std::optional</code> into a contiguous range under <a class="paper-id-link" href="https://wg21.link/p3168r2" target="_blank" rel="noopener">P3168R2</a> - <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4503R0/" target="_blank" rel="noopener">P4503R0</a> accidentally credits C++23 - a natural reaction from range-minded engineers is to ask why the library needs a fresh name at all instead of exposing <code>data</code>. Kamiński spots the subtle breakage immediately. Today, calling the standard ranges data customization point on an optional falls back to converting its begin iterator to a pointer. For an empty non-reference optional, an implementation is allowed to return the address of its uninitialized internal storage without branching, because adding zero to that pointer is well-formed. Adding a <code>data</code> member that guarantees a null pointer on empty optionals would hijack the ranges customization point, silently changing its behavior on empty objects and introducing a branch where none was required. That is classic library-implementer instinct, the exact sort of seam you notice when you maintain a standard library implementation.</p>
+<p>What <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4503R0/" target="_blank" rel="noopener">P4503R0</a> strangely omits is the main reason <code>get_ptr</code> won in the first place: Boost.Optional has shipped <code>get_ptr</code> for more than two decades. Now that C++26 finally includes optional references, one of the last big obstacles keeping legacy codebases on Boost.Optional is gone. Keeping <code>get_ptr</code> gives those codebases a drop-in migration path and preserves twenty years of C++ muscle memory without inventing a member function that looks like a typedef. It is not the prettiest name in the world, and abbreviations sit awkwardly next to newer standard library prose, yet it says plainly what it does, avoids every collision with types and ranges, and matches existing practice.</p>
+<p>That omission also reflects how hurried the document feels. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4503R0/" target="_blank" rel="noopener">P4503R0</a> runs barely two pages, includes no proposed wording, drops a few small slips along the way, and never connects to Nevin Liber&#x27;s sibling paper in the same mailing, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4289R0/" target="_blank" rel="noopener">P4289R0</a>, which tackles the genuinely nasty corner case where the standard to-address helper accidentally compiles on an optional by invoking its arrow operator and tripping undefined behavior or a hardened contract check when empty. Coming from Tomasz Kamiński, that briskness is a bit of a surprise. He is one of the library group&#x27;s sharpest and most dependable contributors - a longtime author behind core utilities and a freshly minted libstdc++ runtime reviewer whose other papers in this very December mailing, including <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4466R2/" target="_blank" rel="noopener">P4466R2</a> on module reflection and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4507R0/" target="_blank" rel="noopener">P4507R0</a> on null sentinels, do serious, careful engineering work. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4503R0/" target="_blank" rel="noopener">P4503R0</a> reads like a quick sanity check fired off while looking at a fresh C++29 header before wiring <code>get_ptr</code> into GCC&#x27;s library.</p>
+<p>Sometimes a quick sanity check is worth running even when the answer comes back no. Reviewing all four candidates side by side makes it clearer than ever that <code>data</code> breaks ranges, <code>address</code> clashes with void-pointer semantics, and <code>pointer</code> clashes with thirty years of member type aliases. LEWG should thank Kamiński for checking the work early, leave <code>get_ptr</code> where it is, and spend its next session on <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4289R0/" target="_blank" rel="noopener">P4289R0</a> instead.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4503R0/" target="_blank" rel="noopener">P4503R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">optional pointer accessor namin</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/tomasz-kaminski/">Tomasz Kamiński</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-lewg">LEWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=standard-library">Standard Library</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4503R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4503r0.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

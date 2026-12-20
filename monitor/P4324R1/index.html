@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4324R1: A Serious Contracts Prototype Arriving in the Wrong Timeline - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4324r1.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">Paper P4324R1 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-ewg">EWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=contracts-and-safety">Contracts &amp; Safety</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">A Serious Contracts Prototype Arriving in the Wrong Timeline</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4324R1 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4324r1-artwork.jpg" alt="Graphite illustration of an engineer inserting an external cartridge into a suspended CONTROL switchbox hovering above a riveted BASELINE railway junction beside a disconnected throw-rod."><div class="hero-caption"><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> hands the angle-bracket <code>pre</code> syntax locked in at Búzios over to <code>constexpr</code> library control objects, trading compiler-baked contract semantics for extensible <code>operator()</code> dispatch on a collision course with C++26. <button class="feedback-trigger" type="button" data-feedback-target="P4324R1 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Configurable control objects:</strong> Revision 1 passes the build&#x27;s evaluation semantic into <code>constexpr</code> control objects and adds opt-in replaceability, letting builders redirect plain third-party assertions to custom <code>operator()</code> policies while keeping vendor source intact.</li><li><strong>Header and ODR hazards:</strong> Routing plain <code>pre</code> through <code>&lt;contracts&gt;</code> taxes freestanding headers, while swapping constification rules across translation units risks ill-formed builds and silent one-definition-rule divergence across object files and shared libraries.</li><li><strong>Incompatible C++26 trajectory:</strong> Because <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> reuses <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a>&#x27;s angle-bracket syntax while reversing <a class="paper-id-link" href="https://wg21.link/p2900r14" target="_blank" rel="noopener">P2900R14</a>&#x27;s constification and exception defaults, adopting it requires removing Contracts from C++26, writing formal wording, and proving ABI stability beyond a single GCC fork.</li></ul>
+
+        <div class="editorial-prose">
+<p>Less than a month after the Búzios meeting locked the angle-bracket spelling for <code>pre</code> onto C++26&#x27;s label roadmap, Ville Voutilainen has returned in the December 2026 mailing with <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a>, proposing the exact same syntax for a model that throws away C++26&#x27;s core-language contract evaluation altogether.</p>
+<p>The timing could not be sharper. In October 2026, National Bodies disapproved the Draft International Standard for ISO/IEC 14882 over Contracts, falling short of both ISO approval thresholds at SC 22 - sixty percent P-member approval against the two-thirds requirement, and more than forty percent negative votes against the one-quarter ceiling. Rather than pulling Contracts at Búzios in November, WG21 voted 90 to 41 to keep the feature and rushed <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a> into the revised draft, adding an always-enforced label in angle brackets as a forward-compatible subset of Joshua Berne&#x27;s <a class="paper-id-link" href="https://wg21.link/p3400r5" target="_blank" rel="noopener">P3400R5</a>. Now <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> lands for EWG, revising Voutilainen&#x27;s August 2026 sketch and answering Berne&#x27;s blistering November audit in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4445R0/" target="_blank" rel="noopener">P4445R0</a>. Built on Bengt Gustafsson&#x27;s <a class="paper-id-link" href="https://wg21.link/p3968r0" target="_blank" rel="noopener">P3968R0</a> alongside Voutilainen&#x27;s earlier <a class="paper-id-link" href="https://wg21.link/p4005r0" target="_blank" rel="noopener">P4005R0</a> and <a class="paper-id-link" href="https://wg21.link/p4009r0" target="_blank" rel="noopener">P4009R0</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> is no longer a hand-wavy whiteboard exercise. It is backed by a live GCC fork on Compiler Explorer, a working integration with standard-library hardening, and a companion response paper, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4520R0/" target="_blank" rel="noopener">P4520R0</a>, closing 35 of the 36 GCC defects <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4445R0/" target="_blank" rel="noopener">P4445R0</a> cataloged.</p>
+<p>That makes <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> worth reading closely, because its engineering pitch is genuinely attractive and its collision with reality is just as stark.</p>
+<p>The core idea is clean enough to explain over coffee. In the C++26 draft based on <a class="paper-id-link" href="https://wg21.link/p2900r14" target="_blank" rel="noopener">P2900R14</a>, the compiler hardcodes four evaluation semantics and executes them itself, while <a class="paper-id-link" href="https://wg21.link/p3400r5" target="_blank" rel="noopener">P3400R5</a> lets source-level labels tweak fixed facets around that compiler machinery. In <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a>, the compiler stops implementing contract semantics and instead delegates them to a compile-time <code>constexpr</code> class object named in angle brackets on <code>pre</code>, postconditions, or contract assertions - and falls back to a library default object when nothing is named. The compiler asks that control object two required compile-time questions (whether to ignore the assertion completely and whether to constify the predicate), outlines the predicate into a callable inside an assertion context, and emits a call to the control object&#x27;s <code>operator()</code>. From there, library code decides whether to call the predicate, how many times to evaluate it, what to do with exceptions, whether to invoke the global violation handler, and how to terminate. During constant evaluation, the same <code>operator()</code> runs and uses <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2758R6/" target="_blank" rel="noopener">P2758</a> compile-time diagnostics.</p>
+<p class="lead-in"><strong>Revision 1 fixes the biggest design hole from August, and it does so with real code rather than promises.</strong></p>
+<p>The strongest objection to <a class="paper-id-link" href="https://wg21.link/p4324r0" target="_blank" rel="noopener">P4324R0</a> was that handing evaluation to author-chosen library objects stripped program builders of the ability to govern third-party code without editing its source. Voutilainen took that critique seriously. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> passes the build&#x27;s chosen evaluation semantic into the control object&#x27;s compile-time queries and runtime context, lets those queries be non-static or virtual so an object can inspect its own level or group data, and introduces an optional replaceability query. Plain assertions use a default object that opts into replacement; source-named objects stay locked unless their author explicitly opts in. Paired with a <a class="paper-id-link" href="https://wg21.link/p3595" target="_blank" rel="noopener">P3595</a>-style JSON build configuration in the GCC prototype, a builder can now assign groups to an unannotated third-party library, select different semantics per namespace, or swap a library&#x27;s plain assertions over to a force-included <code>noexcept</code> enforcing control object without modifying a line of vendor source or waiting for the committee to mint new compiler-baked semantics like <a class="paper-id-link" href="https://wg21.link/p4298r0" target="_blank" rel="noopener">P4298R0</a>.</p>
+<p>To prove nothing from C++26 is lost on paper, R1 includes a roughly thirty-line compatibility control object that reproduces all four <a class="paper-id-link" href="https://wg21.link/p2900r14" target="_blank" rel="noopener">P2900R14</a> semantics, including constification and catching predicate exceptions into contract violations while the exception remains active. It also adds a clever second overload shape for <code>operator()</code>: if the control object accepts the assertion context followed by the named variables used in the condition, the compiler passes those operands as const references alongside a formatting template, letting violation reports print actual runtime values instead of bare predicate text.</p>
+<div class="editorial-table-wrap"><table><thead><tr><th>Dimension</th><th>C++26 Baseline (<a class="paper-id-link" href="https://wg21.link/p2900r14" target="_blank" rel="noopener">P2900R14</a> + <a class="paper-id-link" href="https://wg21.link/p3400r5" target="_blank" rel="noopener">P3400R5</a>)</th><th><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> Control Objects</th></tr></thead><tbody><tr><td>Where semantics execute</td><td>Compiler core language, tweaked by label facets</td><td>Library <code>operator()</code> on a <code>constexpr</code> control object</td></tr><tr><td>Plain <code>pre</code> defaults</td><td>Constifies predicate; catches predicate exceptions</td><td>No constification; predicate exceptions propagate</td></tr><tr><td>Adding a new behavior</td><td>Requires language paper or new semantic enumerator</td><td>Ordinary library type; build config can swap opt-in sites</td></tr><tr><td>Standard header dependency</td><td>Plain assertions work without <code>&lt;contracts&gt;</code></td><td>Plain assertions require <code>&lt;contracts&gt;</code> (or implicit include)</td></tr></tbody></table></div>
+<p>As a demonstration of why pushing behavior into libraries beats standardizing every variation as a core-language feature, this is persuasive. Nobody who has watched WG21 burn years debating whether to add two more enumerators for non-throwing violation handlers can look at a ten-line library <code>operator()</code> marked <code>noexcept</code> without feeling a pang of relief.</p>
+<p class="lead-in"><strong>Once you read <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> as someone who ships cross-platform binaries and freestanding headers, however, the seams start pulling apart.</strong></p>
+<p>Start with header coupling. Because an unadorned <code>pre</code> in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> is no longer self-contained core-language syntax but a dispatch to a library object, compiling a plain assertion requires <code>&lt;contracts&gt;</code> - dragging in source-location metadata and class-based overload machinery unless the compiler quietly injects an implicit include behind the user&#x27;s back. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> never mentions freestanding environments or header-graph bloat, yet low-level library headers and embedded codebases running without exceptions or runtime type information pay an immediate tax whenever a core keyword quietly depends on a standard header.</p>
+<p>Next, look closely at build-dependent well-formedness and cross-translation-unit boundaries. In <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a>, the constification query receives the build&#x27;s semantic and can be overridden when a build configuration swaps a control object. Constification is not a runtime tweak; it alters the types inside the predicate during parsing and overload resolution. A program that compiles cleanly under one configuration can become ill-formed under another. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> itself trips over this seam in a single dense sentence noting that when a replacement applies only to caller-side checks, the replacement must agree on constification with the original or the configuration becomes ill-formed, because the condition was already parsed. Now extend that to inline functions and templates compiled across mixed-flag object files, or build configurations that swap control objects through force-included headers. C++26 Contracts already drew heavy fire from National Bodies over vague-linkage mismatches and silent link-order roulette on inline functions - an issue Voutilainen himself is trying to patch separately in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4502R0/" target="_blank" rel="noopener">P4502R0</a>. Letting build flags swap arbitrary library control objects on plain assertions multiplies the surface area for silent one-definition-rule divergence across <code>.o</code> files and shared libraries.</p>
+<p>The operand-forwarding overload of <code>operator()</code> carries its own unexamined engineering costs. Passing every named variable in a condition into a templated <code>operator()</code> means every checked assertion triggers overload resolution and constraint checks across all operand types, and passes those references before the outlined predicate thunk even runs. In optimized GCC builds on small Godbolt examples, inlining can collapse the thunk to zero overhead. In unoptimized debug builds, large template-heavy codebases, or builds where a formatting control object instantiates distinct call operators per tuple of operand types, compile times and binary footprint will not stay free. Edge cases around volatile variables that cannot bind to const lvalue references, or bit-fields that materialize temporaries before the predicate runs, are not even addressed. Nor is the deeper readability problem: because <code>operator()</code> controls whether the predicate is called at all and what a false result means, neither a human reviewer nor a static analyzer can tell from a declaration alone that a custom control object actually enforces anything unless they go read its implementation.</p>
+<p>Then there is the specification and multi-vendor gap. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> still has zero normative wording. Its prototype lives in one actively maintained GCC fork; the Clang branch cited earlier fell months behind and disagreed on basic rules such as whether control objects must even be constant expressions, while MSVC and EDG have not implemented it at all. Standardizing library-facing structs like assertion info and assertion context before a second independent vendor has kicked the tires is a fast track to baking one compiler&#x27;s ABI layout into ISO/IEC 14882 forever. Deferring an unfinished facility costs one three-year cycle; shipping an under-specified ABI hook is permanent.</p>
+<p class="lead-in"><strong>To be fair to Ville Voutilainen, few critics on WG21 actually write the compiler to back up their objections.</strong></p>
+<p>Voutilainen&#x27;s track record on this committee is long and complicated - former EWG chair, veteran libstdc++ contributor, co-author of the 2019 Cologne paper <a class="paper-id-link" href="https://wg21.link/p1823r0" target="_blank" rel="noopener">P1823R0</a> that pulled C++20 Contracts, originally one of SG21&#x27;s most active supporters of <a class="paper-id-link" href="https://wg21.link/p2900" target="_blank" rel="noopener">P2900</a> before becoming its sharpest opponent and co-authoring the post-DIS removal papers. It would have been easy for him to leave <a class="paper-id-link" href="https://wg21.link/p4324r0" target="_blank" rel="noopener">P4324R0</a> as a talking point. Instead, he built real GCC code, wired it into standard-library hardening, answered <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4445R0/" target="_blank" rel="noopener">P4445R0</a>&#x27;s bug list line by line in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4520R0/" target="_blank" rel="noopener">P4520R0</a>, and conceded where R0 fell short on build-time configurability. That is honest engineering work, and it raises the technical level of a debate that has too often drowned in process arguments.</p>
+<p>Yet <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> also exposes a blunt strategic truth that the paper itself sidesteps. By deliberately reversing C++26&#x27;s defaults on constification and predicate exceptions, and by replacing core-language evaluation instead of layering on top of <a class="paper-id-link" href="https://wg21.link/p2900r14" target="_blank" rel="noopener">P2900R14</a>, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> is not a C++29 follow-on to what Búzios just put in the revised C++26 draft. You cannot ship plain <code>pre</code> with constification, exception translation, and <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a>&#x27;s label grammar in C++26, and then turn around in C++29 and hand that exact syntax to <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a>&#x27;s control objects without silently breaking C++26 code. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> only has a clean path into the standard if the revised C++26 DIS fails a second enquiry ballot at SC 22 and Contracts is removed from C++26 altogether.</p>
+<p>Even in that scenario, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a> is not ready to step into the void. It proves that pushing contract behaviors into library code is technically viable and avoids endless committee churn over minor semantic variants. What it still lacks - normative wording, freestanding and header-coupling answers, cross-TU ODR boundaries for configuration-swapped objects, and a second independent compiler implementation - is the exact work that separates a compelling exploration from something National Bodies can safely ratify into an International Standard.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Exploration of a more library-oriented approach to contracts</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-ewg">EWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=contracts-and-safety">Contracts &amp; Safety</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4324r1.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

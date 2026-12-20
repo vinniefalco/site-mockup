@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4340R1: Cutting Out the Middleman on Constant Template Parameters - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4340r1.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">Paper P4340R1 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-ewg">EWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=reflection-and-compile-time">Reflection &amp; Compile-Time</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Cutting Out the Middleman on Constant Template Parameters</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/barry-revzin/">Barry Revzin</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4340R1 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4340r1-artwork.jpg" alt="Graphite illustration of a mint foundry where a casket bypasses a clerk&#x27;s scales toward a canonical ingot and a hand-clamped ABI coining press."><div class="hero-caption">Deferred from C++26 in a 13 to 24 Búzios vote, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a> cuts out synthetic serialization protocols with <code>operator template</code>, giving C++29 a full cycle to lock down cross-vendor symbol mangling. <button class="feedback-trigger" type="button" data-feedback-target="P4340R1 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Direct reflection canonicalization:</strong> <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a> lets private-member classes default <code>operator template</code> for member-wise equivalence, lets custom <code>consteval</code> definitions return reflected static constants for types like <code>std::inplace_vector</code>, and normalizes string-literal pointers with intact array provenance.</li><li><strong>Symbol mangling compatibility:</strong> Because defaulted definitions mangle private subobjects directly while user-provided definitions mangle the returned static variable, GCC, Clang, MSVC, and EDG must coordinate vendor strategies and preserve C++26 <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1</a> binary compatibility.</li><li><strong>Header weight versus syntax:</strong> Spelling the hook as <code>operator template</code> adds an implicit seventh special member to C++29 reflection queries, yet lets foundational and freestanding types opt in through core grammar alone while <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4484R0/" target="_blank" rel="noopener">P4484R0</a>&#x27;s conversion alternative couples basic value headers to <code>&lt;meta&gt;</code>.</li></ul>
+
+        <div class="editorial-prose">
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a> arrives in the December 2026 post-Búzios mailing with a small identity crisis still visible in the mailing index. The index lists Barry Revzin&#x27;s paper under its August title about customizing reflection&#x27;s constant-value helper, even though the paper itself, dated six days before the Búzios meeting began, already threw that name overboard in favor of <code>operator template</code>. The timing mismatch is fitting, because Búzios itself gave the proposal a polite but firm shove out of C++26: when EWG looked at options to address National Body comment FI-096 on making reflection&#x27;s return types usable as template arguments, forwarding <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a> into the C++26 Draft International Standard failed 13 to 24. The room instead adopted Corentin Jabot&#x27;s narrow stop-gap in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1</a>, designating five core library types as structural so C++26 reflection could ship without a late-stage language overhaul.</p>
+<p>That vote was the right call for C++26, yet it would be a mistake to read it as a verdict against <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a>. Stripped of the eleventh-hour rush, Revzin&#x27;s design is the sharpest attack on extended non-type template parameters WG21 has seen since C++20 first allowed class types in template argument lists. Better still, its semantics are no longer speculative paperware: Revzin prototyped the design in a Clang fork, and Ville Voutilainen implemented the same semantics in a GCC fork for the companion paper <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4484R0/" target="_blank" rel="noopener">P4484R0</a> in this very mailing.</p>
+<p>Ever since C++20 introduced structural class types, the language has relied on a blunt rule: every base class and non-static data member must be public. That restriction exists for a sensible reason. Without an explicit opt-in from a class author, the compiler cannot guess whether two private-member objects should be compared by raw representation or by logical value. A <code>std::string_view</code> wants pointer and length identity, a string wants character contents, and a fixed-capacity buffer with unused tail slots needs the compiler to ignore whatever stale bytes sit past its current size. Previous attempts, including <a class="paper-id-link" href="https://wg21.link/p2484r0" target="_blank" rel="noopener">P2484R0</a> and <a class="paper-id-link" href="https://wg21.link/p3380r1" target="_blank" rel="noopener">P3380R1</a>, wrestled with how to specify a general serialization and deserialization protocol without opening One Definition Rule holes across translation units.</p>
+<p>Revzin&#x27;s insight in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a> is to cut out the middleman. C++26 reflection already knows how to name static constant objects, so instead of asking a class to describe a synthetic serialization format, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a> lets a class produce the reflection of the static constant object that will directly serve as its template parameter object. The mechanism takes the form of a brand-new seventh special member function spelled <code>operator template</code>. Every class except an anonymous union gets one implicitly, defaulted if all of its subobjects are public and structural and deleted otherwise, preserving C++20 behavior unchanged. A class with private members that still wants plain member-wise equivalence - such as <code>std::string_view</code>, optional, expected, variant, tuple, span, complex, bitset, comparison categories, and most calendar and duration types - can opt in with a single defaulted declaration, while a public aggregate can opt out by deleting it.</p>
+<p>For types that need real canonicalization, the author writes a user-provided <code>consteval</code> definition that returns a reflection of a static constant object of the same type. A rational number type can divide out the greatest common divisor and return a reflection of its reduced variable template specialization, so two-fourths and three-sixths collapse to the exact same template parameter object and the exact same template specialization. A small-buffer container or <code>std::inplace_vector</code> can serialize only its active elements, dropping trailing junk so two different mutation histories never diverge into an ODR bug. Once non-transient compile-time allocation eventually lands, containers like vector and string can plug straight into the same hook without inventing a second template-argument model.</p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a> also resurrects an old piece of unfinished business from <a class="paper-id-link" href="https://wg21.link/p0424r2" target="_blank" rel="noopener">P0424R2</a>: passing string literals directly as constant template arguments. Today, passing a literal directly to a pointer template parameter fails because identical string literals are not guaranteed to share an address across translation units. Revzin fixes this by normalizing pointers and references into string literals so they point into a canonical static template parameter object, matching C++26&#x27;s static-string reflection helper. Crucially, the normalization preserves provenance inside the original literal. A pointer three characters into one literal stays a distinct template argument from a shorter literal with matching suffix characters, and a <code>std::string_view</code> implementation that stores begin and end pointers keeps both pointers inside the same canonical array instead of tearing them apart into unrelated objects.</p>
+<p class="lead-in"><strong>The hard systems work begins where the clean language model hands off to linkers and ABIs.</strong></p>
+<p>For all the elegance of the core idea, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a> leaves a serious binary-compatibility seam exposed. Under the proposal, a defaulted <code>operator template</code> tells the compiler to keep using C++20&#x27;s member-wise template-argument rules while ignoring private access, which means the mangled name of a template specialization encodes the class&#x27;s internal subobjects directly. A user-provided definition takes a completely different path: the mangled name refers to the returned static variable instead. Revzin explicitly leaves it unspecified which strategy standard library vendors should use, noting for <code>std::inplace_vector</code> that the choice depends on whether the Itanium ABI can compactly mangle inactive storage holes past the active size. That is not a harmless implementation detail. Once a vendor ships a type with one strategy, changing its private member layout or switching between defaulted and user-provided implementations silently breaks symbol mangling across object files and shared libraries.</p>
+<p>Búzios made that ABI constraint even tighter. Because <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a> was drafted before WG21 adopted <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1</a> for C++26, its standard library wording still specifies structural support for <code>std::string_view</code>, span, tuple, optional, and variant from scratch. By the time C++29 arrives, every major toolchain will already have frozen C++26 manglings for those five types. Re-expressing them on top of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a> will require strict binary compatibility with C++26 translation units, and expanding the list to expected, complex, bitset, calendar types, and <code>std::inplace_vector</code> will need coordinated ABI agreement across GCC, Clang, MSVC, and EDG before anyone treats the feature as done.</p>
+<p class="lead-in"><strong>A few sharp corners in the core rules also deserve daylight before C++29 locks them in.</strong></p>
+<ul><li>Making <code>operator template</code> an implicitly declared seventh special member function increases the member count returned by compile-time reflection queries on every class between C++26 and C++29, injecting an un-callable, un-addressable member into every reflected type along with a new operator enumerator for an operator that can never be applied.</li><li>While the wording wisely requires compilers to diagnose non-idempotence by invoking a user-provided function a second time on its own result, determinism remains ill-formed with no diagnostic required - and because the function runs in the caller&#x27;s evaluation context at the point of template instantiation, reflection queries inside it can observe different declarations or access rules across translation units.</li><li>Passing a custom type directly as a template argument avoids copying by binding straight to the returned static object, yet nesting that same type as a member of an ordinary aggregate triggers a compile-time copy-initialization from the canonical object, which leaves future allocating containers tightly coupled to whatever non-transient allocation rules WG21 eventually settles on.</li><li>Invoking a user-provided definition ignores access control completely, a holdover from the earlier draft&#x27;s attempt to hide the hook from reflection, which means declaring it private never actually stops external code from using the class as a template argument.</li></ul>
+<p class="lead-in"><strong>The brewing syntax argument with <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4484R0/" target="_blank" rel="noopener">P4484R0</a> is really an argument about header graphs.</strong></p>
+<p>In the same December mailing, Ville Voutilainen&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4484R0/" target="_blank" rel="noopener">P4484R0</a> proposes keeping every single semantic rule of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a> while spelling the hook as a conversion function to a new reflection wrapper type instead of <code>operator template</code>. On pure syntax aesthetics, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4484R0/" target="_blank" rel="noopener">P4484R0</a> has a point: inventing an &quot;operator&quot; that takes no operands, omits its return type, and needs a laundry list of rules banning calls, splices, address-taking, and using-declarations feels distinctly bolted on. A conversion function uses existing grammar and lets wrapper classes delegate naturally without forbidding normal calls.</p>
+<p>Yet from a systems and freestanding engineering standpoint, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a> holds one decisive advantage that EWG should not trade away lightly. Defaulting or deleting <code>operator template</code> names zero library types and requires zero headers. A conversion function to a library type in <code>&lt;meta&gt;</code> forces every foundational header - and every freestanding user class that merely wants to drop the public-member check with one line - to pull in or forward-declare machinery from <code>&lt;meta&gt;</code>, while introducing a new compiler-magic type with its own special ban on template argument deduction. Between a slightly strange operator spelling that stays completely self-contained and a prettier conversion spelling that couples basic value types to reflection headers, the header-clean option ages much better in real builds.</p>
+<p>Revzin&#x27;s handling of this revision shows why his technical papers earn careful reading even when the committee says &quot;not yet.&quot; When he wrote the August draft, he proposed a plain member function matching reflection&#x27;s constant-value helper; when he actually built it in Clang, he ran straight into unqualified lookup collisions inside custom bodies and reflection code accidentally stumbling over the hook. Instead of papering over those bugs in prose, he reported them openly, reworked the model, brought complete wording refined with Tim Song and Tomasz Kamiński, and left a working compiler branch anyone can inspect. Add Voutilainen&#x27;s independent GCC prototype, and EWG enters C++29 with real multi-compiler evidence rather than guesswork.</p>
+<p>Turning <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a> away from C++26 in Búzios was simple engineering discipline: nobody needed a seventh special member function welded onto the language during late DIS comment resolution when <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3861R1/" target="_blank" rel="noopener">P3861R1</a> solved the immediate reflection pain point. Now <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1</a> gets what it actually needed - a full C++29 cycle to rebase on C++26&#x27;s structural library types, nail down cross-vendor mangling before anyone ships incompatible symbols, and settle the syntax question with header weight firmly in mind.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">P4340R1 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Extending constant template parameter support by customizing std::meta::reflect_constant</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/barry-revzin/">Barry Revzin</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-ewg">EWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=reflection-and-compile-time">Reflection &amp; Compile-Time</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4340R1/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4340r1.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

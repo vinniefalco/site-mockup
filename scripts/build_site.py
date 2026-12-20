@@ -454,7 +454,7 @@ def render_shell_header(
     admin_href = f"{rel_prefix}admin/review/"
 
     b_links = "\n        &nbsp;&bull;&nbsp;\n        ".join(
-        f'<a href="{rel_prefix}monitor/{esc(it["mailing"])}/{esc(it["paperId"])}/">{esc(it["wireHeadline"])}</a>'
+        f'<a href="{rel_prefix}monitor/{esc(it["paperId"])}/">{esc(it["wireHeadline"])}</a>'
         for it in breaking_items
     )
 
@@ -712,7 +712,7 @@ def write_editorial_detail_pages(
     fmt: RichTextFormatter,
     site_root: Path,
 ) -> int:
-    rel_prefix = "../../../"
+    rel_prefix = "../../"
     shell = render_shell_header(
         rel_prefix=rel_prefix,
         active_nav="editorials",
@@ -724,7 +724,7 @@ def write_editorial_detail_pages(
     for ed in editorials:
         m_id = ed["mailing"]
         pid = ed["paperId"]
-        dest_dir = site_root / "monitor" / m_id / pid
+        dest_dir = site_root / "monitor" / pid
         dest_dir.mkdir(parents=True, exist_ok=True)
 
         canon_btn = (
@@ -1115,7 +1115,7 @@ def write_monitor_archive_page(
                 <a class="cat-link" href="?category=${{item.category}}">${{catLabel}}</a>
               </span>
             </div>
-            <h3><a href="${{item.mailing}}/${{item.paperId}}/">${{escapeHtml(item.headline)}}</a></h3>
+            <h3><a href="${{item.paperId}}/">${{escapeHtml(item.headline)}}</a></h3>
             <p>${{formatInlineMd(item.summary)}}</p>
             <div class="archive-row-foot">
               <span>Paper authors: ${{formatAuthorLinks(item.authors, item.authorSlugs)}}</span>
@@ -1574,7 +1574,7 @@ def write_people_pages(
                 <a class="cat-link" href="{rel_prefix}monitor/?category={esc(ed["category"])}">{esc(ed["categoryLabel"])}</a>
               </span>
             </div>
-            <h3><a href="{rel_prefix}monitor/{esc(ed["mailing"])}/{esc(ed["paperId"])}/">{esc(ed["headline"])}</a></h3>
+            <h3><a href="{rel_prefix}monitor/{esc(ed["paperId"])}/">{esc(ed["headline"])}</a></h3>
             <p>{sum_html}</p>
             <div class="archive-row-foot">
               <span>Paper authors: {auth_html}</span>
@@ -1724,7 +1724,7 @@ def write_front_page(
         k_lbl = "Adopted" if is_adopted else f"{ed['mailing']} &middot; {esc(wg_lbl)}"
         entry_html = f"""          <div class="wire-entry">
             <div class="wire-kicker"><span class="{k_cls}">{k_lbl}</span><a class="paper-id-link" href="{esc(ed["wg21Url"])}" target="_blank" rel="noopener">{esc(ed["paperId"])}</a></div>
-            <a class="wire-headline" href="monitor/{esc(ed["mailing"])}/{esc(ed["paperId"])}/">{esc(ed["wireHeadline"])}</a>
+            <a class="wire-headline" href="monitor/{esc(ed["paperId"])}/">{esc(ed["wireHeadline"])}</a>
             <div class="wire-sub"><a class="person-link" href="people/synthetic-nb-desk/">Synthetic NB Desk</a> &middot; {esc(format_short_date(ed["publishedAt"]))}</div>
           </div>"""
         wire_combined.append((ed["publishedAt"] + "T12:00:00Z", entry_html))
@@ -1803,7 +1803,7 @@ def write_front_page(
                 </div>
                 <span class="card-category"><a class="cat-link" href="monitor/?category={esc(sl_ed["category"])}">{esc(sl_ed["categoryLabel"])}</a></span>
               </div>
-              <h3><a href="monitor/{esc(sl_ed["mailing"])}/{esc(sl_ed["paperId"])}/">{esc(sl_ed["headline"])}</a></h3>
+              <h3><a href="monitor/{esc(sl_ed["paperId"])}/">{esc(sl_ed["headline"])}</a></h3>
               <p>{sl_sum_html}</p>
             </div>
           </article>"""
@@ -1821,7 +1821,7 @@ def write_front_page(
             f"""            <li class="ranked-item">
               <span class="rank-num">{rank_idx}</span>
               <div>
-                <a href="monitor/{esc(md_ed["mailing"])}/{esc(md_ed["paperId"])}/">{esc(md_ed["wireHeadline"])}</a>
+                <a href="monitor/{esc(md_ed["paperId"])}/">{esc(md_ed["wireHeadline"])}</a>
                 <div class="ranked-meta"><a class="paper-id-link" href="{esc(md_ed["wg21Url"])}" target="_blank" rel="noopener">{esc(md_ed["paperId"])}</a> &middot; {first_author_link}</div>
               </div>
             </li>"""
@@ -1856,7 +1856,7 @@ def write_front_page(
               </div>
               <span class="card-category"><a class="cat-link" href="monitor/?category={esc(d_ed["category"])}">{esc(d_ed["categoryLabel"])}</a></span>
             </div>
-            <h3><a href="monitor/{esc(d_ed["mailing"])}/{esc(d_ed["paperId"])}/">{esc(d_ed["headline"])}</a></h3>
+            <h3><a href="monitor/{esc(d_ed["paperId"])}/">{esc(d_ed["headline"])}</a></h3>
             <p>{d_sum_html}</p>
           </div>
         </article>"""
@@ -1928,7 +1928,7 @@ def write_front_page(
             <a class="paper-id-link" href="{esc(lead["wg21Url"])}" target="_blank" rel="noopener">{esc(lead["paperId"])}</a>
           </div>
           <h2 class="hero-headline">
-            <a href="monitor/{esc(lead["mailing"])}/{esc(lead["paperId"])}/">{esc(lead["headline"])}</a>
+            <a href="monitor/{esc(lead["paperId"])}/">{esc(lead["headline"])}</a>
           </h2>
 {lead_media_html}
           <p class="hero-deck">
@@ -1940,7 +1940,7 @@ def write_front_page(
           <div class="hero-footer">
             <span><a class="person-link" href="people/synthetic-nb-desk/">Synthetic NB Desk</a> &middot; {esc(format_long_date(lead["publishedAt"]))} <button class="feedback-trigger" type="button" data-feedback-target="{esc(lead['paperId'])} - Lead Story Summary &amp; Takeaways" title="Report issue on this inference-derived summary">Feedback</button></span>
             <div>
-              <a href="monitor/{esc(lead["mailing"])}/{esc(lead["paperId"])}/"><strong>Read Full Editorial &rarr;</strong></a>
+              <a href="monitor/{esc(lead["paperId"])}/"><strong>Read Full Editorial &rarr;</strong></a>
               &nbsp;&middot;&nbsp;
               <a href="{esc(lead["wg21Url"])}" target="_blank" rel="noopener">Primary Paper {esc(lead["paperId"])} &nearr;</a>
             </div>
@@ -2418,7 +2418,7 @@ def write_company_pages(
                 <a class="cat-link" href="../../monitor/?category={esc(ed["category"])}">{esc(ed["categoryLabel"])}</a>
               </span>
             </div>
-            <h3><a href="../../monitor/{esc(ed["mailing"])}/{esc(ed["paperId"])}/">{esc(ed["headline"])}</a></h3>
+            <h3><a href="../../monitor/{esc(ed["paperId"])}/">{esc(ed["headline"])}</a></h3>
             <p>{sum_html}</p>
             <div class="archive-row-foot">
               <span>Paper authors: {auth_html}</span>
@@ -3006,8 +3006,8 @@ def write_admin_review_page(
             "type": "Feedback",
             "typeBadgeCls": "pill-red",
             "title": "User Report: P3097R4 - Editorial Analysis & Takeaways",
-            "subtitle": "Submitted by @timur_doumler on /monitor/2026-12/P3097R4/ - edit before queueing for next inference run.",
-            "meta": ["From: @timur_doumler (signed-in)", "Page: /monitor/2026-12/P3097R4/", "Element: Editorial Analysis"],
+            "subtitle": "Submitted by @timur_doumler on /monitor/P3097R4/ - edit before queueing for next inference run.",
+            "meta": ["From: @timur_doumler (signed-in)", "Page: /monitor/P3097R4/", "Element: Editorial Analysis"],
             "thumb": "",
             "thumbKind": "crest",
             "thumbText": "FBK",
@@ -3015,7 +3015,7 @@ def write_admin_review_page(
             "countdown": "Awaiting admin triage & edit",
             "isFeedbackItem": True,
             "feedbackUser": "@timur_doumler",
-            "feedbackPage": f"{rel_prefix}monitor/2026-12/P3097R4/",
+            "feedbackPage": f"{rel_prefix}monitor/P3097R4/",
             "feedbackElement": "P3097R4 - Editorial Analysis & Takeaways",
             "feedbackRaw": "Note that P4493R0 addresses noexcept on virtual overrides specifically in the callee-side model; please clarify that distinction and avoid naming internal draft filenames. Also please ignore my earlier off-topic rant about meeting catering.",
             "feedbackEdited": "Clarify that P4493R0 addresses noexcept on virtual overrides specifically in the callee-side evaluation model.",
@@ -3621,7 +3621,7 @@ def write_admin_queue_page(
                 <a class="paper-id-link" href="{esc(ed['wg21Url'])}" target="_blank" rel="noopener">{esc(ed['paperId'])}</a>
               </div>
               <div style="font-family: var(--serif); font-size: 16px; font-weight: 600;">
-                <a href="../../monitor/{esc(ed['mailing'])}/{esc(ed['paperId'])}/" style="color: var(--text);">{esc(ed['headline'])}</a>
+                <a href="../../monitor/{esc(ed['paperId'])}/" style="color: var(--text);">{esc(ed['headline'])}</a>
               </div>
             </div>
           </div>"""

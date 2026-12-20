@@ -1,155 +1,49 @@
-# Administrative Review & Publication Console (`/admin/review/`)
+# Administrative Review and Publication Console (`/admin/review/`)
 
-Engineering specification for human sign-off, 24-hour review and comment-batching windows, contributor portrait likeness verification, and the ordered **08:00 AM Pacific (`America/Los_Angeles`)** daily publication rhythm.
+Operational specification for the human review console, 24-hour sign-off and comment windows, portrait and logo verification, reader feedback triage, missing-info todos, and the `/admin/queue/` release preview. Inherits overarching review and 8:00 AM Pacific publication rules from `principles.md`; database tables and Celery workers live in `backend.md`.
 
----
+## 1. Access and Two-Clock State Machine
 
-## 1. Core Governance Rule
-
-No pipeline-generated artifact (`MonitorEditorial`, editorial `Artwork`, `Person` bio and portrait, `Affiliation` person-to-company link, `Company` dossier, `CompanyLogo`, `Briefer` report, or `Staker` report) goes live on `wg21.org` without human sign-off. External Community Wire RSS items are exempt and pass straight through their background cache.
-
-- **Account permission gating (`review` property):** The header `Admin` button and `/admin/review/` console are visible and accessible only to authenticated accounts carrying the `review` permission flag (`user.can_review`).
-- **Randomized queue ordering per reviewer:** `/admin/review/` shuffles pending items per reviewer session so reviewers working sequentially from the top naturally distribute effort across the whole backlog instead of colliding on the same first items.
-- **Persistent audit trail:** Every approval, rejection, and feedback comment is stored with reviewer identity and timestamp (`ReviewSignOff`, `ReviewComment`).
-
-### Independent Person vs. Company Affiliation Verification
-
-Associating a contributor with an employer (`PersonCompanyAffiliation`) is a first-class reviewable artifact separate from the `Person` profile itself:
-
-- A `Person` bio and portrait can be approved and published immediately **without** a company link.
-- If a proposed company affiliation is unverified or rejected, reviewers put **only the affiliation item on hold** (`withheld` / `rejected_collecting`) while the `Person` page publishes cleanly without an employer badge.
-- When a person's company is discovered later (or verified after a hold), the `Affiliation` item clears its own 24-hour approval countdown and attaches to the live `Person` and `Company` pages on the next **08:00 AM PT** tick.
-
-### Independent Company Logo Verification
-
-Company logos are reviewed as their own `Logo` artifact separate from the `Company` text dossier:
-
-- A `Company` page (and its `Briefer`/`Staker` reports) can publish immediately with a serif monogram fallback (`BLP`) inside a **Golden Rectangle (`1.618:1`)** wainscot frame while logo acquisition is pending.
-- When a logo is discovered during research or added later, it enters `/admin/review/` with Golden Rectangle (`1.618:1`, `object-fit: contain`) light-mode and dark-mode contrast previews plus its source URL so horizontal wordmarks are verified cleanly before attaching at **08:00 AM PT**.
-- If research cannot find a clean official logo, the pipeline opens a `missing_logo` entry in the **Missing Info / Todos** queue.
+The Admin header link, `/admin/review/`, and `/admin/queue/` are accessible only to authenticated members of the review group (`wg21_monitor_review`). Pending rows appear in a randomized order per reviewer session (with a manual Shuffle button) so multiple reviewers naturally spread across the backlog. Every approval, rejection, and note records the reviewer and timestamp.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> PendingReview: Pipeline output
-    PendingReview --> Approval24h: First sign-off
-    Approval24h --> PubQueue: 24h elapsed
-    PendingReview --> Reject24h: Any rejection
-    Approval24h --> Reject24h: Any rejection
-    Reject24h --> Regenerate: Text feedback
-    Reject24h --> FallbackImg: Bad portrait
-    Regenerate --> PendingReview: New draft
-    FallbackImg --> Approval24h: Shadowed image
-    PubQueue --> Live8amPT: Daily 8am PT
+    [*] --> PendingReview: New draft
+    PendingReview --> Approval24h: First approve
+    Approval24h --> Queued: 24h elapsed
+    PendingReview --> Reject24h: Any reject
+    Approval24h --> Reject24h: Any reject
+    Reject24h --> Regenerating: 24h notes
+    Reject24h --> Approval24h: Shadowed img
+    Regenerating --> PendingReview: Next draft
+    Queued --> Published: 8am PT tick
 ```
 
----
+- First approval moves an item from pending review into a 24-hour approval countdown; additional sign-offs join without resetting the clock, and once 24 hours pass without objection the item enters the publication queue.
+- Any rejection (even during countdown or while queued) moves the item into a 24-hour comment-collection window. When that window closes, all reviewer notes bundle into one targeted regeneration run that produces a new draft revision for fresh review.
+- Manual hold pauses an item outside active rotation until a reviewer restores or supersedes it.
 
-## 2. Two-Track 24-Hour Review State Machine
+## 2. Review Queue Console (`/admin/review/`)
 
-Every generated item sits in one of the following states:
+Filter tabs slice the queue by state (All, Pending Review, 24h Approval, 24h Rejection, Queued, Withheld) and by artifact type (Editorial, Artwork, Person, Affiliation, Company, Logo, Briefer, Staker, Conference, Talk Review).
 
-- **`pending_review`** - Freshly generated by the batch pipeline and waiting for its first human decision.
-- **`approved_countdown`** - Entered when the **first** human reviewer signs off (`approval_window_ends_at = first_approved_at + 24h`). Other reviewers may add additional sign-offs during this 24-hour window. When `now >= approval_window_ends_at` with zero rejections, the item transitions to `queued` (eligible for publication, not immediately live).
-- **`rejected_collecting`** - Entered immediately if **any** reviewer rejects an item, cancelling any active approval countdown. Starts a **24-hour comment-collection window** (`rejection_window_ends_at = first_rejected_at + 24h`) so multiple reviewers can inspect the draft and attach notes before regeneration runs once.
-- **`regenerating`** - Triggered automatically when `rejection_window_ends_at` expires on prose/report/artwork items. All collected `ReviewComment` blocks are bundled into one targeted regeneration prompt (`revision_count += 1`), previous sign-offs are cleared, and the revised item re-enters `pending_review`.
-- **`queued`** - Passed human sign-off and eligible for the **08:00 AM PT** publication job.
-- **`published`** - Live on the public site (`published_at_utc` recorded).
-- **`withheld`** - Optional manual hold if an admin removes an item from rotation without regenerating.
+Approval and rejection buttons use unmistakable high-contrast colors distinct from the muted editorial palette: a bright green checkmark approves, a bright red X rejects, and a bright orange comment action opens the feedback box for items collecting regeneration notes.
 
----
+Clicking any row opens its full rendered preview:
 
-## 3. Contributor Portrait Verification & Source Photos
+- Paper editorials, conference articles, and talk reviews render in their full broadsheet reader layout with thumbnail or graphite artwork, takeaways, lens badge, and colophon.
+- Contributor profiles show the generated 1:1 graphite portrait and bio beside the 1 to 2 private reference photos (`/admin/review/portrait-ref/<uuid>/`), with a one-click Use Shadowed Fallback action when likeness is uncertain.
+- Employer affiliations preview independently of the contributor profile so holding an unconfirmed employer leaves the contributor page free to publish.
+- Company logos preview inside Golden Rectangle (1.618:1) mats across both Archival Light and Sovereign Dark surfaces, with a toggle between light and dark contrast plates before sign-off.
 
-When the pipeline discovers a new contributor (`/people/<slug>/`):
+## 3. Publication Queue Preview (`/admin/queue/`)
 
-1. **Internal reference retention:** Save **up to 2 verified source photos** used during portrait generation inside private review storage (`PortraitReference`, never exposed on public URLs).
-2. **Side-by-side console review:** Reviewers compare the generated `1:1` graphite portrait (`make-portrait.md`) against the up-to-2 source photos to confirm the right real-world person was matched and the likeness holds.
-3. **Rejection handling:**
-   - Default action on portrait rejection: **substitute the shadowed generic fallback portrait** specified in `make-portrait.md` Section 4 (sunlit architectural window behind a 6B/8B crosshatched shadowed face silhouette matching attire/gender) so no mistaken face is ever published.
-   - Optional admin override: attach a verified source photo URL in the rejection note to run one targeted portrait regeneration instead of immediate fallback.
+Displays the upcoming 8:00 AM Pacific daily release slates chosen automatically by the deterministic scheduler (`backend.md`): 3 to 4 mailing editorials per day (governance first, then rotating categories), plus all queued entity, report, conference, and talk-lens releases and that morning's Company and Conference Spotlight selections.
 
----
+## 4. Reader Feedback Triage and Missing-Info Todos
 
-## 4. Multi-Cadence Scheduling & Daily 08:00 AM Pacific Release
+Signed-in readers can click the small feedback button on any generated section to submit a note tied to that page and element. Submissions arrive in `/admin/review/` for human triage:
 
-The site updates on a single predictable daily beat: **08:00 AM `America/Los_Angeles` (California time)**, so fresh coverage is waiting when readers arrive at 9:00 AM.
-
-### Mailing Editorial Cadence (Drip-Fed Over the Cycle)
-
-- **Upfront generation:** As soon as a monthly mailing lands, generate the full set of paper editorials and place them into `pending_review`.
-- **Steady daily pacing:** Spread eligible (`queued`) editorials across the ~30-day cycle at **3 to 4 editorials per day** instead of dumping 100+ papers on day one.
-  - Default daily slot budget: `clamp(ceil(remaining_queued / remaining_cycle_days), 3, 4)` (configurable per mailing if a cycle is shorter or longer).
-- **Ordered queue priority & category mixing:**
-  1. **Governance first:** Whenever an eligible `Committee & ISO Process` editorial is in `queued`, place one in **slot 1** of the day's slate.
-  2. **Category rotation:** Fill remaining daily slots by rotating across distinct categories (`least-recently-published` / round-robin over the 10 categories) so a single day's batch covers varied parts of C++ rather than clustering three `Standard Library` papers together when other categories are available.
-  3. **Within-category tie-breaker:** Order by curation priority (`lead_paper`, `sublead_papers`, `most_debated_papers`, then subgroup/revision signal).
-
-### Entity & Report Cadence (People, Companies, Briefer, Staker)
-
-- Approved contributor profiles, company dossiers (`/companies/<slug>/`), Briefer reports (`.../briefer/`), and Staker reports (`.../staker/`) do not consume the 3-4/day editorial drip quota.
-- Once an entity or report clears its 24-hour approval countdown into `queued`, it goes live on the next **08:00 AM PT** daily release tick alongside that day's scheduled editorials.
-- Cached external Community Wire RSS links (`isocpp.org`, podcasts) remain on their 15-30 minute background cache refresh since they link to external publisher posts rather than synthetic generated output.
-
----
-
-## 5. Console Views (`/admin/review/` & `/admin/queue/`)
-
-### Review Queue (`/admin/review/`)
-
-- **Access & ordering:** Gated to accounts with `review` enabled; pending rows render in a randomized order per reviewer (with a manual `Shuffle` action).
-- **Filter tabs:** `All`, `Pending Review`, `24h Approval Countdown`, `24h Rejection Window`, `Queued`, `Withheld`, filtered by artifact type (`Editorial`, `Artwork`, `Person`, `Company`, `Briefer`, `Staker`).
-- **Thick queue rows (list -> click -> preview):** Each item renders as a thick, scannable row showing artifact type pill, thumbnail (for `Artwork` and `Person`), headline/subject, metadata, countdown badge, and direct markup controls on the right. Clicking the row opens the full artifact preview showing how it will look once published.
-- **High-contrast review controls:** Approval and rejection controls deliberately break away from the muted site palette so reviewers cannot miss or misread review state:
-  - **Bright green rounded checkmark (`✓`):** Approves the item (starts or joins the 24-hour approval countdown). Available directly on each queue row and inside the full preview dock.
-  - **Bright red rounded X (`✕`):** Rejects the item (cancels any approval countdown and enters the 24-hour rejection comment window).
-  - **Bright orange feedback action:** Highlights items awaiting batched comments and focuses the free-text feedback box fed into regeneration.
-- **Artifact previews inside detail view:**
-  - *Editorial:* Full `.editorial-article` broadsheet preview with takeaways and colophon.
-  - *Artwork:* Uncropped `16:9` `.hero-media` frame with `<artwork-caption>` and `alt` text.
-  - *Person:* Public `.archive-head` profile + `1:1` graphite portrait + bio, paired with a private side-by-side viewer displaying the **1 to 2 internal source photos** (`PortraitReference`) and a `Use Shadowed Fallback` action.
-  - *Company / Briefer / Staker:* Full public company dossier or report preview matching `/companies/<slug>/`, `.../briefer/`, and `.../staker/`.
-
-### Publication Queue Preview (`/admin/queue/`)
-
-- Displays the ordered upcoming **08:00 AM PT** daily slates (e.g., `Tomorrow 08:00 PT: 4 editorials + 2 people + 1 company`) showing why each slot was picked (`Governance Priority` or `Category Mix`) with optional staff drag/pin overrides for editorial judgment.
-
-### Signed-In User Feedback Button, Modal & Curated Context Injection
-
-Every public surface displaying inference-derived content (editorial prose, `<summary>`, `<takeaways>`, `<artwork-caption>`, contributor bio/portrait, company affiliation badge, company dossier, Briefer report, and Staker report) renders a **very small feedback micro-button** visible to **any signed-in user** (all authenticated accounts, not only `review` admins):
-
-1. **In-page modal (no new window):** Clicking the micro-button opens a compact modal capturing:
-   - Exact **page URL / link**
-   - Targeted **element / section** identifier (e.g., `takeaways`, `editorial-prose`, `bio`, `affiliation`)
-   - **Signed-in user identity** (`submitted_by`)
-   - Free-text **feedback message**
-2. **Delivery to `/admin/review/`:** Submitting the modal creates an `InferenceFeedback` item in the review queue displaying the source user, clickable page link, element target, and raw text.
-3. **Reviewer edit & context injection:** An administrative reviewer (`review = true`) can **edit** the text before pressing **`Queue for Next Inference Run`** (preserving the original `raw_text` alongside `edited_context_text`), preventing noisy, sensitive, or inaccurate user notes from entering the model prompt verbatim. Approved context notes enqueue an asynchronous `InferenceJob` (which may execute delayed or batched) to re-evaluate or regenerate the target artifact.
-
-### Employer-Change Re-Evaluation & Missing-Info Todos (`MissingDataTodo`)
-
-When a user reports an employer change (e.g., `"No longer works at Company A; now at Company B"`) via the `Feedback` button on `/people/<slug>/`:
-
-1. **Admin triage -> async inference:** Once a reviewer edits and approves the feedback note, the system submits an asynchronous `InferenceJob` (`job_type = "reevaluate_affiliation"`) to re-verify the contributor's current employer.
-2. **Confirmed move:** If inference confirms the new employer, it creates a new `PersonAffiliation` item in `pending_review` (and, if the employer is new to the site, queues `Company`, `CompanyLogo`, `Briefer`, and `Staker` generation).
-3. **Inconclusive result -> remove stale link + open Todo:** If inference confirms the contributor left the old company (or can no longer substantiate the old affiliation) **but cannot establish the new employer**, it **removes the stale company association** cleanly so the site never displays an outdated employer, and creates an open **`MissingDataTodo`** item.
-4. **Missing Info / Todos tab in `/admin/review/`:** Surfaces every unresolved data gap where automated inference lacked a clear signal:
-   - `missing_employer` - Contributor left prior employer or has no confirmed affiliation.
-   - `ambiguous_identity` - Too many real-world people share the contributor's name to disambiguate employer or portrait safely.
-   - `missing_logo` - Company dossier is live with a monogram fallback because no verified logo was found.
-   - `missing_company_report` - Company dossier exists but Briefer or Staker could not complete due to thin public records.
-   Reviewers can attach a verified URL or note directly inside the Todo item and click **`Resolve & Trigger Inference`**, or mark it **`Keep Unlinked / Dismiss`**.
-
----
-
-## 6. Database Audit Model (`wg21_site.models`)
-
-- **`ReviewItem`:** Polymorphic link (`content_type` + `object_id`, or explicit FK to `MonitorEditorial`, `Person`, `PersonAffiliation`, `Organization`, `CompanyLogo`, `CompanyReport`), `status`, `revision_count`, `first_approved_at`, `approval_window_ends_at`, `first_rejected_at`, `rejection_window_ends_at`, `queued_at`, `published_at`.
-- **`PersonAffiliation`:** `person` FK, `organization` FK, `role_title`, `evidence_url`, `status` (verified independently of `Person.status` so a person can publish before their company is verified).
-- **`CompanyLogo`:** `organization` FK, `logo_file` (`/assets/logos/<slug>.svg|png`, transparent graphic with zero baked-in background or added text), `plate_mode` (`light` | `dark`, controlling whether the template paints `--logo-plate` or `--logo-plate-dark` behind the transparent graphic), `source_url`, `status` (verified independently of `Organization.status` with light/dark contrast preview; monogram fallback used until approved).
-- **`InferenceFeedback`:** `submitted_by` (`User` FK, required), `page_url`, `element_key`, `target_review_item` (optional FK), `raw_text`, `edited_context_text`, `status` (`pending_triage` | `queued_for_inference` | `applied` | `dismissed`), `triaged_by` (`User` FK), `created_at`, `applied_at`.
-- **`InferenceJob`:** `job_type` (`regenerate_editorial` | `reevaluate_affiliation` | `fetch_company_logo` | `generate_briefer` | `generate_staker`), `target_ref`, `context_note`, `status` (`queued` | `running` | `completed` | `inconclusive` | `failed`), `outcome_summary`, `queued_at`, `finished_at`.
-- **`MissingDataTodo`:** `todo_type` (`missing_employer` | `ambiguous_identity` | `missing_logo` | `missing_company_report`), `subject_type`, `subject_slug`, `reason`, `source_job` (optional `InferenceJob` FK), `reviewer_hint`, `status` (`open` | `inference_queued` | `resolved` | `dismissed`), `created_at`, `resolved_at`.
-- **`ReviewSignOff`:** `review_item` FK, `reviewer` (`User` FK, required), `decision` (`approved` | `rejected`), `created_at`. Records every human who signed off or rejected.
-- **`ReviewComment`:** `review_item` FK, `author` (`User` FK), `body` (text block fed into regeneration), `revision_target`, `created_at`.
-- **`PortraitReference`:** `person` FK, `image_file` (private storage, never served publicly), `source_url`, `captured_at` (max 2 per person).
-- **`PublicationBatch`:** `release_date` (date in `America/Los_Angeles`), `scheduled_for_utc` (`08:00 PT` converted to UTC), `executed_at_utc`, plus ordered `PublicationSlot` rows linking the day's published editorials, non-editorial releases, and that morning's `Company Spotlight` selection.
+1. A reviewer edits the note into clean, concise context before queueing a fresh inference run, keeping raw reader text out of model prompts.
+2. On employer-change reports, an async lookup re-checks the contributor's current affiliation. If a new employer is confirmed, a fresh affiliation item enters pending review (and queues company, logo, Briefer, and Staker generation when the organization is new).
+3. If the check confirms the contributor left the old employer while the new employer remains unconfirmed, the stale link is tombstoned immediately and an open todo appears in the Missing Info tab (missing employer, ambiguous identity, missing logo, missing company report), where reviewers can attach a verified URL to re-run inference or mark the item intentionally unlinked.

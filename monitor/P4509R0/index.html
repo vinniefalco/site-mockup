@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4509R0: Thirty Years of Allocator History and One Live C++26 Ballot - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4509r0.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">Paper P4509R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-wg21">Plenary</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Thirty Years of Allocator History and One Live C++26 Ballot</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4509R0 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4509r0-artwork.jpg" alt="Graphite illustration of braided conduits feeding a valve manifold being repaired beside an inspector operating a heavy seal press marked BALLOT."><div class="hero-caption">Decades after C++17 paired <code>std::pmr::memory_resource</code> with a borrowing handle, the second C++26 ballot tests whether WG21 freezes <code>std::execution::task</code> mid-repair or waits one cycle for a durable ABI. <button class="feedback-trigger" type="button" data-feedback-target="P4509R0 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Polymorphic Handle Mismatch:</strong> Pairing <code>std::pmr::memory_resource</code> with <code>std::pmr::polymorphic_allocator</code> borrows external arenas through a fixed handle that degrades cross-arena moves into linear copies and cross-arena swaps into undefined behavior, whereas Boost.JSON preserves value semantics with a tagged ownership pointer.</li><li><strong>Independent ABI Constraints:</strong> Attributing four committee disputes solely to BDE overlooks independent constraints, including stack use-after-free hazards, irreversible <code>noexcept</code> ABI commitments, and Apple ARM pointer-authenticated virtual tables that prevent raw <code>std::memcpy</code> relocation.</li><li><strong>Coroutine Allocator Trade-Offs:</strong> While <code>std::execution::task</code> missed the Hagenberg feature freeze and needed Búzios patch <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a> for IE-133, the per-thread allocator slot proposed in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a> adds cross-library runtime ABI state and still assumes hosted per-thread storage.</li></ul>
+
+        <div class="editorial-prose">
+<p>The last line of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0</a> reads, &quot;This paper asks for nothing.&quot; Coming from Vinnie Falco in the December 2026 post-Búzios mailing, right between the October disapproval of the first C++26 Draft International Standard and the upcoming second ballot, that deadpan sign-off is hard to read with a straight face. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0</a> is not a stray historical essay dropped into the mailing out of curiosity; it is one entry in a coordinated 23-paper December release indexed in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">P4199R1</a>, making a sustained argument to WG21 and to sovereign National Bodies about what belongs in C++26 and how corporate legacy constraints shape the standard.</p>
+<p>That does not mean the history is wrong. In fact, the strongest parts of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0</a> are grounded, concrete C++ engineering that deserves to be read on its own merits before anyone argues about committee politics.</p>
+<p>Falco&#x27;s opening example - a five-line JSON parser that creates a monotonic arena, parses a document into it, and returns a self-contained value - cuts straight to an everyday annoyance that working C++ programmers have tripped over since C++17. The virtual base class <code>std::pmr::memory_resource</code> is genuinely clean design: three virtual functions erase memory strategy from container types so different arenas can interoperate behind a stable binary interface. The trouble came from pairing that interface with <code>std::pmr::polymorphic_allocator</code>, a non-owning raw pointer handle that declines to propagate on move assignment or swap. Because the handle only borrows an external arena, a function cannot create an arena and return a container that keeps that arena alive. Worse, moving between two containers backed by different arenas degrades into a linear-time throwing element copy, swapping across arenas becomes undefined behavior, and ordinary classes lose the Rule of Zero.</p>
+<p>On that specific architectural seam, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0</a> brings real code rather than just complaint. Boost.JSON has shipped a working alternative since 2020 by sitting a single tagged storage pointer directly on top of the standard virtual resource interface. Using two low alignment bits to track shared ownership and trivial deallocation lets a parser return an arena-owning JSON value cleanly and skip linear element teardown on unshared monotonic buffers in constant time. Even Bloomberg&#x27;s own follow-up experience papers cited in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0</a> - reporting roughly ten percent line-count bloat, missed devirtualization, and painful boilerplate around special member functions - confirm that C++17 standardized an ergonomic dead end for value-semantic code.</p>
+<p class="lead-in"><strong>Where <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0</a> overreaches is in braiding four separate technical battles across three decades into a single Bloomberg origin story.</strong></p>
+<p>The paper&#x27;s unifying thesis is that non-propagating C++11 allocators, narrow-contract <code>noexcept</code> rules, C++26 trivial relocation, and C++26 coroutine task allocation all follow the same five-step script driven by Bloomberg&#x27;s late-1990s BDE library and its rule against modifying precompiled internal code. That narrative is neat, readable, and too simple for the actual engineering record. Each of those four disputes involved genuine constraints outside Bloomberg&#x27;s walls:</p>
+<div class="editorial-table-wrap"><table><thead><tr><th>Dispute</th><th><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0</a>&#x27;s BDE Attribution</th><th>Independent Engineering Constraint</th></tr></thead><tbody><tr><td>Non-propagating move and swap</td><td>Preserving C++98 out-parameter arenas</td><td>Silently migrating an object onto a shorter-lived stack arena creates real use-after-free bugs</td></tr><tr><td>Narrow-contract <code>noexcept</code></td><td>Supporting throwing in-process assertion test macros</td><td>Baking <code>noexcept</code> into function types and ABIs permanently blocks contract widening and recovery</td></tr><tr><td>C++26 trivial relocation (<a class="paper-id-link" href="https://wg21.link/p2786r13" target="_blank" rel="noopener">P2786R13</a>)</td><td>Accommodating non-propagating polymorphic containers</td><td>Apple pointer-authenticated virtual tables on modern ARM hardware cannot survive raw <code>std::memcpy</code></td></tr><tr><td>Coroutine task allocators</td><td>Carrying C++11 allocator-argument tags into coroutines</td><td>C++20 coroutines run allocation before receiving an execution environment, with no free hook on freestanding targets</td></tr></tbody></table></div>
+<p>Look closely at narrow-contract <code>noexcept</code>. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0</a> frames the rule adopted in <a class="paper-id-link" href="https://wg21.link/n3279" target="_blank" rel="noopener">N3279</a> and surveyed in <a class="paper-id-link" href="https://wg21.link/p3155r1" target="_blank" rel="noopener">P3155R1</a> as a concession to Bloomberg&#x27;s throwing unit-test harness. Yet putting <code>noexcept</code> in a standard signature is an irreversible ABI commitment. Once a function with a narrow contract is standardized as <code>noexcept</code>, no future standard or library can widen its contract to throw on invalid input, and applications that rely on exception-based recovery out of a violation handler hit unconditional termination. Meanwhile, standard library vendors already have permission to strengthen non-throwing operations to <code>noexcept</code>, and GCC, Clang, and MSVC all do so today. You do not have to like throwing contract handlers to recognize a real design trade-off rather than a single-company heirloom.</p>
+<p>The same nuance applies to trivial relocation. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0</a> is right that refusing to align on <code>std::memcpy</code> relocation to accommodate non-propagating polymorphic containers helped send <a class="paper-id-link" href="https://wg21.link/p2786r13" target="_blank" rel="noopener">P2786R13</a> down a complex, fragile path, and right that Kona&#x27;s 80-5-28 removal via <a class="paper-id-link" href="https://wg21.link/p3920r0" target="_blank" rel="noopener">P3920R0</a> was a textbook Committee Draft save. Seventeen comments from six National Bodies and unanimous pushback from major compiler implementers kept broken byte-buffer semantics out of C++26. Still, pointer-authenticated virtual tables on Apple ARM platforms are a shipping hardware security ABI, not a financial-services legacy rule. Folding that entire collision back into a 1990s allocator story obscures why compiler teams actually found the problem hard.</p>
+<p class="lead-in"><strong>The paper is also far gentler on its own proposed coroutine fix than on the draft it criticizes.</strong></p>
+<p>Falco&#x27;s sharpest contemporary target is <code>std::execution::task</code>, and here his procedural and technical receipts sting. The facility missed the Hagenberg feature freeze, cleared a small May 2025 LEWG telecon on a thin 5-3-4-1-0 poll without the normal schedule-exception track, split coroutine frame allocation onto leading allocator-argument tags in Croydon while dropping that allocator before connection, and then needed a Búzios patch in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4453R1/" target="_blank" rel="noopener">P4453R1</a> to answer Ireland&#x27;s ballot comment IE-133 by adding a third scheduler-allocator path. To an engineer who has to live with frozen coroutine promise layouts and scheduler binary interfaces across three toolchains, that looks every bit like a design still being assembled during ballot resolution.</p>
+<p>Yet <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0</a> waves away those allocation headaches by pointing to <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4506R0/" target="_blank" rel="noopener">P4506R0</a>, a fresh December proposal co-authored by Falco, Ville Voutilainen, and Krystian Stasiowski that stores the active coroutine frame allocator in an out-of-line per-thread slot. That trade is not free either. A thread-local slot only reaches the immediate synchronous allocation call; keeping the caller&#x27;s allocator alive past suspension points across independently written task types still requires a shared cross-suspension protocol that does not exist in standard C++ today. It introduces a new out-of-line runtime ABI surface across Unix shared libraries and Windows DLLs, reintroduces the same kind of ambient hidden state that <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0</a> faults in the global default memory resource, and assumes hosted per-thread storage - leaving freestanding and embedded targets, the exact constrained environments Ireland raised in IE-133, right back on explicit allocator-argument overloads anyway. A prototype in GCC is welcome proof of concept, not proof that the trade-offs vanish.</p>
+<p class="lead-in"><strong>What leaves the strongest impression, reading this in December 2026, is how transparently <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0</a> operates as a ballot-season brief.</strong></p>
+<p>Credit where it is due: Falco&#x27;s Disclosure section is unusually candid by WG21 standards. He lays out his role as President of The C++ Alliance, its sponsorship of Boost and EDG, its funding of Clang and GCC work, his co-authorship of Boost.JSON, <a class="paper-id-link" href="https://wg21.link/p1144r13" target="_blank" rel="noopener">P1144R13</a>, and the companion December papers, and even notes that his organization employs a co-author of <a class="paper-id-link" href="https://wg21.link/p2786" target="_blank" rel="noopener">P2786</a> who worked on it as a Bloomberg contractor. He also discloses machine-assisted drafting. More committee papers should put their institutional stakes on the table that plainly.</p>
+<p>At the same time, National Body delegates who sit through SC 22 ballots develop an equal skepticism toward pressure from every direction. Inside WG21, open organizational participation lets large corporate teams supply vital engineering labor while sometimes mistaking room headcount for global consensus; at SC 22, every participating country gets one vote, and a Draft International Standard passes only with a two-thirds majority of participating members and no more than one-quarter negative votes overall. That constitutional check worked in October 2026 because unresolved technical objections on binary lock-in and cross-vendor readiness converged across ten delegations, not because anyone wanted to relitigate thirty years of committee grievances. Flooding a post-ballot mailing with two dozen coordinated papers from one author circle triggers the same institutional caution that a large corporate delegation triggers when it presses a rushed 2:1 subgroup vote.</p>
+<p>Read calmly, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0</a> is worth skimming for its concrete library history and its well-documented timeline of how C++17&#x27;s allocator handle and C++26&#x27;s rushed coroutine task got into trouble. Strip away the grand unified thesis, though, and the takeaway for the second C++26 ballot is simpler and much narrower than three decades of BDE rules. A clean low-level interface like <code>std::pmr::memory_resource</code> can be hobbled for years by the wrong default handle, and an unfinished facility like <code>std::execution::task</code> should be judged strictly on whether its wording, ABI, and multi-toolchain implementations are solid today - because waiting one three-year cycle is cheap, while ratifying a broken interface into ISO/IEC 14882 is permanent.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">P4509R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Three Decades of BDE Allocator Rules in ISO C++</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/vinnie-falco/">Vinnie Falco</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-wg21">Plenary</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4509R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4509r0.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

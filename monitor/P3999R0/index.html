@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P3999R0: Tail Calls That Clean Up First Still Have to Survive the Linker - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3999r0.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">Paper P3999R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-wg21">Plenary</span><span class="pill pill-ewg">EWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=core-language">Core Language</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Tail Calls That Clean Up First Still Have to Survive the Linker</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/robert-leahy/">Robert Leahy</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P3999R0 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p3999r0-artwork.jpg" alt="Graphite illustration of a worker throwing a switch tagged OPTIONAL as an empty rail flatcar, stripped of crates and chains, dead-ends against a stone abutment marked LINKER."><div class="hero-caption">Cleaning up a caller&#x27;s RAII frame before <code>tail_return</code> solves the abstract-machine lifetime puzzle, only to collide with calling conventions, constructor return registers, and dynamic-linker stubs below. <button class="feedback-trigger" type="button" data-feedback-target="P3999R0 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Clean RAII Lifetimes:</strong> Evaluating arguments and destroying caller locals and parameters before jumping lets <code>tail_return</code> support ordinary RAII objects while framing bounded memory through implementation limits that satisfy CWG2454.</li><li><strong>Broken Attribute Ignorability:</strong> Because both new statements can appear only inside tail-callable functions, ignoring the callee-pops attribute makes <code>try_tail_return</code> ill-formed instead of falling back cleanly and risks silent calling-convention mismatches across translation units.</li><li><strong>Platform ABI Collisions:</strong> Fixed-offset companion entry points fail across shared-library thunks, linker veneers, and hardware branch-target enforcement, while void tail calls inside constructors clobber returned object pointers on MSVC and 32-bit ARM EABI.</li></ul>
+
+        <div class="editorial-prose">
+<p>Guaranteed tail calls have lingered on the edges of C++ for two decades because the language&#x27;s defining strength gets directly in their way. A compiler cannot jump straight into a callee while the caller still has destructors waiting at the closing brace, which is why the existing vendor musttail attributes from Clang and GCC reject any function holding a non-trivially destructible local. In the December 2026 post-Búzios mailing, Robert Leahy takes an ambitious swing at breaking that stalemate with <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a>, aimed at EWGI and EWG.</p>
+<p>Leahy is no tourist in the async corners of the standard. After years of hands-on sender and receiver work, including adopted papers like <a class="paper-id-link" href="https://wg21.link/p3373r4" target="_blank" rel="noopener">P3373R4</a> on operation state lifetimes and <a class="paper-id-link" href="https://wg21.link/p3986r1" target="_blank" rel="noopener">P3986R1</a> on inlinable receivers, he arrived at Búzios frustrated by a concrete problem documented in <a class="paper-id-link" href="https://wg21.link/p3801r0" target="_blank" rel="noopener">P3801R0</a> and <a class="paper-id-link" href="https://wg21.link/p2583r3" target="_blank" rel="noopener">P2583R3</a>: synchronous completions in <code>std::execution</code> grow the call stack linearly unless every step pays for a trampoline or coroutine indirection. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a> is his proposed language foundation for a follow-up async paper, introducing two new statement keywords, <code>tail_return</code> and <code>try_tail_return</code>, paired with a <code>[[tail_callable]]</code> attribute intended to make guaranteed tail calls work across arbitrary function signatures and ordinary RAII code.</p>
+<p>The core idea is the right one for C++. Instead of forbidding local objects with destructors, a <code>tail_return</code> evaluates the callee and its arguments first, destroys the caller&#x27;s locals and exits any enclosing exception handlers, destroys the caller&#x27;s parameters, and only then transfers control to the callee. Once the caller&#x27;s frame is empty, nothing remains to execute after the call, so the callee&#x27;s invocation replaces the caller rather than nesting inside it. Leahy also handles two subtle language points with genuine care. First, rather than pretending the C++ abstract machine knows what a hardware stack is, he expresses the bounded-memory guarantee through implementation limits - including constant-evaluation recursion depth - by specifying that a tail call counts as if the caller had already returned and its caller had made the next call. That directly answers the old CWG2454 objection that closed coroutine symmetric-transfer bounds as an implementation limit issue. Second, he keeps the destruction order of <code>try_tail_return</code> identical whether the call lowers to a tail jump or falls back to a normal call, sparing generic library authors from reasoning about two different object-lifetime timelines. He is refreshingly candid about the trade-offs, too: in his own <code>std::execution</code> example, he shows that passing a freshly computed result by reference fails because it materializes a temporary, forcing the receiver to emplace the value into its operation state first.</p>
+<p class="lead-in"><strong>Unfortunately, the moment <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a> crosses from the abstract machine into real calling conventions and object files, its ABI story comes apart.</strong></p>
+<p>To allow a function to tail-call another function with a larger stack argument list on caller-cleanup platforms like x86-64 System V, Windows x64, AArch64, and RISC-V, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a> relies on <code>[[tail_callable]]</code> to opt functions into a callee-pops, callee-destroys calling convention. Leahy argues this belongs in an attribute rather than a keyword or type-system property because it is ignorable: if an implementation ignores <code>[[tail_callable]]</code>, he writes, <code>tail_return</code> becomes ill-formed and <code>try_tail_return</code> falls back to an ordinary call with the same destruction order.</p>
+<p>The proposed wording contradicts that claim on the very first paragraph of its own statement rules. Both <code>tail_return</code> and <code>try_tail_return</code> are restricted to appearing only inside a function that is itself tail-callable. That restriction is physically unavoidable under a callee-pops convention - if an ordinary caller pushed stack arguments for you and expects to pop them when you return, you cannot hand control to a callee-pops target without corrupting the caller&#x27;s stack pointer. Yet it breaks the ignorability argument completely. On any caller-cleanup platform where an implementation ignores <code>[[tail_callable]]</code>, no function is tail-callable, so <code>try_tail_return</code> becomes ill-formed too instead of degrading to a normal call. Worse, even when a compiler honors the attribute, the requirement forces <code>[[tail_callable]]</code> to spread upward into callers as well as callees, including generic library wrappers that only wanted to try a tail call opportunistically.</p>
+<p>Calling <code>[[tail_callable]]</code> ignorable also ignores how C++ binaries are actually built and linked. An annotation that changes a function&#x27;s calling convention, replaces vtable entry conventions, forbids covariant virtual overrides, bans pointers to member functions from targeting annotated virtuals, and grants the compiler permission to insert extra move constructions on ordinary calls is an ABI-altering declaration property, not an optional hint. If one translation unit is compiled by an older toolchain or flag configuration that ignores the attribute while another translation unit honors it, the result is not a polite diagnostic. It is a silent calling-convention mismatch across vtables or a jump into invalid code where a companion entry point was never emitted.</p>
+<p>The function-pointer and constructor designs run into even harder platform walls. To support interpreter dispatch tables without putting tail-callability into function types, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a> lets programmers decorate function-pointer variables and arrays with <code>[[tail_callable]]</code> while keeping their representation identical to ordinary pointers. The paper sketches two implementation strategies: placing a second tail-convention entry point at a fixed byte offset from the ordinary entry, or storing its address at a fixed offset nearby, asserting that the invariant must hold even when a toolchain substitutes a linker stub or a control-flow integrity jump table. Anyone who has debugged ELF shared-library PLT entries, Windows DLL import thunks, incremental-linking jump tables, ARM64 branch-range veneers, or hardware branch-target enforcement like Intel CET and ARM64 BTI knows that system linkers and dynamic loaders do not preserve secret companion entry points at fixed offsets from a symbol&#x27;s address. Making that work across shared libraries requires redesigning platform ABIs and dynamic linkers, not just tweaking a compiler front end. Meanwhile, Windows x64 brings its own caller-owned shadow space and rigid structured-exception unwind tables that resist arbitrary callee-pops stack reshaping.</p>
+<p>Then there is a quiet bug buried in the constructor examples. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a> allows a constructor to finish initializing its object and execute <code>tail_return</code> on a function returning void. That looks plausible on x86-64 System V, where constructors return nothing. On MSVC across x86, x64, and ARM64, and on 32-bit ARM EABI used across embedded and industrial targets, constructors return the constructed object pointer in the return register. Tail-calling a void-returning helper clobbers that register and breaks the caller unless annotated constructors abandon the platform&#x27;s standard constructor ABI entirely.</p>
+<p class="lead-in"><strong>The accompanying prototype does not settle any of these questions because it never implemented the hard parts.</strong></p>
+<p>Leahy deserves credit for coming to EWGI with working compiler code and clearly listing where it diverges from the paper. Still, when you read the divergence list closely, the gap between what was tested and what is being proposed is stark:</p>
+<ul><li>The GCC prototype targets x86-64 exclusively, rejecting even 32-bit x86 and leaving ARM64, Windows x64, RISC-V, and freestanding embedded ABIs completely untested.</li><li>Tail-callable functions are not addressable in the prototype, and <code>[[tail_callable]]</code> on function-pointer declarations is unimplemented, meaning the entire dual-entry pointer and linker-stub story exists only on paper.</li><li>Constructors cannot be annotated, cannot serve as tail-call candidates, and cannot contain tail return statements in the prototype, which is why the MSVC and ARM EABI constructor-return collision never surfaced.</li><li>The prototype still uses GNU statement attributes and a looser template-fallback rule for <code>try_tail_return</code> than the wording in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a> actually specifies.</li></ul>
+<p class="lead-in"><strong>Beyond the linker, the paper creates real friction with both ISO C and everyday C++ libraries.</strong></p>
+<p>One of Leahy&#x27;s suggested polls asks whether C++ should spell the statement <code>return goto</code> to align with WG14&#x27;s draft Technical Specification ISO/DIS TS 25007 (working draft <a class="paper-id-link" href="https://wg21.link/n3582" target="_blank" rel="noopener">N3582</a>). For teams maintaining shared C and C++ codebases, alignment with WG14 matters - but matching only the keywords while diverging on semantics is a trap. WG14&#x27;s <code>return goto</code> accepts atomic base cases like literals and variables, allowing a ternary expression to return a base value on one branch and tail-call on the other, while relying on compatible signatures rather than a calling-convention attribute. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a> deliberately rejects bare literals and variables in <code>tail_return</code> to keep programmers from accidentally writing non-tail expressions, and relies on <code>[[tail_callable]]</code> for signature freedom. Giving two sister standards the same syntax with conflicting validity rules would create a false friend in polyglot headers; if EWG wants <code>return goto</code>, it needs real joint design work with WG14 rather than a surface rename.</p>
+<p>Inside C++ itself, two usability cliffs deserve more scrutiny before the design hardens. First, banning every materialized temporary makes common idioms fail even under <code>try_tail_return</code>: as the paper itself notes, passing a string literal to a function taking a standard string is ill-formed because the converting constructor materializes a default allocator temporary. Second, because overlapping caller and callee parameter slots may force the compiler to move arguments into place after locals are destroyed, every by-value class parameter of a <code>[[tail_callable]]</code> function must be non-throwing move-constructible and destructible, and both ordinary calls and tail calls are permitted to perform extra moves. That excludes immovable types outright and introduces observable extra moves for types whose non-trivial move constructors do real bookkeeping - a tax worth weighing carefully if <code>std::execution</code> expects <code>[[tail_callable]]</code> to permeate user-defined receivers and senders. It is also worth noting that the existing production users of vendor musttail extensions - protobuf parsers, language interpreters, and lexers - reach for custom conventions like Clang&#x27;s register-heavy non-preserving convention for throughput as much as stack safety, whereas dual-entry adapters and parameter-relocation moves pull in the opposite direction.</p>
+<p class="lead-in"><strong><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0</a> is a valuable opening bid that earns a serious EWGI discussion, not a fast track through EWG.</strong></p>
+<p>Leahy did the committee a service by writing down complete wording early, exposing the exact trade-offs of RAII-aware tail calls, and putting the toughest design questions directly into his suggested polls instead of burying them. Starting from a real pain point in <code>std::execution</code> kept the paper honest about lifetimes and operation states. Before EWG votes on keyword spelling or template fallback rules, though, this proposal needs concrete ABI feasibility feedback from LLVM, MSVC, GCC, and linker maintainers across Windows x64, ARM64, and dynamic-linking boundaries, along with a frank decision to move calling-convention semantics out of an allegedly ignorable attribute and into an honest language property. Fixing stack growth in C++ is worth the trouble, but only if the specification we ship is one that real toolchains outside a single x86-64 branch can implement without breaking the platform underneath them.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">P3999R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">tail_return</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/robert-leahy/">Robert Leahy</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-wg21">Plenary</span><span class="pill pill-ewg">EWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=core-language">Core Language</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P3999R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3999r0.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

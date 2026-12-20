@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P3568R4: Labeled Loops Arrive in C++29, One Step Ahead of C - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3568r4.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P3568R4/" target="_blank" rel="noopener">Paper P3568R4 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-cwg">CWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3568R4/" target="_blank" rel="noopener">P3568R4</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=core-language">Core Language</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Labeled Loops Arrive in C++29, One Step Ahead of C</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/jan-schultke/">Jan Schultke</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P3568R4 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p3568r4-artwork.jpg" alt="Graphite illustration of concentric railway loops crossed by a bypass switch, with matching OUTER markers, an open padlock, a chained spur, and a gapped stone viaduct."><div class="hero-caption">Twelve years after rejecting labeled <code>break</code> and <code>continue</code> at Rapperswil, WG21 adopted C2y&#x27;s <a class="paper-id-link" href="https://wg21.link/n3355" target="_blank" rel="noopener">N3355</a> syntax at Búzios and went one step further by freeing loop labels from function-wide uniqueness. <button class="feedback-trigger" type="button" data-feedback-target="P3568R4 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Structured loop exits:</strong> Labeled <code>break</code> and <code>continue</code> jump cleanly out of nested loops, <code>switch</code> blocks, and C++26 expansion statements during <code>constexpr</code> evaluation, aided by a CWG fix narrowing the expansion-statement label ban to <code>goto</code> targets.</li><li><strong>Relaxed label scoping:</strong> Functions may now reuse label names across loops and macro expansions because <code>break</code> and <code>continue</code> bind to the innermost matching enclosing statement, while <code>goto</code> to any duplicated label remains ill-formed.</li><li><strong>Toolchain and C2y gap:</strong> GCC and Clang already implement the <a class="paper-id-link" href="https://wg21.link/n3355" target="_blank" rel="noopener">N3355</a> labeled-jump core, yet C++29 adopts <a class="paper-id-link" href="https://wg21.link/n3658" target="_blank" rel="noopener">N3658</a>&#x27;s duplicate-label relaxation ahead of both shipping compilers and the C2y working draft.</li></ul>
+
+        <div class="editorial-prose">
+<p>Twelve years ago at Rapperswil, WG21 rejected labeled <code>break</code> and <code>continue</code> from <a class="paper-id-link" href="https://wg21.link/n3879" target="_blank" rel="noopener">N3879</a> without much ceremony. In November 2026 at Búzios, while most of the room&#x27;s energy went toward untangling late C++26 controversies, the committee quietly reversed itself and adopted Jan Schultke&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3568R4/" target="_blank" rel="noopener">P3568R4</a> into the C++29 working draft.</p>
+<p>What changed in twelve years was not nested loops. C++ programmers have been writing loops inside loops since the beginning. What changed was that ISO C adopted labeled loops first through <a class="paper-id-link" href="https://wg21.link/n3355" target="_blank" rel="noopener">N3355</a> for C2y, and modern C++ grew two features that made the old workarounds genuinely painful: pervasive <code>constexpr</code> evaluation and C++26 expansion statements.</p>
+<p>The core feature in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3568R4/" target="_blank" rel="noopener">P3568R4</a> is immediately readable to anyone who has ever touched Java, Rust, Go, or JavaScript. You put an ordinary label in front of an enclosing loop, a <code>switch</code>, or an expansion statement, and pass that label name to <code>break</code> or <code>continue</code> from deeper inside. Breaking out of a <code>switch</code> from inside a nested loop works cleanly, and continuing an outer loop from an inner scan expresses intent in two words instead of contorting control flow around the missing feature.</p>
+<p>Every existing workaround in C++ breaks down somewhere real. Early return cannot express continuing an outer loop, and even for exits it is awkward whenever cleanup sits after the loop. Mutable boolean flags multiply with every level of nesting and force the reader to trace state instead of structure. Immediately invoked lambdas work inside <code>constexpr</code>, yet they trap you from returning out of the enclosing function or breaking past the lambda boundary, while adding an extra frame to debug call stacks. And <code>goto</code> - the perennial committee answer to anyone asking for structured multi-level exits - is disallowed in <code>constexpr</code>, fails whenever it crosses a non-trivial variable initialization, and runs straight into decades of style-guide and safety-critical rulesets such as MISRA C++.</p>
+<p>The C++26 expansion statement interaction is where the proposal stops looking like mere syntactic convenience and starts looking necessary. Inside an expansion statement, a plain <code>break</code> or <code>continue</code> targets the expansion itself rather than any surrounding runtime loop. Without a label, you cannot cleanly exit an outer loop from inside an expanded body, and future code generating <code>switch</code> cases through expansion statements would fall straight through without a labeled <code>break</code>. To CWG&#x27;s credit, review between the third and fourth revisions caught a nasty snag in the existing working draft: a blanket rule had forbidden identifier labels inside expansion statements altogether, which would have broken any labeled loop nested inside one. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3568R4/" target="_blank" rel="noopener">P3568R4</a> lifts that blanket ban and narrows the prohibition specifically to <code>goto</code> targets.</p>
+<p class="lead-in"><strong>The bolder half of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3568R4/" target="_blank" rel="noopener">P3568R4</a> is not labeled jumps at all, but removing C++&#x27;s long-standing requirement that labels be unique across a function.</strong></p>
+<p>Under traditional C and C++ rules, reusing a label name anywhere in the same function is an error. That limitation becomes an immediate headache once labels are used to name loops, especially in macros. If a macro expands to a labeled loop and uses a labeled <code>break</code> internally, invoking that macro twice in the same function fails to compile unless you lean on non-standard compiler extensions for local labels.</p>
+<p>Schultke&#x27;s solution is deliberately blunt: drop every uniqueness restriction on labels themselves, let <code>break</code> and <code>continue</code> resolve to the innermost enclosing statement carrying that label, and move the uniqueness requirement onto <code>goto</code>. Existing <code>goto</code> code stays valid because it could never have duplicate labels in the first place, while jumping with <code>goto</code> to any duplicated label - even two copies of the same label stacked directly onto one statement - stays ill-formed so label attributes never become ambiguous. There is one subtle safety property buried in the wording that deserves credit. If an outer loop carries a label and an inner non-breakable block reuses the same label, targeting that label from inside the block is a compile-time error rather than a silent leap past the inner block to the outer loop.</p>
+<p>Still, removing all label restrictions carries a small ergonomics trade-off. Nested loops are allowed to shadow the same label name, meaning an inner loop labeled with a generic name like &quot;outer&quot; quietly intercepts jumps meant for the loop around it. Java and JavaScript forbid that kind of shadowing precisely because copy-paste refactors with generic names are easy to get wrong. Schultke argues that keeping the rule completely uniform beats inventing special cases, and for nested macros that is a defensible call, even if static analyzers will probably end up warning on shadowed loop labels anyway.</p>
+<p class="lead-in"><strong>Where an experienced delegate should pause is the timing gap between what WG21 just adopted, what WG14 has actually ratified, and what compilers currently ship.</strong></p>
+<p>Back at Hagenberg in 2025, EWG could not reach consensus on syntax. Prefix labels from C2y&#x27;s <a class="paper-id-link" href="https://wg21.link/n3355" target="_blank" rel="noopener">N3355</a> and loop-header names from Erich Keane&#x27;s <a class="paper-id-link" href="https://wg21.link/n3377" target="_blank" rel="noopener">N3377</a> both split the room, while a single poll carried the day overwhelmingly: if C has labeled loops, C++ wants them too. EWG effectively handed the syntax choice to WG14. At Graz later that year, WG14 voted 11 to 6 against reopening syntax, <a class="paper-id-link" href="https://wg21.link/n3377" target="_blank" rel="noopener">N3377</a> was withdrawn, and C++ locked onto C2y&#x27;s spelling. By Brno in 2026, EWG forwarded the paper cleanly, and SG22 recorded identical support from both its WG14 and WG21 rosters in September.</p>
+<p>Yet on label scoping, WG21 did not wait for C. The duplicate-label relaxation comes from WG14 paper <a class="paper-id-link" href="https://wg21.link/n3658" target="_blank" rel="noopener">N3658</a>, which Schultke co-authors with Alex Celeste and Sarah Quiñones. WG14 gave <a class="paper-id-link" href="https://wg21.link/n3658" target="_blank" rel="noopener">N3658</a> a directional poll of 18 to 7 in August 2025 - clear momentum, though with seven dissenting votes - and as of Búzios it is still not in the C2y working draft. For national delegations whose engineers serve on both WG14 and WG21, and for teams maintaining shared C and C++ headers or macros, that creates an awkward divergence window: a macro relying on repeated loop labels is now valid C++29 while remaining ill-formed C2y until WG14 finishes its side of the bargain.</p>
+<p>Implementation proof splits along the exact same seam. Both GCC and Clang have implemented the <a class="paper-id-link" href="https://wg21.link/n3355" target="_blank" rel="noopener">N3355</a> core - GCC in C, and Clang in C++ mode including constant evaluation behind an experimental opt-in flag - which gives real cross-toolchain confidence in labeled <code>break</code> and <code>continue</code> themselves. Neither compiler, however, ships the duplicate-label relaxation yet. That half of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3568R4/" target="_blank" rel="noopener">P3568R4</a> was adopted on implementer assurances rather than running code.</p>
+<p class="lead-in"><strong>Even accounting for those two loose ends, this is low-risk engineering with a very clean profile.</strong></p>
+<p>Nothing in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3568R4/" target="_blank" rel="noopener">P3568R4</a> touches ABI, symbol mangling, runtime overhead, exception machinery, or standard library header graphs. It works out of the box in freestanding and embedded builds, adds a straightforward feature-test macro dated to November 2026, and breaks zero existing valid code. Because C++29 is still years away from freezing for ballot, there is ample runway for GCC, Clang, MSVC, and EDG to shake out the relaxed label rules and for WG14 to land <a class="paper-id-link" href="https://wg21.link/n3658" target="_blank" rel="noopener">N3658</a> so the two languages stay aligned in practice, not just in spirit.</p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3568R4/" target="_blank" rel="noopener">P3568R4</a> also reflects why Jan Schultke has become one of the more productive authors on WG21 over the past two years. Across a string of focused adoptions - from the Oxford variadic comma and fixing trivially copyable optional references to renaming saturation arithmetic functions and landing carry-less multiplication alongside this paper at Búzios - his work tends to stay scoped, verifiable, and free of architectural bloat. Here he is self-aware enough to title his tour of StackOverflow views, Reddit threads, and a 64-person Discord poll &quot;Argumentum ad populum&quot; rather than pretending online polls are engineering proof, candid enough to flag both the seven opposing votes in WG14 and Clang&#x27;s missing duplicate-label support, and willing to correct his own earlier MISRA citation and let CWG tighten the expansion-statement wording without drama.</p>
+<p>C++ did not need another grand framework for control flow. It needed a small, obvious gap closed cleanly, aligned with C, and ready for <code>constexpr</code>. Provided WG14 closes the loop on label scoping so shared C and C++ code does not trip over the seam, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3568R4/" target="_blank" rel="noopener">P3568R4</a> will quietly earn its keep for the next twenty years.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3568R4/" target="_blank" rel="noopener">P3568R4 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">break label; and continue label;</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/jan-schultke/">Jan Schultke</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-cwg">CWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=core-language">Core Language</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P3568R4/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3568r4.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

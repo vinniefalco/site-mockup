@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4343R2: Adding `clear()` to Container Adaptors Is Easy to Like and Almost Ready - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4343r2.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4343R2/" target="_blank" rel="noopener">Paper P4343R2 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-wg21">Plenary</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4343R2/" target="_blank" rel="noopener">P4343R2</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=standard-library">Standard Library</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Adding `clear()` to Container Adaptors Is Easy to Like and Almost Ready</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/shubham-avasthi/">Shubham Avasthi</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4343R2 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4343r2-artwork.jpg" alt="Graphite illustration of a waterworks engineer pulling a CLEAR lever to flush a riveted tank, dropping segmented blocks beside a REQUIRES interlock shielding an unvalved vessel."><div class="hero-caption"><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4343R2/" target="_blank" rel="noopener">P4343R2</a> replaces awkward pop loops and subclassing tricks with a constrained <code>clear()</code>, keeping <code>std::vector</code> priority-queue buffers warm even as default <code>std::deque</code> adaptors still release block storage. <button class="feedback-trigger" type="button" data-feedback-target="P4343R2 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Backing Container Reality:</strong> Calling <code>clear()</code> retains buffer capacity for <code>std::vector</code>-backed priority queues while keeping stateful comparators and custom allocators intact, whereas default <code>std::deque</code> queues and stacks release most or all block storage across major standard libraries.</li><li><strong>Constrained Custom Compatibility:</strong> Gating <code>clear()</code> with a <code>requires</code> clause lets minimal custom containers survive explicit template instantiation on GCC and Clang, steering clear of LWG 4261 breakage while avoiding slow element-by-element pop fallbacks.</li><li><strong>Remaining Wording Polish:</strong> The header-only addition preserves existing ABI layouts and symbols, leaving four draft fixes before LWG review covering a feature-test macro, separate priority-queue postcondition wording, conditional <code>noexcept</code> throw behavior, and <a class="paper-id-link" href="https://wg21.link/p3372r3" target="_blank" rel="noopener">P3372R3</a>&#x27;s C++26 <code>constexpr</code> history.</li></ul>
+
+        <div class="editorial-prose">
+<p>Nearly thirty years after the first C++ standard, emptying a standard priority queue without leaking performance is still weirdly awkward. You either pop elements in a loop and pay \(O(N \log N)\) heap fixups just to throw every value away, assign a fresh empty adaptor and drop the heap buffer you were planning to reuse, or dust off the oldest C++ party trick in the book and subclass the adaptor purely to reach its protected underlying container. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4343R2/" target="_blank" rel="noopener">P4343R2</a>, <em>Adding <code>clear()</code> to Container Adaptors</em> by Shubham Avasthi, arrives in the December 2026 post-Búzios mailing to close that gap for standard priority queues, queues, and stacks. Though the paper&#x27;s header names LEWG, the committee tracker currently has it queued in the library incubator, LEWGI, on its second revision since August.</p>
+<p>The core idea is hard to argue with. Emptying an adaptor does not violate the LIFO, FIFO, or heap abstraction - callers can already reach the empty state through repeated pops or reassignment - and adding a non-virtual, inline member function to header-only class templates carries zero ABI cost. No object layout shifts, no existing mangled symbols change, and allocation-sensitive loops in games, embedded systems, and real-time code get a clean way to reset a buffer without touching the allocator.</p>
+<p class="lead-in"><strong>Where the paper gets its own motivation slightly crooked is on memory capacity.</strong></p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4343R2/" target="_blank" rel="noopener">P4343R2</a> leads with the promise that <code>clear()</code> preserves the memory capacity of the underlying container and avoids dynamic reallocations on subsequent pushes. That is completely true for a standard priority queue, which defaults to <code>std::vector</code>, and for a stack explicitly backed by <code>std::vector</code>. It is not true for the default standard queue or stack, because both default to <code>std::deque</code>. A <code>std::deque</code> does not even expose a capacity query, and none of the three major standard libraries preserve its block storage across <code>clear()</code>. On libstdc++, clearing a <code>std::deque</code> frees every chunk except one; on libc++, it frees everything beyond two chunks; on Microsoft&#x27;s standard library, it frees every chunk outright. Calling <code>clear()</code> on a default queue or stack is still cleaner than a pop loop, and often cheaper, but anyone expecting zero-reallocation reuse on a default queue will get a rude surprise unless they switch the backing container.</p>
+<p>Ironically, the paper also undersells one of its strongest arguments against reassignment. Assigning an empty adaptor does not merely throw away a <code>std::vector</code> buffer; it fails to compile altogether when a priority queue holds a non-default-constructible comparator (such as a stateful functor or lambda) or when the underlying container uses a non-default-constructible allocator. Even when reassignment does compile, it can silently overwrite a stateful comparator with a default-constructed one, and on a polymorphic-allocator container it needlessly builds a temporary bound to the default memory resource just to empty the target. A direct <code>clear()</code> leaves both the allocator and the comparator untouched.</p>
+<p class="lead-in"><strong>The most interesting engineering work in this revision is the backward-compatibility constraint.</strong></p>
+<p>Following review feedback from Nevin Liber on the previous revision, Avasthi added a considered-alternatives analysis comparing three designs: constraining <code>clear()</code> with a <code>requires</code> clause checking whether the underlying container supports clearing, leaving <code>clear()</code> unconstrained like existing pop operations, or tightening the adaptor contract to require full sequence-container conformance. He chose the constrained design, and that choice holds up under inspection. On both GCC and Clang today, the proposed constrained declaration lets a minimal custom container lacking <code>clear()</code> survive explicit class template instantiation without error and reports false cleanly under concept checks instead of triggering a hard error outside the immediate context.</p>
+<p>That constraint also steers clear of an existing sore spot in the standard library. LWG 4261 already tracks how C++23&#x27;s range additions (<a class="paper-id-link" href="https://wg21.link/p1206" target="_blank" rel="noopener">P1206</a>) quietly broke older custom sequence containers used with standard adaptors, with library reviewers noting that container-adaptor requirements need cleanup of their own. Adding another unconditional requirement right now would only make that mess worse. Where <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4343R2/" target="_blank" rel="noopener">P4343R2</a> slips slightly is in the precedent it cites: the paper claims C++23&#x27;s range-push operation uses a <code>requires</code> check in the same way. In reality, range pushing on standard adaptors stays unconditionally declared and falls back to element-by-element insertion when the backing container lacks a bulk append. For <code>clear()</code>, refusing to synthesize a fallback pop loop is actually the better call - silently turning a clear operation into \(O(N \log N)\) heap pops on a custom priority-queue container would be an ugly performance cliff - so the author reached the right design even though the cited precedent does the opposite.</p>
+<p class="lead-in"><strong>Before LEWG sends this onward to LWG, a few specification wrinkles still need ironing out.</strong></p>
+<p>None of the remaining issues are design stoppers, and the only source-compatibility edge case is remote: generic code that probes for <code>clear()</code> specifically to tell raw containers apart from adaptors would now match standard adaptors, a distinction C++23&#x27;s flat associative adaptors already blurred. Still, four concrete items in the draft wording will need cleanup before the text is ready for the working draft:</p>
+<ul><li>The paper omits a feature-test macro update in the version header, which library reviewers will immediately ask for.</li><li>The proposed wording drops an inline <code>clear()</code> body directly into the priority queue class definition, breaking the working draft&#x27;s structure where priority queue modifiers are declared in the synopsis and specified separately with explicit effects and heap-invariant postconditions.</li><li>Because the paper propagates conditional <code>noexcept</code> from the underlying container rather than requiring unconditional <code>noexcept</code> as C++23&#x27;s flat adaptors do, it never addresses what happens to a priority queue&#x27;s heap invariant if an eccentric custom container throws partway through clearing.</li><li>The design notes credit compile-time container adaptors to C++20 when standard stacks, queues, and priority queues only became <code>constexpr</code> in C++26 via <a class="paper-id-link" href="https://wg21.link/p3372r3" target="_blank" rel="noopener">P3372R3</a>, a minor historical slip that is easy to fix.</li></ul>
+<p>Taken as a whole, this is a refreshingly grounded debut paper. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4343R2/" target="_blank" rel="noopener">P4343</a> is Shubham Avasthi&#x27;s first WG21 proposal, and across three drafts in four months he has done what experienced committee authors sometimes skip: listened to mailing-list comments, engaged directly with veteran library reviewers like Joe Gottman and Nevin Liber, formatted the paper cleanly, and resisted the urge to bloat a one-method fix into a sweeping redesign. Clean up the <code>std::deque</code> capacity wording and those four specification nits in a third revision, and LEWG should be able to clear this one for LWG in ten minutes flat.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4343R2/" target="_blank" rel="noopener">P4343R2 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Adding clear() to Container Adaptors</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/shubham-avasthi/">Shubham Avasthi</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-wg21">Plenary</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=standard-library">Standard Library</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4343R2/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4343r2.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

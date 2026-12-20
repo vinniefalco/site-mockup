@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4411R1: When Physics Refuses to Stay Positive in the Type System - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4411r1.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4411R1/" target="_blank" rel="noopener">Paper P4411R1 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-sg">SG6</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4411R1/" target="_blank" rel="noopener">P4411R1</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=numerics-and-performance">Numerics &amp; Performance</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">When Physics Refuses to Stay Positive in the Type System</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/mateusz-pusz/">Mateusz Pusz</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4411R1 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4411r1-artwork.jpg" alt="Graphite illustration of a metrology workbench where a hand stamps weights above a ZERO rail beside a SIGNED pendulum, geared carriages, and a lifting pantograph."><div class="hero-caption">Explicit <code>non_negative</code> tags cleanly floor natural-zero points in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4411R1/" target="_blank" rel="noopener">P4411R1</a>, whereas bare-unit checks and equation inference turn unit multiplication order and signed physics into type-system hazards. <button class="feedback-trigger" type="button" data-feedback-target="P4411R1 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Explicit Domain Tags:</strong> Pairing <code>non_negative</code> with <code>possibly_negative</code> checks natural-zero points like Celsius in their common type while preserving signed extensions such as effective mass and negative spin temperature.</li><li><strong>Sign Enforcement Hazards:</strong> Tying bare units to contract-checked absolutes under <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4185R3/" target="_blank" rel="noopener">P4185R3</a> makes validity depend on unit multiplication order, alters <code>auto</code> deduction under unary minus, and lets NaN inputs or observing contract modes pass values downstream.</li><li><strong>Equation Inference Trap:</strong> Auditing automatic domain inference across 390 ISQ definitions in mp-units removed 76 explicit tags while silently flipping 21 signed quantities, including mechanical energy, reactive power, and rotational displacement, to non-negative.</li></ul>
+
+        <div class="editorial-prose">
+<p>Near the end of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4411R1/" target="_blank" rel="noopener">P4411R1</a>, Mateusz Pusz drops a confession that is far more instructive than most motivation sections in a WG21 mailing. Until recently, his own reference library, mp-units, tagged both energy and power as non-negative. Every child inherited the mistake, turning negative mechanical work and negative Gibbs energy into domain violations. Specific energy carried the same bug, dragging internal energy and enthalpy down with it. Coming from the engineer who has spent eight years building the gold-standard C++ units library, that admission says everything about both the appeal and the hazard of what this paper is asking SG6 to standardize.</p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4411R1/" target="_blank" rel="noopener">P4411R1</a>, titled <em>Non-Negative Quantity Specifications</em>, arrived in the December 2026 post-Búzios mailing for SG6. It is one piece of a wider breakup of <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4185R3/" target="_blank" rel="noopener">P4185</a> after SG6 at Brno encouraged splitting the mathematical-model mega-paper into standalone decisions. Written against <a class="paper-id-link" href="https://wg21.link/p3045r11" target="_blank" rel="noopener">P3045R11</a> - the evolving C++29 quantities framework, whose eleventh revision did not even land in the same mailing - the paper proposes two property tags, <code>non_negative</code> and <code>possibly_negative</code>, a compile-time query to inspect them, and automatic floor checks on quantity points anchored to a natural zero. It asks SG6 for three separate polls: the core tags and point checks, runtime enforcement on absolute quantities if <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4185R3/" target="_blank" rel="noopener">P4185R3</a> passes, and further work on inferring non-negativity automatically from defining equations.</p>
+<p>The core mechanism is tidy and mostly well-judged. Marking a scalar quantity <code>non_negative</code> passes that domain down to its real-scalar children while stopping cleanly at vectors, tensors, complex quantities, and arbitrary points. Adding <code>possibly_negative</code> gives physicists a necessary escape hatch when a signed quantity belongs inside a non-negative unit family, such as effective mass near the top of an energy band in kilograms or negative spin temperatures in kelvins. Without that opt-out, tagging mass or thermodynamic temperature in the standard would permanently lock out valid extensions that need the same units. The point check is equally thoughtful: any point whose origin chain reaches a natural zero gets checked automatically, including Celsius and Fahrenheit temperatures whose origins trace back to absolute zero. Because the check runs in the common type of the value and the origin offset, an integer Celsius reading of minus 273 passes while minus 274 fails against minus 273.15, with zero boilerplate from the user.</p>
+<p class="lead-in"><strong>The trouble starts when you compare what the paper promises with what the tags deliver on their own.</strong></p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4411R1/" target="_blank" rel="noopener">P4411R1</a> opens with familiar pain: every function taking a mass or a speed repeats the same greater-than-or-equal-to-zero precondition, and reviewers cannot tell amounts from signed differences. Yet without <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4185R3/" target="_blank" rel="noopener">P4185R3</a>&#x27;s absolute quantities, every single one of those hand-written preconditions stays right where it is. Under <a class="paper-id-link" href="https://wg21.link/p3045" target="_blank" rel="noopener">P3045</a>&#x27;s current delta-and-point model, negating a mass still yields a negative mass, subtracting two masses still yields the same type regardless of sign, and writing minus twelve metres stays unchecked. On its own, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4411R1/" target="_blank" rel="noopener">P4411R1</a> gives generic code a way to ask whether a quantity specification is non-negative and puts a floor under natural-origin points. That is a real, modest improvement, not the precondition-erasing transformation shown in the introduction.</p>
+<p>The full payoff only arrives if SG6 also adopts <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4185R3/" target="_blank" rel="noopener">P4185R3</a>, which splits quantities into three distinct abstractions - absolutes, deltas, and points - a three-way split that <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4185R3/" target="_blank" rel="noopener">P4185R3</a> itself notes no mainstream units library in F#, Haskell, or Python attempts. Turning bare units into non-negative absolutes forces every signed literal like minus five kelvins or minus three metres to be rewritten as an explicit delta, a rule that touched roughly 300 lines in mp-units&#x27;s own tests. Worse, combining bare-unit sign checks with <a class="paper-id-link" href="https://wg21.link/p3045" target="_blank" rel="noopener">P3045</a>&#x27;s left-to-right multiply syntax and contract-backed preconditions creates a small minefield of inconsistencies that the paper lays out with commendable candor:</p>
+<ul><li>Writing minus one times metres divided by seconds triggers a contract violation on the intermediate length, while grouping metres per second in parentheses skips the check completely because unit expressions carry no sign flag.</li><li>Writing minus one times seconds times amperes fails on the negative duration, while swapping the two units to amperes times seconds passes because electric current is the lone signed SI base quantity.</li><li>Scaling a one-kilogram mass by minus one violates the contract at runtime, whereas applying unary minus to the same expression compiles cleanly and silently changes the result type from an absolute to a delta, altering <code>auto</code> deduction and overload resolution.</li><li>Replacing a greater-than-zero volume check with a not-equal-to-zero guard in the paper&#x27;s own density example lets a floating-point NaN slip past both the non-negativity check and the remaining precondition.</li></ul>
+<p>That last detail deserves a second look because it exposes a deeper crack in the &quot;move the invariant into the type&quot; pitch. Because the sign check tests only that a value is not less than zero, NaN passes untouched; turning a greater-than-zero guard into a not-equal-to-zero guard quietly weakens the function against NaN inputs. The same tension shows up in integer arithmetic. To keep overhead down, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4411R1/" target="_blank" rel="noopener">P4411R1</a> skips sign checks on sums of non-negative absolutes, increments, and widening conversions based on types alone. Pusz openly notes that in his prototype, adding to an 8-bit signed integer mass can wrap below zero without triggering a check, calling it a prototype gap rather than proposed behavior. What the paper does not show is how a standard implementation closes that gap without checking every addition before overflow occurs, which costs more than the check being elided.</p>
+<p>There is also a practical boundary issue for safety-critical teams in automotive, aerospace, and industrial systems. Saying that downstream functions no longer need preconditions because the type already checked the value only holds when contract enforcement is turned on. Under a non-checking or observing evaluation semantic, a negative absolute is silently stored and passed down the pipeline anyway, and right now the exact shape of language-level contracts in the standard is hardly settled ground, even though the paper&#x27;s prototype gets by on gsl-lite. Compile-time violations only catch literals inside <code>constexpr</code> evaluation under a terminating semantic. A safety boundary that must never divide by or feed a negative mass into hardware control cannot delete its own defensive checks on the strength of an optional upstream precondition.</p>
+<p class="lead-in"><strong>Automatic inference from defining equations turns a subtle review burden into a silent trap.</strong></p>
+<p>The third poll asks SG6 to encourage inferring non-negativity from quantity equations, so that mass over volume automatically marks mass density non-negative. To his credit, Pusz did not argue this from intuition; he patched a copy of mp-units&#x27;s V3 branch and audited all 390 named ISQ definitions. Inference removed 76 explicit tags - and silently flipped 21 quantities from signed to non-negative. That casualty list reads like a freshman-to-graduate physics exam: mechanical and potential energy, reactive power, angular measure and rotational displacement defined as arc length over radius, Poisson&#x27;s ratio for auxetic materials, thermal expansion coefficients for water between zero and four degrees Celsius, and refractive index for negative-index metamaterials.</p>
+<p>Look at the asymmetry in those numbers. Without inference, forgetting <code>non_negative</code> on a derived quantity merely leaves a check unwritten. With inference, forgetting <code>possibly_negative</code> or a placeholder signed-coefficient wrapper silently bakes a false physical law into ISO/IEC 14882. Once a standard ships a non-negative tag on a quantity whose points are floored at zero, discovering a legitimate signed domain later is painful, just as Pusz rightly warns that adding <code>non_negative</code> after <a class="paper-id-link" href="https://wg21.link/p4213" target="_blank" rel="noopener">P4213</a>&#x27;s minimal SI definitions ship would break existing valid programs. He argues that LEWG reviewing 40 ISQ definitions once with their domains is the cheapest moment to get them right before hundreds more follow. He is right about the compatibility trap, and that is precisely why SG6 should be wary of clever automation. A small study group meeting in parallel with the rest of WG21, followed by a busy LEWG room, is not a condensed-matter physics review board. Explicit tags force every domain claim to be justified out loud rather than deduced by accident from an equation that hides a phase angle or an orientation sign.</p>
+<p>I have a lot of respect for how Mateusz Pusz works on this committee. As a long-time LEWG regular, co-founder of Poland&#x27;s WG21 mirror committee, and maintainer of mp-units with backing from The C++ Alliance, he brings real library craft, cites critics like Oliver Rosten directly, and refuses to hide his own dead ends behind marketing prose. Even the small editorial hiccups here - citing <a class="paper-id-link" href="https://wg21.link/p4213r1" target="_blank" rel="noopener">P4213R1</a> as being in the same mailing when it landed two months earlier, and writing against an unpublished <a class="paper-id-link" href="https://wg21.link/p3045r11" target="_blank" rel="noopener">P3045R11</a> - are minor artifacts of juggling four coupled papers at once. Still, the implementation section tells the real readiness story: the basic tags have not yet shipped in a released version of mp-units, neither public branch checks quantity kinds or absolute zero yet, and the full <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4411R1/" target="_blank" rel="noopener">P4411R1</a> rules live only on a private prototype branch tested with GCC 15.</p>
+<p>SG6 has an easy, sensible split vote in front of it. Poll 1 - explicit <code>non_negative</code> and <code>possibly_negative</code> tags, real-scalar inheritance, the compile-time query, and exact floor checks on natural-origin points - is compact, useful, and genuinely worth deciding before SI definitions lock in. Poll 3 on equation inference should be declined; saving 76 tags in a standard header is nowhere near worth the silent false positives that Pusz&#x27;s own audit uncovered. And Poll 2 on enforcing bare-unit absolutes should wait until SG6 resolves the multiply-syntax mess once and for all and until <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4185R3/" target="_blank" rel="noopener">P4185R3</a>&#x27;s three-abstraction model has survived real users in a public release across more than one compiler. Standardizing a units framework is hard enough without making the order of seconds and amperes decide whether a program aborts.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4411R1/" target="_blank" rel="noopener">P4411R1 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Non-Negative Quantity Specifications</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/mateusz-pusz/">Mateusz Pusz</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-sg">SG6</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=numerics-and-performance">Numerics &amp; Performance</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4411R1/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4411r1.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

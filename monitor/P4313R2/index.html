@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4313R2: Deleting Thirty Lines of Bitmask Boilerplate Should Not Require a New Compiler Engine - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4313r2.html" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4313R2/" target="_blank" rel="noopener">Paper P4313R2 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-lewg">LEWG</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4313R2/" target="_blank" rel="noopener">P4313R2</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=standard-library">Standard Library</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">Deleting Thirty Lines of Bitmask Boilerplate Should Not Require a New Compiler Engine</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/iliya-guterman/">Iliya Guterman</a>, <a class="person-link" href="../../people/anthony-williams/">Anthony Williams</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4313R2 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4313r2-artwork.jpg" alt="Graphite illustration of a small FLAGS wall toggle switch wired through massive armored conduits into a scaffolding-ringed PROTOTYPE reactor beside a broken schematic and empty inspection desk."><div class="hero-caption">Eliminating thirty lines of <code>enum class</code> bitmask boilerplate in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4313R2/" target="_blank" rel="noopener">P4313R2</a> trades hand-written bitwise operators for an experimental <a class="paper-id-link" href="https://wg21.link/p4380r1" target="_blank" rel="noopener">P4380R1</a> code-injection engine and proposed wording that fails to compile. <button class="feedback-trigger" type="button" data-feedback-target="P4313R2 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Prototype Injection Dependency:</strong> Fixing <a class="paper-id-link" href="https://wg21.link/p4313r1" target="_blank" rel="noopener">P4313R1</a>&#x27;s argument-dependent lookup failure via <a class="paper-id-link" href="https://wg21.link/p4380r1" target="_blank" rel="noopener">P4380R1</a> token-sequence injection ties a small utility annotation to an early EWG R1 prototype that exists only on Barry Revzin&#x27;s personal Clang fork.</li><li><strong>Uncompiled Proposed Wording:</strong> The specification drops negation and fails to compile on enums backed by <code>bool</code>, produces ill-formed member operators for any <code>enum class</code> nested inside a class, fails on local enums, and omits freestanding <code>&lt;bitmask&gt;</code> support.</li><li><strong>Unexamined Wrapper Alternative:</strong> <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4313R2/" target="_blank" rel="noopener">P4313R2</a> targets LWG before LEWG has ever polled the paper, skipping any comparison against a C++20 bitmask wrapper template that works across current toolchains and supports clean conditional flag tests.</li></ul>
+
+        <div class="editorial-prose">
+<p>Every C++ developer who has reached for <code>enum class</code> to represent file permissions, parser options, or hardware register flags has hit the same wall. You get type safety and clean scoping, and in exchange you spend thirty lines hand-writing seven bitwise operators before you can combine two flags. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4313R2/" target="_blank" rel="noopener">P4313R2</a>, <em>Bitmask operations for enums</em> by Iliya Guterman and Anthony Williams, arrives in the December 2026 post-Búzios mailing to finally kill that boilerplate with a single annotation: tag a scoped enum with <code>std::bitmask_type</code>, include a new <code>&lt;bitmask&gt;</code> header, and the seven operators appear automatically.</p>
+<p>The catch is what happened between the August draft and this November revision. In four months, a modest library convenience paper lost its entire implementation strategy, bolted itself onto the most ambitious unstandardized metaprogramming proposal in EWG, and shipped proposed wording with a one-line operator that neither negates its operand nor compiles.</p>
+<p>To see how it got there, look at what broke in <a class="paper-id-link" href="https://wg21.link/p4313r1" target="_blank" rel="noopener">P4313R1</a>. That earlier revision stayed inside C++26 reflection: it checked for the annotation via a concept and put seven constrained operator templates in the global namespace. In October, two outside blog posts took that design apart in quick succession. First, Matthew Taylor pointed out that bitwise complement on an enum backed by <code>bool</code> promotes <code>true</code> to a signed integer, flips the bits to negative two, and converts back to <code>true</code> on Clang and MSVC - while GCC masks the low bit and produces <code>false</code> - and that complementing an unscoped enum with no fixed underlying type can silently trigger undefined behavior when cast back into a narrow value range. Two weeks later, Barry Revzin demonstrated a fatal flaw in C++ name lookup: because the global namespace is not an associated namespace of an enum declared inside a user namespace, argument-dependent lookup never finds global operators, and unqualified lookup stops dead at the first unrelated bitwise operator in any enclosing scope. Putting your enum in a namespace and passing it to the standard bitwise-OR function object simply failed to compile, because the standard namespace already declares its own bitwise OR overloads.</p>
+<p class="lead-in"><strong>Credit where it is due: Guterman and Williams did not brush off either critique, and they rewrote the paper around both.</strong></p>
+<p>The problem is the vehicle they climbed into. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4313R2/" target="_blank" rel="noopener">P4313R2</a> abandons global operator templates and adopts Barry Revzin&#x27;s token-sequence code injection from <a class="paper-id-link" href="https://wg21.link/p4380r1" target="_blank" rel="noopener">P4380R1</a>, having the annotation push the seven operators directly into the enum&#x27;s enclosing scope when the definition completes. That genuinely solves the namespace lookup bug. It also means a small utility feature now rests its entire specification on an October 2026 EWG R1 exploration that runs on exactly one compiler in the world - Revzin&#x27;s personal Clang prototype on Compiler Explorer - and has not even settled its own interpolation syntax or hook rules, let alone passed EWG, CWG, GCC, MSVC, or EDG. Hitching enum bitmasks to token-sequence injection is like asking for a kitchen light switch and wiring it to an experimental fusion reactor in the basement.</p>
+<p class="lead-in"><strong>Even if you take the code-injection dependency on faith, the proposed wording in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4313R2/" target="_blank" rel="noopener">P4313R2</a> breaks on basic C++ code before it ever reaches a committee room.</strong></p>
+<p>Read the specification side by side with the reference implementation and four concrete failures jump off the page:</p>
+<ul><li>For an enum backed by <code>bool</code>, the wording defines bitwise complement by returning the operand cast directly to <code>bool</code> - dropping the negation altogether and failing to compile because a scoped enum does not implicitly convert from <code>bool</code>, right beneath an open-questions list asking whether <code>bool</code> should even be allowed.</li><li>The wording injects plain two-parameter non-member operators into the enum&#x27;s definition scope, which is invalid syntax inside an enum body, declares ill-formed non-static member operators for any <code>enum class</code> nested inside a class or struct unless emitted as hidden friends, and cannot work at all for local enums declared inside a function.</li><li>Applying <code>std::bitmask_type</code> to an unscoped enum or an ordinary struct silently does nothing in the reference implementation instead of emitting a compile-time error, while the wording leaves non-scoped types completely unspecified and accepts the default signed integer underlying type that safety-critical and embedded coding standards forbid in bitwise arithmetic.</li><li>The motivation cites libc++&#x27;s implementation of <code>std::byte</code> as boilerplate this proposal would eliminate, overlooking that <code>std::byte</code> also defines bit-shift operators this feature omits, while introducing a brand-new <code>&lt;bitmask&gt;</code> header backed by reflection machinery with no freestanding specification for the embedded and kernel developers who write the most flag enums in C++.</li></ul>
+<p>Those are not subtle corner cases. Member enums nested inside classes are everywhere in production C++ headers, and any engineer reviewing a wording draft catches a return-type mismatch on a three-line function on the first pass. The paper also misses an inconsistency between its own reference code, which drops exception specifications, and its wording, which marks every operator non-throwing.</p>
+<p class="lead-in"><strong>Beneath the wording bugs sits an unexamined design question that LEWG will have to confront before any injection syntax matters.</strong></p>
+<p>Look at the paper&#x27;s own opening example. Four of the five languages <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4313R2/" target="_blank" rel="noopener">P4313R2</a> cites for inspiration - C, Python, JavaScript, and Rust - let you test a flag cleanly in a conditional, whether through implicit truthiness or a dedicated containment check. With a C++ <code>enum class</code>, you still cannot write a direct conditional on a bitwise AND, leaving you with the same awkward double-parenthesized comparison shown in the paper&#x27;s fifth example from C#. In fact, <a class="paper-id-link" href="https://wg21.link/p4313r0" target="_blank" rel="noopener">P4313R0</a> got the operator precedence wrong in its very first snippet and had to patch the parentheses in <a class="paper-id-link" href="https://wg21.link/p4313r1" target="_blank" rel="noopener">P4313R1</a>, which makes the ergonomic point better than any critique could.</p>
+<p>There is a well-trodden alternative in the C++ community that <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4313R2/" target="_blank" rel="noopener">P4313R2</a> never discusses: separating single flag enumerators from combined flag sets via a small generic bitmask wrapper template, rather than overloading the enum type itself to represent both one flag and arbitrary combinations. That wrapper approach works in C++20 today, compiles across every toolchain without waiting for token-sequence injection, handles nested and local enums cleanly, gives you a safe contextual boolean test or explicit query methods, and keeps single-flag APIs distinct from mask APIs. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4313R2/" target="_blank" rel="noopener">P4313R2</a> only compares its design against C-style unscoped enums and standard bitsets, skipping the strongest competitor completely. And if the committee truly prefers annotated scoped enums over a wrapper type, EWG and LEWG still owe themselves a straight answer on whether this tiny feature really wants to wait for general token-sequence injection rather than a narrow, self-contained core rule.</p>
+<p class="lead-in"><strong>This leaves <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4313R2/" target="_blank" rel="noopener">P4313R2</a> in an awkward spot between good instincts and premature execution.</strong></p>
+<p>Iliya Guterman is a newcomer to WG21 bringing an everyday annoyance that virtually every working C++ engineer recognizes, and he deserves real credit for reading outside technical blogs and iterating quickly instead of digging in. Seeing Anthony Williams on the author line makes the paper&#x27;s rough edges harder to explain away. Williams has been a fixture on the UK C++ panel since 2001, helped build C++11 threads and C++20 joining threads, and wrote the 2015 blog post that half the C++ world still copies whenever they need bitmask enums. Yet <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4313R2/" target="_blank" rel="noopener">P4313R2</a> changed its own front-matter audience from Library Evolution to LWG even though the mailing routes it to LEWG, LEWG has never polled it, the wording does not compile, and its sole dependency is an EWG R1 prototype.</p>
+<p>Everyone in C++ wants to stop writing those seven operators by hand. That is a good reason to do the design comparison honestly, decide whether the right abstraction is a library wrapper or a language facility, and test every nested-class and freestanding edge case - not to wave an uncompiled wording draft toward LWG on the back of a compiler branch that only exists on one developer&#x27;s fork.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4313R2/" target="_blank" rel="noopener">P4313R2 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Bitmask operations for enums</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/iliya-guterman/">Iliya Guterman</a>, <a class="person-link" href="../../people/anthony-williams/">Anthony Williams</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-lewg">LEWG</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=standard-library">Standard Library</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4313R2/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4313r2.html" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

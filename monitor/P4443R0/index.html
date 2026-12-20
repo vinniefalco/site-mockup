@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4443R0: P4443R0 Had the Ballot Math Right and Still Lost the Room - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/" class="active">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+        <a class="btn-nav" href="../../monitor/" style="color: var(--text); border-color: var(--border);">Editorials</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4443r0.pdf" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>
+        <a class="btn-gold" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">Paper P4443R0 on wg21.org &nearr;</a>
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article">
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill pill-ai">Synthetic Editorial</span>
+            <span class="pill pill-wg21">Plenary</span>
+            <span class="pill pill-blue">In Review</span>
+            <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a>
+          </div>
+          <span class="card-category">
+            <a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a>
+          </span>
+        </div>
+
+        <h2 class="editorial-title">P4443R0 Had the Ballot Math Right and Still Lost the Room</h2>
+
+        <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+          <span>&middot;</span>
+          <span>Published 2026-12-19</span>
+          <span>&middot;</span>
+          <span>Paper authors: <a class="person-link" href="../../people/j-daniel-garcia/">J. Daniel Garcia</a>, <a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a>, <a class="person-link" href="../../people/darius-neatu/">Darius Neațu</a>, <a class="person-link" href="../../people/john-spicer/">John Spicer</a>, <a class="person-link" href="../../people/harald-achitz/">Harald Achitz</a>, <a class="person-link" href="../../people/jonas-persson/">Jonas Persson</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4443R0 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+        </div>
+
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../assets/artwork/p4443r0-artwork.jpg" alt="Graphite illustration of a railway engineer stopped by four delegates from uncoupling a tilted rear car as mechanics shim its frame beside a BALLOT semaphore post."><div class="hero-caption">After C++26 failed its October 2026 DIS ballot, WG21 plenary voted 41 to 90 against stripping Contracts under <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a> and bet the second ballot on rushed <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a> contract labels. <button class="feedback-trigger" type="button" data-feedback-target="P4443R0 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
+        <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Sovereign Ballot Arithmetic:</strong> With P-member approval at 60% and negative National Body votes at 41%, an unchanged retry stood little chance at SC 22 even if <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a> overstated ten countries&#x27; eleven removal comments and two ISO Directives rules.</li><li><strong>Revert Scope and Hardening:</strong> Severing Contracts via <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4446R0/" target="_blank" rel="noopener">P4446R0</a> touches fourteen clauses rather than mere editorial prose, deleting <code>contract_assert</code>, <code>pre</code>, <code>post</code>, and <code>&lt;contracts&gt;</code> while rewriting violated hardened library preconditions from handler-backed contract assertions into implementation-defined termination.</li><li><strong>Rushed Búzios Alternative:</strong> With <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a> offering only a two-sentence C++29 promise from authors pulling in different design directions, plenary chose a 48-hour <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a> scramble that couples enforced headers to <code>&lt;contracts&gt;</code> and freezes angle-bracket label syntax ahead of template forwarding and settled violation-handler ABIs.</li></ul>
+
+        <div class="editorial-prose">
+<p>Reading <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a> in the December 2026 post-Búzios mailing feels like opening a fire-escape blueprint after the building already chose the window. Dated October 30, three days after SC 22 formally circulated the disapproved C++26 Draft International Standard tally and collated comments, this brisk four-page paper by J. Daniel Garcia, Ville Voutilainen, Darius Neațu, John Spicer, Harald Achitz, and Jonas Persson makes one blunt recommendation: strip Contracts out of C++26, run an eight-week second DIS ballot immediately, and let the remaining 99.5% of ISO/IEC 14882 ship on time. By the time the paper landed in the mailing, WG21 had already given its answer in Búzios. On November 17, plenary rejected removal by 41 to 90, with 20 abstentions, and spent the next forty-eight hours rushing a narrow subset of C++29 contract labels (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a>) into the second DIS instead.</p>
+<p>That outcome makes <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a> worth revisiting with a cool head, because the paper&#x27;s central diagnosis of the ISO ballot is the part the Búzios room never really refuted. Every previous edition of ISO/IEC 14882 from C++98 through C++23 passed its final ballot without substantive opposition, once you set aside the single clerical error on C++23. The October 2026 C++26 enquiry draft did not merely stumble over a technicality; it failed both ISO approval prongs at once. Counted P-members voted 60% in favor against the required two-thirds floor, and 41% of all counted National Bodies voted against the draft against the one-quarter negative ceiling. Worse still for anyone hoping the problem would evaporate on a retry, opposition grew between the 2025 Committee Draft and the 2026 DIS, abstentions climbed because several national mirror committees could not reach internal consensus over Contracts, and more countries declined to back the document than voted Yes.</p>
+<p class="lead-in"><strong>The paper is on its strongest ground when it punctures the wishful thinking of a do-nothing re-ballot.</strong></p>
+<p><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a> takes direct aim at Timur Doumler and colleagues in <a class="paper-id-link" href="https://wg21.link/p4433r0" target="_blank" rel="noopener">P4433R0</a>, who urged WG21 to hear the removal requests, reject them absent new technical information, and re-submit the draft. As someone who sits through mirror-committee reviews, I find it hard to overstate how badly that posture misreads sovereign balloting. Inside WG21, a 114-to-12 plenary vote feels like settled law; inside SC 22, every National Body carries one sovereign vote, and technical objections on an enquiry ballot are not barred just because an Evolution room heard similar arguments a year earlier. Sending an unchanged contested feature back to the same countries that just delivered a 41% negative rate is not consensus building. It is gambling the rest of C++26 on a second failure.</p>
+<p>From that premise, the authors&#x27; triage of the four post-disapproval exits under the ISO/IEC Directives is straightforward and right. Sending C++26 back for another Committee Draft comment cycle piles on months of delay without bridging the divide on Contracts. Turning the whole standard into a Technical Specification keeps the unresolved arguments intact while demoting mature, uncontested C++26 work like static reflection and standard library additions. Cancelling the project altogether is a last resort nobody wants, especially with ISO&#x27;s automatic 36-month project clock sitting in the background unless SC 22 requests its single 12-month extension. That leaves circulating a revised DIS for an eight-week vote as the only realistic way to deliver C++26 on schedule - and severing the single disputed feature is the cleanest way to make that second ballot pass, following the exact precedent WG21 used when it deferred trivial relocation in Kona via <a class="paper-id-link" href="https://wg21.link/p3920r0" target="_blank" rel="noopener">P3920R0</a>.</p>
+<p class="lead-in"><strong>Where <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a> loses credibility is in its haste, showing three avoidable slips on the rules and the ballot count.</strong></p>
+<p>You can tell this paper was drafted in the seventy-two hours after collated comments opened, and it would have benefited from one quiet editorial pass. First, the authors claim that eleven National Bodies formally requested Contracts removal. In fact, ten National Bodies submitted eleven removal comments - Denmark filed two separate ones (DK-134 and DK-135). Conflating comments with countries is a small slip, yet when your whole argument rests on ballot arithmetic, you cannot afford loose numbers.</p>
+<p>Second, the paper repeats an italicized warning under three of the four options that ISO rules forbid circulating the exact same text because the Directives refer to a revised draft. That is brittle procedural lawyerball, and Doumler&#x27;s revision <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4433R1/" target="_blank" rel="noopener">P4433R1</a> punctured it effortlessly by noting that routine ISO Central Secretariat editorial corrections already make the document technically revised. The authors leaned on the weakest hook in the Directives while barely mentioning the much stronger ones sitting right beside it: committees are obligated to make every attempt to resolve negative votes, and if two or more P-members disagree with the SC 22 Chair&#x27;s post-ballot decision within eight weeks of the report, they can force the draft onto a formal SC 22 meeting agenda where votes run one country, one vote.</p>
+<p>Third, in spelling out the fallout of project cancellation, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a> states that initiating a revision project at SC 22 requires a two-thirds P-member majority. Under the 2026 ISO/IEC Directives, a straightforward revision of an existing International Standard with unchanged scope requires only a simple majority of voting P-members; the two-thirds bar applies when expanding scope, converting a Technical Specification to an International Standard, or launching a brand-new work item (which also demands active expert commitments from at least five approving P-members). None of these slips overturns the authors&#x27; thesis, yet all three give skeptical readers an easy excuse to discount the paper&#x27;s procedural authority.</p>
+<p class="lead-in"><strong>Calling the removal of Contracts mostly editorial also undersells both the diff and the hardening trade-off.</strong></p>
+<p>Pushing back on claims that pulling Contracts out of C++26 would be disruptive, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a> describes removal as mostly editorial: delete six subclauses totaling roughly 4,946 words out of a million-word draft, clean up cross-references, and adjust two sentences to decouple standard-library hardening. Technically, the authors are right that Contracts is cleanly separable from the rest of C++26. Two days later, the same core group published concrete removal wording in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4446R0/" target="_blank" rel="noopener">P4446R0</a>, and Arthur O&#x27;Dwyer independently produced nearly the same revert patch.</p>
+<p>Calling that patch editorial, however, stretches the word past recognition. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4446R0/" target="_blank" rel="noopener">P4446R0</a> still has to touch fourteen clauses across the core language, standard library, and compatibility annex - deleting the <code>contract_assert</code> keyword, the <code>pre</code> and <code>post</code> contextual identifiers, the freestanding <code>&lt;contracts&gt;</code> header, lambda and function grammar productions, scoping and ODR rules, reflection splice typing, template instantiation rules, and feature-test macros. That is a clean normative feature revert, not copyediting.</p>
+<p>More importantly, the two sentences decoupling standard-library hardening carry real semantic weight that <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a> waves away as minimal. In the DIS, hardened preconditions are defined through terminating contract assertions, giving implementations a standardized violation-handler hook alongside direct trapping. As <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4446R0/" target="_blank" rel="noopener">P4446R0</a> makes explicit, cutting Contracts rewrites a violated hardened precondition into implementation-defined program termination. For shops that just want trap-on-failure bounds checks in production, that is a completely sensible trade-off to ship C++26 cleanly. Still, pretending no library behavior changes - when Library Evolution specifically approved the contract-based handler model - feels slippery to engineers who actually maintain standard libraries.</p>
+<p class="lead-in"><strong>The deepest gap in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a> is what comes on the Monday morning after removal.</strong></p>
+<p>Look at the author list. Between them, these six delegates represent five countries and serious committee history: John Spicer chaired SG21 through the C++26 Contracts cycle and co-authored the 2019 C++20 removal paper <a class="paper-id-link" href="https://wg21.link/p1823r0" target="_blank" rel="noopener">P1823R0</a> alongside Finnish Head of Delegation Ville Voutilainen; Darius Neațu heads Romania&#x27;s delegation and led the <a class="paper-id-link" href="https://wg21.link/p3911" target="_blank" rel="noopener">P3911</a> effort on RO 2-056 for always-enforced checks; J. Daniel Garcia, Harald Achitz, and Jonas Persson have been active in Spanish and Swedish mirror-committee debates for years. To their credit, they stayed disciplined about ISO&#x27;s confidentiality policy and refused to name individual countries&#x27; votes in the paper, keeping the temperature calm where other recent papers have turned theatrical.</p>
+<p>Yet when a coalition with that much institutional weight asks WG21 to pull a feature that passed plenary 100 to 14 and spent six years in SG21, two closing sentences promising a really minimal contracts design for C++29 are nowhere near enough. Every veteran in Búzios remembered hearing that exact promise when Contracts left C++20 in Cologne seven years ago. Worse, everyone in the room knew these six authors do not even share one C++29 design - their recent papers pull in different directions between library-oriented controls, always-enforced defaults, and analyzable expression subsets. Without even a sketched common baseline for C++29, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a> asked a worn-out plenary to jump into the dark again, and 90 people declined.</p>
+<p>Reading <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a> after Búzios leaves a wry aftertaste. The paper was rushed, sloppy on a few ISO details, and far too breezy about standard-library hardening and what C++29 would look like. Even so, look at what WG21 chose instead: a forty-eight-hour post-DIS scramble in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a> that forces <code>&lt;contracts&gt;</code> into any header wanting an enforced check, locks in angle-bracket label grammar before generic template forwarding works, and sends new core-language syntax to a second ISO ballot ahead of released compilers and settled violation-handler ABIs. <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0</a> lost the room in November, yet its core instinct - sever the contested feature cleanly, protect the mature bulk of C++26, and stop asking sovereign ballots to ratify late-stage improvisations - still looks like the only path on the table that actually respects how ISO C++ gets published.</p>
+<hr class="editorial-hr">
+<p class="editorial-colophon"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.</em></p>
+<p class="editorial-colophon"><em>2026-12-19 - gemini-4-neon-1m-high</em></p>
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="Paper docket">
+        <div class="panel-head gold-rule">
+          <h3 class="panel-title">Paper Docket</h3>
+          <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">P4443R0 &nearr;</a>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Official Title</div>
+          <div class="docket-val">Proposed resolution after DIS 14882 (Ed 8) ballot</div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Authors</div>
+          <div class="docket-val"><a class="person-link" href="../../people/j-daniel-garcia/">J. Daniel Garcia</a>, <a class="person-link" href="../../people/ville-voutilainen/">Ville Voutilainen</a>, <a class="person-link" href="../../people/darius-neatu/">Darius Neațu</a>, <a class="person-link" href="../../people/john-spicer/">John Spicer</a>, <a class="person-link" href="../../people/harald-achitz/">Harald Achitz</a>, <a class="person-link" href="../../people/jonas-persson/">Jonas Persson</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Subgroup(s)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="pill pill-wg21">Plenary</span></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Category</div>
+          <div class="docket-val"><a class="cat-link" href="../../monitor/?category=committee-and-iso-process">Committee &amp; ISO Process</a></div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Disposition &amp; Mailing</div>
+          <div class="docket-val" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+            <span class="pill pill-blue">In Review</span>
+            <span class="pill pill-wg21">2026-12</span>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Editorial Desk</div>
+          <div class="docket-val">
+            <a class="person-link" href="../../people/synthetic-nb-desk/">Synthetic NB Desk</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">gemini-4-neon-1m-high</small>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Primary Record</div>
+          <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
+            <a href="https://wg21.org/mailing/2026-12/P4443R0/" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
+            <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4443r0.pdf" target="_blank" rel="noopener">open-std.org Source &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
