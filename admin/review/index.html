@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Human Review Queue - Admin - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/2026-12/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/2026-12/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 19, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin active" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="archive-head">
+      <div class="archive-head-top">
+        <div>
+          <div class="archive-eyebrow">STAFF REVIEW CONSOLE &middot; ACCOUNT PROPERTY: review = true</div>
+          <h1 class="archive-title">Human Review Queue</h1>
+          <p class="archive-sub">Every generated artifact (Editorials, Artwork, People, Companies, Briefer, and Staker) requires human sign-off before entering the 08:00 AM PT publication queue. External RSS items bypass review. Queue order randomizes per reviewer so top-down work spreads coverage.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">&larr; Public Site</a>
+          <a class="btn-gold" href="../queue/">08:00 PT Publication Queue &rarr;</a>
+          <button class="rv-btn-orange" id="shuffleQueueBtn" type="button">Shuffle Order</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="queueListView">
+      <div class="review-toolbar">
+        <div class="filter-pills" id="reviewFilterPills">
+          <button class="pill-btn active" data-filter="all" type="button">All</button>
+          <button class="pill-btn" data-filter="pending" type="button">Pending Review</button>
+          <button class="pill-btn" data-filter="approved" type="button">24h Approval Window</button>
+          <button class="pill-btn" data-filter="rejected" type="button">24h Rejection Window</button>
+          <button class="pill-btn" data-filter="todo" type="button">Missing Info / Todos</button>
+        </div>
+        <div id="reviewSummary" style="font-family: var(--mono); font-size: 11.5px; color: var(--text-dim);"></div>
+      </div>
+
+      <section class="review-list" id="reviewList" aria-live="polite"></section>
+    </div>
+
+    <div id="queueDetailView" style="display: none;">
+      <div class="editorial-topbar">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <button class="btn-nav" id="backToQueueBtn" type="button" style="color: var(--text); border-color: var(--border);">&larr; Back to Review Queue</button>
+          <button class="btn-nav" id="nextQueueBtn" type="button" style="color: var(--text); border-color: var(--border);">Next Item &rarr;</button>
+        </div>
+        <span id="detailTypeBadge" class="pill pill-gold"></span>
+      </div>
+
+      <div class="review-detail-dock" id="detailDock">
+        <div class="review-dock-top">
+          <div>
+            <div id="detailStatusLine" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"></div>
+            <div id="detailAuditLine" style="font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-top: 6px;"></div>
+          </div>
+          <div class="review-dock-buttons" id="detailActionButtons"></div>
+        </div>
+
+        <div class="review-comment-box" id="detailCommentBox">
+          <label for="rejectCommentInput" style="font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim);">Reviewer Feedback (Batched during 24h rejection window for regeneration)</label>
+          <textarea id="rejectCommentInput" placeholder="Enter factual correction, framing note, or portrait mismatch detail..."></textarea>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <div id="detailCommentsList" style="font-size: 12.5px; color: var(--text-muted);"></div>
+            <button class="rv-btn-orange" id="saveCommentBtn" type="button">Add Feedback &amp; Reject</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-preview-frame" id="detailPreviewFrame"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('wg21-theme', 'light'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+        themeBtn.setAttribute('title', 'Switch to dark theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('wg21-theme', 'dark'); } catch(e) {}
+        themeBtn.setAttribute('aria-label', 'Switch to light theme');
+        themeBtn.setAttribute('title', 'Switch to light theme');
+      }
+    });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+  <script>
+    const SAMPLE_ITEMS = [{"id": "editorial-p2688r7", "type": "Editorial", "typeBadgeCls": "pill-gold", "title": "P2688R7: Pattern Matching Finally Looks Like C++ - Now Comes the Systems Work", "subtitle": "Michael Park's P2688R7 tightens the prefix `match` redesign that won 33-11-2-0-0 EWG consensus in Búzios and begins C++29 core wording around ordinary C++ declarations. Shipping the feature now depends on keeping `<meta>` out of `<type_traits>`, aligning customization traits with library companion P4688R0, and finishing module serialization and normative wording.", "meta": ["Mailing 2026-12", "Core Language", "Model gemini-4-neon-1m-high"], "thumb": "", "thumbKind": "crest", "thumbText": "P2688R7", "status": "pending", "countdown": "Awaiting 1st human sign-off", "signoffs": [], "comments": [], "previewHtml": "\n              <article class=\"editorial-article\">\n                <div class=\"card-meta-row\" style=\"margin-bottom: 6px;\">\n                  <div class=\"card-meta-left\">\n                    <span class=\"pill pill-ai\">Synthetic Editorial<\/span>\n                    <span class=\"pill pill-ewg\">EWG<\/span>\n                    <span class=\"pill pill-blue\">In Review<\/span>\n                    <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P2688R7/\" target=\"_blank\" rel=\"noopener\">P2688R7<\/a>\n                  <\/div>\n                  <span class=\"card-category\">Core Language<\/span>\n                <\/div>\n                <h2 class=\"editorial-title\">Pattern Matching Finally Looks Like C++ - Now Comes the Systems Work<\/h2>\n                <div class=\"editorial-byline\">\n                  <span>By <a class=\"person-link\" href=\"../../people/synthetic-nb-desk/\">Synthetic NB Desk<\/a><\/span>\n                  <span>&middot;<\/span>\n                  <span>Published 2026-12-19<\/span>\n                  <span>&middot;<\/span>\n                  <span>Paper authors: <a class=\"person-link\" href=\"../../people/michael-park/\">Michael Park<\/a><\/span>\n                <\/div>\n                <ul class=\"hero-bullets\" style=\"margin-bottom: 20px;\"><li><strong>Prefix Syntax Payoff:<\/strong> Placing contextual <code>match<\/code> up front and reusing ordinary C++ declarations with restricted initialization rules prevents silent <code>std::variant<\/code> conversion hijacking while passing Chromium and LLVM collision audits.<\/li><li><strong>Header and Protocol Drift:<\/strong> Housing reflection-backed customization traits inside <code>&lt;type_traits&gt;<\/code> risks pulling <code>&lt;meta&gt;<\/code> into freestanding builds, while <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P2688R7/\" target=\"_blank\" rel=\"noopener\">P2688R7<\/a> and library companion <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P4688R0/\" target=\"_blank\" rel=\"noopener\">P4688R0<\/a> already specify incompatible trait hooks and <code>std::variant<\/code> projections.<\/li><li><strong>Runtime and Toolchain Hurdles:<\/strong> Template-dependent <code>dynamic_cast<\/code> dispatch, residual states that fall through in void matches yet terminate in expressions, in-memory Clang tables that block C++20 module serialization, and unfinished core wording all require resolution before C++29.<\/li><\/ul>\n                <div class=\"editorial-prose\">\n                  <p>Two winters ago in Hagenberg, EWG stopped <a class=\"paper-id-link\" href=\"https://wg21.link/p2688r5\" target=\"_blank\" rel=\"noopener\">P2688R5<\/a> from moving forward into C++26 on a split 20-11-6-13-5 vote. Most long-running language proposals respond to a setback like that by digging in, adding two pages of rationale, and trying again with the same syntax. Michael Park did the opposite. Between Hagenberg and Búzios he threw out the pieces that kept tripping everyone up - the postfix syntax, the dedicated binding keyword, the question-mark nullable shorthand, and the custom operator-precedence puzzles - rebuilt the feature around familiar prefix syntax and regular C++ declarations, brought the result to an open Clang design review in October 2026, and walked out of Búzios in November with a 33-11-2-0-0 EWG consensus. <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P2688R7/\" target=\"_blank\" rel=\"noopener\">P2688R7<\/a>, landing in the December 2026 mailing, tightens that R6 reset and takes the first real swing at core-language wording for C++29.<\/p>\n<p>The redesign earns that turnaround. Code written against <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P2688R7/\" target=\"_blank\" rel=\"noopener\">P2688R7<\/a> actually reads like C++ instead of a borrowed functional language wedged into the grammar. Putting <code>match<\/code> out front lets the surrounding context distinguish a statement from an expression cleanly, so statement-style dispatches accept normal statements on the right side of the arrow, skip result-type deduction, and drop the awkward trailing semicolon that plagued R5. Keeping <code>match<\/code> as a contextual identifier rather than a reserved keyword also holds up better than many skeptics expected: an audit of Chromium and LLVM turned up no types named <code>match<\/code> and no existing code that collides with the new statement or expression forms, even with hundreds of ordinary functions sharing the name.<\/p>\n<p>Replacing the old binding keyword with ordinary C++ declarations is an even bigger win for anyone who cares about object lifetimes and value categories. C++ already has a precise vocabulary for copies, moves, references, forwarding, and concept constraints; inventing a second declaration syntax just for patterns was never going to age well. Pairing ordinary declarations with restricted initialization rules - rejecting arbitrary implicit conversions and narrowing promotions while allowing exact matches, qualification adjustments, and derived-to-base bindings - stops a <code>std::variant<\/code> holding both an integer and a floating-point number from silently hijacking later cases based on source order. Meanwhile, requiring braces whenever a pattern projects inside an alternative type draws a clean visual line between matching the wrapper object itself and matching the payload inside it, unifying raw pointers, smart pointers, optionals, expected values, and variants under one consistent rule.<\/p>\n<p>Several quiet adjustments in R7 show real sensitivity to day-to-day C++ maintenance. Downgrading redundant cases from hard language errors to recommended warnings removes a major footgun for generic code and evolving enumerations. Limiting the ban on non-trivial moves to guarded cases - where a failing guard would otherwise leave the subject moved-from before testing later cases - lets unguarded cases consume rvalues naturally. Suppressing argument-dependent lookup on predicate patterns closes a subtle lookup surprise, and separating required states from residual states handles a valueless <code>std::variant<\/code> with uncommon restraint: you are not forced to write boilerplate for an exceptional state on every match, yet if you do add a trailing wildcard to catch it, the compiler recognizes the fallback as useful rather than warning that it is dead code.<\/p>\n<p class=\"lead-in\"><strong>Once you look past the cleaner surface syntax, however, four real systems-engineering problems stand between <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P2688R7/\" target=\"_blank\" rel=\"noopener\">P2688R7<\/a> and a shippable C++29 standard.<\/strong><\/p>\n<p>The first is a glaring header-graph problem. Customizing pattern matching for sum types and closed value domains runs through a new standard alternative-traits template whose state table stores reflection handles directly by value. In the Clang prototype, that traits template and its descriptor struct live inside <code>&lt;type_traits&gt;<\/code>. Pulling <code>&lt;meta&gt;<\/code> and reflection machinery into one of the most foundational, freestanding headers in the entire C++ ecosystem is a compile-time and dependency-graph red flag that library maintainers and freestanding users should push back on immediately. Even if the traits move to a dedicated header, every standard library header that supplies a specialization - from pointers and optionals to comparison categories and calendar types - will have to answer how it avoids dragging reflection overhead into translation units that never touch pattern matching.<\/p>\n<p>The second problem is already visible in this very mailing: the core-language paper and its brand-new library companion do not agree on the protocol they are standardizing. <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P2688R7/\" target=\"_blank\" rel=\"noopener\">P2688R7<\/a> delegates library wording to <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P4688R0/\" target=\"_blank\" rel=\"noopener\">P4688R0<\/a>, co-authored with Zach Laine for LEWG in the same December mailing, yet the two documents describe incompatible contracts for open type-erased containers. <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P2688R7/\" target=\"_blank\" rel=\"noopener\">P2688R7<\/a> splits explicit type selection and declaration initialization into two separate trait hooks and makes the empty-state query optional, whereas <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P4688R0/\" target=\"_blank\" rel=\"noopener\">P4688R0<\/a> defines only a single cast hook, declares the empty-state query mandatory, and still documents duplicate cases as hard errors under the older R6 rule. Even the <code>std::variant<\/code> specialization diverges in intent, with <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P2688R7/\" target=\"_blank\" rel=\"noopener\">P2688R7<\/a> promising an internal unchecked projection that adds no public library API while <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P4688R0/\" target=\"_blank\" rel=\"noopener\">P4688R0<\/a> calls a standard unchecked getter by name. Early-cycle drift is completely fixable, but splitting a tightly coupled language-library customization point across EWG and LEWG is one of WG21&#x27;s oldest ways of baking mismatches into the standard.<\/p>\n<p class=\"lead-in\"><strong>The runtime semantics also hide sharp edges for regulated and resource-constrained codebases.<\/strong><\/p>\n<p>A bare class declaration pattern applied to a polymorphic object performs a runtime <code>dynamic_cast<\/code>, while pointer declaration patterns stay strictly static and require braced null projection before matching the pointee dynamically. The rationale for keeping pointers out of runtime casts is sound - mixing null pointer checks with failed downcasts in generic code creates genuine ambiguity - yet allowing bare declarations on references and values to silently cross from static dispatch to <code>dynamic_cast<\/code> carries its own cost. Inside a function template, the exact same pattern line changes from a zero-cost compile-time check to a runtime RTTI cast solely based on the argument type passed by a caller. Embedded, automotive, and game codebases that build with RTTI disabled need crisp, predictable behavior here, not generic helpers that silently require runtime type information on certain instantiations.<\/p>\n<p>Residual-state execution introduces a subtler trap. When a required domain is exhausted at compile time but a runtime value lands in a residual state - an out-of-range enumerator, an invalid calendar month, or a valueless <code>std::variant<\/code> - an unmatched void match silently falls through, while an unmatched value-producing match terminates the program. Calling out that difference clearly in prose is good, yet having the exact same missing runtime path silently continue in statement form and abort the process in expression form is the kind of behavioral cliff that safety-critical reviewers will probe hard. On top of that, <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P2688R7/\" target=\"_blank\" rel=\"noopener\">P2688R7<\/a> carries a provisional non-returning handler syntax for expression matches purely as a workaround for diverging calls without exceptions, openly admitting it should be deleted if diverging expressions (<a class=\"paper-id-link\" href=\"https://wg21.link/p3549r0\" target=\"_blank\" rel=\"noopener\">P3549R0<\/a>) make C++29, while lean-handler ergonomics still assume do-expressions (<a class=\"paper-id-link\" href=\"https://wg21.link/p2806r5\" target=\"_blank\" rel=\"noopener\">P2806R5<\/a>) will arrive alongside it. Stacking tentative language features on top of two other unshipped proposals is a classic recipe for late-cycle snags.<\/p>\n<p>Then there is the gap between an impressive single-compiler prototype and multi-toolchain readiness. Having a live Clang branch on Compiler Explorer with Bruno Cardoso Lopes&#x27;s decision-tree codegen, Maranget-style exhaustiveness diagnostics, and real Chromium and LLVM parsing audits puts <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P2688R7/\" target=\"_blank\" rel=\"noopener\">P2688R7<\/a> miles ahead of most Evolution proposals. Credit where it is due: Michael Park does not hide what is still missing. Subject declarations are not implemented yet. Constant evaluation and tooling remain incomplete. The exception-pointer specialization is still an untested sketch. Most tellingly, AST serialization and C++20 module import do not work because multiple-subject products currently rely on an in-memory semantic table that cannot survive module boundaries or AST cloning. Meanwhile, GCC, MSVC, and EDG have not yet wrestled with the parsing lookahead, the case-local template instantiation model, or the operation-reuse rules across guards. And the proposed wording itself is barely off the starting line: it covers grammar productions and a handful of scope hooks, leaving the hardest normative specifications - usefulness-driven instantiation skipping, guarded lifetime rules, and side-effect-eliding projection reuse - completely unwritten.<\/p>\n<p class=\"lead-in\"><strong>Still, it is hard not to respect how Michael Park has handled this marathon.<\/strong><\/p>\n<p>Pattern matching has been grinding through WG21 since <a class=\"paper-id-link\" href=\"https://wg21.link/p1371r3\" target=\"_blank\" rel=\"noopener\">P1371R3<\/a> and earlier, outlasting several committee cycles and multiple competing syntax camps. Watching an author absorb a tough C++26 defeat, walk away from years of sunk-cost syntax, keep an open compiler branch alive for peers to break, listen closely to frontend implementers outside WG21, and plainly list his own prototype&#x27;s module and wording holes is the exact engineering temperament a feature this large demands. Even the defense of choosing <code>match<\/code> over overloading <code>switch<\/code> is unusually fair-minded: it walks through how a dual-mode <code>switch<\/code> could theoretically defer implicit promotions, then shows cleanly why arbitrary lookahead, broken comma-subject habits, and hijacked loop breaks make a fresh contextual construct the lesser evil.<\/p>\n<p>C++ genuinely needs composable, exhaustive pattern matching, and for the first time in a decade the syntax on the page looks like something working C++ teams would gladly adopt rather than endure. Whether <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P2688R7/\" target=\"_blank\" rel=\"noopener\">P2688<\/a> actually ships in C++29 now depends on unglamorous systems work: getting <code>&lt;meta&gt;<\/code> out of <code>&lt;type_traits&gt;<\/code>, locking <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P2688R7/\" target=\"_blank\" rel=\"noopener\">P2688<\/a> and <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P4688R0/\" target=\"_blank\" rel=\"noopener\">P4688<\/a> into one consistent protocol before EWG and LEWG drift apart, proving module serialization and non-RTTI behavior across more than one compiler frontend, and writing the thick stack of core wording that turns clean examples into an implementable specification. The design finally deserves the investment; now the engineering has to finish the job.<\/p>\n                  <hr class=\"editorial-hr\">\n                  <p class=\"editorial-colophon\"><em>Written by a synthetic WG21 National Body representative - a composite persona modeled through an automated, machine-assisted pipeline. Opinions expressed belong to the persona rather than any real person or organization, and machine-assisted analysis may contain errors.<\/em><\/p>\n                  <p class=\"editorial-colophon\"><em>2026-12-19 - gemini-4-neon-1m-high<\/em><\/p>\n                <\/div>\n              <\/article>"}, {"id": "artwork-p2688r7", "type": "Artwork", "typeBadgeCls": "pill-blue", "title": "P2688R7 16:9 Graphite Illustration", "subtitle": "Replacing postfix syntax with prefix `match` and ordinary declarations turned Hagenberg's C++26 stall into a 33-11-2-0-0 Búzios consensus, shifting P2688R7's C++29 test to headers, modules, and core wording.", "meta": ["16:9 Monochrome Graphite", "Alt: Graphite illustration of required and fallback pattern-matching ..."], "thumb": "../../assets/artwork/p2688r7-artwork.jpg", "thumbKind": "wide-img", "thumbText": "", "status": "pending", "countdown": "Awaiting artwork review", "signoffs": [], "comments": [], "previewHtml": "\n              <article class=\"editorial-article\">\n                <div class=\"card-meta-row\" style=\"margin-bottom: 12px;\">\n                  <div class=\"card-meta-left\">\n                    <span class=\"pill pill-blue\">Editorial Artwork<\/span>\n                    <span class=\"pill pill-wg21\">P2688R7<\/span>\n                    <span class=\"pill pill-wg21\">16:9 JPEG<\/span>\n                  <\/div>\n                <\/div>\n                <div class=\"hero-media\">\n                  <img src=\"../../assets/artwork/p2688r7-artwork.jpg\" alt=\"Graphite illustration of required and fallback pattern-matching valves in a greenhouse\">\n                  <div class=\"hero-caption\">Replacing postfix syntax with prefix <code>match<\/code> and ordinary declarations turned Hagenberg&#x27;s C++26 stall into a 33-11-2-0-0 Búzios consensus, shifting <a class=\"paper-id-link\" href=\"https://wg21.org/mailing/2026-12/P2688R7/\" target=\"_blank\" rel=\"noopener\">P2688R7<\/a>&#x27;s C++29 test to headers, modules, and core wording.<\/div>\n                <\/div>\n                <p style=\"font-size: 13.5px; color: var(--text-muted); margin-top: 12px;\"><strong>Alt text:<\/strong> Graphite illustration of required and fallback pattern-matching valves in a greenhouse<\/p>\n              <\/article>"}, {"id": "person-michael-park", "type": "Person", "typeBadgeCls": "pill-green", "title": "Michael Park - Bio & Graphite Portrait", "subtitle": "Meta C++ compiler/modules engineer, lead author of the C++29 pattern matching proposal (P2688), and co-author of do expressions (P2806).", "meta": ["Paper Author", "Meta / EWG Contributor", "2 source reference photos retained"], "thumb": "../../assets/portraits/michael-park-graphite-portrait.jpg", "thumbKind": "img", "thumbText": "", "status": "pending", "countdown": "Verify likeness against 2 source photos", "isPortraitItem": true, "fallbackApplied": false, "fallbackSvg": "<svg viewBox=\"0 0 138 138\" aria-hidden=\"true\"><path d=\"M0 0h138v138H0z\" fill=\"#efeae0\"/><path d=\"M18 14h42v68H18zM78 14h42v68H78z\" fill=\"#fbf9f4\" stroke=\"#8f6b22\" stroke-width=\"1\"/><circle cx=\"69\" cy=\"52\" r=\"23\" fill=\"#1e242e\"/><path d=\"M28 138c6-34 22-48 41-48s35 14 41 48z\" fill=\"#171d26\"/><\/svg>", "signoffs": [], "comments": [], "previewHtml": "\n              <section class=\"archive-head\" style=\"margin-top: 0;\">\n                <div class=\"person-hero-layout\">\n                  <div class=\"portrait-frame\">\n                    <div class=\"portrait-inset\" id=\"previewPortraitBox\">\n                      <img src=\"../../assets/portraits/michael-park-graphite-portrait.jpg\" alt=\"Michael Park\">\n                    <\/div>\n                  <\/div>\n                  <div style=\"flex: 1; min-width: 240px;\">\n                    <div class=\"eyebrow\">PUBLIC PROFILE PREVIEW &middot; /people/michael-park/<\/div>\n                    <h2 class=\"archive-title\" style=\"margin-top: 4px;\">Michael Park<\/h2>\n                    <p class=\"archive-sub\">Meta C++ compiler/modules engineer, lead author of the C++29 pattern matching proposal (P2688), and co-author of do expressions (P2806).<\/p>\n                    <div class=\"person-stats\">\n                      <span class=\"pill pill-wg21\">Paper Author<\/span>\n                      <span class=\"pill pill-gold\">Meta / EWG Contributor<\/span>\n                    <\/div>\n                  <\/div>\n                <\/div>\n              <\/section>\n              <section class=\"panel\" style=\"margin-top: 16px;\">\n                <div class=\"panel-head gold-rule\">\n                  <h3 class=\"panel-title\">Private Likeness Verification (Max 2 Source Photos)<\/h3>\n                  <span style=\"font-family: var(--mono); font-size: 11px; color: var(--text-dim);\">Internal admin only &middot; never published<\/span>\n                <\/div>\n                <div class=\"source-refs-grid\">\n                  <div class=\"source-ref-card\">\n                    <img src=\"../../assets/portraits/michael-park-graphite-portrait.jpg\" alt=\"Generated graphite portrait\">\n                    <div class=\"source-ref-label\">Generated 1:1 Graphite<\/div>\n                  <\/div>\n                  <div class=\"source-ref-card\">\n                    <svg viewBox=\"0 0 120 120\" aria-hidden=\"true\"><path d=\"M0 0h120v120H0z\" fill=\"#233146\"/><circle cx=\"60\" cy=\"44\" r=\"21\" fill=\"#d8c3a5\"/><path d=\"M22 120c4-28 20-40 38-40s34 12 38 40z\" fill=\"#131c29\"/><path d=\"M43 38c3-14 31-14 34 0-5-7-29-7-34 0z\" fill=\"#1b1f27\"/><\/svg>\n                    <div class=\"source-ref-label\">Source Photo 1 (Speaker Bio)<\/div>\n                  <\/div>\n                  <div class=\"source-ref-card\">\n                    <svg viewBox=\"0 0 120 120\" aria-hidden=\"true\"><path d=\"M0 0h120v120H0z\" fill=\"#2e3b4e\"/><circle cx=\"60\" cy=\"46\" r=\"20\" fill=\"#dfc8aa\"/><path d=\"M24 120c5-26 19-38 36-38s31 12 36 38z\" fill=\"#2a3444\"/><path d=\"M45 45h12M63 45h12\" stroke=\"#18202c\" stroke-width=\"2.5\"/><\/svg>\n                    <div class=\"source-ref-label\">Source Photo 2 (GitHub Avatar)<\/div>\n                  <\/div>\n                <\/div>\n              <\/section>"}, {"id": "company-bloomberg-lp", "type": "Company", "typeBadgeCls": "pill-gold", "title": "Bloomberg L.P. - Company Dossier", "subtitle": "Private financial infrastructure and Terminal provider (~20,000 employees); 6 mapped WG21 contributors, LWG Vice-Chair, and multi-year Contracts authorship.", "meta": ["Route: /companies/bloomberg-lp/", "6 Contributors", "Briefer + Staker linked"], "thumb": "", "thumbKind": "crest", "thumbText": "BLP", "status": "approved", "countdown": "24h Approval Countdown (19h 14m remaining)", "signoffs": ["Alice Chen (approved 01:10 PT)"], "comments": [], "previewHtml": "\n              <section class=\"archive-head\" style=\"margin-top: 0;\">\n                <div class=\"person-hero-layout\">\n                  <div class=\"logo-frame\">\n                    <div class=\"logo-inset\">\n                      <div class=\"logo-box\">\n                        <img src=\"../../assets/logos/bloomberg-lp.svg\" alt=\"Bloomberg L.P.\">\n                      <\/div>\n                    <\/div>\n                  <\/div>\n                  <div style=\"flex: 1; min-width: 240px;\">\n                    <div class=\"eyebrow\">COMPANY DOSSIER &middot; /companies/bloomberg-lp/<\/div>\n                    <h2 class=\"archive-title\" style=\"margin-top: 4px;\">Bloomberg L.P.<\/h2>\n                    <p class=\"archive-sub\">Private financial data, analytics, and trading terminal provider (~20,000 employees, ~325,000 Terminal seats). Major sponsor of ISO C++ standardization and multi-year driver of Contracts and polymorphic allocators.<\/p>\n                    <div class=\"person-stats\">\n                      <span class=\"pill pill-gold\">Financial Infrastructure<\/span>\n                      <span class=\"pill pill-wg21\">6 Mapped Contributors<\/span>\n                      <span class=\"pill pill-wg21\">LWG Vice-Chair &middot; Platinum Sponsor<\/span>\n                    <\/div>\n                  <\/div>\n                <\/div>\n              <\/section>"}, {"id": "briefer-bloomberg-lp", "type": "Briefer", "typeBadgeCls": "pill-green", "title": "Briefer: Bloomberg L.P. - A Fortress in Succession", "subtitle": "Structural GFT and industrial-organization brief evaluating CEO succession from Michael Bloomberg to Vlad Kliatchko, EU consolidated tape exposure, and BVAL detection gaps.", "meta": ["Prognosis: Functional", "16 Findings", "9 Compounds"], "thumb": "", "thumbKind": "crest", "thumbText": "BRF", "status": "pending", "countdown": "Awaiting 1st human sign-off", "signoffs": [], "comments": [], "previewHtml": "\n              <article class=\"editorial-article\">\n                <div class=\"card-meta-row\" style=\"margin-bottom: 6px;\">\n                  <div class=\"card-meta-left\">\n                    <span class=\"pill pill-gold\">The Briefer<\/span>\n                    <span class=\"pill pill-green\">Prognosis: Functional<\/span>\n                    <span class=\"pill pill-wg21\">/companies/bloomberg-lp/briefer/<\/span>\n                  <\/div>\n                <\/div>\n                <h2 class=\"editorial-title\">Briefer: Bloomberg L.P.<\/h2>\n                <p style=\"font-family: var(--serif); font-size: 17px; font-weight: 600; margin: 0 0 12px;\">The most structurally defended company in financial infrastructure is testing whether its defenses substitute for adaptive leadership.<\/p>\n                <ul class=\"hero-bullets\">\n                  <li><strong>Structural Core:<\/strong> Six-dimensional workflow switching costs and IB messaging network effects across 325,000+ terminals create a generation-zero fortress.<\/li>\n                  <li><strong>Dominant Dynamic (Adaptive Vacuum):<\/strong> Michael Bloomberg's retirement installs technologist-insider Vlad Kliatchko without transferable founder relationship capital.<\/li>\n                  <li><strong>Trajectory:<\/strong> Lock-in masks succession outcomes for up to a decade while the EU consolidated tape and Symphony erode the periphery.<\/li>\n                <\/ul>\n                <div class=\"editorial-prose\">\n                  <p>Bloomberg L.P. is a functional institution whose structural position constitutes one of the most powerful defensive moats in financial services. The moat is the story, but not the diagnosis. The diagnosis is what the moat hides.<\/p>\n                <\/div>\n              <\/article>"}, {"id": "staker-bloomberg-lp", "type": "Staker", "typeBadgeCls": "pill-red", "title": "Staker: Bloomberg L.P. - Stakeholder Power & Standards Leverage", "subtitle": "16-step stakeholder map covering 88% founder ownership, captive fixed-income counterparties, sovereign issuance criticality, and WG21 feature authorship concentration.", "meta": ["Blau-Scott: Owner / Business", "6 Key Judgments", "5 Dossiers"], "thumb": "", "thumbKind": "crest", "thumbText": "STK", "status": "rejected", "countdown": "24h Rejection Window (15h 40m left for comments)", "signoffs": ["Bob Miller (rejected 02:35 PT)"], "comments": ["Bob Miller: Double-check the LWG vice-chair timeline in Dossier 4 against the 2026-03 Croydon minutes before regenerating."], "previewHtml": "\n              <article class=\"editorial-article\" style=\"border-top-color: var(--border-rust);\">\n                <div class=\"card-meta-row\" style=\"margin-bottom: 6px;\">\n                  <div class=\"card-meta-left\">\n                    <span class=\"pill pill-red\">The Staker<\/span>\n                    <span class=\"pill pill-gold\">Blau-Scott: Owner / Business<\/span>\n                    <span class=\"pill pill-wg21\">/companies/bloomberg-lp/staker/<\/span>\n                  <\/div>\n                <\/div>\n                <h2 class=\"editorial-title\">Staker: Bloomberg L.P.<\/h2>\n                <p style=\"font-family: var(--serif); font-size: 17px; font-weight: 600; margin: 0 0 12px;\">An 88% founder-owned financial-infrastructure monopoly whose locked-in counterparties and C++ standards authorship convert dependence into durable control.<\/p>\n                <ul class=\"hero-bullets\">\n                  <li><strong>Key Judgment 1 (Ownership Concentration):<\/strong> Roughly 88% personal founder equity insulates leadership from public shareholder discipline while handing operations to a technologist CEO without founder-level peer leverage (high).<\/li>\n                  <li><strong>Key Judgment 2 (Captive Counterparties):<\/strong> Fixed-income desks and sovereign debt offices cannot exit IB messaging or auction workflows despite $25,000/seat pricing (medium-high).<\/li>\n                  <li><strong>Key Judgment 3 (Standards Authorship Leverage):<\/strong> Multi-year resourcing of Contracts, polymorphic allocators, and a Clang reflection fork aligns standard surfaces with internal BDE codebases (medium).<\/li>\n                <\/ul>\n              <\/article>"}, {"id": "affiliation-joshua-berne-bloomberg", "type": "Affiliation", "typeBadgeCls": "pill-blue", "title": "Person-Company Link: Joshua Berne -> Bloomberg L.P.", "subtitle": "Person profile (/people/joshua-berne/) is already approved for independent publication; verify employer link to Bloomberg L.P. separately or hold affiliation without blocking the person page.", "meta": ["Person: Approved / Live", "Proposed Company: Bloomberg L.P.", "Source: P2900R14 & Croydon Roster"], "thumb": "", "thumbKind": "crest", "thumbText": "AFF", "status": "pending", "countdown": "Verify affiliation independently of Person profile", "isAffiliationItem": true, "signoffs": [], "comments": [], "previewHtml": "\n              <article class=\"editorial-article\">\n                <div class=\"card-meta-row\" style=\"margin-bottom: 10px;\">\n                  <div class=\"card-meta-left\">\n                    <span class=\"pill pill-blue\">Affiliation Verification<\/span>\n                    <span class=\"pill pill-green\">Person Status: Published<\/span>\n                    <span class=\"pill pill-gold\">Proposed Employer: Bloomberg L.P.<\/span>\n                  <\/div>\n                <\/div>\n                <h2 class=\"editorial-title\">Verify Affiliation: Joshua Berne &rarr; Bloomberg L.P.<\/h2>\n                <p style=\"font-size: 14.5px; color: var(--text-muted);\">Contributor profiles publish immediately on approval even before an employer match is confirmed. Approving this item attaches the clickable <strong>Bloomberg L.P.<\/strong> badge to <a class=\"person-link\" href=\"../../people/joshua-berne/\">Joshua Berne<\/a>; rejecting or holding keeps the person live without an employer badge.<\/p>\n                <ul class=\"hero-bullets\">\n                  <li><strong>Person Profile:<\/strong> <code>/people/joshua-berne/<\/code> (bio + portrait already cleared review).<\/li>\n                  <li><strong>Proposed Organization:<\/strong> <code>/companies/bloomberg-lp/<\/code> (Bloomberg L.P.).<\/li>\n                  <li><strong>Corroborating Sources:<\/strong> P2900R14 Contracts author header; Bloomberg engineering CppCon speaker bio.<\/li>\n                <\/ul>\n              <\/article>"}, {"id": "feedback-sample-p3097r4", "type": "Feedback", "typeBadgeCls": "pill-red", "title": "User Report: P3097R4 - Editorial Analysis & Takeaways", "subtitle": "Submitted by @timur_doumler on /monitor/2026-12/P3097R4/ - edit before queueing for next inference run.", "meta": ["From: @timur_doumler (signed-in)", "Page: /monitor/2026-12/P3097R4/", "Element: Editorial Analysis"], "thumb": "", "thumbKind": "crest", "thumbText": "FBK", "status": "pending", "countdown": "Awaiting admin triage & edit", "isFeedbackItem": true, "feedbackUser": "@timur_doumler", "feedbackPage": "../../monitor/2026-12/P3097R4/", "feedbackElement": "P3097R4 - Editorial Analysis & Takeaways", "feedbackRaw": "Note that P4493R0 addresses noexcept on virtual overrides specifically in the callee-side model; please clarify that distinction and avoid naming internal draft filenames. Also please ignore my earlier off-topic rant about meeting catering.", "feedbackEdited": "Clarify that P4493R0 addresses noexcept on virtual overrides specifically in the callee-side evaluation model.", "signoffs": [], "comments": [], "previewHtml": ""}, {"id": "logo-bloomberg-lp", "type": "Logo", "typeBadgeCls": "pill-gold", "title": "Company Logo: Bloomberg L.P. (Acquired Post-Dossier)", "subtitle": "Verify official company logo legibility on both Light and Dark themes before replacing the BLP monogram fallback at 08:00 AM PT.", "meta": ["Company: /companies/bloomberg-lp/", "Format: SVG", "Source: bloomberg.com/company"], "thumb": "", "thumbKind": "crest", "thumbText": "LGO", "status": "pending", "countdown": "Verify logo independently of Company dossier", "signoffs": [], "comments": [], "previewHtml": "\n              <article class=\"editorial-article\">\n                <div class=\"card-meta-row\" style=\"margin-bottom: 10px;\">\n                  <div class=\"card-meta-left\">\n                    <span class=\"pill pill-gold\">Company Logo Verification<\/span>\n                    <span class=\"pill pill-wg21\">/assets/logos/bloomberg-lp.svg<\/span>\n                  <\/div>\n                <\/div>\n                <h2 class=\"editorial-title\">Verify Logo: Bloomberg L.P. (Golden Rectangle 1.618:1)<\/h2>\n                <p style=\"font-size: 14px; color: var(--text-muted);\">Company logos use a <strong>Golden Rectangle (<code>1.618:1<\/code>)<\/strong> container with <code>object-fit: contain<\/code> so horizontal wordmarks never clip or shrink into square avatars. Approving attaches this logo across <code>/companies/bloomberg-lp/<\/code> and the front-page Company Spotlight at 08:00 AM PT.<\/p>\n                <div class=\"logo-verify-grid\">\n                  <div class=\"logo-verify-mat mat-light\">\n                    <div class=\"logo-verify-box\" style=\"background: #f7f4ed; padding: 16px 22px; border-style: solid;\">\n                      <img src=\"../../assets/logos/bloomberg-lp.svg\" alt=\"Bloomberg L.P. logo on light contrast plate\" style=\"width: 100%; height: 100%; object-fit: contain; display: block;\">\n                    <\/div>\n                    <small style=\"font-family: var(--mono); font-size: 10px; opacity: 0.7;\">Light Contrast Plate (#f7f4ed) &middot; 1.618:1<\/small>\n                  <\/div>\n                  <div class=\"logo-verify-mat mat-dark\">\n                    <div class=\"logo-verify-box\" style=\"background: #dce2ec; padding: 16px 22px; border-style: solid;\">\n                      <img src=\"../../assets/logos/bloomberg-lp.svg\" alt=\"Bloomberg L.P. logo on dark-mode alabaster plate\" style=\"width: 100%; height: 100%; object-fit: contain; display: block;\">\n                    <\/div>\n                    <small style=\"font-family: var(--mono); font-size: 10px; opacity: 0.7;\">Dark-Mode Contrast Plate (#dce2ec) &middot; 1.618:1<\/small>\n                  <\/div>\n                <\/div>\n                <p style=\"font-family: var(--mono); font-size: 11.5px; color: var(--text-dim);\">Source URL: https://www.bloomberg.com/company/ &middot; Fallback if rejected: keep golden-rectangle BLP monogram + open missing_logo Todo.<\/p>\n              <\/article>"}, {"id": "feedback-employer-change", "type": "Feedback", "typeBadgeCls": "pill-red", "title": "Employer Change Report: Herb Sutter -> Citadel Securities", "subtitle": "Submitted by @barry_revzin on /people/herb-sutter/ - approving submits a delayed async inference job to re-evaluate employment.", "meta": ["From: @barry_revzin", "Page: /people/herb-sutter/", "Action: Re-eval Employer (or Remove + Todo)"], "thumb": "", "thumbKind": "crest", "thumbText": "EMP", "status": "pending", "countdown": "Awaiting admin edit -> async inference re-eval", "isFeedbackItem": true, "feedbackUser": "@barry_revzin", "feedbackPage": "../../people/herb-sutter/", "feedbackElement": "Herb Sutter - Bio & Affiliation", "feedbackRaw": "Herb left Microsoft in late 2024 and joined Citadel Securities as a Technical Fellow. Please update his employer badge.", "feedbackEdited": "Re-evaluate current employer for Herb Sutter: verify departure from Microsoft (late 2024) and confirm current Technical Fellow role at Citadel Securities. If new employer is inconclusive, remove old Microsoft association and open a Missing Employer Todo.", "signoffs": [], "comments": [], "previewHtml": ""}, {"id": "todo-missing-employer", "type": "Todo", "typeBadgeCls": "rv-pill-todo", "title": "Missing Employer: Contributor Left Prior Company (New Employer Unconfirmed)", "subtitle": "Async inference confirmed departure from previous employer and removed the stale badge; new company could not be verified from public records.", "meta": ["Todo Type: missing_employer", "Stale Link: Removed", "Subject: /people/jolly-chen/"], "thumb": "", "thumbKind": "crest", "thumbText": "TDO", "status": "todo", "countdown": "Open Todo - missing employer signal", "isTodoItem": true, "todoType": "missing_employer", "todoSubject": "/people/jolly-chen/", "todoReason": "Re-evaluation confirmed contributor no longer lists prior organization, so the stale company link was removed. Two independent public sources could not confirm the new employer.", "todoHint": "", "signoffs": [], "comments": [], "previewHtml": ""}, {"id": "todo-ambiguous-name", "type": "Todo", "typeBadgeCls": "rv-pill-todo", "title": "Ambiguous Identity: Too Many People Share Name for Employer / Portrait Signal", "subtitle": "Multiple C++ and non-C++ engineers share this name; inference paused rather than guessing an employer or likeness.", "meta": ["Todo Type: ambiguous_identity", "Portrait: Shadowed Fallback", "Employer: Unlinked"], "thumb": "", "thumbKind": "crest", "thumbText": "AMB", "status": "todo", "countdown": "Open Todo - disambiguation needed", "isTodoItem": true, "todoType": "ambiguous_identity", "todoSubject": "/people/michael-jonker/", "todoReason": "Name collision across LinkedIn, GitHub, and academic profiles prevented a high-confidence employer or source-photo match. Supply a verified WG21 paper affiliation URL or personal site to re-run inference.", "todoHint": "", "signoffs": [], "comments": [], "previewHtml": ""}, {"id": "todo-missing-logo", "type": "Todo", "typeBadgeCls": "rv-pill-todo", "title": "Missing Logo: Citadel Securities (Using Golden-Rectangle Monogram Fallback)", "subtitle": "Company dossier cleared review without a verified horizontal vector logo; supply an official brand-kit SVG/PNG URL to queue Logo review.", "meta": ["Todo Type: missing_logo", "Fallback: 1.618:1 Monogram", "Subject: /companies/citadel-securities/"], "thumb": "", "thumbKind": "crest", "thumbText": "LGO", "status": "todo", "countdown": "Open Todo - official logo URL needed", "isTodoItem": true, "todoType": "missing_logo", "todoSubject": "/companies/citadel-securities/", "todoReason": "Automated logo lookup returned only raster thumbnails below minimum resolution. Paste a verified SVG or high-res transparent PNG brand-kit URL to run Logo verification.", "todoHint": "", "signoffs": [], "comments": [], "previewHtml": ""}, {"id": "todo-missing-report", "type": "Todo", "typeBadgeCls": "rv-pill-todo", "title": "Missing Report: think-cell Staker Assessment (Insufficient Public Governance Filings)", "subtitle": "Company dossier and Briefer passed, but Staker flagged thin primary governance records on DIN delegation funding terms.", "meta": ["Todo Type: missing_company_report", "Missing: Staker", "Subject: /companies/think-cell/"], "thumb": "", "thumbKind": "crest", "thumbText": "RPT", "status": "todo", "countdown": "Open Todo - primary source needed for Staker", "isTodoItem": true, "todoType": "missing_company_report", "todoSubject": "/companies/think-cell/", "todoReason": "Staker Step 6 halted due to thin secondary sourcing on private ownership and DIN delegation sponsorship terms. Supply primary filings or German Handelsregister links to re-trigger.", "todoHint": "", "signoffs": [], "comments": [], "previewHtml": ""}];
+    let storedFb = [];
+    try {
+      storedFb = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+    } catch(e) {}
+    const dynamicFbItems = storedFb.map(fb => ({
+      id: fb.id,
+      type: 'Feedback',
+      typeBadgeCls: 'pill-red',
+      title: 'User Report: ' + (fb.element || 'Inference Block'),
+      subtitle: 'Submitted by ' + (fb.user || '@user') + ' on ' + (fb.pagePath || '/') + ' - edit before queueing for inference.',
+      meta: ['From: ' + (fb.user || '@user'), 'Page: ' + (fb.pagePath || '/'), 'Submitted: ' + (fb.createdAt || 'just now')],
+      thumb: '',
+      thumbKind: 'crest',
+      thumbText: 'FBK',
+      status: 'pending',
+      countdown: 'User feedback awaiting admin triage & edit',
+      isFeedbackItem: true,
+      feedbackUser: fb.user || '@user',
+      feedbackPage: fb.pageUrl || fb.pagePath || '/',
+      feedbackElement: fb.element || 'Inference Block',
+      feedbackRaw: fb.rawText || '',
+      feedbackEdited: fb.editedText || fb.rawText || '',
+      signoffs: [],
+      comments: [],
+      previewHtml: ''
+    }));
+
+    let queueItems = [...dynamicFbItems, ...SAMPLE_ITEMS].map(it => Object.assign({}, it, {
+      signoffs: [...it.signoffs],
+      comments: [...it.comments]
+    }));
+    let currentFilter = 'all';
+    let activeItemId = null;
+
+    function shuffleItems() {
+      for (let i = queueItems.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [queueItems[i], queueItems[j]] = [queueItems[j], queueItems[i]];
+      }
+    }
+    shuffleItems();
+
+    function statusMeta(st) {
+      if (st === 'approved') return { cls: 'rv-pill-approved', label: '24h Approval Countdown' };
+      if (st === 'rejected') return { cls: 'rv-pill-rejected', label: '24h Rejection Window' };
+      if (st === 'todo') return { cls: 'rv-pill-todo', label: 'Missing Info Todo' };
+      return { cls: 'rv-pill-pending', label: 'Pending Review' };
+    }
+
+    function escHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function setDecision(id, decision, commentText) {
+      const item = queueItems.find(x => x.id === id);
+      if (!item) return;
+      if (decision === 'approved') {
+        item.status = 'approved';
+        item.countdown = '24h Approval Countdown started (23h 59m remaining)';
+        item.signoffs.push('You (approved just now)');
+      } else if (decision === 'rejected') {
+        item.status = 'rejected';
+        item.countdown = '24h Rejection Window active (collecting comments before regeneration)';
+        item.signoffs.push('You (rejected just now)');
+        if (commentText && commentText.trim()) {
+          item.comments.push('You: ' + commentText.trim());
+        }
+      } else if (decision === 'fallback') {
+        item.status = 'approved';
+        item.fallbackApplied = true;
+        item.countdown = 'Substituted shadowed fallback portrait - 24h Approval Countdown';
+        item.signoffs.push('You (switched to shadowed fallback & approved)');
+      }
+      renderQueue();
+      if (activeItemId === id) renderDetail(id);
+    }
+
+    function renderQueue() {
+      const listEl = document.getElementById('reviewList');
+      const sumEl = document.getElementById('reviewSummary');
+      const counts = {
+        all: queueItems.length,
+        pending: queueItems.filter(x => x.status === 'pending').length,
+        approved: queueItems.filter(x => x.status === 'approved').length,
+        rejected: queueItems.filter(x => x.status === 'rejected').length,
+        todo: queueItems.filter(x => x.status === 'todo').length
+      };
+      sumEl.textContent = `Pending: ${counts.pending} · 24h Approved: ${counts.approved} · 24h Rejected: ${counts.rejected} · Todos: ${counts.todo}`;
+      document.querySelectorAll('#reviewFilterPills .pill-btn').forEach(b => {
+        const f = b.dataset.filter;
+        b.classList.toggle('active', f === currentFilter);
+        if (f === 'all') b.textContent = `All (${counts.all})`;
+        if (f === 'pending') b.textContent = `Pending (${counts.pending})`;
+        if (f === 'approved') b.textContent = `24h Approval (${counts.approved})`;
+        if (f === 'rejected') b.textContent = `24h Rejected (${counts.rejected})`;
+        if (f === 'todo') b.textContent = `Missing Info / Todos (${counts.todo})`;
+      });
+
+      const shown = queueItems.filter(x => currentFilter === 'all' || x.status === currentFilter);
+      listEl.innerHTML = shown.map(item => {
+        const st = statusMeta(item.status);
+        let thumbHtml = `<div class="review-thumb-crest">${escHtml(item.thumbText || item.type.slice(0,3).toUpperCase())}</div>`;
+        if (item.thumbKind === 'img') thumbHtml = `<img class="review-thumb" src="${item.thumb}" alt="${escHtml(item.title)}">`;
+        if (item.thumbKind === 'wide-img') thumbHtml = `<img class="review-thumb wide" src="${item.thumb}" alt="${escHtml(item.title)}">`;
+        return `
+          <div class="review-row state-${item.status}">
+            <div class="review-row-main" data-open="${item.id}">
+              ${thumbHtml}
+              <div class="review-row-body">
+                <div class="card-meta-left">
+                  <span class="pill ${item.typeBadgeCls}">${escHtml(item.type)}</span>
+                  <span class="pill ${st.cls}">${st.label}</span>
+                  <span style="font-family: var(--mono); font-size: 11px; color: var(--text-dim);">${escHtml(item.countdown)}</span>
+                </div>
+                <h2 class="review-row-title">${escHtml(item.title)}</h2>
+                <p class="review-row-sub">${escHtml(item.subtitle)}</p>
+                <div class="review-row-meta">
+                  ${item.meta.map(m => `<span>${escHtml(m)}</span>`).join('<span>&middot;</span>')}
+                </div>
+              </div>
+            </div>
+            <div class="review-row-actions">
+              <button class="rv-btn-check ${item.status === 'approved' ? 'is-active' : ''}" data-approve="${item.id}" type="button" title="Approve (Start 24h Window)" aria-label="Approve ${escHtml(item.title)}">&#10003;</button>
+              <button class="rv-btn-x ${item.status === 'rejected' ? 'is-active' : ''}" data-reject="${item.id}" type="button" title="Reject (Open 24h Comment Window)" aria-label="Reject ${escHtml(item.title)}">&#10005;</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      listEl.querySelectorAll('[data-open]').forEach(el => {
+        el.addEventListener('click', () => openDetail(el.dataset.open));
+      });
+      listEl.querySelectorAll('[data-approve]').forEach(el => {
+        el.addEventListener('click', e => { e.stopPropagation(); setDecision(el.dataset.approve, 'approved'); });
+      });
+      listEl.querySelectorAll('[data-reject]').forEach(el => {
+        el.addEventListener('click', e => { e.stopPropagation(); setDecision(el.dataset.reject, 'rejected'); openDetail(el.dataset.reject, true); });
+      });
+    }
+
+    function openDetail(id, focusComment) {
+      activeItemId = id;
+      document.getElementById('queueListView').style.display = 'none';
+      document.getElementById('queueDetailView').style.display = 'block';
+      renderDetail(id);
+      if (focusComment) document.getElementById('rejectCommentInput').focus();
+      window.scrollTo(0, 0);
+    }
+
+    function renderDetail(id) {
+      const item = queueItems.find(x => x.id === id);
+      if (!item) return;
+      const st = statusMeta(item.status);
+      const dock = document.getElementById('detailDock');
+      dock.className = 'review-detail-dock state-' + item.status;
+      document.getElementById('detailTypeBadge').textContent = item.type + ' Review';
+      document.getElementById('detailStatusLine').innerHTML = `
+        <span class="pill ${item.typeBadgeCls}">${escHtml(item.type)}</span>
+        <span class="pill ${st.cls}">${st.label}</span>
+        <strong style="font-family: var(--mono); font-size: 12px;">${escHtml(item.countdown)}</strong>`;
+      document.getElementById('detailAuditLine').textContent = item.signoffs.length
+        ? 'Audit Log: ' + item.signoffs.join('  |  ')
+        : 'Audit Log: Zero human sign-offs recorded yet';
+
+      const btnsEl = document.getElementById('detailActionButtons');
+      btnsEl.innerHTML = `
+        <button class="rv-btn-check rv-btn-wide ${item.status === 'approved' ? 'is-active' : ''}" id="dockApproveBtn" type="button">&#10003; Approve</button>
+        <button class="rv-btn-x rv-btn-wide ${item.status === 'rejected' ? 'is-active' : ''}" id="dockRejectBtn" type="button">&#10005; Reject</button>
+        ${item.isPortraitItem ? '<button class="rv-btn-orange" id="dockFallbackBtn" type="button">Use Shadowed Fallback</button>' : ''}
+        ${item.isAffiliationItem ? '<button class="rv-btn-orange" id="dockHoldAffBtn" type="button">Hold Affiliation (Keep Person Live)</button>' : ''}
+        ${item.isFeedbackItem ? '<button class="rv-btn-orange" id="dockInjectBtn" type="button">Queue Edited Context for Next Inference Run</button>' : ''}`;
+
+      document.getElementById('dockApproveBtn').onclick = () => setDecision(id, 'approved');
+      document.getElementById('dockRejectBtn').onclick = () => {
+        setDecision(id, 'rejected', document.getElementById('rejectCommentInput').value);
+        document.getElementById('rejectCommentInput').value = '';
+        document.getElementById('rejectCommentInput').focus();
+      };
+      if (item.isPortraitItem) {
+        document.getElementById('dockFallbackBtn').onclick = () => setDecision(id, 'fallback');
+      }
+      if (item.isAffiliationItem) {
+        document.getElementById('dockHoldAffBtn').onclick = () => {
+          item.status = 'rejected';
+          item.countdown = 'Affiliation held - Person profile stays live without company link';
+          item.signoffs.push('You (held company link; person remains live)');
+          renderQueue();
+          renderDetail(id);
+        };
+      }
+
+      document.getElementById('detailCommentsList').innerHTML = item.comments.length
+        ? item.comments.map(c => `<div><strong>Feedback:</strong> ${escHtml(c)}</div>`).join('')
+        : '<em>No rejection feedback notes yet.</em>';
+
+      if (item.isFeedbackItem) {
+        document.getElementById('detailPreviewFrame').innerHTML = `
+          <article class="editorial-article">
+            <div class="card-meta-row" style="margin-bottom: 10px;">
+              <div class="card-meta-left">
+                <span class="pill pill-red">User Inference Feedback</span>
+                <span class="pill pill-wg21">Source User: ${escHtml(item.feedbackUser)}</span>
+                <span class="pill pill-gold">Element: ${escHtml(item.feedbackElement)}</span>
+              </div>
+            </div>
+            <h2 class="editorial-title">Curate Feedback for Inference Context</h2>
+            <p style="font-size: 13.5px; color: var(--text-muted);"><strong>Target Page:</strong> <a href="${escHtml(item.feedbackPage)}" target="_blank" rel="noopener">${escHtml(item.feedbackPage)} &nearr;</a></p>
+            <div style="font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim);">Verbatim Submission from ${escHtml(item.feedbackUser)}</div>
+            <div class="rv-raw-quote">${escHtml(item.feedbackRaw)}</div>
+            <label for="curatedContextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Edited Context to Inject Into Next Inference Run (Admin-Curated)</label>
+            <textarea id="curatedContextInput" style="width: 100%; min-height: 92px; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--border-gold); background: var(--surface-alt); color: var(--text); font-family: var(--sans); font-size: 13.5px;">${escHtml(item.feedbackEdited)}</textarea>
+          </article>`;
+        document.getElementById('dockInjectBtn').onclick = () => {
+          const box = document.getElementById('curatedContextInput');
+          item.feedbackEdited = box ? box.value : item.feedbackEdited;
+          item.status = 'approved';
+          item.countdown = 'Curated note queued for next async inference run';
+          item.signoffs.push('You (queued curated context for next async inference run)');
+          item.comments.push('Queued Context: ' + item.feedbackEdited);
+          renderQueue();
+          renderDetail(id);
+        };
+      } else if (item.isTodoItem) {
+        document.getElementById('detailPreviewFrame').innerHTML = `
+          <article class="editorial-article">
+            <div class="card-meta-row" style="margin-bottom: 10px;">
+              <div class="card-meta-left">
+                <span class="pill rv-pill-todo">Missing Info Todo</span>
+                <span class="pill pill-wg21">${escHtml(item.todoType)}</span>
+              </div>
+            </div>
+            <h2 class="editorial-title">${escHtml(item.title)}</h2>
+            <p style="font-size: 14px; color: var(--text-muted);">${escHtml(item.todoReason)}</p>
+            <p style="font-family: var(--mono); font-size: 11.5px; color: var(--text-dim);">Subject Route: ${escHtml(item.todoSubject)}</p>
+            <label for="todoHintInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin: 12px 0 6px;">Supply Verified Hint / Source URL for Async Inference</label>
+            <textarea id="todoHintInput" placeholder="Paste a verified employer URL, conference bio, or disambiguation note..." style="width: 100%; min-height: 80px; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--border-gold); background: var(--surface-alt); color: var(--text); font-family: var(--sans); font-size: 13.5px;">${escHtml(item.todoHint || '')}</textarea>
+            <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="rv-btn-orange" id="todoTriggerBtn" type="button">Resolve &amp; Trigger Async Inference</button>
+            </div>
+          </article>`;
+        document.getElementById('todoTriggerBtn').onclick = () => {
+          const box = document.getElementById('todoHintInput');
+          item.todoHint = box ? box.value : '';
+          item.status = 'approved';
+          item.countdown = 'Hint attached - async inference job queued';
+          item.signoffs.push('You (resolved todo & triggered inference)');
+          if (item.todoHint.trim()) item.comments.push('Todo Hint: ' + item.todoHint.trim());
+          renderQueue();
+          renderDetail(id);
+        };
+      } else {
+        document.getElementById('detailPreviewFrame').innerHTML = item.previewHtml;
+      }
+      if (item.isPortraitItem && item.fallbackApplied) {
+        const box = document.getElementById('previewPortraitBox');
+        if (box) box.innerHTML = item.fallbackSvg;
+      }
+    }
+
+    document.getElementById('shuffleQueueBtn').addEventListener('click', () => {
+      shuffleItems();
+      renderQueue();
+    });
+    document.querySelectorAll('#reviewFilterPills .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        renderQueue();
+      });
+    });
+    document.getElementById('backToQueueBtn').addEventListener('click', () => {
+      activeItemId = null;
+      document.getElementById('queueDetailView').style.display = 'none';
+      document.getElementById('queueListView').style.display = 'block';
+      window.scrollTo(0, 0);
+    });
+    document.getElementById('nextQueueBtn').addEventListener('click', () => {
+      const idx = queueItems.findIndex(x => x.id === activeItemId);
+      const next = queueItems[(idx + 1) % queueItems.length];
+      if (next) openDetail(next.id);
+    });
+    document.getElementById('saveCommentBtn').addEventListener('click', () => {
+      if (!activeItemId) return;
+      const input = document.getElementById('rejectCommentInput');
+      setDecision(activeItemId, 'rejected', input.value);
+      input.value = '';
+    });
+
+    renderQueue();
+  </script>
+</body>
+</html>

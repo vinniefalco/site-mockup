@@ -28,7 +28,8 @@ Every byline and author reference across the site resolves to a `/people/<slug>/
   - Eyebrow: `CONTRIBUTOR PROFILE`
   - Title: Contributor or desk name (`28px` Georgia serif)
   - Bio: 1-2 grounded factual sentences describing their committee/ecosystem role (or synthetic cohort methodology for `Synthetic NB Desk`).
-  - Stat pills: Role badge (`Synthetic Editorial Desk`, `Paper Author`, `Community Blogger`, `Podcast & Video Host`, etc.), Origin/Affiliation badge, Paper/Editorial count, and Wire item count.
+  - Stat pills: Role badge (`Synthetic Editorial Desk`, `Paper Author`, `Community Blogger`, `Podcast & Video Host`, etc.), clickable verified Employer badge (linking to `/companies/<company-slug>/` once the `PersonAffiliation` clears its own review independently of the person profile; see `admin.md` and `links.md`), Paper/Editorial count, and Wire item count.
+  - Micro-feedback button (`.feedback-trigger`) on inference-derived bio/affiliation fields for signed-in users (`admin.md`).
 - **Navigation buttons:** `<- Home` (`/`) and `Editorials` (`/monitor/`).
 
 ### Content Sections
@@ -168,6 +169,7 @@ Portraits live in `static/img/portraits/` (prototyped in `assets/portraits/`) us
 
 - Store portraits as square JPEGs (1024px or resized `~300px` web rendition with `srcset` for retina displays).
 - Keep portraits strictly to the cohesive monochrome graphite architectural-sketch style so they harmonize with both Dark Mode and Archival Light Mode.
+- **Human likeness verification (`admin.md`):** Retain up to 2 verified source reference photos in private admin storage (`PortraitReference`, never published publicly) so a reviewer can verify each generated portrait before release. If rejected for likeness mismatch, substitute the shadowed generic fallback portrait (`make-portrait.md` Section 4).
 
 ---
 

@@ -446,8 +446,12 @@ def render_shell_header(
 ) -> str:
     home_cls = ' class="active"' if active_nav == "home" else ""
     ed_cls = ' class="active"' if active_nav == "editorials" else ""
+    co_cls = ' class="active"' if active_nav == "companies" else ""
+    admin_cls = "btn-nav btn-admin active" if active_nav == "admin" else "btn-nav btn-admin"
     home_href = "./" if rel_prefix == "" else rel_prefix
     ed_href = f"{rel_prefix}monitor/"
+    co_href = f"{rel_prefix}companies/"
+    admin_href = f"{rel_prefix}admin/review/"
 
     b_links = "\n        &nbsp;&bull;&nbsp;\n        ".join(
         f'<a href="{rel_prefix}monitor/{esc(it["mailing"])}/{esc(it["paperId"])}/">{esc(it["wireHeadline"])}</a>'
@@ -494,7 +498,8 @@ def render_shell_header(
                 <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
               </svg>
             </button>
-            <button class="btn-nav" type="button">Sign In</button>
+            <a class="{admin_cls}" href="{admin_href}" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
           </div>
         </div>
       </div>
@@ -505,6 +510,7 @@ def render_shell_header(
         <div class="nav-links">
           <a href="{home_href}"{home_cls}>Home</a>
           <a href="{ed_href}"{ed_cls}>Editorials</a>
+          <a href="{co_href}"{co_cls}>Companies</a>
           <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
           <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
           <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
@@ -527,7 +533,27 @@ FOOTER_HTML = """  <footer>
         <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
       </div>
     </div>
-  </footer>"""
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>"""
 
 THEME_SCRIPT_HTML = """  <script>
     const themeBtn = document.getElementById('themeToggle');
@@ -545,6 +571,96 @@ THEME_SCRIPT_HTML = """  <script>
         themeBtn.setAttribute('title', 'Switch to light theme');
       }
     });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
   </script>"""
 
 
@@ -628,7 +744,7 @@ def write_editorial_detail_pages(
             hero_media_html = (
                 f'<div class="hero-media" style="margin-bottom: 20px;">'
                 f'<img src="{rel_prefix}{esc(ed["artwork"])}" alt="{esc(ed["artworkAlt"])}">'
-                f'<div class="hero-caption">{cap_html}</div>'
+                f'<div class="hero-caption">{cap_html} <button class="feedback-trigger" type="button" data-feedback-target="{esc(pid)} - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div>'
                 f"</div>"
             )
 
@@ -701,6 +817,7 @@ def write_editorial_detail_pages(
           <span>Published {esc(ed["publishedAt"])}</span>
           <span>&middot;</span>
           <span>Paper authors: {authors_html}</span>
+          <button class="feedback-trigger" type="button" data-feedback-target="{esc(pid)} - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
         </div>
 
         {hero_media_html}
@@ -1034,6 +1151,323 @@ def write_monitor_archive_page(
     dest.write_text(page_html, encoding="utf-8", newline="\n")
 
 
+COMPANIES_CATALOG: tuple[dict[str, Any], ...] = (
+    {
+        "slug": "cpp-alliance",
+        "name": "The C++ Alliance",
+        "sector": "501(c)(3) Public Charity",
+        "hq": "California, USA",
+        "logo": "assets/logos/cpp-alliance.svg",
+        "footprint": "2026 Meeting Fund ($10k) · Boost & wg21.org",
+        "summary": "California 501(c)(3) public charity founded in 2017 employing staff engineers who maintain Boost libraries, open-source C++ tooling, and the wg21.org mailing mirror, and supporting ISO C++ standardization.",
+        "contributors": (
+            "harry-bott",
+            "krystian-stasiowski",
+            "matt-borland",
+            "mungo-gill",
+            "rene-ferdinand-rivera-morell",
+            "steve-gerbino",
+            "vinnie-falco",
+            "vlad-serebrennikov",
+        ),
+        "briefer_file": "",
+        "briefer_badge": ("Queued", "pill-wg21"),
+        "staker_file": "",
+        "staker_badge": ("Queued", "pill-wg21"),
+    },
+    {
+        "slug": "bloomberg-lp",
+        "name": "Bloomberg L.P.",
+        "sector": "Financial Infrastructure",
+        "hq": "New York, NY",
+        "logo": "assets/logos/bloomberg-lp.svg",
+        "footprint": "LWG Vice-Chair · Platinum Sponsor",
+        "summary": "Private financial data, analytics, and trading terminal provider (~20,000 employees, ~325,000 Terminal seats). Major sponsor of ISO C++ standardization and multi-year driver of the C++26 Contracts facility and polymorphic allocator work.",
+        "contributors": ("aurelien-cassagnes", "dietmar-kuhl", "eric-fiselier", "joshua-berne", "phil-nash", "steve-downey"),
+        "briefer_file": "briefer-bloomberg-lp.md",
+        "briefer_badge": ("Functional", "pill-green"),
+        "staker_file": "",
+        "staker_badge": ("Queued", "pill-wg21"),
+    },
+    {
+        "slug": "nvidia",
+        "name": "NVIDIA",
+        "sector": "Accelerators & Systems",
+        "hq": "Santa Clara, CA",
+        "logo": "assets/logos/nvidia.svg",
+        "footprint": "EWG + Direction Chairs · std::execution",
+        "summary": "Accelerated computing and GPU systems company (NASDAQ: NVDA) behind the CUDA software platform and the bundled stdexec reference implementation for C++26 std::execution.",
+        "contributors": ("mark-hoemmen", "yihan-wang"),
+        "briefer_file": "briefer-nvidia.md",
+        "briefer_badge": ("Functional", "pill-green"),
+        "staker_file": "",
+        "staker_badge": ("Queued", "pill-wg21"),
+    },
+    {
+        "slug": "wg21",
+        "name": "WG21 (ISO/IEC JTC1/SC22/WG21)",
+        "sector": "International Standards Body",
+        "hq": "ISO / SC22 · Global",
+        "logo": "assets/logos/wg21.svg",
+        "plate": "dark",
+        "footprint": "ISO/IEC 14882 · ~25 National Bodies",
+        "summary": "The ISO/IEC working group that authors and maintains ISO/IEC 14882, the International Standard for C++, across ~30 subgroups and three plenaries per year.",
+        "contributors": (),
+        "briefer_file": "briefer-wg21.md",
+        "briefer_badge": ("Cargo Cult", "pill-red"),
+        "staker_file": "staker-wg21.md",
+        "staker_badge": ("Capture Spine", "pill-red"),
+    },
+    {
+        "slug": "standard-cpp-foundation",
+        "name": "Standard C++ Foundation",
+        "sector": "501(c)(6) Trade Association",
+        "hq": "Washington, USA",
+        "logo": "assets/logos/standard-cpp-foundation.svg",
+        "footprint": "isocpp.org · CppCon · WG21 Grants",
+        "summary": "501(c)(6) trade association incorporated in 2012 operating isocpp.org, CppCon, and voluntary WG21 meeting hosting and travel assistance.",
+        "contributors": (),
+        "briefer_file": "briefer-standard-cpp-foundation.md",
+        "briefer_badge": ("Cargo Cult", "pill-red"),
+        "staker_file": "",
+        "staker_badge": ("Queued", "pill-wg21"),
+    },
+    {
+        "slug": "microsoft",
+        "name": "Microsoft",
+        "sector": "Platform & Toolchains",
+        "hq": "Redmond, WA",
+        "logo": "assets/logos/microsoft.svg",
+        "footprint": "LEWG Chair · MSVC & STL",
+        "summary": "Platform and compiler vendor shipping MSVC and the Microsoft STL, founding sponsor of the Standard C++ Foundation, and home to WG21's LEWG chair.",
+        "contributors": ("inbal-levi",),
+        "briefer_file": "",
+        "briefer_badge": ("Queued", "pill-wg21"),
+        "staker_file": "",
+        "staker_badge": ("Queued", "pill-wg21"),
+    },
+    {
+        "slug": "citadel-securities",
+        "name": "Citadel Securities",
+        "sector": "Market Making & Finance",
+        "hq": "Miami / New York",
+        "logo": "assets/logos/citadel-securities.svg",
+        "footprint": "Low-Latency C++ · Technical Fellow",
+        "summary": "Electronic market maker and major low-latency C++ adopter active across performance-adjacent standardization and early C++26 deployment.",
+        "contributors": ("herb-sutter",),
+        "briefer_file": "",
+        "briefer_badge": ("Queued", "pill-wg21"),
+        "staker_file": "",
+        "staker_badge": ("Queued", "pill-wg21"),
+    },
+    {
+        "slug": "think-cell",
+        "name": "think-cell",
+        "sector": "Presentation Software",
+        "hq": "Berlin, Germany",
+        "logo": "assets/logos/think-cell.svg",
+        "footprint": "SG9 Ranges Chair · DIN Funder",
+        "summary": "Berlin C++ software firm underwriting the German DIN national-body delegation since 2013 and active in SG9 Ranges standardization.",
+        "contributors": (),
+        "briefer_file": "",
+        "briefer_badge": ("Queued", "pill-wg21"),
+        "staker_file": "",
+        "staker_badge": ("Queued", "pill-wg21"),
+    },
+)
+
+VERIFIED_COMPANY_AFFILIATIONS: dict[str, tuple[str, str]] = {
+    sl: (co["slug"], co["name"])
+    for co in COMPANIES_CATALOG
+    for sl in co["contributors"]
+}
+
+
+def format_report_inline(text: str) -> str:
+    """Safely format inline Markdown (links, bold, italic, code, <sup>N</sup>) for full Briefer/Staker reports."""
+    placeholders: list[str] = []
+
+    def _stash(html_str: str) -> str:
+        idx = len(placeholders)
+        placeholders.append(html_str)
+        return f"\x00R{idx}\x00"
+
+    # Preserve <sup>...</sup> tags before escaping
+    def _sup_sub(m: re.Match[str]) -> str:
+        return _stash(f"<sup>{esc(m.group(1))}</sup>")
+
+    raw = re.sub(r"<sup>([^<]+)</sup>", _sup_sub, text)
+
+    # Preserve inline code spans
+    def _code_sub(m: re.Match[str]) -> str:
+        return _stash(f"<code>{esc(m.group(1))}</code>")
+
+    raw = re.sub(r"`([^`]+)`", _code_sub, raw)
+
+    # Preserve Markdown links [label](https://...)
+    def _link_sub(m: re.Match[str]) -> str:
+        lbl = esc(m.group(1))
+        url = m.group(2).strip()
+        if url.startswith(("http://", "https://")):
+            return _stash(f'<a href="{esc(url)}" target="_blank" rel="noopener">{lbl}</a>')
+        return lbl
+
+    raw = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", _link_sub, raw)
+
+    out = esc(raw)
+    out = re.sub(r"\*\*([^*\n]+)\*\*", r"<strong>\1</strong>", out)
+    out = re.sub(r"\*([^*\n]+)\*", r"<em>\1</em>", out)
+    return re.sub(r"\x00R(\d+)\x00", lambda m: placeholders[int(m.group(1))], out)
+
+
+def parse_and_render_full_report(md_text: str) -> dict[str, Any]:
+    """Parse a full Briefer or Staker Markdown report into header metadata, body HTML, and H2 TOC entries."""
+    lines = md_text.replace("\r\n", "\n").splitlines()
+    title = ""
+    deck = ""
+    verdict_line = ""
+    byline = ""
+    idx = 0
+    n = len(lines)
+
+    # Parse header block before first '---'
+    header_paras: list[str] = []
+    while idx < n:
+        s = lines[idx].strip()
+        if s == "---":
+            idx += 1
+            break
+        if s.startswith("# ") and not title:
+            title = s[2:].strip()
+        elif s:
+            header_paras.append(s)
+        idx += 1
+
+    if header_paras:
+        first = header_paras[0]
+        if first.startswith("**") and first.endswith("**"):
+            deck = first[2:-2].strip()
+            rest = header_paras[1:]
+        else:
+            rest = header_paras
+        if rest:
+            byline = rest[-1]
+            if len(rest) > 1:
+                verdict_line = " ".join(rest[:-1])
+
+    body_lines = lines[idx:]
+    out_blocks: list[str] = []
+    toc: list[tuple[str, str]] = []
+    i = 0
+    m = len(body_lines)
+    sec_counter = 0
+
+    while i < m:
+        raw_line = body_lines[i]
+        line = raw_line.strip()
+        if not line:
+            i += 1
+            continue
+
+        if line == "---":
+            out_blocks.append('<hr class="editorial-hr">')
+            i += 1
+            continue
+
+        if line.startswith("## "):
+            sec_counter += 1
+            h_txt = line[3:].strip()
+            sec_id = f"sec-{sec_counter}"
+            toc.append((sec_id, h_txt))
+            out_blocks.append(f'<h2 id="{sec_id}">{format_report_inline(h_txt)}</h2>')
+            i += 1
+            continue
+
+        if line.startswith("### "):
+            h_txt = line[4:].strip()
+            out_blocks.append(f"<h3>{format_report_inline(h_txt)}</h3>")
+            i += 1
+            continue
+
+        if line.startswith("#### "):
+            h_txt = line[5:].strip()
+            out_blocks.append(f"<h4>{format_report_inline(h_txt)}</h4>")
+            i += 1
+            continue
+
+        # Pipe table block
+        if line.startswith("|") and i + 1 < m and TABLE_SEP_RE.match(body_lines[i + 1].strip()):
+            header_cells = [c.strip() for c in line.strip("|").split("|")]
+            i += 2
+            body_rows: list[list[str]] = []
+            while i < m and body_lines[i].strip().startswith("|"):
+                r_line = body_lines[i].strip()
+                if TABLE_SEP_RE.match(r_line):
+                    i += 1
+                    continue
+                body_rows.append([c.strip() for c in r_line.strip("|").split("|")])
+                i += 1
+            thead = "<thead><tr>" + "".join(f"<th>{format_report_inline(c)}</th>" for c in header_cells) + "</tr></thead>"
+            tbody = "<tbody>" + "".join(
+                "<tr>" + "".join(f"<td>{format_report_inline(c)}</td>" for c in row) + "</tr>"
+                for row in body_rows
+            ) + "</tbody>"
+            out_blocks.append(f'<div class="editorial-table-wrap"><table>{thead}{tbody}</table></div>')
+            continue
+
+        # Unordered list
+        if line.startswith("- ") or line.startswith("* "):
+            items: list[str] = []
+            while i < m and (body_lines[i].strip().startswith("- ") or body_lines[i].strip().startswith("* ")):
+                items.append(f"<li>{format_report_inline(body_lines[i].strip()[2:].strip())}</li>")
+                i += 1
+            out_blocks.append("<ul>" + "".join(items) + "</ul>")
+            continue
+
+        # Ordered list
+        if re.match(r"^\d+\.\s+", line):
+            items = []
+            while i < m and re.match(r"^\d+\.\s+", body_lines[i].strip()):
+                item_body = re.sub(r"^\d+\.\s+", "", body_lines[i].strip())
+                items.append(f"<li>{format_report_inline(item_body)}</li>")
+                i += 1
+            out_blocks.append("<ol>" + "".join(items) + "</ol>")
+            continue
+
+        # Paragraph (preserve trailing backslash hard line breaks used in References)
+        para_parts: list[str] = []
+        while i < m:
+            cur = body_lines[i].strip()
+            if (
+                not cur
+                or cur == "---"
+                or cur.startswith("## ")
+                or cur.startswith("### ")
+                or cur.startswith("#### ")
+                or cur.startswith("- ")
+                or cur.startswith("* ")
+                or re.match(r"^\d+\.\s+", cur)
+                or (cur.startswith("|") and i + 1 < m and TABLE_SEP_RE.match(body_lines[i + 1].strip()))
+            ):
+                break
+            if cur.endswith("\\"):
+                para_parts.append(format_report_inline(cur[:-1].rstrip()) + "<br>")
+            else:
+                para_parts.append(format_report_inline(cur))
+            i += 1
+        joined = " ".join(para_parts).replace("<br> ", "<br>")
+        out_blocks.append(f"<p>{joined}</p>")
+
+    return {
+        "title": title,
+        "deck": deck,
+        "verdictLine": verdict_line,
+        "byline": byline,
+        "toc": toc,
+        "bodyHtml": "\n".join(out_blocks),
+    }
+
+
 def write_people_pages(
     people_by_slug: dict[str, dict[str, Any]],
     editorials: list[dict[str, Any]],
@@ -1095,6 +1529,11 @@ def write_people_pages(
             f'<span class="pill {esc(pill_cls)}">{esc(role)}</span>',
             f'<span class="pill pill-wg21">{esc(origin)}</span>',
         ]
+        if sl in VERIFIED_COMPANY_AFFILIATIONS:
+            co_slug, co_name = VERIFIED_COMPANY_AFFILIATIONS[sl]
+            stat_pills.append(
+                f'<a class="pill pill-green" href="{rel_prefix}companies/{esc(co_slug)}/" title="Verified employer dossier">Employer: {esc(co_name)} &rarr;</a>'
+            )
         if person_eds:
             lbl_p = "Editorial" if len(person_eds) == 1 and sl == "synthetic-nb-desk" else (
                 "Editorials" if sl == "synthetic-nb-desk" else ("Paper / Editorial" if len(person_eds) == 1 else "Papers / Editorials")
@@ -1201,6 +1640,7 @@ def write_people_pages(
             <p class="archive-sub">{fmt.format_inline(bio, rel_prefix=rel_prefix)}</p>
             <div class="person-stats">
               {stats_html}
+              <button class="feedback-trigger" type="button" data-feedback-target="{esc(name)} - Bio &amp; Affiliation" title="Report issue on this contributor profile">Feedback</button>
             </div>
           </div>
         </div>
@@ -1297,8 +1737,37 @@ def write_front_page(
           </div>"""
         wire_combined.append((str(fi.get("published_ts") or fi["published_at"]), entry_html))
 
+    # Company / Briefer / Staker release dispatches (published at 08:00 AM PT as first-class news)
+    company_news = [
+        (
+            "2026-12-19T16:00:00Z",
+            """          <div class="wire-entry">
+            <div class="wire-kicker"><span class="k-red">Staker</span><span>Organizations</span></div>
+            <a class="wire-headline" href="companies/wg21/staker/">Staker: WG21, the ISO C++ Standardization Committee</a>
+            <div class="wire-sub"><a class="person-link" href="companies/wg21/">WG21</a> &middot; Capture Spine &middot; Dec 19</div>
+          </div>""",
+        ),
+        (
+            "2026-12-18T16:00:00Z",
+            """          <div class="wire-entry">
+            <div class="wire-kicker"><span class="k-green">Briefer</span><span>Companies</span></div>
+            <a class="wire-headline" href="companies/bloomberg-lp/briefer/">Bloomberg L.P.: A Fortress in Succession</a>
+            <div class="wire-sub"><a class="person-link" href="companies/bloomberg-lp/">Bloomberg L.P.</a> &middot; Functional &middot; Dec 18</div>
+          </div>""",
+        ),
+        (
+            "2026-12-17T16:00:00Z",
+            """          <div class="wire-entry">
+            <div class="wire-kicker"><span class="k-green">Briefer</span><span>Companies</span></div>
+            <a class="wire-headline" href="companies/nvidia/briefer/">NVIDIA: Functional Dominance on Borrowed Ground</a>
+            <div class="wire-sub"><a class="person-link" href="companies/nvidia/">NVIDIA</a> &middot; Functional &middot; Dec 17</div>
+          </div>""",
+        ),
+    ]
+    wire_combined.extend(company_news)
+
     wire_combined.sort(key=lambda pair: pair[0], reverse=True)
-    wire_list_html = "\n".join(html_frag for _, html_frag in wire_combined[:9])
+    wire_list_html = "\n".join(html_frag for _, html_frag in wire_combined[:10])
 
     # Lead Story
     lead_wg_html = render_wg_pills_html(lead["groups"])
@@ -1469,7 +1938,7 @@ def write_front_page(
             {lead_bullets_html}
           </ul>
           <div class="hero-footer">
-            <span><a class="person-link" href="people/synthetic-nb-desk/">Synthetic NB Desk</a> &middot; {esc(format_long_date(lead["publishedAt"]))}</span>
+            <span><a class="person-link" href="people/synthetic-nb-desk/">Synthetic NB Desk</a> &middot; {esc(format_long_date(lead["publishedAt"]))} <button class="feedback-trigger" type="button" data-feedback-target="{esc(lead['paperId'])} - Lead Story Summary &amp; Takeaways" title="Report issue on this inference-derived summary">Feedback</button></span>
             <div>
               <a href="monitor/{esc(lead["mailing"])}/{esc(lead["paperId"])}/"><strong>Read Full Editorial &rarr;</strong></a>
               &nbsp;&middot;&nbsp;
@@ -1532,6 +2001,34 @@ def write_front_page(
           </div>
         </div>
 
+        <div class="panel" id="company-spotlight">
+          <div class="panel-head gold-rule">
+            <h2 class="panel-title">Company Spotlight</h2>
+            <a class="panel-link" href="companies/">All Companies &rarr;</a>
+          </div>
+          <div id="spotlightBody">
+            <div class="spotlight-top">
+              <div class="spotlight-logo-box"><img id="spotlightLogoImg" src="assets/logos/bloomberg-lp.svg" alt="Bloomberg L.P."></div>
+              <div style="min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span class="pill pill-green" id="spotlightModePill">Briefer</span>
+                  <span class="pill pill-wg21" id="spotlightVerdictPill">Functional</span>
+                </div>
+                <div style="font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); margin-top: 3px;" id="spotlightSubMeta">Rotates daily at 08:00 AM PT</div>
+              </div>
+            </div>
+            <h3 class="spotlight-title"><a id="spotlightTitleLink" href="companies/bloomberg-lp/briefer/">Bloomberg L.P.: A Fortress in Succession</a></h3>
+            <p class="spotlight-summary" id="spotlightSummary">The most structurally defended company in financial infrastructure is testing whether its defenses substitute for adaptive leadership following its first-ever CEO transition.</p>
+          </div>
+          <div class="spotlight-foot">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <a id="spotlightCta" href="companies/bloomberg-lp/briefer/"><strong>Read Briefer &rarr;</strong></a>
+              <button class="feedback-trigger" type="button" data-feedback-target="Company Spotlight - Bloomberg L.P." title="Report issue on this company spotlight">Feedback</button>
+            </div>
+            <button class="pill-btn" id="spotlightCycleBtn" type="button" title="Preview daily rotation modes (Company / Briefer / Staker)">Next View &rarr;</button>
+          </div>
+        </div>
+
         <div class="panel" id="donors">
           <div class="panel-head gold-rule">
             <h2 class="panel-title">Top Meeting Donors</h2>
@@ -1540,10 +2037,10 @@ def write_front_page(
 
           <div class="donor-hero">
             <div class="donor-hero-left">
-              <img src="assets/cpp-alliance-logo.svg" alt="The C++ Alliance">
+              <a class="donor-hero-logo" href="companies/cpp-alliance/"><img src="assets/logos/cpp-alliance.svg" alt="The C++ Alliance"></a>
               <div>
                 <div style="font-size: 10.5px; font-family: var(--mono); text-transform: uppercase; color: var(--text-muted);">2026 Meeting Fund</div>
-                <strong style="font-size: 14px;">The C++ Alliance</strong>
+                <strong style="font-size: 14px;"><a class="person-link" href="companies/cpp-alliance/" style="color: var(--text);">The C++ Alliance</a></strong>
               </div>
             </div>
             <div class="donor-amt">$10,000</div>
@@ -1554,11 +2051,11 @@ def write_front_page(
             <span class="pill pill-green">Host</span>
           </div>
           <div class="donor-row">
-            <span><span class="donor-label">London 2026</span><br><strong><a class="person-link" href="people/phil-nash/">Phil Nash</a> &middot; <a class="person-link" href="people/standard-c-foundation/">Std C++ Foundation</a></strong></span>
+            <span><span class="donor-label">London 2026</span><br><strong><a class="person-link" href="people/phil-nash/">Phil Nash</a> &middot; <a class="person-link" href="companies/standard-cpp-foundation/">Std C++ Foundation</a></strong></span>
             <span class="pill pill-blue">Sponsor</span>
           </div>
           <div class="donor-row">
-            <span><span class="donor-label">Sofia 2025</span><br><strong>Chaos &middot; C++ Alliance</strong></span>
+            <span><span class="donor-label">Sofia 2025</span><br><strong>Chaos &middot; <a class="person-link" href="companies/cpp-alliance/">C++ Alliance</a></strong></span>
             <span class="pill pill-blue">Sponsor</span>
           </div>
           <div class="donor-row">
@@ -1601,7 +2098,7 @@ def write_front_page(
         </div>
       </div>
       <div class="disclosure-bar">
-        <span><strong>Editorial Disclosure:</strong> Editorials below are generated from primary mailing papers by a synthetic National Body journalist pipeline and fact-checked against source text.</span>
+        <span><strong>Editorial Disclosure:</strong> Editorials below are generated from primary mailing papers by a synthetic National Body journalist pipeline and fact-checked against source text. <button class="feedback-trigger" type="button" data-feedback-target="Mailing Desk Card Summaries" title="Report issue on Mailing Desk summaries">Feedback</button></span>
         <div>
           <a href="monitor/"><strong>Browse All {len(editorials)} Editorials &rarr;</strong></a>
           &nbsp;&middot;&nbsp;
@@ -1662,11 +2159,1540 @@ def write_front_page(
         }});
       }});
     }});
+
+    (function() {{
+      const items = [
+        {{
+          logo: 'assets/logos/bloomberg-lp.svg', alt: 'Bloomberg L.P.', mode: 'Briefer', modeCls: 'pill pill-green', verdict: 'Functional',
+          meta: 'Rotates daily at 08:00 AM PT · Full Report',
+          title: 'Bloomberg L.P.: A Fortress in Succession',
+          summary: 'The most structurally defended company in financial infrastructure is testing whether its defenses substitute for adaptive leadership following its first-ever CEO transition.',
+          href: 'companies/bloomberg-lp/briefer/', cta: 'Read Briefer →'
+        }},
+        {{
+          logo: 'assets/logos/wg21.svg', alt: 'WG21', plateDark: true, mode: 'Staker', modeCls: 'pill pill-red', verdict: 'Capture Spine',
+          meta: 'Rotates daily at 08:00 AM PT · Full Report',
+          title: 'Staker: WG21, the ISO C++ Standardization Committee',
+          summary: 'A member-run C++ standards body where corporate funders and a founding cohort hold structural power the ecosystem\\'s millions of users cannot reach.',
+          href: 'companies/wg21/staker/', cta: 'Read Staker →'
+        }},
+        {{
+          logo: 'assets/logos/nvidia.svg', alt: 'NVIDIA', mode: 'Briefer', modeCls: 'pill pill-green', verdict: 'Functional',
+          meta: 'Rotates daily at 08:00 AM PT · Full Report',
+          title: 'NVIDIA: Functional Dominance on Borrowed Ground',
+          summary: 'A functional institution whose ecosystem flywheel generates self-reinforcing dominance, while capacity-constrained pricing power finances the displacement programs of its own customers.',
+          href: 'companies/nvidia/briefer/', cta: 'Read Briefer →'
+        }},
+        {{
+          logo: 'assets/logos/standard-cpp-foundation.svg', alt: 'Standard C++ Foundation', mode: 'Briefer', modeCls: 'pill pill-red', verdict: 'Cargo Cult',
+          meta: 'Rotates daily at 08:00 AM PT · Full Report',
+          title: 'A Foundation Built on One Conference',
+          summary: 'The Standard C++ Foundation operates as a $2 million conference-organizing entity governed by a five-person self-selecting board without community accountability mechanisms.',
+          href: 'companies/standard-cpp-foundation/briefer/', cta: 'Read Briefer →'
+        }},
+        {{
+          logo: 'assets/logos/bloomberg-lp.svg', alt: 'Bloomberg L.P.', mode: 'Company Dossier', modeCls: 'pill pill-gold', verdict: '6 Contributors',
+          meta: 'Rotates daily at 08:00 AM PT · Financial Infrastructure',
+          title: 'Bloomberg L.P.',
+          summary: 'Private financial data and trading terminal provider (~20,000 employees, ~325,000 seats). Major ISO C++ sponsor, LWG Vice-Chair employer, and Contracts driver.',
+          href: 'companies/bloomberg-lp/', cta: 'Open Dossier →'
+        }}
+      ];
+      let idx = 0;
+      const btn = document.getElementById('spotlightCycleBtn');
+      if (!btn) return;
+      btn.addEventListener('click', () => {{
+        idx = (idx + 1) % items.length;
+        const it = items[idx];
+        const img = document.getElementById('spotlightLogoImg');
+        if (img) {{
+          img.src = it.logo; img.alt = it.alt;
+          img.parentElement.classList.toggle('plate-dark', Boolean(it.plateDark));
+        }}
+        const mp = document.getElementById('spotlightModePill');
+        mp.textContent = it.mode; mp.className = it.modeCls;
+        document.getElementById('spotlightVerdictPill').textContent = it.verdict;
+        document.getElementById('spotlightSubMeta').textContent = it.meta;
+        const tl = document.getElementById('spotlightTitleLink');
+        tl.textContent = it.title; tl.href = it.href;
+        document.getElementById('spotlightSummary').textContent = it.summary;
+        const cta = document.getElementById('spotlightCta');
+        cta.href = it.href;
+        cta.innerHTML = '<strong>' + it.cta + '</strong>';
+      }});
+    }})();
   </script>
 </body>
 </html>
 """
     (site_root / "index.html").write_text(index_html, encoding="utf-8", newline="\n")
+
+
+def write_company_pages(
+    *,
+    active_mailing: str,
+    masthead_date: str,
+    breaking_items: list[dict[str, Any]],
+    editorials: list[dict[str, Any]],
+    people_by_slug: dict[str, dict[str, Any]],
+    fmt: RichTextFormatter,
+    site_root: Path,
+) -> int:
+    """Generate /companies/, all /companies/<slug>/ dossiers, and full Briefer/Staker report pages from data/reports/."""
+    reports_root = site_root / "data" / "reports"
+    co_root = site_root / "companies"
+    if co_root.exists():
+        shutil.rmtree(co_root)
+    co_root.mkdir(parents=True, exist_ok=True)
+
+    shell_dir = render_shell_header(
+        rel_prefix="../",
+        active_nav="companies",
+        active_mailing=active_mailing,
+        masthead_date=masthead_date,
+        breaking_items=breaking_items,
+    )
+    shell_co = render_shell_header(
+        rel_prefix="../../",
+        active_nav="companies",
+        active_mailing=active_mailing,
+        masthead_date=masthead_date,
+        breaking_items=breaking_items,
+    )
+    shell_rep = render_shell_header(
+        rel_prefix="../../../",
+        active_nav="companies",
+        active_mailing=active_mailing,
+        masthead_date=masthead_date,
+        breaking_items=breaking_items,
+    )
+
+    page_count = 0
+    dir_rows_html: list[str] = []
+
+    for co in COMPANIES_CATALOG:
+        slug = co["slug"]
+        name = co["name"]
+        logo_rel = co["logo"]
+        plate_cls = " plate-dark" if co.get("plate") == "dark" else ""
+        co_people = [(sl, people_by_slug[sl]["name"]) for sl in co["contributors"] if sl in people_by_slug]
+        co_slug_set = {sl for sl, _ in co_people}
+        co_editorials = [ed for ed in editorials if any(a in co_slug_set for a in ed["authorSlugs"])]
+
+        brf_path = (reports_root / co["briefer_file"]) if co["briefer_file"] else None
+        stk_path = (reports_root / co["staker_file"]) if co["staker_file"] else None
+        brf_parsed = parse_and_render_full_report(brf_path.read_text(encoding="utf-8")) if (brf_path and brf_path.is_file()) else None
+        stk_parsed = parse_and_render_full_report(stk_path.read_text(encoding="utf-8")) if (stk_path and stk_path.is_file()) else None
+
+        brf_lbl, brf_cls = co["briefer_badge"]
+        stk_lbl, stk_cls = co["staker_badge"]
+        brf_cell = f'<a href="{esc(slug)}/briefer/"><span class="pill {esc(brf_cls)}">{esc(brf_lbl)}</span></a>' if brf_parsed else f'<span class="pill {esc(brf_cls)}">{esc(brf_lbl)}</span>'
+        stk_cell = f'<a href="{esc(slug)}/staker/"><span class="pill {esc(stk_cls)}">{esc(stk_lbl)}</span></a>' if stk_parsed else f'<span class="pill {esc(stk_cls)}">{esc(stk_lbl)}</span>'
+
+        contrib_lbl = f"{len(co_people)} verified" if co_people else "Institutional"
+        dir_rows_html.append(
+            f"""          <tr>
+            <td>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <a class="dir-logo-thumb{plate_cls}" href="{esc(slug)}/"><img src="../{esc(logo_rel)}" alt="{esc(name)}"></a>
+                <strong><a href="{esc(slug)}/">{esc(name)} &rarr;</a></strong>
+              </div>
+            </td>
+            <td>{esc(co["sector"])}</td>
+            <td>{esc(contrib_lbl)}</td>
+            <td>{esc(co["footprint"])}</td>
+            <td>{brf_cell}</td>
+            <td>{stk_cell}</td>
+          </tr>"""
+        )
+
+        # Build /companies/<slug>/ dossier page
+        top_report_btns: list[str] = []
+        if brf_parsed:
+            top_report_btns.append('<a class="btn-gold" href="briefer/">The Briefer &rarr;</a>')
+        if stk_parsed:
+            top_report_btns.append('<a class="btn-nav" href="staker/" style="color: var(--rust); border-color: var(--border-rust);">The Staker &rarr;</a>')
+
+        if brf_parsed:
+            brf_card = f"""        <article class="company-report-card">
+          <div>
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-gold">The Briefer</span>
+                <span class="pill {esc(brf_cls)}">{esc(brf_lbl)}</span>
+              </div>
+              <span style="font-family: var(--mono); font-size: 11px; color: var(--text-dim);">{esc(brf_parsed["byline"])}</span>
+            </div>
+            <h3><a href="briefer/">{esc(brf_parsed["title"])}</a></h3>
+            <p>{esc(brf_parsed["deck"] or co["summary"])}</p>
+          </div>
+          <div class="company-report-foot">
+            <span>Full report ({len(brf_parsed["toc"])} sections)</span>
+            <a href="briefer/"><strong>Read Full Briefer &rarr;</strong></a>
+          </div>
+        </article>"""
+        else:
+            brf_card = f"""        <article class="company-report-card">
+          <div>
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-gold">The Briefer</span>
+                <span class="pill pill-wg21">Queued</span>
+              </div>
+            </div>
+            <h3>Structural Assessment Pending</h3>
+            <p>The 45-test structural Brief for {esc(name)} is queued for generation and 24-hour human sign-off before releasing at 08:00 AM PT.</p>
+          </div>
+          <div class="company-report-foot">
+            <span>Status: Awaiting pipeline run</span>
+            <a href="../../admin/review/">View Review Queue &rarr;</a>
+          </div>
+        </article>"""
+
+        if stk_parsed:
+            stk_card = f"""        <article class="company-report-card staker-card">
+          <div>
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-red">The Staker</span>
+                <span class="pill {esc(stk_cls)}">{esc(stk_lbl)}</span>
+              </div>
+              <span style="font-family: var(--mono); font-size: 11px; color: var(--text-dim);">{esc(stk_parsed["byline"])}</span>
+            </div>
+            <h3><a href="staker/">{esc(stk_parsed["title"])}</a></h3>
+            <p>{esc(stk_parsed["deck"] or co["summary"])}</p>
+          </div>
+          <div class="company-report-foot">
+            <span>Full assessment ({len(stk_parsed["toc"])} sections)</span>
+            <a href="staker/" style="color: var(--rust);"><strong>Read Full Staker &rarr;</strong></a>
+          </div>
+        </article>"""
+        else:
+            stk_card = f"""        <article class="company-report-card staker-card">
+          <div>
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-red">The Staker</span>
+                <span class="pill pill-wg21">Queued</span>
+              </div>
+            </div>
+            <h3>Stakeholder Power Map Pending</h3>
+            <p>The 16-step stakeholder power and incentive assessment for {esc(name)} is queued for generation and human review.</p>
+          </div>
+          <div class="company-report-foot">
+            <span>Status: Awaiting pipeline run</span>
+            <a href="../../admin/review/">View Review Queue &rarr;</a>
+          </div>
+        </article>"""
+
+        people_section_html = ""
+        if co_people:
+            pills_html = "\n        ".join(
+                f'<a class="pill pill-wg21" href="../../people/{esc(sl)}/">{esc(nm)}</a>'
+                for sl, nm in co_people
+            )
+            people_section_html = f"""    <section class="person-section">
+      <h2 class="person-section-head">Affiliated WG21 Contributors ({len(co_people)})</h2>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        {pills_html}
+      </div>
+    </section>"""
+
+        papers_section_html = ""
+        if co_editorials:
+            ed_rows: list[str] = []
+            for ed in co_editorials:
+                wg_html = render_wg_pills_html(ed["groups"])
+                sum_html = fmt.format_inline(ed["summary"], rel_prefix="../../", link_people=True)
+                auth_html = format_author_links_html(ed["authors"], ed["authorSlugs"], "../../")
+                ed_rows.append(
+                    f"""          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill pill-wg21">{esc(ed["mailing"])}</span>
+                {wg_html}
+                <span class="pill {esc(ed["dispositionClass"])}">{esc(ed["dispositionLabel"])}</span>
+                <a class="paper-id-link" href="{esc(ed["wg21Url"])}" target="_blank" rel="noopener">{esc(ed["paperId"])}</a>
+              </div>
+              <span class="card-category">
+                <a class="cat-link" href="../../monitor/?category={esc(ed["category"])}">{esc(ed["categoryLabel"])}</a>
+              </span>
+            </div>
+            <h3><a href="../../monitor/{esc(ed["mailing"])}/{esc(ed["paperId"])}/">{esc(ed["headline"])}</a></h3>
+            <p>{sum_html}</p>
+            <div class="archive-row-foot">
+              <span>Paper authors: {auth_html}</span>
+              <span>Published: {esc(ed["publishedAt"])}</span>
+            </div>
+          </article>"""
+                )
+            papers_section_html = f"""    <section class="person-section">
+      <h2 class="person-section-head">Aggregated WG21 Papers &amp; Editorial Coverage ({len(co_editorials)})</h2>
+      <div class="archive-list">
+{chr(10).join(ed_rows)}
+      </div>
+    </section>"""
+
+        co_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{esc(name)} - Company Dossier - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}}catch(e){{}}</script>
+</head>
+<body>
+{shell_co}
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; All Companies</a>
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">Home</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        {' '.join(top_report_btns)}
+      </div>
+    </div>
+
+    <section class="archive-head" style="margin-top: 16px;">
+      <div class="person-hero-layout">
+        <div class="logo-frame">
+          <div class="logo-inset">
+            <div class="logo-box{plate_cls}">
+              <img src="../../{esc(logo_rel)}" alt="{esc(name)}">
+            </div>
+          </div>
+        </div>
+        <div style="flex: 1; min-width: 260px;">
+          <div class="archive-eyebrow">ORGANIZATION DOSSIER &middot; WG21 STAKEHOLDER</div>
+          <h1 class="archive-title">{esc(name)}</h1>
+          <p class="archive-sub">{esc(co["summary"])}</p>
+          <div class="person-stats">
+            <span class="pill pill-gold">{esc(co["sector"])}</span>
+            <span class="pill pill-wg21">{esc(co["hq"])}</span>
+            <span class="pill pill-wg21">{esc(co["footprint"])}</span>
+            {f'<span class="pill pill-wg21">{len(co_people)} Verified Contributors</span>' if co_people else ''}
+            {f'<span class="pill pill-wg21">{len(co_editorials)} Papers Tracked</span>' if co_editorials else ''}
+            <button class="feedback-trigger" type="button" data-feedback-target="{esc(name)} - Company Dossier &amp; Logo" title="Report issue on this organization dossier">Feedback</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="person-section">
+      <h2 class="person-section-head">Dedicated Intelligence Reports</h2>
+      <div class="company-reports-grid">
+{brf_card}
+{stk_card}
+      </div>
+    </section>
+
+{people_section_html}
+{papers_section_html}
+  </main>
+
+{FOOTER_HTML}
+
+{THEME_SCRIPT_HTML}
+</body>
+</html>
+"""
+        slug_dir = co_root / slug
+        slug_dir.mkdir(parents=True, exist_ok=True)
+        (slug_dir / "index.html").write_text(co_html, encoding="utf-8", newline="\n")
+        page_count += 1
+
+        # Dedicated full report pages (Briefer and/or Staker)
+        for rep_kind, parsed, badge_pair, sibling_exists in (
+            ("briefer", brf_parsed, co["briefer_badge"], stk_parsed is not None),
+            ("staker", stk_parsed, co["staker_badge"], brf_parsed is not None),
+        ):
+            if not parsed:
+                continue
+            is_staker = rep_kind == "staker"
+            kind_title = "The Staker" if is_staker else "The Briefer"
+            kind_pill = "pill-red" if is_staker else "pill-gold"
+            border_style = ' style="border-top-color: var(--border-rust);"' if is_staker else ""
+            panel_rule = "red-rule" if is_staker else "gold-rule"
+            sib_kind = "briefer" if is_staker else "staker"
+            sib_label = "The Briefer" if is_staker else "The Staker"
+            sib_btn = (
+                f'<a class="btn-gold" href="../{sib_kind}/">Switch to {sib_label} &rarr;</a>'
+                if sibling_exists
+                else ""
+            )
+            toc_lis = "\n            ".join(
+                f'<li><a href="#{esc(sec_id)}">{esc(sec_title)}</a></li>'
+                for sec_id, sec_title in parsed["toc"]
+            )
+            verdict_html = (
+                f'<p style="font-size: 14.5px; color: var(--text-muted); margin-top: 0; margin-bottom: 12px;">{format_report_inline(parsed["verdictLine"])}</p>'
+                if parsed["verdictLine"]
+                else ""
+            )
+            rep_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{esc(parsed["title"])} - {kind_title} - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <script>try{{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}}catch(e){{}}</script>
+</head>
+<body>
+{shell_rep}
+
+  <main class="container">
+    <div class="editorial-topbar">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; {esc(name)}</a>
+        <a class="btn-nav" href="../../" style="color: var(--text); border-color: var(--border);">All Companies</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        {sib_btn}
+      </div>
+    </div>
+
+    <div class="editorial-layout">
+      <article class="editorial-article"{border_style}>
+        <div class="card-meta-row" style="margin-bottom: 6px;">
+          <div class="card-meta-left">
+            <span class="pill {kind_pill}">{kind_title}</span>
+            <span class="pill {esc(badge_pair[1])}">{esc(badge_pair[0])}</span>
+            <span class="pill pill-wg21">{len(parsed["toc"])} Sections</span>
+          </div>
+          <button class="feedback-trigger" type="button" data-feedback-target="{esc(kind_title)}: {esc(name)}" title="Report issue on this full report">Feedback</button>
+        </div>
+
+        <h1 class="editorial-title">{esc(parsed["title"])}</h1>
+        <p style="font-family: var(--serif); font-size: 17px; font-weight: 600; margin-top: 0; margin-bottom: 10px;">{format_report_inline(parsed["deck"])}</p>
+        {verdict_html}
+        <div class="editorial-byline">
+          <span>Subject: <a class="person-link" href="../">{esc(name)}</a></span>
+          <span>&middot;</span>
+          <span>{esc(parsed["byline"])}</span>
+        </div>
+
+        <div class="editorial-prose report-prose">
+{parsed["bodyHtml"]}
+        </div>
+      </article>
+
+      <aside class="editorial-docket" aria-label="{kind_title} docket">
+        <div class="panel-head {panel_rule}">
+          <h3 class="panel-title">{kind_title} Docket</h3>
+          <span class="pill {esc(badge_pair[1])}">{esc(badge_pair[0])}</span>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Organization</div>
+          <div class="docket-val">
+            <a class="docket-logo-box{plate_cls}" href="../"><img src="../../../{esc(logo_rel)}" alt="{esc(name)}"></a>
+            <a class="person-link" href="../"><strong>{esc(name)}</strong></a>
+          </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Report Sections</div>
+          <ul class="report-toc">
+            {toc_lis}
+          </ul>
+        </div>
+        {f'<div class="docket-row"><div class="docket-label">Sibling Report</div><div class="docket-val"><a href="../{sib_kind}/">Open {sib_label} &rarr;</a></div></div>' if sibling_exists else ''}
+      </aside>
+    </div>
+  </main>
+
+{FOOTER_HTML}
+
+{THEME_SCRIPT_HTML}
+</body>
+</html>
+"""
+            rep_dir = slug_dir / rep_kind
+            rep_dir.mkdir(parents=True, exist_ok=True)
+            (rep_dir / "index.html").write_text(rep_html, encoding="utf-8", newline="\n")
+            page_count += 1
+
+    # Write /companies/index.html directory
+    dir_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Companies &amp; Committee Stakeholders - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script>try{{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}}catch(e){{}}</script>
+</head>
+<body>
+{shell_dir}
+
+  <main class="container">
+    <section class="archive-head">
+      <div class="archive-head-top">
+        <div>
+          <div class="archive-eyebrow">ECOSYSTEM DIRECTORY &middot; EMPLOYERS &amp; STAKEHOLDERS</div>
+          <h1 class="archive-title">Companies &amp; Committee Stakeholders</h1>
+          <p class="archive-sub">Verified employers and standards bodies mapped from WG21 contributor profiles. Each organization carries a Golden Rectangle (<code>1.618:1</code>) logo, dedicated dossier, and full <strong>The Briefer</strong> and <strong>The Staker</strong> reports published as news at 08:00 AM PT.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
+          <a class="btn-gold" href="wg21/staker/">WG21 Staker &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="company-dir-wrap">
+      <table class="company-dir-table">
+        <thead>
+          <tr>
+            <th>Organization</th>
+            <th>Sector</th>
+            <th>Contributors</th>
+            <th>Committee Footprint</th>
+            <th>Briefer</th>
+            <th>Staker</th>
+          </tr>
+        </thead>
+        <tbody>
+{chr(10).join(dir_rows_html)}
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+{FOOTER_HTML}
+
+{THEME_SCRIPT_HTML}
+</body>
+</html>
+"""
+    (co_root / "index.html").write_text(dir_html, encoding="utf-8", newline="\n")
+    page_count += 1
+    return page_count
+
+
+def write_admin_review_page(
+    *,
+    active_mailing: str,
+    masthead_date: str,
+    breaking_items: list[dict[str, Any]],
+    editorials: list[dict[str, Any]],
+    people_by_slug: dict[str, dict[str, Any]],
+    fmt: RichTextFormatter,
+    site_root: Path,
+) -> None:
+    rel_prefix = "../../"
+    shell = render_shell_header(
+        rel_prefix=rel_prefix,
+        active_nav="admin",
+        active_mailing=active_mailing,
+        masthead_date=masthead_date,
+        breaking_items=breaking_items,
+    )
+
+    sample_ed = editorials[0]
+    sample_ed_prose = fmt.render_prose(sample_ed["bodyMarkdown"], rel_prefix=rel_prefix)
+    sample_ed_takeaways = "".join(
+        f"<li>{fmt.format_inline(t, rel_prefix=rel_prefix)}</li>" for t in sample_ed["takeaways"]
+    )
+    sample_ed_authors = format_author_links_html(sample_ed["authors"], sample_ed["authorSlugs"], rel_prefix)
+    sample_ed_wg = render_wg_pills_html(sample_ed["groups"])
+    art_src = f"{rel_prefix}{esc(sample_ed['artwork'])}" if sample_ed.get("artwork") else ""
+    art_cap = fmt.format_inline(sample_ed.get("artworkCaption") or "", rel_prefix=rel_prefix, link_people=True)
+
+    sample_person_slug = "michael-park" if "michael-park" in people_by_slug else next(iter(people_by_slug.keys()))
+    sample_person = people_by_slug[sample_person_slug]
+    person_name = str(sample_person.get("name") or sample_person_slug)
+    person_bio = str(sample_person.get("bio") or "")
+    person_role = str(sample_person.get("role") or "Paper Author")
+    person_origin = str(sample_person.get("origin") or "WG21 Contributor")
+    person_portrait = f"{rel_prefix}assets/portraits/{esc(sample_person_slug)}-graphite-portrait.jpg"
+
+    ref_photo_svg_1 = (
+        '<svg viewBox="0 0 120 120" aria-hidden="true">'
+        '<path d="M0 0h120v120H0z" fill="#233146"/>'
+        '<circle cx="60" cy="44" r="21" fill="#d8c3a5"/>'
+        '<path d="M22 120c4-28 20-40 38-40s34 12 38 40z" fill="#131c29"/>'
+        '<path d="M43 38c3-14 31-14 34 0-5-7-29-7-34 0z" fill="#1b1f27"/>'
+        '</svg>'
+    )
+    ref_photo_svg_2 = (
+        '<svg viewBox="0 0 120 120" aria-hidden="true">'
+        '<path d="M0 0h120v120H0z" fill="#2e3b4e"/>'
+        '<circle cx="60" cy="46" r="20" fill="#dfc8aa"/>'
+        '<path d="M24 120c5-26 19-38 36-38s31 12 36 38z" fill="#2a3444"/>'
+        '<path d="M45 45h12M63 45h12" stroke="#18202c" stroke-width="2.5"/>'
+        '</svg>'
+    )
+    shadowed_fallback_svg = (
+        '<svg viewBox="0 0 138 138" aria-hidden="true">'
+        '<path d="M0 0h138v138H0z" fill="#efeae0"/>'
+        '<path d="M18 14h42v68H18zM78 14h42v68H78z" fill="#fbf9f4" stroke="#8f6b22" stroke-width="1"/>'
+        '<circle cx="69" cy="52" r="23" fill="#1e242e"/>'
+        '<path d="M28 138c6-34 22-48 41-48s35 14 41 48z" fill="#171d26"/>'
+        '</svg>'
+    )
+
+    sample_items = [
+        {
+            "id": "editorial-p2688r7",
+            "type": "Editorial",
+            "typeBadgeCls": "pill-gold",
+            "title": f"{sample_ed['paperId']}: {sample_ed['headline']}",
+            "subtitle": sample_ed["summary"],
+            "meta": [f"Mailing {sample_ed['mailing']}", sample_ed["categoryLabel"], f"Model {sample_ed['model']}"],
+            "thumb": "",
+            "thumbKind": "crest",
+            "thumbText": sample_ed["paperId"],
+            "status": "pending",
+            "countdown": "Awaiting 1st human sign-off",
+            "signoffs": [],
+            "comments": [],
+            "previewHtml": f"""
+              <article class="editorial-article">
+                <div class="card-meta-row" style="margin-bottom: 6px;">
+                  <div class="card-meta-left">
+                    <span class="pill pill-ai">Synthetic Editorial</span>
+                    {sample_ed_wg}
+                    <span class="pill {esc(sample_ed['dispositionClass'])}">{esc(sample_ed['dispositionLabel'])}</span>
+                    <a class="paper-id-link" href="{esc(sample_ed['wg21Url'])}" target="_blank" rel="noopener">{esc(sample_ed['paperId'])}</a>
+                  </div>
+                  <span class="card-category">{esc(sample_ed['categoryLabel'])}</span>
+                </div>
+                <h2 class="editorial-title">{esc(sample_ed['headline'])}</h2>
+                <div class="editorial-byline">
+                  <span>By <a class="person-link" href="{rel_prefix}people/synthetic-nb-desk/">Synthetic NB Desk</a></span>
+                  <span>&middot;</span>
+                  <span>Published {esc(sample_ed['publishedAt'])}</span>
+                  <span>&middot;</span>
+                  <span>Paper authors: {sample_ed_authors}</span>
+                </div>
+                <ul class="hero-bullets" style="margin-bottom: 20px;">{sample_ed_takeaways}</ul>
+                <div class="editorial-prose">
+                  {sample_ed_prose}
+                  <hr class="editorial-hr">
+                  <p class="editorial-colophon"><em>{esc(EDITORIAL_DISCLAIMER_TEXT)}</em></p>
+                  <p class="editorial-colophon"><em>{esc(sample_ed['publishedAt'])} - {esc(sample_ed['model'])}</em></p>
+                </div>
+              </article>""",
+        },
+        {
+            "id": "artwork-p2688r7",
+            "type": "Artwork",
+            "typeBadgeCls": "pill-blue",
+            "title": f"{sample_ed['paperId']} 16:9 Graphite Illustration",
+            "subtitle": sample_ed.get("artworkCaption") or "16:9 graphite editorial illustration",
+            "meta": ["16:9 Monochrome Graphite", f"Alt: {sample_ed.get('artworkAlt', '')[:64]}..."],
+            "thumb": art_src,
+            "thumbKind": "wide-img",
+            "thumbText": "",
+            "status": "pending",
+            "countdown": "Awaiting artwork review",
+            "signoffs": [],
+            "comments": [],
+            "previewHtml": f"""
+              <article class="editorial-article">
+                <div class="card-meta-row" style="margin-bottom: 12px;">
+                  <div class="card-meta-left">
+                    <span class="pill pill-blue">Editorial Artwork</span>
+                    <span class="pill pill-wg21">{esc(sample_ed['paperId'])}</span>
+                    <span class="pill pill-wg21">16:9 JPEG</span>
+                  </div>
+                </div>
+                <div class="hero-media">
+                  <img src="{art_src}" alt="{esc(sample_ed['artworkAlt'])}">
+                  <div class="hero-caption">{art_cap}</div>
+                </div>
+                <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 12px;"><strong>Alt text:</strong> {esc(sample_ed['artworkAlt'])}</p>
+              </article>""",
+        },
+        {
+            "id": f"person-{sample_person_slug}",
+            "type": "Person",
+            "typeBadgeCls": "pill-green",
+            "title": f"{person_name} - Bio & Graphite Portrait",
+            "subtitle": person_bio,
+            "meta": [person_role, person_origin, "2 source reference photos retained"],
+            "thumb": person_portrait,
+            "thumbKind": "img",
+            "thumbText": "",
+            "status": "pending",
+            "countdown": "Verify likeness against 2 source photos",
+            "isPortraitItem": True,
+            "fallbackApplied": False,
+            "fallbackSvg": shadowed_fallback_svg,
+            "signoffs": [],
+            "comments": [],
+            "previewHtml": f"""
+              <section class="archive-head" style="margin-top: 0;">
+                <div class="person-hero-layout">
+                  <div class="portrait-frame">
+                    <div class="portrait-inset" id="previewPortraitBox">
+                      <img src="{person_portrait}" alt="{esc(person_name)}">
+                    </div>
+                  </div>
+                  <div style="flex: 1; min-width: 240px;">
+                    <div class="eyebrow">PUBLIC PROFILE PREVIEW &middot; /people/{esc(sample_person_slug)}/</div>
+                    <h2 class="archive-title" style="margin-top: 4px;">{esc(person_name)}</h2>
+                    <p class="archive-sub">{esc(person_bio)}</p>
+                    <div class="person-stats">
+                      <span class="pill pill-wg21">{esc(person_role)}</span>
+                      <span class="pill pill-gold">{esc(person_origin)}</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section class="panel" style="margin-top: 16px;">
+                <div class="panel-head gold-rule">
+                  <h3 class="panel-title">Private Likeness Verification (Max 2 Source Photos)</h3>
+                  <span style="font-family: var(--mono); font-size: 11px; color: var(--text-dim);">Internal admin only &middot; never published</span>
+                </div>
+                <div class="source-refs-grid">
+                  <div class="source-ref-card">
+                    <img src="{person_portrait}" alt="Generated graphite portrait">
+                    <div class="source-ref-label">Generated 1:1 Graphite</div>
+                  </div>
+                  <div class="source-ref-card">
+                    {ref_photo_svg_1}
+                    <div class="source-ref-label">Source Photo 1 (Speaker Bio)</div>
+                  </div>
+                  <div class="source-ref-card">
+                    {ref_photo_svg_2}
+                    <div class="source-ref-label">Source Photo 2 (GitHub Avatar)</div>
+                  </div>
+                </div>
+              </section>""",
+        },
+        {
+            "id": "company-bloomberg-lp",
+            "type": "Company",
+            "typeBadgeCls": "pill-gold",
+            "title": "Bloomberg L.P. - Company Dossier",
+            "subtitle": "Private financial infrastructure and Terminal provider (~20,000 employees); 6 mapped WG21 contributors, LWG Vice-Chair, and multi-year Contracts authorship.",
+            "meta": ["Route: /companies/bloomberg-lp/", "6 Contributors", "Briefer + Staker linked"],
+            "thumb": "",
+            "thumbKind": "crest",
+            "thumbText": "BLP",
+            "status": "approved",
+            "countdown": "24h Approval Countdown (19h 14m remaining)",
+            "signoffs": ["Alice Chen (approved 01:10 PT)"],
+            "comments": [],
+            "previewHtml": """
+              <section class="archive-head" style="margin-top: 0;">
+                <div class="person-hero-layout">
+                  <div class="logo-frame">
+                    <div class="logo-inset">
+                      <div class="logo-box">
+                        <img src="../../assets/logos/bloomberg-lp.svg" alt="Bloomberg L.P.">
+                      </div>
+                    </div>
+                  </div>
+                  <div style="flex: 1; min-width: 240px;">
+                    <div class="eyebrow">COMPANY DOSSIER &middot; /companies/bloomberg-lp/</div>
+                    <h2 class="archive-title" style="margin-top: 4px;">Bloomberg L.P.</h2>
+                    <p class="archive-sub">Private financial data, analytics, and trading terminal provider (~20,000 employees, ~325,000 Terminal seats). Major sponsor of ISO C++ standardization and multi-year driver of Contracts and polymorphic allocators.</p>
+                    <div class="person-stats">
+                      <span class="pill pill-gold">Financial Infrastructure</span>
+                      <span class="pill pill-wg21">6 Mapped Contributors</span>
+                      <span class="pill pill-wg21">LWG Vice-Chair &middot; Platinum Sponsor</span>
+                    </div>
+                  </div>
+                </div>
+              </section>""",
+        },
+        {
+            "id": "briefer-bloomberg-lp",
+            "type": "Briefer",
+            "typeBadgeCls": "pill-green",
+            "title": "Briefer: Bloomberg L.P. - A Fortress in Succession",
+            "subtitle": "Structural GFT and industrial-organization brief evaluating CEO succession from Michael Bloomberg to Vlad Kliatchko, EU consolidated tape exposure, and BVAL detection gaps.",
+            "meta": ["Prognosis: Functional", "16 Findings", "9 Compounds"],
+            "thumb": "",
+            "thumbKind": "crest",
+            "thumbText": "BRF",
+            "status": "pending",
+            "countdown": "Awaiting 1st human sign-off",
+            "signoffs": [],
+            "comments": [],
+            "previewHtml": """
+              <article class="editorial-article">
+                <div class="card-meta-row" style="margin-bottom: 6px;">
+                  <div class="card-meta-left">
+                    <span class="pill pill-gold">The Briefer</span>
+                    <span class="pill pill-green">Prognosis: Functional</span>
+                    <span class="pill pill-wg21">/companies/bloomberg-lp/briefer/</span>
+                  </div>
+                </div>
+                <h2 class="editorial-title">Briefer: Bloomberg L.P.</h2>
+                <p style="font-family: var(--serif); font-size: 17px; font-weight: 600; margin: 0 0 12px;">The most structurally defended company in financial infrastructure is testing whether its defenses substitute for adaptive leadership.</p>
+                <ul class="hero-bullets">
+                  <li><strong>Structural Core:</strong> Six-dimensional workflow switching costs and IB messaging network effects across 325,000+ terminals create a generation-zero fortress.</li>
+                  <li><strong>Dominant Dynamic (Adaptive Vacuum):</strong> Michael Bloomberg's retirement installs technologist-insider Vlad Kliatchko without transferable founder relationship capital.</li>
+                  <li><strong>Trajectory:</strong> Lock-in masks succession outcomes for up to a decade while the EU consolidated tape and Symphony erode the periphery.</li>
+                </ul>
+                <div class="editorial-prose">
+                  <p>Bloomberg L.P. is a functional institution whose structural position constitutes one of the most powerful defensive moats in financial services. The moat is the story, but not the diagnosis. The diagnosis is what the moat hides.</p>
+                </div>
+              </article>""",
+        },
+        {
+            "id": "staker-bloomberg-lp",
+            "type": "Staker",
+            "typeBadgeCls": "pill-red",
+            "title": "Staker: Bloomberg L.P. - Stakeholder Power & Standards Leverage",
+            "subtitle": "16-step stakeholder map covering 88% founder ownership, captive fixed-income counterparties, sovereign issuance criticality, and WG21 feature authorship concentration.",
+            "meta": ["Blau-Scott: Owner / Business", "6 Key Judgments", "5 Dossiers"],
+            "thumb": "",
+            "thumbKind": "crest",
+            "thumbText": "STK",
+            "status": "rejected",
+            "countdown": "24h Rejection Window (15h 40m left for comments)",
+            "signoffs": ["Bob Miller (rejected 02:35 PT)"],
+            "comments": ["Bob Miller: Double-check the LWG vice-chair timeline in Dossier 4 against the 2026-03 Croydon minutes before regenerating."],
+            "previewHtml": """
+              <article class="editorial-article" style="border-top-color: var(--border-rust);">
+                <div class="card-meta-row" style="margin-bottom: 6px;">
+                  <div class="card-meta-left">
+                    <span class="pill pill-red">The Staker</span>
+                    <span class="pill pill-gold">Blau-Scott: Owner / Business</span>
+                    <span class="pill pill-wg21">/companies/bloomberg-lp/staker/</span>
+                  </div>
+                </div>
+                <h2 class="editorial-title">Staker: Bloomberg L.P.</h2>
+                <p style="font-family: var(--serif); font-size: 17px; font-weight: 600; margin: 0 0 12px;">An 88% founder-owned financial-infrastructure monopoly whose locked-in counterparties and C++ standards authorship convert dependence into durable control.</p>
+                <ul class="hero-bullets">
+                  <li><strong>Key Judgment 1 (Ownership Concentration):</strong> Roughly 88% personal founder equity insulates leadership from public shareholder discipline while handing operations to a technologist CEO without founder-level peer leverage (high).</li>
+                  <li><strong>Key Judgment 2 (Captive Counterparties):</strong> Fixed-income desks and sovereign debt offices cannot exit IB messaging or auction workflows despite $25,000/seat pricing (medium-high).</li>
+                  <li><strong>Key Judgment 3 (Standards Authorship Leverage):</strong> Multi-year resourcing of Contracts, polymorphic allocators, and a Clang reflection fork aligns standard surfaces with internal BDE codebases (medium).</li>
+                </ul>
+              </article>""",
+        },
+        {
+            "id": "affiliation-joshua-berne-bloomberg",
+            "type": "Affiliation",
+            "typeBadgeCls": "pill-blue",
+            "title": "Person-Company Link: Joshua Berne -> Bloomberg L.P.",
+            "subtitle": "Person profile (/people/joshua-berne/) is already approved for independent publication; verify employer link to Bloomberg L.P. separately or hold affiliation without blocking the person page.",
+            "meta": ["Person: Approved / Live", "Proposed Company: Bloomberg L.P.", "Source: P2900R14 & Croydon Roster"],
+            "thumb": "",
+            "thumbKind": "crest",
+            "thumbText": "AFF",
+            "status": "pending",
+            "countdown": "Verify affiliation independently of Person profile",
+            "isAffiliationItem": True,
+            "signoffs": [],
+            "comments": [],
+            "previewHtml": f"""
+              <article class="editorial-article">
+                <div class="card-meta-row" style="margin-bottom: 10px;">
+                  <div class="card-meta-left">
+                    <span class="pill pill-blue">Affiliation Verification</span>
+                    <span class="pill pill-green">Person Status: Published</span>
+                    <span class="pill pill-gold">Proposed Employer: Bloomberg L.P.</span>
+                  </div>
+                </div>
+                <h2 class="editorial-title">Verify Affiliation: Joshua Berne &rarr; Bloomberg L.P.</h2>
+                <p style="font-size: 14.5px; color: var(--text-muted);">Contributor profiles publish immediately on approval even before an employer match is confirmed. Approving this item attaches the clickable <strong>Bloomberg L.P.</strong> badge to <a class="person-link" href="{rel_prefix}people/joshua-berne/">Joshua Berne</a>; rejecting or holding keeps the person live without an employer badge.</p>
+                <ul class="hero-bullets">
+                  <li><strong>Person Profile:</strong> <code>/people/joshua-berne/</code> (bio + portrait already cleared review).</li>
+                  <li><strong>Proposed Organization:</strong> <code>/companies/bloomberg-lp/</code> (Bloomberg L.P.).</li>
+                  <li><strong>Corroborating Sources:</strong> P2900R14 Contracts author header; Bloomberg engineering CppCon speaker bio.</li>
+                </ul>
+              </article>""",
+        },
+        {
+            "id": "feedback-sample-p3097r4",
+            "type": "Feedback",
+            "typeBadgeCls": "pill-red",
+            "title": "User Report: P3097R4 - Editorial Analysis & Takeaways",
+            "subtitle": "Submitted by @timur_doumler on /monitor/2026-12/P3097R4/ - edit before queueing for next inference run.",
+            "meta": ["From: @timur_doumler (signed-in)", "Page: /monitor/2026-12/P3097R4/", "Element: Editorial Analysis"],
+            "thumb": "",
+            "thumbKind": "crest",
+            "thumbText": "FBK",
+            "status": "pending",
+            "countdown": "Awaiting admin triage & edit",
+            "isFeedbackItem": True,
+            "feedbackUser": "@timur_doumler",
+            "feedbackPage": f"{rel_prefix}monitor/2026-12/P3097R4/",
+            "feedbackElement": "P3097R4 - Editorial Analysis & Takeaways",
+            "feedbackRaw": "Note that P4493R0 addresses noexcept on virtual overrides specifically in the callee-side model; please clarify that distinction and avoid naming internal draft filenames. Also please ignore my earlier off-topic rant about meeting catering.",
+            "feedbackEdited": "Clarify that P4493R0 addresses noexcept on virtual overrides specifically in the callee-side evaluation model.",
+            "signoffs": [],
+            "comments": [],
+            "previewHtml": "",
+        },
+        {
+            "id": "logo-bloomberg-lp",
+            "type": "Logo",
+            "typeBadgeCls": "pill-gold",
+            "title": "Company Logo: Bloomberg L.P. (Acquired Post-Dossier)",
+            "subtitle": "Verify official company logo legibility on both Light and Dark themes before replacing the BLP monogram fallback at 08:00 AM PT.",
+            "meta": ["Company: /companies/bloomberg-lp/", "Format: SVG", "Source: bloomberg.com/company"],
+            "thumb": "",
+            "thumbKind": "crest",
+            "thumbText": "LGO",
+            "status": "pending",
+            "countdown": "Verify logo independently of Company dossier",
+            "signoffs": [],
+            "comments": [],
+            "previewHtml": """
+              <article class="editorial-article">
+                <div class="card-meta-row" style="margin-bottom: 10px;">
+                  <div class="card-meta-left">
+                    <span class="pill pill-gold">Company Logo Verification</span>
+                    <span class="pill pill-wg21">/assets/logos/bloomberg-lp.svg</span>
+                  </div>
+                </div>
+                <h2 class="editorial-title">Verify Logo: Bloomberg L.P. (Golden Rectangle 1.618:1)</h2>
+                <p style="font-size: 14px; color: var(--text-muted);">Company logos use a <strong>Golden Rectangle (<code>1.618:1</code>)</strong> container with <code>object-fit: contain</code> so horizontal wordmarks never clip or shrink into square avatars. Approving attaches this logo across <code>/companies/bloomberg-lp/</code> and the front-page Company Spotlight at 08:00 AM PT.</p>
+                <div class="logo-verify-grid">
+                  <div class="logo-verify-mat mat-light">
+                    <div class="logo-verify-box" style="background: #f7f4ed; padding: 16px 22px; border-style: solid;">
+                      <img src="../../assets/logos/bloomberg-lp.svg" alt="Bloomberg L.P. logo on light contrast plate" style="width: 100%; height: 100%; object-fit: contain; display: block;">
+                    </div>
+                    <small style="font-family: var(--mono); font-size: 10px; opacity: 0.7;">Light Contrast Plate (#f7f4ed) &middot; 1.618:1</small>
+                  </div>
+                  <div class="logo-verify-mat mat-dark">
+                    <div class="logo-verify-box" style="background: #dce2ec; padding: 16px 22px; border-style: solid;">
+                      <img src="../../assets/logos/bloomberg-lp.svg" alt="Bloomberg L.P. logo on dark-mode alabaster plate" style="width: 100%; height: 100%; object-fit: contain; display: block;">
+                    </div>
+                    <small style="font-family: var(--mono); font-size: 10px; opacity: 0.7;">Dark-Mode Contrast Plate (#dce2ec) &middot; 1.618:1</small>
+                  </div>
+                </div>
+                <p style="font-family: var(--mono); font-size: 11.5px; color: var(--text-dim);">Source URL: https://www.bloomberg.com/company/ &middot; Fallback if rejected: keep golden-rectangle BLP monogram + open missing_logo Todo.</p>
+              </article>""",
+        },
+        {
+            "id": "feedback-employer-change",
+            "type": "Feedback",
+            "typeBadgeCls": "pill-red",
+            "title": "Employer Change Report: Herb Sutter -> Citadel Securities",
+            "subtitle": "Submitted by @barry_revzin on /people/herb-sutter/ - approving submits a delayed async inference job to re-evaluate employment.",
+            "meta": ["From: @barry_revzin", "Page: /people/herb-sutter/", "Action: Re-eval Employer (or Remove + Todo)"],
+            "thumb": "",
+            "thumbKind": "crest",
+            "thumbText": "EMP",
+            "status": "pending",
+            "countdown": "Awaiting admin edit -> async inference re-eval",
+            "isFeedbackItem": True,
+            "feedbackUser": "@barry_revzin",
+            "feedbackPage": f"{rel_prefix}people/herb-sutter/",
+            "feedbackElement": "Herb Sutter - Bio & Affiliation",
+            "feedbackRaw": "Herb left Microsoft in late 2024 and joined Citadel Securities as a Technical Fellow. Please update his employer badge.",
+            "feedbackEdited": "Re-evaluate current employer for Herb Sutter: verify departure from Microsoft (late 2024) and confirm current Technical Fellow role at Citadel Securities. If new employer is inconclusive, remove old Microsoft association and open a Missing Employer Todo.",
+            "signoffs": [],
+            "comments": [],
+            "previewHtml": "",
+        },
+        {
+            "id": "todo-missing-employer",
+            "type": "Todo",
+            "typeBadgeCls": "rv-pill-todo",
+            "title": "Missing Employer: Contributor Left Prior Company (New Employer Unconfirmed)",
+            "subtitle": "Async inference confirmed departure from previous employer and removed the stale badge; new company could not be verified from public records.",
+            "meta": ["Todo Type: missing_employer", "Stale Link: Removed", "Subject: /people/jolly-chen/"],
+            "thumb": "",
+            "thumbKind": "crest",
+            "thumbText": "TDO",
+            "status": "todo",
+            "countdown": "Open Todo - missing employer signal",
+            "isTodoItem": True,
+            "todoType": "missing_employer",
+            "todoSubject": "/people/jolly-chen/",
+            "todoReason": "Re-evaluation confirmed contributor no longer lists prior organization, so the stale company link was removed. Two independent public sources could not confirm the new employer.",
+            "todoHint": "",
+            "signoffs": [],
+            "comments": [],
+            "previewHtml": "",
+        },
+        {
+            "id": "todo-ambiguous-name",
+            "type": "Todo",
+            "typeBadgeCls": "rv-pill-todo",
+            "title": "Ambiguous Identity: Too Many People Share Name for Employer / Portrait Signal",
+            "subtitle": "Multiple C++ and non-C++ engineers share this name; inference paused rather than guessing an employer or likeness.",
+            "meta": ["Todo Type: ambiguous_identity", "Portrait: Shadowed Fallback", "Employer: Unlinked"],
+            "thumb": "",
+            "thumbKind": "crest",
+            "thumbText": "AMB",
+            "status": "todo",
+            "countdown": "Open Todo - disambiguation needed",
+            "isTodoItem": True,
+            "todoType": "ambiguous_identity",
+            "todoSubject": "/people/michael-jonker/",
+            "todoReason": "Name collision across LinkedIn, GitHub, and academic profiles prevented a high-confidence employer or source-photo match. Supply a verified WG21 paper affiliation URL or personal site to re-run inference.",
+            "todoHint": "",
+            "signoffs": [],
+            "comments": [],
+            "previewHtml": "",
+        },
+        {
+            "id": "todo-missing-logo",
+            "type": "Todo",
+            "typeBadgeCls": "rv-pill-todo",
+            "title": "Missing Logo: Citadel Securities (Using Golden-Rectangle Monogram Fallback)",
+            "subtitle": "Company dossier cleared review without a verified horizontal vector logo; supply an official brand-kit SVG/PNG URL to queue Logo review.",
+            "meta": ["Todo Type: missing_logo", "Fallback: 1.618:1 Monogram", "Subject: /companies/citadel-securities/"],
+            "thumb": "",
+            "thumbKind": "crest",
+            "thumbText": "LGO",
+            "status": "todo",
+            "countdown": "Open Todo - official logo URL needed",
+            "isTodoItem": True,
+            "todoType": "missing_logo",
+            "todoSubject": "/companies/citadel-securities/",
+            "todoReason": "Automated logo lookup returned only raster thumbnails below minimum resolution. Paste a verified SVG or high-res transparent PNG brand-kit URL to run Logo verification.",
+            "todoHint": "",
+            "signoffs": [],
+            "comments": [],
+            "previewHtml": "",
+        },
+        {
+            "id": "todo-missing-report",
+            "type": "Todo",
+            "typeBadgeCls": "rv-pill-todo",
+            "title": "Missing Report: think-cell Staker Assessment (Insufficient Public Governance Filings)",
+            "subtitle": "Company dossier and Briefer passed, but Staker flagged thin primary governance records on DIN delegation funding terms.",
+            "meta": ["Todo Type: missing_company_report", "Missing: Staker", "Subject: /companies/think-cell/"],
+            "thumb": "",
+            "thumbKind": "crest",
+            "thumbText": "RPT",
+            "status": "todo",
+            "countdown": "Open Todo - primary source needed for Staker",
+            "isTodoItem": True,
+            "todoType": "missing_company_report",
+            "todoSubject": "/companies/think-cell/",
+            "todoReason": "Staker Step 6 halted due to thin secondary sourcing on private ownership and DIN delegation sponsorship terms. Supply primary filings or German Handelsregister links to re-trigger.",
+            "todoHint": "",
+            "signoffs": [],
+            "comments": [],
+            "previewHtml": "",
+        },
+    ]
+
+    items_json = json.dumps(sample_items, ensure_ascii=False).replace("</", "<\\/")
+
+    page_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Human Review Queue - Admin - The WG21 Monitor</title>
+  <link rel="stylesheet" href="{rel_prefix}styles.css">
+  <script>try{{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}}catch(e){{}}</script>
+</head>
+<body>
+{shell}
+
+  <main class="container">
+    <section class="archive-head">
+      <div class="archive-head-top">
+        <div>
+          <div class="archive-eyebrow">STAFF REVIEW CONSOLE &middot; ACCOUNT PROPERTY: review = true</div>
+          <h1 class="archive-title">Human Review Queue</h1>
+          <p class="archive-sub">Every generated artifact (Editorials, Artwork, People, Companies, Briefer, and Staker) requires human sign-off before entering the 08:00 AM PT publication queue. External RSS items bypass review. Queue order randomizes per reviewer so top-down work spreads coverage.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <a class="btn-nav" href="{rel_prefix}" style="color: var(--text); border-color: var(--border);">&larr; Public Site</a>
+          <a class="btn-gold" href="../queue/">08:00 PT Publication Queue &rarr;</a>
+          <button class="rv-btn-orange" id="shuffleQueueBtn" type="button">Shuffle Order</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="queueListView">
+      <div class="review-toolbar">
+        <div class="filter-pills" id="reviewFilterPills">
+          <button class="pill-btn active" data-filter="all" type="button">All</button>
+          <button class="pill-btn" data-filter="pending" type="button">Pending Review</button>
+          <button class="pill-btn" data-filter="approved" type="button">24h Approval Window</button>
+          <button class="pill-btn" data-filter="rejected" type="button">24h Rejection Window</button>
+          <button class="pill-btn" data-filter="todo" type="button">Missing Info / Todos</button>
+        </div>
+        <div id="reviewSummary" style="font-family: var(--mono); font-size: 11.5px; color: var(--text-dim);"></div>
+      </div>
+
+      <section class="review-list" id="reviewList" aria-live="polite"></section>
+    </div>
+
+    <div id="queueDetailView" style="display: none;">
+      <div class="editorial-topbar">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <button class="btn-nav" id="backToQueueBtn" type="button" style="color: var(--text); border-color: var(--border);">&larr; Back to Review Queue</button>
+          <button class="btn-nav" id="nextQueueBtn" type="button" style="color: var(--text); border-color: var(--border);">Next Item &rarr;</button>
+        </div>
+        <span id="detailTypeBadge" class="pill pill-gold"></span>
+      </div>
+
+      <div class="review-detail-dock" id="detailDock">
+        <div class="review-dock-top">
+          <div>
+            <div id="detailStatusLine" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"></div>
+            <div id="detailAuditLine" style="font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-top: 6px;"></div>
+          </div>
+          <div class="review-dock-buttons" id="detailActionButtons"></div>
+        </div>
+
+        <div class="review-comment-box" id="detailCommentBox">
+          <label for="rejectCommentInput" style="font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim);">Reviewer Feedback (Batched during 24h rejection window for regeneration)</label>
+          <textarea id="rejectCommentInput" placeholder="Enter factual correction, framing note, or portrait mismatch detail..."></textarea>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <div id="detailCommentsList" style="font-size: 12.5px; color: var(--text-muted);"></div>
+            <button class="rv-btn-orange" id="saveCommentBtn" type="button">Add Feedback &amp; Reject</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-preview-frame" id="detailPreviewFrame"></div>
+    </div>
+  </main>
+
+{FOOTER_HTML}
+
+{THEME_SCRIPT_HTML}
+  <script>
+    const SAMPLE_ITEMS = {items_json};
+    let storedFb = [];
+    try {{
+      storedFb = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+    }} catch(e) {{}}
+    const dynamicFbItems = storedFb.map(fb => ({{
+      id: fb.id,
+      type: 'Feedback',
+      typeBadgeCls: 'pill-red',
+      title: 'User Report: ' + (fb.element || 'Inference Block'),
+      subtitle: 'Submitted by ' + (fb.user || '@user') + ' on ' + (fb.pagePath || '/') + ' - edit before queueing for inference.',
+      meta: ['From: ' + (fb.user || '@user'), 'Page: ' + (fb.pagePath || '/'), 'Submitted: ' + (fb.createdAt || 'just now')],
+      thumb: '',
+      thumbKind: 'crest',
+      thumbText: 'FBK',
+      status: 'pending',
+      countdown: 'User feedback awaiting admin triage & edit',
+      isFeedbackItem: true,
+      feedbackUser: fb.user || '@user',
+      feedbackPage: fb.pageUrl || fb.pagePath || '/',
+      feedbackElement: fb.element || 'Inference Block',
+      feedbackRaw: fb.rawText || '',
+      feedbackEdited: fb.editedText || fb.rawText || '',
+      signoffs: [],
+      comments: [],
+      previewHtml: ''
+    }}));
+
+    let queueItems = [...dynamicFbItems, ...SAMPLE_ITEMS].map(it => Object.assign({{}}, it, {{
+      signoffs: [...it.signoffs],
+      comments: [...it.comments]
+    }}));
+    let currentFilter = 'all';
+    let activeItemId = null;
+
+    function shuffleItems() {{
+      for (let i = queueItems.length - 1; i > 0; i--) {{
+        const j = Math.floor(Math.random() * (i + 1));
+        [queueItems[i], queueItems[j]] = [queueItems[j], queueItems[i]];
+      }}
+    }}
+    shuffleItems();
+
+    function statusMeta(st) {{
+      if (st === 'approved') return {{ cls: 'rv-pill-approved', label: '24h Approval Countdown' }};
+      if (st === 'rejected') return {{ cls: 'rv-pill-rejected', label: '24h Rejection Window' }};
+      if (st === 'todo') return {{ cls: 'rv-pill-todo', label: 'Missing Info Todo' }};
+      return {{ cls: 'rv-pill-pending', label: 'Pending Review' }};
+    }}
+
+    function escHtml(s) {{
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }}
+
+    function setDecision(id, decision, commentText) {{
+      const item = queueItems.find(x => x.id === id);
+      if (!item) return;
+      if (decision === 'approved') {{
+        item.status = 'approved';
+        item.countdown = '24h Approval Countdown started (23h 59m remaining)';
+        item.signoffs.push('You (approved just now)');
+      }} else if (decision === 'rejected') {{
+        item.status = 'rejected';
+        item.countdown = '24h Rejection Window active (collecting comments before regeneration)';
+        item.signoffs.push('You (rejected just now)');
+        if (commentText && commentText.trim()) {{
+          item.comments.push('You: ' + commentText.trim());
+        }}
+      }} else if (decision === 'fallback') {{
+        item.status = 'approved';
+        item.fallbackApplied = true;
+        item.countdown = 'Substituted shadowed fallback portrait - 24h Approval Countdown';
+        item.signoffs.push('You (switched to shadowed fallback & approved)');
+      }}
+      renderQueue();
+      if (activeItemId === id) renderDetail(id);
+    }}
+
+    function renderQueue() {{
+      const listEl = document.getElementById('reviewList');
+      const sumEl = document.getElementById('reviewSummary');
+      const counts = {{
+        all: queueItems.length,
+        pending: queueItems.filter(x => x.status === 'pending').length,
+        approved: queueItems.filter(x => x.status === 'approved').length,
+        rejected: queueItems.filter(x => x.status === 'rejected').length,
+        todo: queueItems.filter(x => x.status === 'todo').length
+      }};
+      sumEl.textContent = `Pending: ${{counts.pending}} · 24h Approved: ${{counts.approved}} · 24h Rejected: ${{counts.rejected}} · Todos: ${{counts.todo}}`;
+      document.querySelectorAll('#reviewFilterPills .pill-btn').forEach(b => {{
+        const f = b.dataset.filter;
+        b.classList.toggle('active', f === currentFilter);
+        if (f === 'all') b.textContent = `All (${{counts.all}})`;
+        if (f === 'pending') b.textContent = `Pending (${{counts.pending}})`;
+        if (f === 'approved') b.textContent = `24h Approval (${{counts.approved}})`;
+        if (f === 'rejected') b.textContent = `24h Rejected (${{counts.rejected}})`;
+        if (f === 'todo') b.textContent = `Missing Info / Todos (${{counts.todo}})`;
+      }});
+
+      const shown = queueItems.filter(x => currentFilter === 'all' || x.status === currentFilter);
+      listEl.innerHTML = shown.map(item => {{
+        const st = statusMeta(item.status);
+        let thumbHtml = `<div class="review-thumb-crest">${{escHtml(item.thumbText || item.type.slice(0,3).toUpperCase())}}</div>`;
+        if (item.thumbKind === 'img') thumbHtml = `<img class="review-thumb" src="${{item.thumb}}" alt="${{escHtml(item.title)}}">`;
+        if (item.thumbKind === 'wide-img') thumbHtml = `<img class="review-thumb wide" src="${{item.thumb}}" alt="${{escHtml(item.title)}}">`;
+        return `
+          <div class="review-row state-${{item.status}}">
+            <div class="review-row-main" data-open="${{item.id}}">
+              ${{thumbHtml}}
+              <div class="review-row-body">
+                <div class="card-meta-left">
+                  <span class="pill ${{item.typeBadgeCls}}">${{escHtml(item.type)}}</span>
+                  <span class="pill ${{st.cls}}">${{st.label}}</span>
+                  <span style="font-family: var(--mono); font-size: 11px; color: var(--text-dim);">${{escHtml(item.countdown)}}</span>
+                </div>
+                <h2 class="review-row-title">${{escHtml(item.title)}}</h2>
+                <p class="review-row-sub">${{escHtml(item.subtitle)}}</p>
+                <div class="review-row-meta">
+                  ${{item.meta.map(m => `<span>${{escHtml(m)}}</span>`).join('<span>&middot;</span>')}}
+                </div>
+              </div>
+            </div>
+            <div class="review-row-actions">
+              <button class="rv-btn-check ${{item.status === 'approved' ? 'is-active' : ''}}" data-approve="${{item.id}}" type="button" title="Approve (Start 24h Window)" aria-label="Approve ${{escHtml(item.title)}}">&#10003;</button>
+              <button class="rv-btn-x ${{item.status === 'rejected' ? 'is-active' : ''}}" data-reject="${{item.id}}" type="button" title="Reject (Open 24h Comment Window)" aria-label="Reject ${{escHtml(item.title)}}">&#10005;</button>
+            </div>
+          </div>`;
+      }}).join('');
+
+      listEl.querySelectorAll('[data-open]').forEach(el => {{
+        el.addEventListener('click', () => openDetail(el.dataset.open));
+      }});
+      listEl.querySelectorAll('[data-approve]').forEach(el => {{
+        el.addEventListener('click', e => {{ e.stopPropagation(); setDecision(el.dataset.approve, 'approved'); }});
+      }});
+      listEl.querySelectorAll('[data-reject]').forEach(el => {{
+        el.addEventListener('click', e => {{ e.stopPropagation(); setDecision(el.dataset.reject, 'rejected'); openDetail(el.dataset.reject, true); }});
+      }});
+    }}
+
+    function openDetail(id, focusComment) {{
+      activeItemId = id;
+      document.getElementById('queueListView').style.display = 'none';
+      document.getElementById('queueDetailView').style.display = 'block';
+      renderDetail(id);
+      if (focusComment) document.getElementById('rejectCommentInput').focus();
+      window.scrollTo(0, 0);
+    }}
+
+    function renderDetail(id) {{
+      const item = queueItems.find(x => x.id === id);
+      if (!item) return;
+      const st = statusMeta(item.status);
+      const dock = document.getElementById('detailDock');
+      dock.className = 'review-detail-dock state-' + item.status;
+      document.getElementById('detailTypeBadge').textContent = item.type + ' Review';
+      document.getElementById('detailStatusLine').innerHTML = `
+        <span class="pill ${{item.typeBadgeCls}}">${{escHtml(item.type)}}</span>
+        <span class="pill ${{st.cls}}">${{st.label}}</span>
+        <strong style="font-family: var(--mono); font-size: 12px;">${{escHtml(item.countdown)}}</strong>`;
+      document.getElementById('detailAuditLine').textContent = item.signoffs.length
+        ? 'Audit Log: ' + item.signoffs.join('  |  ')
+        : 'Audit Log: Zero human sign-offs recorded yet';
+
+      const btnsEl = document.getElementById('detailActionButtons');
+      btnsEl.innerHTML = `
+        <button class="rv-btn-check rv-btn-wide ${{item.status === 'approved' ? 'is-active' : ''}}" id="dockApproveBtn" type="button">&#10003; Approve</button>
+        <button class="rv-btn-x rv-btn-wide ${{item.status === 'rejected' ? 'is-active' : ''}}" id="dockRejectBtn" type="button">&#10005; Reject</button>
+        ${{item.isPortraitItem ? '<button class="rv-btn-orange" id="dockFallbackBtn" type="button">Use Shadowed Fallback</button>' : ''}}
+        ${{item.isAffiliationItem ? '<button class="rv-btn-orange" id="dockHoldAffBtn" type="button">Hold Affiliation (Keep Person Live)</button>' : ''}}
+        ${{item.isFeedbackItem ? '<button class="rv-btn-orange" id="dockInjectBtn" type="button">Queue Edited Context for Next Inference Run</button>' : ''}}`;
+
+      document.getElementById('dockApproveBtn').onclick = () => setDecision(id, 'approved');
+      document.getElementById('dockRejectBtn').onclick = () => {{
+        setDecision(id, 'rejected', document.getElementById('rejectCommentInput').value);
+        document.getElementById('rejectCommentInput').value = '';
+        document.getElementById('rejectCommentInput').focus();
+      }};
+      if (item.isPortraitItem) {{
+        document.getElementById('dockFallbackBtn').onclick = () => setDecision(id, 'fallback');
+      }}
+      if (item.isAffiliationItem) {{
+        document.getElementById('dockHoldAffBtn').onclick = () => {{
+          item.status = 'rejected';
+          item.countdown = 'Affiliation held - Person profile stays live without company link';
+          item.signoffs.push('You (held company link; person remains live)');
+          renderQueue();
+          renderDetail(id);
+        }};
+      }}
+
+      document.getElementById('detailCommentsList').innerHTML = item.comments.length
+        ? item.comments.map(c => `<div><strong>Feedback:</strong> ${{escHtml(c)}}</div>`).join('')
+        : '<em>No rejection feedback notes yet.</em>';
+
+      if (item.isFeedbackItem) {{
+        document.getElementById('detailPreviewFrame').innerHTML = `
+          <article class="editorial-article">
+            <div class="card-meta-row" style="margin-bottom: 10px;">
+              <div class="card-meta-left">
+                <span class="pill pill-red">User Inference Feedback</span>
+                <span class="pill pill-wg21">Source User: ${{escHtml(item.feedbackUser)}}</span>
+                <span class="pill pill-gold">Element: ${{escHtml(item.feedbackElement)}}</span>
+              </div>
+            </div>
+            <h2 class="editorial-title">Curate Feedback for Inference Context</h2>
+            <p style="font-size: 13.5px; color: var(--text-muted);"><strong>Target Page:</strong> <a href="${{escHtml(item.feedbackPage)}}" target="_blank" rel="noopener">${{escHtml(item.feedbackPage)}} &nearr;</a></p>
+            <div style="font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim);">Verbatim Submission from ${{escHtml(item.feedbackUser)}}</div>
+            <div class="rv-raw-quote">${{escHtml(item.feedbackRaw)}}</div>
+            <label for="curatedContextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Edited Context to Inject Into Next Inference Run (Admin-Curated)</label>
+            <textarea id="curatedContextInput" style="width: 100%; min-height: 92px; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--border-gold); background: var(--surface-alt); color: var(--text); font-family: var(--sans); font-size: 13.5px;">${{escHtml(item.feedbackEdited)}}</textarea>
+          </article>`;
+        document.getElementById('dockInjectBtn').onclick = () => {{
+          const box = document.getElementById('curatedContextInput');
+          item.feedbackEdited = box ? box.value : item.feedbackEdited;
+          item.status = 'approved';
+          item.countdown = 'Curated note queued for next async inference run';
+          item.signoffs.push('You (queued curated context for next async inference run)');
+          item.comments.push('Queued Context: ' + item.feedbackEdited);
+          renderQueue();
+          renderDetail(id);
+        }};
+      }} else if (item.isTodoItem) {{
+        document.getElementById('detailPreviewFrame').innerHTML = `
+          <article class="editorial-article">
+            <div class="card-meta-row" style="margin-bottom: 10px;">
+              <div class="card-meta-left">
+                <span class="pill rv-pill-todo">Missing Info Todo</span>
+                <span class="pill pill-wg21">${{escHtml(item.todoType)}}</span>
+              </div>
+            </div>
+            <h2 class="editorial-title">${{escHtml(item.title)}}</h2>
+            <p style="font-size: 14px; color: var(--text-muted);">${{escHtml(item.todoReason)}}</p>
+            <p style="font-family: var(--mono); font-size: 11.5px; color: var(--text-dim);">Subject Route: ${{escHtml(item.todoSubject)}}</p>
+            <label for="todoHintInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin: 12px 0 6px;">Supply Verified Hint / Source URL for Async Inference</label>
+            <textarea id="todoHintInput" placeholder="Paste a verified employer URL, conference bio, or disambiguation note..." style="width: 100%; min-height: 80px; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--border-gold); background: var(--surface-alt); color: var(--text); font-family: var(--sans); font-size: 13.5px;">${{escHtml(item.todoHint || '')}}</textarea>
+            <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="rv-btn-orange" id="todoTriggerBtn" type="button">Resolve &amp; Trigger Async Inference</button>
+            </div>
+          </article>`;
+        document.getElementById('todoTriggerBtn').onclick = () => {{
+          const box = document.getElementById('todoHintInput');
+          item.todoHint = box ? box.value : '';
+          item.status = 'approved';
+          item.countdown = 'Hint attached - async inference job queued';
+          item.signoffs.push('You (resolved todo & triggered inference)');
+          if (item.todoHint.trim()) item.comments.push('Todo Hint: ' + item.todoHint.trim());
+          renderQueue();
+          renderDetail(id);
+        }};
+      }} else {{
+        document.getElementById('detailPreviewFrame').innerHTML = item.previewHtml;
+      }}
+      if (item.isPortraitItem && item.fallbackApplied) {{
+        const box = document.getElementById('previewPortraitBox');
+        if (box) box.innerHTML = item.fallbackSvg;
+      }}
+    }}
+
+    document.getElementById('shuffleQueueBtn').addEventListener('click', () => {{
+      shuffleItems();
+      renderQueue();
+    }});
+    document.querySelectorAll('#reviewFilterPills .pill-btn').forEach(btn => {{
+      btn.addEventListener('click', () => {{
+        currentFilter = btn.dataset.filter;
+        renderQueue();
+      }});
+    }});
+    document.getElementById('backToQueueBtn').addEventListener('click', () => {{
+      activeItemId = null;
+      document.getElementById('queueDetailView').style.display = 'none';
+      document.getElementById('queueListView').style.display = 'block';
+      window.scrollTo(0, 0);
+    }});
+    document.getElementById('nextQueueBtn').addEventListener('click', () => {{
+      const idx = queueItems.findIndex(x => x.id === activeItemId);
+      const next = queueItems[(idx + 1) % queueItems.length];
+      if (next) openDetail(next.id);
+    }});
+    document.getElementById('saveCommentBtn').addEventListener('click', () => {{
+      if (!activeItemId) return;
+      const input = document.getElementById('rejectCommentInput');
+      setDecision(activeItemId, 'rejected', input.value);
+      input.value = '';
+    }});
+
+    renderQueue();
+  </script>
+</body>
+</html>
+"""
+    dest = site_root / "admin" / "review"
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / "index.html").write_text(page_html, encoding="utf-8", newline="\n")
+
+
+def write_admin_queue_page(
+    *,
+    active_mailing: str,
+    masthead_date: str,
+    breaking_items: list[dict[str, Any]],
+    editorials: list[dict[str, Any]],
+    site_root: Path,
+) -> None:
+    """Generate /admin/queue/ previewing upcoming 08:00 AM PT daily release slates."""
+    rel_prefix = "../../"
+    shell = render_shell_header(
+        rel_prefix=rel_prefix,
+        active_nav="admin",
+        active_mailing=active_mailing,
+        masthead_date=masthead_date,
+        breaking_items=breaking_items,
+    )
+
+    # Simulate ordered 08:00 AM PT daily scheduling:
+    # Slot 1 = Committee & ISO Process (Governance) when available;
+    # Remaining slots = least-recently-published distinct categories (4 editorials/day).
+    remaining = list(editorials)
+    cat_last_day: dict[str, int] = {}
+    base_date = dt.date(2026, 12, 21)
+    daily_entity_releases = [
+        ("Company Dossier: Bloomberg L.P.", "../../companies/bloomberg-lp/", "Company Spotlight: Bloomberg L.P. (Briefer)"),
+        ("Briefer Report: Bloomberg L.P. + Golden-Rectangle Logo", "../../companies/bloomberg-lp/briefer/", "Company Spotlight: Bloomberg L.P. (Briefer)"),
+        ("Staker Report: WG21 + 2 Person Affiliations", "../../companies/wg21/staker/", "Company Spotlight: WG21 (Staker)"),
+        ("Person Profile: Michael Park (Verified Portrait)", "../../people/michael-park/", "Company Spotlight: Bloomberg L.P. (Dossier)"),
+        ("Affiliation Link: Joshua Berne -> Bloomberg L.P.", "../../people/joshua-berne/", "Company Spotlight: Next Enriched Company"),
+    ]
+
+    day_cards_html: list[str] = []
+    for day_idx in range(5):
+        rel_date = base_date + dt.timedelta(days=day_idx)
+        day_label = f"{rel_date.strftime('%A, %b')} {rel_date.day}, {rel_date.year} &middot; 08:00 AM PT"
+        slots: list[tuple[dict[str, Any], str, bool]] = []
+        used_cats: set[str] = set()
+
+        # Slot 1: Governance priority
+        gov_match = next((e for e in remaining if e["categoryLabel"] == "Committee & ISO Process"), None)
+        if gov_match is not None:
+            remaining.remove(gov_match)
+            slots.append((gov_match, "Governance Priority (Slot 1)", True))
+            used_cats.add(gov_match["categoryLabel"])
+            cat_last_day[gov_match["categoryLabel"]] = day_idx
+
+        # Fill up to 4 editorials/day with least-recently-published distinct categories
+        while len(slots) < 4 and remaining:
+            candidates = [e for e in remaining if e["categoryLabel"] not in used_cats] or remaining
+            pick = min(candidates, key=lambda e: (cat_last_day.get(e["categoryLabel"], -1),))
+            remaining.remove(pick)
+            slots.append((pick, f"Category Mix ({pick['categoryLabel']})", False))
+            used_cats.add(pick["categoryLabel"])
+            cat_last_day[pick["categoryLabel"]] = day_idx
+
+        slot_rows_html: list[str] = []
+        for s_num, (ed, reason, is_gov) in enumerate(slots, 1):
+            wg_html = render_wg_pills_html(ed["groups"])
+            row_cls = "queue-slot-row slot-gov" if is_gov else "queue-slot-row"
+            reason_pill = "pill-red" if is_gov else "pill-gold"
+            slot_rows_html.append(
+                f"""          <div class="{row_cls}">
+            <div class="queue-slot-num">{s_num}</div>
+            <div style="flex: 1; min-width: 0;">
+              <div class="card-meta-left" style="margin-bottom: 4px;">
+                <span class="pill {reason_pill}">{esc(reason)}</span>
+                {wg_html}
+                <a class="paper-id-link" href="{esc(ed['wg21Url'])}" target="_blank" rel="noopener">{esc(ed['paperId'])}</a>
+              </div>
+              <div style="font-family: var(--serif); font-size: 16px; font-weight: 600;">
+                <a href="../../monitor/{esc(ed['mailing'])}/{esc(ed['paperId'])}/" style="color: var(--text);">{esc(ed['headline'])}</a>
+              </div>
+            </div>
+          </div>"""
+            )
+
+        ent_lbl, ent_href, spot_lbl = daily_entity_releases[day_idx]
+        day_cards_html.append(
+            f"""      <section class="queue-day-card">
+        <div class="queue-day-head">
+          <div>
+            <div class="archive-eyebrow">PUBLICATION BATCH #{day_idx + 1} &middot; AMERICA/LOS_ANGELES</div>
+            <h2 class="queue-day-title">{day_label}</h2>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="pill pill-gold">{len(slots)} Editorials (3-4/day quota)</span>
+            <span class="pill pill-green">Entity Releases Ready</span>
+          </div>
+        </div>
+        <div class="queue-slot-list">
+{chr(10).join(slot_rows_html)}
+        </div>
+        <div class="queue-entity-strip">
+          <span class="pill pill-blue">Entity &amp; Report Drop</span>
+          <a href="{esc(ent_href)}"><strong>{esc(ent_lbl)} &rarr;</strong></a>
+          <span>&middot;</span>
+          <span>{esc(spot_lbl)}</span>
+        </div>
+      </section>"""
+        )
+
+    page_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publication Queue (08:00 AM PT) - Admin - The WG21 Monitor</title>
+  <link rel="stylesheet" href="{rel_prefix}styles.css">
+  <script>try{{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}}catch(e){{}}</script>
+</head>
+<body>
+{shell}
+
+  <main class="container">
+    <section class="archive-head">
+      <div class="archive-head-top">
+        <div>
+          <div class="archive-eyebrow">SCHEDULED RELEASE RHYTHM &middot; 08:00 AM CALIFORNIA TIME</div>
+          <h1 class="archive-title">Publication Queue Preview</h1>
+          <p class="archive-sub">Items that clear their 24-hour human approval countdown enter this ordered release slate and publish together at <strong>08:00 AM PT</strong>. Editorials drip at 3-4 per day (Governance in Slot 1 whenever available, followed by least-recently-published category rotation). Approved People, Companies, Logos, Briefers, and Stakers release on the next 08:00 AM PT tick without consuming editorial slots.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <a class="btn-nav" href="../review/" style="color: var(--text); border-color: var(--border);">&larr; Review Queue</a>
+          <a class="btn-nav" href="{rel_prefix}" style="color: var(--text); border-color: var(--border);">Public Site</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="queue-days">
+{chr(10).join(day_cards_html)}
+    </div>
+  </main>
+
+{FOOTER_HTML}
+
+{THEME_SCRIPT_HTML}
+</body>
+</html>
+"""
+    dest = site_root / "admin" / "queue"
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / "index.html").write_text(page_html, encoding="utf-8", newline="\n")
 
 
 def update_person_spec_table(people_by_slug: dict[str, dict[str, Any]], site_root: Path) -> None:
@@ -1756,11 +3782,36 @@ def build_site(news_root: Path = DEFAULT_NEWS_ROOT, site_root: Path = SITE_ROOT)
         fmt=fmt,
         site_root=site_root,
     )
+    company_pages = write_company_pages(
+        active_mailing=active_mailing,
+        masthead_date=masthead_date,
+        breaking_items=breaking_items,
+        editorials=editorials,
+        people_by_slug=people_by_slug,
+        fmt=fmt,
+        site_root=site_root,
+    )
+    write_admin_review_page(
+        active_mailing=active_mailing,
+        masthead_date=masthead_date,
+        breaking_items=breaking_items,
+        editorials=editorials,
+        people_by_slug=people_by_slug,
+        fmt=fmt,
+        site_root=site_root,
+    )
+    write_admin_queue_page(
+        active_mailing=active_mailing,
+        masthead_date=masthead_date,
+        breaking_items=breaking_items,
+        editorials=editorials,
+        site_root=site_root,
+    )
     update_person_spec_table(people_by_slug, site_root)
 
     print(
         f"Site built cleanly: {ed_pages} editorial pages, {people_pages} contributor pages, "
-        f"{art_count} artworks synced, {port_count} portraits synced, {len(feed_items)} RSS wire items.",
+        f"{company_pages} company pages, {art_count} artworks synced, {port_count} portraits synced, {len(feed_items)} RSS wire items.",
         flush=True,
     )
 

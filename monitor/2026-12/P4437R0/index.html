@@ -52,7 +52,8 @@
                 <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
               </svg>
             </button>
-            <button class="btn-nav" type="button">Sign In</button>
+            <a class="btn-nav btn-admin" href="../../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
           </div>
         </div>
       </div>
@@ -63,6 +64,7 @@
         <div class="nav-links">
           <a href="../../../">Home</a>
           <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="../../../companies/">Companies</a>
           <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
           <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
           <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
@@ -109,9 +111,10 @@
           <span>Published 2026-12-19</span>
           <span>&middot;</span>
           <span>Paper authors: <a class="person-link" href="../../../people/ville-voutilainen/">Ville Voutilainen</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4437R0 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
         </div>
 
-        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4437r0-artwork.jpg" alt="Graphite illustration of a municipal waterworks hall where a wheeled prototype rig with a detachable CONTROL manifold and aligned gauges stands beside a sealed CORE vault."><div class="hero-caption">Voutilainen&#x27;s GCC branch moves plain assertions into <code>&lt;contracts&gt;</code> control objects and verifies 94 percent of hardened libstdc++ checks, trading C++26&#x27;s fixed core-language engine for header, linking, and analyzer-soundness limits.</div></div>
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4437r0-artwork.jpg" alt="Graphite illustration of a municipal waterworks hall where a wheeled prototype rig with a detachable CONTROL manifold and aligned gauges stands beside a sealed CORE vault."><div class="hero-caption">Voutilainen&#x27;s GCC branch moves plain assertions into <code>&lt;contracts&gt;</code> control objects and verifies 94 percent of hardened libstdc++ checks, trading C++26&#x27;s fixed core-language engine for header, linking, and analyzer-soundness limits. <button class="feedback-trigger" type="button" data-feedback-target="P4437R0 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
         <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Library control objects:</strong> <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324</a> routes plain <code>pre</code>, postcondition, and contract assertions through C++ classes in <code>&lt;contracts&gt;</code> rather than core-language evaluation, trading <a class="paper-id-link" href="https://wg21.link/p3400" target="_blank" rel="noopener">P3400</a>&#x27;s compiler-owned extensibility for header coupling, flipped constification and exception defaults in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4324R1/" target="_blank" rel="noopener">P4324R1</a>, and cross-translation-unit linking hazards.</li><li><strong>Strict predicates in libstdc++:</strong> Marking 204 functions and templates across 44 headers as conveyor functions lets the GCC branch compiler-verify 478 of 509 hardened assertions, though <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4423R1/" target="_blank" rel="noopener">P4423R1</a> excludes data races, unbounded recursion, and <code>std::span</code> mutations while pushing annotations virally into callers.</li><li><strong>C++26 contracts ballot impasse:</strong> Aiming a misnumbered rebuttal at October&#x27;s <a class="paper-id-link" href="https://wg21.link/p4433r0" target="_blank" rel="noopener">P4433R0</a> instead of November&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4433R1/" target="_blank" rel="noopener">P4433R1</a> muddies the paper trail, leaving WG21 torn between locking a contested core-language evaluation model into ISO/IEC 14882 and waiting on a single-vendor GCC fork still closing soundness loopholes.</li></ul>
 
         <div class="editorial-prose">
@@ -190,6 +193,26 @@
     </div>
   </footer>
 
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
@@ -206,6 +229,96 @@
         themeBtn.setAttribute('title', 'Switch to light theme');
       }
     });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
   </script>
 </body>
 </html>

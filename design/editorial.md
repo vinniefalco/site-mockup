@@ -28,7 +28,7 @@ Desktop grid is `minmax(0, 1fr) 315px` (`24px` gap), collapsing to 1 column at `
    - **Byline strip (`.editorial-byline`):** `By Synthetic NB Desk` (clickable to `/people/synthetic-nb-desk/`), `Published <published_at>`, and `Paper authors:` with every individual author from `paper_authors` linked to `/people/<slug>/`.
    - **Lead Artwork (optional `.hero-media`):** When a featured mailing artwork asset exists for the paper (such as `assets/artwork/p2688r7-artwork.jpg`), display the uncropped 16:9 graphite illustration in its recessed gold-bordered frame with its caption bar populated from `<artwork-caption>` (rendered as inline Markdown with linked authors and paper IDs).
    - **Key Takeaways Box (`.hero-bullets`):** Recessed 3-bullet docket summary rendered from the paper's `<takeaways>` XML block (`- **Label:** Sentence.`), placed directly above `.editorial-prose`.
-   - **Rendered Markdown prose (`.editorial-prose`, `max-width: 72ch`):**
+   - **Rendered Markdown prose (`.editorial-prose`, proportional 2:3 measure `min(100%, calc(66.6667% + 12.5rem))` centered symmetrically inside `.editorial-article` alongside title, byline, artwork, and takeaways - filling 100% up to `37.5rem`/`600px`, then granting 2px of prose width for every 3px of extra card width):**
      - Body paragraphs at `16px`, `line-height: 1.72`.
      - Standalone bold lead-in paragraphs (`**...**`) styled as `.lead-in` (`color: var(--text); font-weight: 600; margin-top: 22px;`).
      - Inline code chips (`` `...` ``) styled in monospace with recessed `--surface-alt` background and hairline border.
@@ -51,3 +51,4 @@ Desktop grid is `minmax(0, 1fr) 315px` (`24px` gap), collapsing to 1 column at `
 
 - **Source data:** Directly reads `MonitorEditorial` rows parsed from `wg21-news/output/<YYYY-MM>/<P####R#>.md` (schema in `monitor.md`).
 - **Safe HTML rendering:** Render Markdown server-side (using an allowlisted Markdown renderer + HTML sanitizer, or escaped inline formatting) so raw angle brackets in C++ template examples (`std::optional<T>`, `<type_traits>`) render safely as text rather than DOM tags.
+- **Inference feedback triggers:** Inference-derived sections (editorial prose, `<takeaways>`, `<artwork-caption>`) carry a small `.feedback-trigger` button for signed-in users opening the in-page `InferenceFeedback` modal (`admin.md`).

@@ -52,7 +52,8 @@
                 <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
               </svg>
             </button>
-            <button class="btn-nav" type="button">Sign In</button>
+            <a class="btn-nav btn-admin" href="../../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
           </div>
         </div>
       </div>
@@ -63,6 +64,7 @@
         <div class="nav-links">
           <a href="../../../">Home</a>
           <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="../../../companies/">Companies</a>
           <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
           <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
           <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
@@ -109,9 +111,10 @@
           <span>Published 2026-12-19</span>
           <span>&middot;</span>
           <span>Paper authors: <a class="person-link" href="../../../people/pablo-halpern/">Pablo Halpern</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4431R0 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
         </div>
 
-        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4431r0-artwork.jpg" alt="Graphite illustration of a stone bridge crane hoisting a sixth keystone above a chained crate suspended between uneven CALLER and CALLEE piers beside discarded timber scaffolding."><div class="hero-caption"><a class="person-link" href="../../../people/pablo-halpern/">Pablo Halpern</a>&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4431R0/" target="_blank" rel="noopener">P4431R0</a> sets aside C++26&#x27;s withdrawn class specifiers, wagering that trivial relocation requires a sixth special member function despite steep destructor, <code>constexpr</code>, and ABI hurdles.</div></div>
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4431r0-artwork.jpg" alt="Graphite illustration of a stone bridge crane hoisting a sixth keystone above a chained crate suspended between uneven CALLER and CALLEE piers beside discarded timber scaffolding."><div class="hero-caption"><a class="person-link" href="../../../people/pablo-halpern/">Pablo Halpern</a>&#x27;s <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4431R0/" target="_blank" rel="noopener">P4431R0</a> sets aside C++26&#x27;s withdrawn class specifiers, wagering that trivial relocation requires a sixth special member function despite steep destructor, <code>constexpr</code>, and ABI hurdles. <button class="feedback-trigger" type="button" data-feedback-target="P4431R0 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
         <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Two key design wins:</strong> Modeling relocation as a special member function lets templates gate trivial relocatability with ordinary <code>requires</code> clauses and excludes polymorphic classes that need vtable pointer fixups on ARM64e.</li><li><strong>Lifetime and destructor traps:</strong> Defaulting relocation while ignoring user-declared destructors silently breaks address-pinned types during <code>std::vector</code> growth, and banning <code>memcpy</code> contradicts the paper&#x27;s own <code>std::byte</code> type-erasure sketch and <code>constexpr</code> goals.</li><li><strong>ABI and ecosystem hurdles:</strong> Extending relocation to function parameters hits the Itanium caller-destroy versus MSVC callee-destroy ABI split while leaving <code>memcpy</code> and <code>realloc</code> fast paths in Qt, Folly, and Bloomberg libraries unresolved.</li></ul>
 
         <div class="editorial-prose">
@@ -192,6 +195,26 @@
     </div>
   </footer>
 
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
@@ -208,6 +231,96 @@
         themeBtn.setAttribute('title', 'Switch to light theme');
       }
     });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
   </script>
 </body>
 </html>

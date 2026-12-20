@@ -52,7 +52,8 @@
                 <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
               </svg>
             </button>
-            <button class="btn-nav" type="button">Sign In</button>
+            <a class="btn-nav btn-admin" href="../../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
           </div>
         </div>
       </div>
@@ -63,6 +64,7 @@
         <div class="nav-links">
           <a href="../../../">Home</a>
           <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="../../../companies/">Companies</a>
           <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
           <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
           <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
@@ -109,9 +111,10 @@
           <span>Published 2026-12-18</span>
           <span>&middot;</span>
           <span>Paper authors: <a class="person-link" href="../../../people/john-lakos/">John Lakos</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4384R0 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
         </div>
 
-        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4384r0-artwork.jpg" alt="Graphite illustration of a neoclassical council table where a sealed ballot urn outweighs coiled tally tape beside an open blank-chaptered manuscript and a mechanical letter-counting machine."><div class="hero-caption"><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4384R0/" target="_blank" rel="noopener">P4384R0</a> pairs seven &quot;UNDER CONSTRUCTION&quot; chapters with 9,083 scored reflector emails in the post-Búzios mailing after C++26 failed its enquiry ballot and WG21 added <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a>&#x27;s always-enforced contract label.</div></div>
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4384r0-artwork.jpg" alt="Graphite illustration of a neoclassical council table where a sealed ballot urn outweighs coiled tally tape beside an open blank-chaptered manuscript and a mechanical letter-counting machine."><div class="hero-caption"><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4384R0/" target="_blank" rel="noopener">P4384R0</a> pairs seven &quot;UNDER CONSTRUCTION&quot; chapters with 9,083 scored reflector emails in the post-Búzios mailing after C++26 failed its enquiry ballot and WG21 added <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a>&#x27;s always-enforced contract label. <button class="feedback-trigger" type="button" data-feedback-target="P4384R0 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
         <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Mismatched Allocator Precedent:</strong> Unlike <code>std::pmr</code> (<a class="paper-id-link" href="https://wg21.link/p0220r1" target="_blank" rel="noopener">P0220R1</a>), which matured in a Technical Specification backed by benchmark data (<a class="paper-id-link" href="https://wg21.link/p0089r0" target="_blank" rel="noopener">P0089R0</a>), <a class="paper-id-link" href="https://wg21.link/p2900r14" target="_blank" rel="noopener">P2900R14</a> contracts entered the enquiry ballot directly amid out-of-tree Clang and EDG forks, Microsoft&#x27;s <a class="paper-id-link" href="https://wg21.link/p3506r0" target="_blank" rel="noopener">P3506R0</a> objection, and field trials (<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4433R1/" target="_blank" rel="noopener">P4433R1</a>) centered on <code>contract_assert</code> rather than interface <code>pre</code> and <code>post</code> checks.</li><li><strong>Skewed Reflector Sentiment Tally:</strong> Lakos&#x27;s automated classifiers score design-repair proposals as pro support while the methodology appendix remains an empty stub, yet his own tables show pro reflector share falling from 85% in Phase 1 to 64% in Phase 4 with paper authors split six to five.</li><li><strong>ISO Ratification Authority:</strong> Sovereign National Bodies ratify the standard, and after C++26 failed its October enquiry ballot at 13 yes to 9 no overall with ten National Bodies asking to pull contracts, WG21 rushed <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4451R2/" target="_blank" rel="noopener">P4451R2</a>&#x27;s always-enforced contract label and macro updates (<a class="paper-id-link" href="https://wg21.link/n5071" target="_blank" rel="noopener">N5071</a>) into the revised draft in Búzios.</li></ul>
 
         <div class="editorial-prose">
@@ -198,6 +201,26 @@
     </div>
   </footer>
 
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
@@ -214,6 +237,96 @@
         themeBtn.setAttribute('title', 'Switch to light theme');
       }
     });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
   </script>
 </body>
 </html>

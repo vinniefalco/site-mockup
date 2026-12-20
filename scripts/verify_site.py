@@ -29,7 +29,7 @@ ALLOWED_TAGS = {
     "strong", "a", "header", "img", "h1", "h2", "h3", "h4", "button", "svg",
     "circle", "path", "nav", "main", "section", "aside", "article", "p", "ul",
     "ol", "li", "small", "br", "hr", "em", "code", "table", "thead", "tbody",
-    "tr", "th", "td", "footer", "input", "select", "option",
+    "tr", "th", "td", "footer", "input", "select", "option", "textarea", "label", "sup",
 }
 
 

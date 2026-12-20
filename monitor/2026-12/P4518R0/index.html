@@ -52,7 +52,8 @@
                 <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
               </svg>
             </button>
-            <button class="btn-nav" type="button">Sign In</button>
+            <a class="btn-nav btn-admin" href="../../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
           </div>
         </div>
       </div>
@@ -63,6 +64,7 @@
         <div class="nav-links">
           <a href="../../../">Home</a>
           <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="../../../companies/">Companies</a>
           <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
           <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
           <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
@@ -109,9 +111,10 @@
           <span>Published 2026-12-19</span>
           <span>&middot;</span>
           <span>Paper authors: <a class="person-link" href="../../../people/vinnie-falco/">Vinnie Falco</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4518R0 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
         </div>
 
-        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4518r0-artwork.jpg" alt="Graphite illustration of a civic archive where a scholar sorts loose slips beside a padlocked vault, an archivist writes public excerpts, and a registrar scrapes ballot seals."><div class="hero-caption">Inline comment quotes can repair WG21&#x27;s broken ballot links tomorrow while keeping the GitHub tracker private, whereas public country-tagged Draft International Standard dispositions run into ISO vote-secrecy rules.</div></div>
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4518r0-artwork.jpg" alt="Graphite illustration of a civic archive where a scholar sorts loose slips beside a padlocked vault, an archivist writes public excerpts, and a registrar scrapes ballot seals."><div class="hero-caption">Inline comment quotes can repair WG21&#x27;s broken ballot links tomorrow while keeping the GitHub tracker private, whereas public country-tagged Draft International Standard dispositions run into ISO vote-secrecy rules. <button class="feedback-trigger" type="button" data-feedback-target="P4518R0 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
         <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>External reviewer blind spot:</strong> Locking WG21&#x27;s GitHub tracker in <a class="paper-id-link" href="https://wg21.link/n5029" target="_blank" rel="noopener">N5029</a> spared chairs manual privacy scrubbing, yet HTTP 404 links in papers like <a class="paper-id-link" href="https://wg21.link/p3914r0" target="_blank" rel="noopener">P3914R0</a> and portal-only access to SC 22 <a class="paper-id-link" href="https://wg21.link/n6100" target="_blank" rel="noopener">N6100</a> force outside domestic specialists and non-SC 22 ISO voters to reconstruct comment answers by hand.</li><li><strong>Unequal friction between fixes:</strong> Authors can quote public <a class="paper-id-link" href="https://wg21.link/n5028" target="_blank" rel="noopener">N5028</a> comments inline in minutes on their own, whereas publishing country-tagged Draft International Standard dispositions, unlike C++20&#x27;s Committee Draft table <a class="paper-id-link" href="https://wg21.link/n4858" target="_blank" rel="noopener">N4858</a>, risks exposing Disapprove voters under ISO communication rules unless SC 22 clears and scrubs the prose.</li><li><strong>Convoy fatigue risk:</strong> Arriving inside Falco&#x27;s 24-paper December 2026 bundle, cataloged in <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4199R1/" target="_blank" rel="noopener">P4199R1</a> and mostly aimed at C++26 Contracts, coroutine tasks, and WG21 customs, this calm four-page note risks getting waved past despite offering archival hygiene authors can apply immediately.</li></ul>
 
         <div class="editorial-prose">
@@ -191,6 +194,26 @@
     </div>
   </footer>
 
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
@@ -207,6 +230,96 @@
         themeBtn.setAttribute('title', 'Switch to light theme');
       }
     });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
   </script>
 </body>
 </html>

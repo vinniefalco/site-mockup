@@ -52,7 +52,8 @@
                 <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
               </svg>
             </button>
-            <button class="btn-nav" type="button">Sign In</button>
+            <a class="btn-nav btn-admin" href="admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
           </div>
         </div>
       </div>
@@ -63,6 +64,7 @@
         <div class="nav-links">
           <a href="./" class="active">Home</a>
           <a href="monitor/">Editorials</a>
+          <a href="companies/">Companies</a>
           <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
           <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
           <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
@@ -83,6 +85,11 @@
           <a class="panel-link" href="#community-wire">All Feeds &rarr;</a>
         </div>
         <div class="wire-list">
+          <div class="wire-entry">
+            <div class="wire-kicker"><span class="k-red">Staker</span><span>Organizations</span></div>
+            <a class="wire-headline" href="companies/wg21/staker/">Staker: WG21, the ISO C++ Standardization Committee</a>
+            <div class="wire-sub"><a class="person-link" href="companies/wg21/">WG21</a> &middot; Capture Spine &middot; Dec 19</div>
+          </div>
           <div class="wire-entry">
             <div class="wire-kicker"><span class="k-red">2026-12 &middot; EWG</span><a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P2688R7/" target="_blank" rel="noopener">P2688R7</a></div>
             <a class="wire-headline" href="monitor/2026-12/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
@@ -114,19 +121,19 @@
             <div class="wire-sub"><a class="person-link" href="people/giovanni-dicanio/">Giovanni Dicanio</a> &middot; Dec 18</div>
           </div>
           <div class="wire-entry">
+            <div class="wire-kicker"><span class="k-green">Briefer</span><span>Companies</span></div>
+            <a class="wire-headline" href="companies/bloomberg-lp/briefer/">Bloomberg L.P.: A Fortress in Succession</a>
+            <div class="wire-sub"><a class="person-link" href="companies/bloomberg-lp/">Bloomberg L.P.</a> &middot; Functional &middot; Dec 18</div>
+          </div>
+          <div class="wire-entry">
             <div class="wire-kicker"><span class="k-blue">Blog</span><span>Concurrency</span></div>
             <a class="wire-headline" href="https://isocpp.org/blog/2026/12/senders-and-coroutines-together-mateusz-pusz" target="_blank" rel="noopener">Senders and Coroutines Together &nearr;</a>
             <div class="wire-sub"><a class="person-link" href="people/mateusz-pusz/">Mateusz Pusz</a> &middot; Dec 17</div>
           </div>
           <div class="wire-entry">
-            <div class="wire-kicker"><span class="k-blue">Blog</span><span>isocpp.org</span></div>
-            <a class="wire-headline" href="https://isocpp.org/blog/2026/12/algorithm-design-with-concepts-ranges-and-projections-daniel-gomez-vergel" target="_blank" rel="noopener">Algorithm Design with Concepts, Ranges, and Projections &nearr;</a>
-            <div class="wire-sub"><a class="person-link" href="people/daniel-gomez-vergel/">Daniel Gómez Vergel</a> &middot; Dec 16</div>
-          </div>
-          <div class="wire-entry">
-            <div class="wire-kicker"><span class="k-blue">Blog</span><span>isocpp.org</span></div>
-            <a class="wire-headline" href="https://isocpp.org/blog/2026/12/ending-fire-and-forget-mateusz-pusz" target="_blank" rel="noopener">Ending fire-and-forget &nearr;</a>
-            <div class="wire-sub"><a class="person-link" href="people/mateusz-pusz/">Mateusz Pusz</a> &middot; Dec 14</div>
+            <div class="wire-kicker"><span class="k-green">Briefer</span><span>Companies</span></div>
+            <a class="wire-headline" href="companies/nvidia/briefer/">NVIDIA: Functional Dominance on Borrowed Ground</a>
+            <div class="wire-sub"><a class="person-link" href="companies/nvidia/">NVIDIA</a> &middot; Functional &middot; Dec 17</div>
           </div>
         </div>
       </aside>
@@ -158,7 +165,7 @@
             <li><strong>Runtime and Toolchain Hurdles:</strong> Template-dependent <code>dynamic_cast</code> dispatch, residual states that fall through in void matches yet terminate in expressions, in-memory Clang tables that block C++20 module serialization, and unfinished core wording all require resolution before C++29.</li>
           </ul>
           <div class="hero-footer">
-            <span><a class="person-link" href="people/synthetic-nb-desk/">Synthetic NB Desk</a> &middot; Dec 19, 2026</span>
+            <span><a class="person-link" href="people/synthetic-nb-desk/">Synthetic NB Desk</a> &middot; Dec 19, 2026 <button class="feedback-trigger" type="button" data-feedback-target="P2688R7 - Lead Story Summary &amp; Takeaways" title="Report issue on this inference-derived summary">Feedback</button></span>
             <div>
               <a href="monitor/2026-12/P2688R7/"><strong>Read Full Editorial &rarr;</strong></a>
               &nbsp;&middot;&nbsp;
@@ -248,6 +255,34 @@
           </div>
         </div>
 
+        <div class="panel" id="company-spotlight">
+          <div class="panel-head gold-rule">
+            <h2 class="panel-title">Company Spotlight</h2>
+            <a class="panel-link" href="companies/">All Companies &rarr;</a>
+          </div>
+          <div id="spotlightBody">
+            <div class="spotlight-top">
+              <div class="spotlight-logo-box"><img id="spotlightLogoImg" src="assets/logos/bloomberg-lp.svg" alt="Bloomberg L.P."></div>
+              <div style="min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span class="pill pill-green" id="spotlightModePill">Briefer</span>
+                  <span class="pill pill-wg21" id="spotlightVerdictPill">Functional</span>
+                </div>
+                <div style="font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); margin-top: 3px;" id="spotlightSubMeta">Rotates daily at 08:00 AM PT</div>
+              </div>
+            </div>
+            <h3 class="spotlight-title"><a id="spotlightTitleLink" href="companies/bloomberg-lp/briefer/">Bloomberg L.P.: A Fortress in Succession</a></h3>
+            <p class="spotlight-summary" id="spotlightSummary">The most structurally defended company in financial infrastructure is testing whether its defenses substitute for adaptive leadership following its first-ever CEO transition.</p>
+          </div>
+          <div class="spotlight-foot">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <a id="spotlightCta" href="companies/bloomberg-lp/briefer/"><strong>Read Briefer &rarr;</strong></a>
+              <button class="feedback-trigger" type="button" data-feedback-target="Company Spotlight - Bloomberg L.P." title="Report issue on this company spotlight">Feedback</button>
+            </div>
+            <button class="pill-btn" id="spotlightCycleBtn" type="button" title="Preview daily rotation modes (Company / Briefer / Staker)">Next View &rarr;</button>
+          </div>
+        </div>
+
         <div class="panel" id="donors">
           <div class="panel-head gold-rule">
             <h2 class="panel-title">Top Meeting Donors</h2>
@@ -256,10 +291,10 @@
 
           <div class="donor-hero">
             <div class="donor-hero-left">
-              <img src="assets/cpp-alliance-logo.svg" alt="The C++ Alliance">
+              <a class="donor-hero-logo" href="companies/cpp-alliance/"><img src="assets/logos/cpp-alliance.svg" alt="The C++ Alliance"></a>
               <div>
                 <div style="font-size: 10.5px; font-family: var(--mono); text-transform: uppercase; color: var(--text-muted);">2026 Meeting Fund</div>
-                <strong style="font-size: 14px;">The C++ Alliance</strong>
+                <strong style="font-size: 14px;"><a class="person-link" href="companies/cpp-alliance/" style="color: var(--text);">The C++ Alliance</a></strong>
               </div>
             </div>
             <div class="donor-amt">$10,000</div>
@@ -270,11 +305,11 @@
             <span class="pill pill-green">Host</span>
           </div>
           <div class="donor-row">
-            <span><span class="donor-label">London 2026</span><br><strong><a class="person-link" href="people/phil-nash/">Phil Nash</a> &middot; <a class="person-link" href="people/standard-c-foundation/">Std C++ Foundation</a></strong></span>
+            <span><span class="donor-label">London 2026</span><br><strong><a class="person-link" href="people/phil-nash/">Phil Nash</a> &middot; <a class="person-link" href="companies/standard-cpp-foundation/">Std C++ Foundation</a></strong></span>
             <span class="pill pill-blue">Sponsor</span>
           </div>
           <div class="donor-row">
-            <span><span class="donor-label">Sofia 2025</span><br><strong>Chaos &middot; C++ Alliance</strong></span>
+            <span><span class="donor-label">Sofia 2025</span><br><strong>Chaos &middot; <a class="person-link" href="companies/cpp-alliance/">C++ Alliance</a></strong></span>
             <span class="pill pill-blue">Sponsor</span>
           </div>
           <div class="donor-row">
@@ -351,7 +386,7 @@
         </div>
       </div>
       <div class="disclosure-bar">
-        <span><strong>Editorial Disclosure:</strong> Editorials below are generated from primary mailing papers by a synthetic National Body journalist pipeline and fact-checked against source text.</span>
+        <span><strong>Editorial Disclosure:</strong> Editorials below are generated from primary mailing papers by a synthetic National Body journalist pipeline and fact-checked against source text. <button class="feedback-trigger" type="button" data-feedback-target="Mailing Desk Card Summaries" title="Report issue on Mailing Desk summaries">Feedback</button></span>
         <div>
           <a href="monitor/"><strong>Browse All 134 Editorials &rarr;</strong></a>
           &nbsp;&middot;&nbsp;
@@ -593,6 +628,26 @@
     </div>
   </footer>
 
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
@@ -609,6 +664,96 @@
         themeBtn.setAttribute('title', 'Switch to light theme');
       }
     });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
   </script>
   <script>
     const deskBtns = document.querySelectorAll('#deskFilters .pill-btn');
@@ -623,6 +768,68 @@
         });
       });
     });
+
+    (function() {
+      const items = [
+        {
+          logo: 'assets/logos/bloomberg-lp.svg', alt: 'Bloomberg L.P.', mode: 'Briefer', modeCls: 'pill pill-green', verdict: 'Functional',
+          meta: 'Rotates daily at 08:00 AM PT · Full Report',
+          title: 'Bloomberg L.P.: A Fortress in Succession',
+          summary: 'The most structurally defended company in financial infrastructure is testing whether its defenses substitute for adaptive leadership following its first-ever CEO transition.',
+          href: 'companies/bloomberg-lp/briefer/', cta: 'Read Briefer →'
+        },
+        {
+          logo: 'assets/logos/wg21.svg', alt: 'WG21', plateDark: true, mode: 'Staker', modeCls: 'pill pill-red', verdict: 'Capture Spine',
+          meta: 'Rotates daily at 08:00 AM PT · Full Report',
+          title: 'Staker: WG21, the ISO C++ Standardization Committee',
+          summary: 'A member-run C++ standards body where corporate funders and a founding cohort hold structural power the ecosystem\'s millions of users cannot reach.',
+          href: 'companies/wg21/staker/', cta: 'Read Staker →'
+        },
+        {
+          logo: 'assets/logos/nvidia.svg', alt: 'NVIDIA', mode: 'Briefer', modeCls: 'pill pill-green', verdict: 'Functional',
+          meta: 'Rotates daily at 08:00 AM PT · Full Report',
+          title: 'NVIDIA: Functional Dominance on Borrowed Ground',
+          summary: 'A functional institution whose ecosystem flywheel generates self-reinforcing dominance, while capacity-constrained pricing power finances the displacement programs of its own customers.',
+          href: 'companies/nvidia/briefer/', cta: 'Read Briefer →'
+        },
+        {
+          logo: 'assets/logos/standard-cpp-foundation.svg', alt: 'Standard C++ Foundation', mode: 'Briefer', modeCls: 'pill pill-red', verdict: 'Cargo Cult',
+          meta: 'Rotates daily at 08:00 AM PT · Full Report',
+          title: 'A Foundation Built on One Conference',
+          summary: 'The Standard C++ Foundation operates as a $2 million conference-organizing entity governed by a five-person self-selecting board without community accountability mechanisms.',
+          href: 'companies/standard-cpp-foundation/briefer/', cta: 'Read Briefer →'
+        },
+        {
+          logo: 'assets/logos/bloomberg-lp.svg', alt: 'Bloomberg L.P.', mode: 'Company Dossier', modeCls: 'pill pill-gold', verdict: '6 Contributors',
+          meta: 'Rotates daily at 08:00 AM PT · Financial Infrastructure',
+          title: 'Bloomberg L.P.',
+          summary: 'Private financial data and trading terminal provider (~20,000 employees, ~325,000 seats). Major ISO C++ sponsor, LWG Vice-Chair employer, and Contracts driver.',
+          href: 'companies/bloomberg-lp/', cta: 'Open Dossier →'
+        }
+      ];
+      let idx = 0;
+      const btn = document.getElementById('spotlightCycleBtn');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        idx = (idx + 1) % items.length;
+        const it = items[idx];
+        const img = document.getElementById('spotlightLogoImg');
+        if (img) {
+          img.src = it.logo; img.alt = it.alt;
+          img.parentElement.classList.toggle('plate-dark', Boolean(it.plateDark));
+        }
+        const mp = document.getElementById('spotlightModePill');
+        mp.textContent = it.mode; mp.className = it.modeCls;
+        document.getElementById('spotlightVerdictPill').textContent = it.verdict;
+        document.getElementById('spotlightSubMeta').textContent = it.meta;
+        const tl = document.getElementById('spotlightTitleLink');
+        tl.textContent = it.title; tl.href = it.href;
+        document.getElementById('spotlightSummary').textContent = it.summary;
+        const cta = document.getElementById('spotlightCta');
+        cta.href = it.href;
+        cta.innerHTML = '<strong>' + it.cta + '</strong>';
+      });
+    })();
   </script>
 </body>
 </html>

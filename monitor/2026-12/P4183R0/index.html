@@ -52,7 +52,8 @@
                 <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
               </svg>
             </button>
-            <button class="btn-nav" type="button">Sign In</button>
+            <a class="btn-nav btn-admin" href="../../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
           </div>
         </div>
       </div>
@@ -63,6 +64,7 @@
         <div class="nav-links">
           <a href="../../../">Home</a>
           <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="../../../companies/">Companies</a>
           <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
           <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
           <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
@@ -109,9 +111,10 @@
           <span>Published 2026-12-19</span>
           <span>&middot;</span>
           <span>Paper authors: <a class="person-link" href="../../../people/vinnie-falco/">Vinnie Falco</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P4183R0 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
         </div>
 
-        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4183r0-artwork.jpg" alt="Graphite illustration of a mechanical voting box with one jammed lever dropping an ABSTAIN shutter beside a balance scale weighed down by nine dark cubes."><div class="hero-caption">Nine negative votes defeated the October 2026 C++26 ballot outright, while <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4183R0/" target="_blank" rel="noopener">P4183R0</a> traces how one mirror-committee holdout can turn an 11-to-1 specialist majority into an Abstain.</div></div>
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p4183r0-artwork.jpg" alt="Graphite illustration of a mechanical voting box with one jammed lever dropping an ABSTAIN shutter beside a balance scale weighed down by nine dark cubes."><div class="hero-caption">Nine negative votes defeated the October 2026 C++26 ballot outright, while <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P4183R0/" target="_blank" rel="noopener">P4183R0</a> traces how one mirror-committee holdout can turn an 11-to-1 specialist majority into an Abstain. <button class="feedback-trigger" type="button" data-feedback-target="P4183R0 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
         <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>October Ballot Arithmetic:</strong> Even if all 11 uncounted SC 22 participating members had voted Yes in October 2026, the 9 explicit No votes out of 33 counted ballots would still land at 27.3% and breach ISO&#x27;s 25.0% negative ceiling.</li><li><strong>Unanimity Veto Mechanics:</strong> On an eight-to-twelve-seat domestic mirror panel, an informal unanimity habit lets a single holdout flatten an 11-to-1 specialist split into an Abstain that hides the real vote margin from the national standards agency and downgrades technical comments to advisory status.</li><li><strong>Asymmetric Ballot Leverage:</strong> Because ISO&#x27;s one-quarter negative ceiling requires three Yes votes for every No vote, blocking a country&#x27;s Disapprove into an Abstain removes triple the leverage of blocking an Approve, even as formal rules at bodies like BSI, DIN, AFNOR, and JISC limit how widely informal unanimity still applies.</li></ul>
 
         <div class="editorial-prose">
@@ -193,6 +196,26 @@
     </div>
   </footer>
 
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
@@ -209,6 +232,96 @@
         themeBtn.setAttribute('title', 'Switch to light theme');
       }
     });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
   </script>
 </body>
 </html>

@@ -52,7 +52,8 @@
                 <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
               </svg>
             </button>
-            <button class="btn-nav" type="button">Sign In</button>
+            <a class="btn-nav btn-admin" href="../../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
           </div>
         </div>
       </div>
@@ -63,6 +64,7 @@
         <div class="nav-links">
           <a href="../../../">Home</a>
           <a href="../../../monitor/" class="active">Editorials</a>
+          <a href="../../../companies/">Companies</a>
           <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
           <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
           <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
@@ -109,9 +111,10 @@
           <span>Published 2026-12-19</span>
           <span>&middot;</span>
           <span>Paper authors: <a class="person-link" href="../../../people/zach-laine/">Zach Laine</a></span>
+          <button class="feedback-trigger" type="button" data-feedback-target="P3116R1 - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
         </div>
 
-        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p3116r1-artwork.jpg" alt="Graphite illustration of an inspector bolting a narrow explicit chute while paired crates roll through unguarded arches past discarded precision gauges toward two debating appraisers."><div class="hero-caption">Aimed at giving LEWG its second standing policy in SD-9, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3116R1/" target="_blank" rel="noopener">P3116R1</a> trades <a class="paper-id-link" href="https://wg21.link/p1655r0" target="_blank" rel="noopener">P1655R0</a>&#x27;s testable <code>explicit</code> checklist for &quot;fundamentally the same&quot; prose and pre-C++11 braced-conversion assumptions.</div></div>
+        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/artwork/p3116r1-artwork.jpg" alt="Graphite illustration of an inspector bolting a narrow explicit chute while paired crates roll through unguarded arches past discarded precision gauges toward two debating appraisers."><div class="hero-caption">Aimed at giving LEWG its second standing policy in SD-9, <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3116R1/" target="_blank" rel="noopener">P3116R1</a> trades <a class="paper-id-link" href="https://wg21.link/p1655r0" target="_blank" rel="noopener">P1655R0</a>&#x27;s testable <code>explicit</code> checklist for &quot;fundamentally the same&quot; prose and pre-C++11 braced-conversion assumptions. <button class="feedback-trigger" type="button" data-feedback-target="P3116R1 - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div></div>
         <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Braced list conversions:</strong> Copy-list-initialization has implicitly converted braced lists through non-<code>explicit</code> zero-argument and multi-argument constructors since C++11, which is why nullary <code>explicit</code> enforces tag safety at compile time and why <a class="paper-id-link" href="https://wg21.link/p1976r2" target="_blank" rel="noopener">P1976R2</a> made two-argument fixed-extent <code>std::span</code> constructors conditionally <code>explicit</code> to prevent undefined behavior.</li><li><strong>Generic wrapper constructors:</strong> Vocabulary wrappers such as <code>std::pair</code>, tuples, <code>std::optional</code>, and expected types rely on conditional <code>explicit</code> across nullary, unary, and multi-argument constructors to mirror their wrapped types, making conditional <code>explicit</code> guidance essential for any workable SD-9 policy.</li><li><strong>Testable conversion criteria:</strong> Replacing <a class="paper-id-link" href="https://wg21.link/p1655r0" target="_blank" rel="noopener">P1655R0</a>&#x27;s four concrete checks for data preservation, low cost, non-throwing execution, and memory safety with <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3116R1/" target="_blank" rel="noopener">P3116R1</a>&#x27;s &quot;fundamentally the same&quot; phrasing violates <a class="paper-id-link" href="https://wg21.link/p2267r1" target="_blank" rel="noopener">P2267R1</a>&#x27;s clarity bar and leaves everyday string, view, and pointer conversions open to debate.</li></ul>
 
         <div class="editorial-prose">
@@ -193,6 +196,26 @@
     </div>
   </footer>
 
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
@@ -209,6 +232,96 @@
         themeBtn.setAttribute('title', 'Switch to light theme');
       }
     });
+
+    (function() {
+      const signBtn = document.querySelector('.btn-signin');
+      let currentUser = '@vinnie';
+      try {
+        const saved = localStorage.getItem('wg21-demo-user');
+        if (saved === '') currentUser = '';
+        else if (saved) currentUser = saved;
+      } catch(e) {}
+
+      function syncAuthUi() {
+        if (signBtn) signBtn.textContent = currentUser ? currentUser : 'Sign In';
+        document.querySelectorAll('.feedback-trigger').forEach(el => {
+          el.style.display = currentUser ? 'inline-flex' : 'none';
+        });
+      }
+      if (signBtn) {
+        signBtn.addEventListener('click', () => {
+          currentUser = currentUser ? '' : '@vinnie';
+          try { localStorage.setItem('wg21-demo-user', currentUser); } catch(e) {}
+          syncAuthUi();
+        });
+      }
+      syncAuthUi();
+
+      const modal = document.getElementById('feedbackModal');
+      const closeBtn = document.getElementById('fbCloseBtn');
+      const submitBtn = document.getElementById('fbSubmitBtn');
+      const fbText = document.getElementById('fbTextInput');
+      const fbStatus = document.getElementById('fbStatusMsg');
+      let activeTarget = '';
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.feedback-trigger');
+        if (!btn || !modal) return;
+        if (!currentUser) return;
+        activeTarget = btn.dataset.feedbackTarget || 'Inference Block';
+        document.getElementById('fbUserDisplay').textContent = currentUser;
+        document.getElementById('fbPageDisplay').textContent = window.location.pathname;
+        document.getElementById('fbTargetDisplay').textContent = activeTarget;
+        fbText.value = '';
+        fbStatus.textContent = '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        fbText.focus();
+      });
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        modal.addEventListener('click', e => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          const raw = (fbText.value || '').trim();
+          if (!raw) {
+            fbStatus.textContent = 'Enter feedback text first.';
+            return;
+          }
+          const entry = {
+            id: 'feedback-' + Date.now(),
+            user: currentUser,
+            pageUrl: window.location.href,
+            pagePath: window.location.pathname,
+            element: activeTarget,
+            rawText: raw,
+            editedText: raw,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wg21-user-feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wg21-user-feedback', JSON.stringify(list));
+          } catch(e) {}
+          fbStatus.textContent = 'Queued for review (/admin/review/).';
+          setTimeout(() => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 700);
+        });
+      }
+    })();
   </script>
 </body>
 </html>
