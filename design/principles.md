@@ -42,7 +42,11 @@ Every editorial track plugs into the same five places on the site:
 2. A front-page box. The Papers track anchors the center Lead Story and Mailing Desk; every other editorial track owns a Spotlight box in the right rail that features any item published that morning first and rotates across least-recently-shown items and sub-modes on quiet days, paired with an All link to its directory.
 3. The Wire ticker (plus top Bulletin Strip eligibility between mailings). Every newly published track item drops a reverse-chronological entry into the left-rail Wire with a clear track label and internal link, turning directory additions and deep reports into news.
 4. Shared People and Company profiles. Whenever a track item involves a contributor or organization, `/people/<slug>/` and `/companies/<slug>/` list it automatically so all tracks form one connected graph.
-5. The shared review console, morning release clock, feedback loop, and inference ledger (`admin.md`, `backend.md`).
+5. Dedicated synthetic robot persona. Every AI-generated editorial track owns its own synthetic desk profile (`/people/<desk-slug>/`) for bylines, disclosure, and track aggregation:
+   - Papers track: `Synthetic NB Desk` (`/people/synthetic-nb-desk/`)
+   - Companies track (Briefer & Staker): `Synthetic Analyst Desk` (`/people/synthetic-analyst-desk/`)
+   - Conferences & Talks track: `Synthetic Conf Desk` (`/people/synthetic-conf-desk/`)
+6. The shared review console, morning release clock, feedback loop, and inference ledger (`admin.md`, `backend.md`).
 
 ### Adding a Future Track Without Guesswork
 
@@ -93,4 +97,4 @@ To prevent duplicate generation across tracks and staggered lenses, the database
 
 Both themes - Archival Light (parchment default) and Sovereign Dark (midnight slate) - share three colors: midnight navy, antiqued gold, and muted rust (reserved for the Lead Story accent, urgent ballot or cutoff badges, and 1-5 rank numerals). Headlines use Georgia serif, body text uses system sans, and identifiers, dates, working-group pills, and vote tallies use monospace.
 
-Paper illustrations and contributor portraits share one monochrome graphite-on-paper style (`make-artwork.md`, `make-portrait.md`). Talk reviews use clean 16:9 thumbnails chosen for legibility when shrunk to card size (`conference.md`), and company logos use pure transparent marks over theme-aware contrast plates (`company.md`).
+Paper illustrations and contributor portraits share one monochrome graphite-on-paper style (`make-artwork.md`, `make-portrait.md`). Synthetic track personas are always rendered as humanoid robots - segmented matte-plastic and porcelain shells with exposed dark metal joints, never organic hair or real facial hair (any hair or mustache silhouette is rendered as a sculpted shaded metal plate), dressed in formal attire tailored to their beat (tailored suit for `Synthetic NB Desk`, Bismarck-inspired Prussian peaked officer cap and double-breasted frock coat for `Synthetic Analyst Desk`, and trench coat with press fedora for `Synthetic Conf Desk`). Talk reviews use clean 16:9 thumbnails chosen for legibility when shrunk to card size (`conference.md`), and company logos use pure transparent marks over theme-aware contrast plates (`company.md`).

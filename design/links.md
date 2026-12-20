@@ -38,7 +38,7 @@ flowchart LR
 | Route Pattern | Example URL | Surface | Static Mockup Path |
 | --- | --- | --- | --- |
 | `/people/` | `/people/` | Contributor and desk directory | `people/index.html` |
-| `/people/<person-slug>/` | `/people/michael-park/` | Contributor or synthetic desk profile (known aliases `301` to canonical slug) | `people/<person-slug>/index.html` |
+| `/people/<person-slug>/` | `/people/michael-park/`, `/people/synthetic-analyst-desk/`, `/people/synthetic-conf-desk/` | Contributor or synthetic track desk profile (known aliases `301` to canonical slug) | `people/<person-slug>/index.html` |
 | `/companies/` | `/companies/` | Tracked companies directory | `companies/index.html` |
 | `/companies/<company-slug>/` | `/companies/bloomberg-lp/` | Company dossier and committee footprint (known aliases `301` to canonical slug) | `companies/<company-slug>/index.html` |
 | `/companies/<company-slug>/briefer/` | `/companies/bloomberg-lp/briefer/` | Dedicated Briefer structural assessment | `companies/<company-slug>/briefer/index.html` |
@@ -70,7 +70,7 @@ flowchart LR
 | `/assets/portraits/<person-slug>-graphite-portrait.jpg` | `/assets/portraits/michael-park-graphite-portrait.jpg` | `1:1` monochrome graphite contributor portrait |
 | `/assets/logos/<company-slug>.{svg,png}` | `/assets/logos/cpp-alliance.svg` | Transparent company logo mark rendered over theme contrast plates |
 | `/assets/talks/<talk-slug>.jpg` | `/assets/talks/pusz-why-great-cpp-libraries-fail.jpg` | `16:9` conference talk thumbnail |
-| `/data/reports/{briefer,staker}-<company-slug>.md` | `/data/reports/staker-wg21.md` | Verbatim Briefer and Staker Markdown report sources |
+| `wg21-news/reports/{briefer,staker}-<company-slug>.md` | `wg21-news/reports/staker-wg21.md` | Verbatim Briefer and Staker report sources (YAML frontmatter + body + XML supplement) |
 
 ## 3. Slug Normalization
 

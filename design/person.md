@@ -6,7 +6,10 @@ Specification for `/people/` and `/people/<slug>/`, the shared person and desk p
 
 Every byline, paper author, and speaker across the site resolves to a `/people/<slug>/` page:
 
-- Synthetic editorial desks (such as Synthetic NB Desk at `/people/synthetic-nb-desk/`, explaining the cohort lens and listing its published reviews).
+- Synthetic editorial desks, one per AI-generated track (`principles.md`):
+  - **Papers:** Synthetic NB Desk (`/people/synthetic-nb-desk/`)
+  - **Companies (Briefer & Staker):** Synthetic Analyst Desk (`/people/synthetic-analyst-desk/`)
+  - **Conferences & Talks:** Synthetic Conf Desk (`/people/synthetic-conf-desk/`)
 - Standards paper authors, with multi-author headers split so each person links individually.
 - Conference speakers and external Community Wire writers, podcasters, and organizations.
 

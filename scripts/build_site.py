@@ -141,10 +141,22 @@ def load_news_corpus(news_root: Path) -> tuple[list[dict[str, Any]], dict[str, d
         if end_idx == -1:
             continue
         meta = yaml.safe_load(raw[4:end_idx]) or {}
-        bio = raw[end_idx + 5 :].strip()
+        body_raw = raw[end_idx + 5 :].replace("\r\n", "\n").strip()
+        perspective = ""
+        m_persp = re.search(
+            r"^<perspective>[ \t]*\n(.*?)\n</perspective>[ \t]*$",
+            body_raw,
+            re.MULTILINE | re.DOTALL,
+        )
+        if m_persp:
+            perspective = m_persp.group(1).strip()
+            bio = (body_raw[: m_persp.start()] + body_raw[m_persp.end() :]).strip()
+        else:
+            bio = body_raw
         sl = str(meta.get("slug") or md_path.stem).strip()
         meta["slug"] = sl
         meta["bio"] = bio
+        meta["perspective"] = perspective
         people_by_slug[sl] = meta
         alias_to_slug[sl] = sl
         alias_to_slug[slugify(meta.get("name", ""))] = sl
@@ -307,8 +319,8 @@ def load_talks_corpus(
         talk_slug = str(meta.get("talk_slug") or stem_parts[0]).strip()
         lens_slug = str(meta.get("lens") or (stem_parts[1] if len(stem_parts) > 1 else "national-body")).strip()
         lens_label = str(meta.get("lens_label") or dict(SCHEDULED_TALK_LENSES).get(lens_slug, lens_slug.replace("-", " ").title())).strip()
-        desk_slug = str(meta.get("desk_slug") or "synthetic-nb-desk").strip()
-        desk_name = people_by_slug[desk_slug]["name"] if desk_slug in people_by_slug else "Synthetic NB Desk"
+        desk_slug = str(meta.get("desk_slug") or "synthetic-conf-desk").strip()
+        desk_name = people_by_slug[desk_slug]["name"] if desk_slug in people_by_slug else "Synthetic Conf Desk"
 
         cat_label = str(meta.get("category") or "Tooling, Modules & ABI").strip()
         cat_slug = CATEGORY_SLUGS.get(cat_label, slugify(cat_label))
@@ -1555,41 +1567,46 @@ def format_report_inline(text: str) -> str:
 
 
 def parse_and_render_full_report(md_text: str) -> dict[str, Any]:
-    """Parse a full Briefer or Staker Markdown report into header metadata, body HTML, and H2 TOC entries."""
-    lines = md_text.replace("\r\n", "\n").splitlines()
+    """Parse a full Briefer or Staker report from wg21-news/reports/ (YAML frontmatter + Markdown body + XML supplement)."""
+    normalized = md_text.replace("\r\n", "\n")
+    meta: dict[str, Any] = {}
+    rem = normalized
+    if normalized.startswith("---\n"):
+        end_idx = normalized.find("\n---\n", 4)
+        if end_idx != -1:
+            meta = yaml.safe_load(normalized[4:end_idx]) or {}
+            rem = normalized[end_idx + 5 :].lstrip("\n")
+
+    # Extract line-anchored XML supplement (<wire-headline>, <summary>, <takeaways>)
+    supp: dict[str, str] = {}
+    supp_start = len(rem)
+    for tag in ("wire-headline", "summary", "takeaways"):
+        pat = re.compile(
+            rf"^<{tag}>[ \t]*\n(.*?)\n</{tag}>[ \t]*$",
+            re.MULTILINE | re.DOTALL,
+        )
+        m_tag = pat.search(rem)
+        if m_tag:
+            supp_start = min(supp_start, m_tag.start())
+            supp[tag] = m_tag.group(1).strip()
+
+    clean_md = rem[:supp_start].strip()
+    lines = clean_md.splitlines()
     title = ""
-    deck = ""
-    verdict_line = ""
-    byline = ""
-    idx = 0
-    n = len(lines)
+    if lines and lines[0].strip().startswith("# "):
+        title = lines[0].strip()[2:].strip()
+        body_lines = lines[1:]
+    else:
+        body_lines = lines
 
-    # Parse header block before first '---'
-    header_paras: list[str] = []
-    while idx < n:
-        s = lines[idx].strip()
-        if s == "---":
-            idx += 1
-            break
-        if s.startswith("# ") and not title:
-            title = s[2:].strip()
-        elif s:
-            header_paras.append(s)
-        idx += 1
-
-    if header_paras:
-        first = header_paras[0]
-        if first.startswith("**") and first.endswith("**"):
-            deck = first[2:-2].strip()
-            rest = header_paras[1:]
-        else:
-            rest = header_paras
-        if rest:
-            byline = rest[-1]
-            if len(rest) > 1:
-                verdict_line = " ".join(rest[:-1])
-
-    body_lines = lines[idx:]
+    deck = str(meta.get("deck") or "").strip()
+    verdict_line = str(meta.get("verdict_line") or "").strip()
+    published_at = str(meta.get("published_at") or "").strip()
+    model_slug = str(meta.get("model") or "").strip()
+    desk_slug = str(meta.get("desk_slug") or "synthetic-analyst-desk").strip()
+    byline = f"Published {published_at}" if published_at else ""
+    raw_takeaways = [ln.strip() for ln in (supp.get("takeaways") or "").splitlines() if ln.strip()]
+    takeaways = [re.sub(r"^-\s+", "", ln) for ln in raw_takeaways]
     out_blocks: list[str] = []
     toc: list[tuple[str, str]] = []
     i = 0
@@ -1658,14 +1675,28 @@ def parse_and_render_full_report(md_text: str) -> dict[str, Any]:
             out_blocks.append("<ul>" + "".join(items) + "</ul>")
             continue
 
-        # Ordered list
-        if re.match(r"^\d+\.\s+", line):
+        # Ordered list (preserve start number and group items separated by single blank lines)
+        m_ol = re.match(r"^(\d+)\.\s+", line)
+        if m_ol:
+            start_num = int(m_ol.group(1))
             items = []
-            while i < m and re.match(r"^\d+\.\s+", body_lines[i].strip()):
-                item_body = re.sub(r"^\d+\.\s+", "", body_lines[i].strip())
-                items.append(f"<li>{format_report_inline(item_body)}</li>")
-                i += 1
-            out_blocks.append("<ol>" + "".join(items) + "</ol>")
+            while i < m:
+                cur_ol = body_lines[i].strip()
+                if re.match(r"^\d+\.\s+", cur_ol):
+                    item_body = re.sub(r"^\d+\.\s+", "", cur_ol)
+                    items.append(f"<li>{format_report_inline(item_body)}</li>")
+                    i += 1
+                    continue
+                if not cur_ol:
+                    peek = i + 1
+                    while peek < m and not body_lines[peek].strip():
+                        peek += 1
+                    if peek < m and re.match(r"^\d+\.\s+", body_lines[peek].strip()):
+                        i = peek
+                        continue
+                break
+            ol_open = f'<ol start="{start_num}">' if start_num != 1 else "<ol>"
+            out_blocks.append(ol_open + "".join(items) + "</ol>")
             continue
 
         # Paragraph (preserve trailing backslash hard line breaks used in References)
@@ -1697,6 +1728,12 @@ def parse_and_render_full_report(md_text: str) -> dict[str, Any]:
         "deck": deck,
         "verdictLine": verdict_line,
         "byline": byline,
+        "publishedAt": published_at,
+        "model": model_slug,
+        "deskSlug": desk_slug,
+        "wireHeadline": supp.get("wire-headline") or title,
+        "summary": supp.get("summary") or deck,
+        "takeaways": takeaways,
         "toc": toc,
         "bodyHtml": "\n".join(out_blocks),
     }
@@ -1723,11 +1760,16 @@ def write_people_pages(
         breaking_items=breaking_items,
     )
 
+    SYNTHETIC_DESK_ORDER = {
+        "synthetic-nb-desk": 0,
+        "synthetic-analyst-desk": 1,
+        "synthetic-conf-desk": 2,
+    }
     illustrated_slugs = [
         sl
         for sl, rec in sorted(
             people_by_slug.items(),
-            key=lambda kv: (0 if kv[0] == "synthetic-nb-desk" else 1, kv[1]["name"].lower()),
+            key=lambda kv: (SYNTHETIC_DESK_ORDER.get(kv[0], 9), kv[1]["name"].lower()),
         )
         if rec.get("kind") in ("person", "synthetic-desk") and (site_root / "assets" / "portraits" / f"{sl}-graphite-portrait.jpg").is_file()
     ]
@@ -1743,6 +1785,17 @@ def write_people_pages(
         pill_cls = str(rec.get("pill_class") or "pill-wg21")
         origin = str(rec.get("origin") or "WG21 Standards Contributor")
         bio = str(rec.get("bio") or "")
+        perspective = str(rec.get("perspective") or "")
+        perspective_section_html = ""
+        if perspective:
+            persp_body_html = fmt.render_prose(perspective, rel_prefix=rel_prefix)
+            perspective_section_html = f"""    <div class="person-section">
+      <h3 class="person-section-head">How This Desk Thinks</h3>
+      <div class="panel editorial-prose" style="padding: 20px 24px;">
+{persp_body_html}
+      </div>
+    </div>
+"""
 
         if sl == "synthetic-nb-desk":
             person_eds = list(editorials)
@@ -1751,6 +1804,33 @@ def write_people_pages(
 
         person_feeds = [f for f in feed_items if f.get("author_slug") == sl]
         person_talk_revs: list[dict[str, Any]] = []
+        person_company_reports: list[dict[str, str]] = []
+        if sl == "synthetic-analyst-desk":
+            for co in COMPANIES_CATALOG:
+                if co.get("briefer_file"):
+                    lbl, cls = co["briefer_badge"]
+                    person_company_reports.append({
+                        "org": co["name"],
+                        "orgSlug": co["slug"],
+                        "kind": "The Briefer",
+                        "kindCls": "pill-gold",
+                        "verdict": lbl,
+                        "verdictCls": cls,
+                        "href": f"companies/{co['slug']}/briefer/",
+                        "summary": co["summary"],
+                    })
+                if co.get("staker_file"):
+                    lbl, cls = co["staker_badge"]
+                    person_company_reports.append({
+                        "org": co["name"],
+                        "orgSlug": co["slug"],
+                        "kind": "The Staker",
+                        "kindCls": "pill-red",
+                        "verdict": lbl,
+                        "verdictCls": cls,
+                        "href": f"companies/{co['slug']}/staker/",
+                        "summary": co["summary"],
+                    })
         for tk in talks:
             for rv in tk["reviews"]:
                 if sl in rv["speakerSlugs"] or sl == rv["deskSlug"] or sl == rv["eventPersonSlug"]:
@@ -1782,6 +1862,9 @@ def write_people_pages(
         if person_talk_revs:
             lbl_t = "Talk Review" if len(person_talk_revs) == 1 else "Talk Reviews"
             stat_pills.append(f'<span class="pill pill-gold">{len(person_talk_revs)} {lbl_t}</span>')
+        if person_company_reports:
+            lbl_c = "Company Report" if len(person_company_reports) == 1 else "Company Reports"
+            stat_pills.append(f'<span class="pill pill-gold">{len(person_company_reports)} {lbl_c}</span>')
         if person_feeds:
             lbl_w = "Wire Item" if len(person_feeds) == 1 else "Wire Items"
             stat_pills.append(f'<span class="pill pill-wg21">{len(person_feeds)} {lbl_w}</span>')
@@ -1882,6 +1965,29 @@ def write_people_pages(
       </div>
     </div>"""
 
+        company_reports_section_html = ""
+        if person_company_reports:
+            cr_rows = [
+                f"""          <article class="archive-row">
+            <div class="card-meta-row">
+              <div class="card-meta-left">
+                <span class="pill {esc(cr['kindCls'])}">{esc(cr['kind'])}</span>
+                <span class="pill {esc(cr['verdictCls'])}">{esc(cr['verdict'])}</span>
+              </div>
+              <span class="card-category"><a class="cat-link" href="{rel_prefix}companies/{esc(cr['orgSlug'])}/">{esc(cr['org'])}</a></span>
+            </div>
+            <h3><a href="{rel_prefix}{esc(cr['href'])}">{esc(cr['kind'])}: {esc(cr['org'])}</a></h3>
+            <p>{esc(cr['summary'])}</p>
+          </article>"""
+                for cr in person_company_reports
+            ]
+            company_reports_section_html = f"""    <div class="person-section">
+      <h3 class="person-section-head">Published Institutional Reports ({len(person_company_reports)})</h3>
+      <div class="archive-list" style="margin-top: 0;">
+{chr(10).join(cr_rows)}
+      </div>
+    </div>"""
+
         feeds_section_html = ""
         if person_feeds:
             f_rows: list[str] = []
@@ -1944,8 +2050,9 @@ def write_people_pages(
       </div>
     </section>
 
-{papers_section_html}
+{perspective_section_html}{papers_section_html}
 {talks_section_html}
+{company_reports_section_html}
 {feeds_section_html}
 
     <div class="person-section">
@@ -2062,18 +2169,66 @@ def write_front_page(
     wire_combined.extend(company_news)
 
     for tk in talks:
-        for rv in tk["reviews"]:
+        for lens_idx, rv in enumerate(tk["reviews"]):
             sp_first = (
                 f'<a class="person-link" href="people/{esc(rv["speakerSlugs"][0])}/">{esc(rv["speakers"][0])}</a> &middot; '
                 if rv["speakers"] and rv["speakerSlugs"]
                 else ""
             )
+            sort_hr = 17 - lens_idx if lens_idx < 5 else 12
             entry_html = f"""          <div class="wire-entry">
-            <div class="wire-kicker"><span class="k-gold">Talk Review</span><a class="paper-id-link" href="conferences/{esc(rv["conferenceSlug"])}/">{esc(rv["conference"])}</a></div>
-            <a class="wire-headline" href="talks/{esc(rv["talkSlug"])}/">{esc(rv["wireHeadline"])}</a>
+            <div class="wire-kicker"><span class="k-gold">Talk Review &middot; {esc(rv["lensLabel"])}</span><a class="paper-id-link" href="conferences/{esc(rv["conferenceSlug"])}/">{esc(rv["conference"])}</a></div>
+            <a class="wire-headline" href="talks/{esc(rv["talkSlug"])}/{esc(rv["lens"])}/">{esc(rv["wireHeadline"])}</a>
             <div class="wire-sub">{sp_first}<a class="person-link" href="people/{esc(rv["deskSlug"])}/">{esc(rv["lensLabel"])} Lens</a> &middot; {esc(format_short_date(rv["publishedAt"]))}</div>
           </div>"""
-            wire_combined.append((rv["publishedAt"] + "T16:30:00Z", entry_html))
+            wire_combined.append((f"{rv['publishedAt']}T{sort_hr:02d}:30:00Z", entry_html))
+
+    # Build dynamic Conference Spotlight items (newest talk review lenses first, then conferences)
+    conf_spotlight_items: list[dict[str, str]] = []
+    for tk in talks:
+        for rv in tk["reviews"]:
+            sp_str = ", ".join(rv["speakers"]) if rv["speakers"] else "C++ Speaker"
+            conf_spotlight_items.append(
+                {
+                    "img": rv["artwork"],
+                    "alt": rv["artworkAlt"],
+                    "bannerText": "",
+                    "kind": "Talk Review",
+                    "kindCls": "pill pill-ai",
+                    "lens": f"{rv['lensLabel']} Lens",
+                    "lensCls": "pill pill-gold",
+                    "meta": f"{rv['conference']} · {sp_str} · {rv['duration']}",
+                    "title": rv["headline"],
+                    "summary": rv["summary"],
+                    "href": f"talks/{rv['talkSlug']}/{rv['lens']}/",
+                    "cta": "Read Review →",
+                }
+            )
+    for cf in CONFERENCES_CATALOG[:2]:
+        st_lbl, st_cls = cf["status_badge"]
+        conf_spotlight_items.append(
+            {
+                "img": "",
+                "alt": cf["name"],
+                "bannerText": f"{cf['name']} · {cf['location']}",
+                "kind": "Conference Dispatch",
+                "kindCls": f"pill {st_cls}",
+                "lens": cf["dates"],
+                "lensCls": "pill pill-wg21",
+                "meta": f"{cf['location']} · {st_lbl}",
+                "title": cf["headline"],
+                "summary": cf["summary"],
+                "href": f"conferences/{cf['slug']}/",
+                "cta": "Open Conference →",
+            }
+        )
+    cs_first = conf_spotlight_items[0]
+    cs_thumb_inner = (
+        f'<img id="confSpotlightImg" src="{esc(cs_first["img"])}" alt="{esc(cs_first["alt"])}">'
+        if cs_first["img"]
+        else f'<div class="conf-spotlight-banner"><span style="font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold);">Conference Track</span><strong style="font-family: var(--serif); font-size: 16px; margin-top: 3px;">{esc(cs_first["bannerText"])}</strong></div>'
+    )
+    conf_spotlight_json = json.dumps(conf_spotlight_items, ensure_ascii=False).replace("</", "<\\/")
 
     wire_combined.sort(key=lambda pair: pair[0], reverse=True)
     wire_list_html = "\n".join(html_frag for _, html_frag in wire_combined[:10])
@@ -2344,23 +2499,23 @@ def write_front_page(
             <a class="panel-link" href="conferences/">All Conferences &rarr;</a>
           </div>
           <div id="confSpotlightBody">
-            <a class="conf-spotlight-thumb" id="confSpotlightThumbLink" href="talks/pusz-why-great-cpp-libraries-fail/">
-              <img id="confSpotlightImg" src="assets/talks/pusz-why-great-cpp-libraries-fail.jpg" alt="Meeting C++ 2026 keynote title slide showing bronze gears inside a profile silhouette alongside speaker Mateusz Pusz at the Berlin lectern.">
+            <a class="conf-spotlight-thumb" id="confSpotlightThumbLink" href="{esc(cs_first["href"])}">
+              {cs_thumb_inner}
             </a>
             <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px;">
-              <span class="pill pill-ai" id="confSpotlightKindPill">Talk Review</span>
-              <span class="pill pill-gold" id="confSpotlightLensPill">National Body Lens</span>
+              <span class="{esc(cs_first["kindCls"])}" id="confSpotlightKindPill">{esc(cs_first["kind"])}</span>
+              <span class="{esc(cs_first["lensCls"])}" id="confSpotlightLensPill">{esc(cs_first["lens"])}</span>
             </div>
-            <div style="font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); margin-bottom: 4px;" id="confSpotlightMeta">Meeting C++ 2026 &middot; Mateusz Pusz &middot; 2:03:10</div>
-            <h3 class="spotlight-title"><a id="confSpotlightTitleLink" href="talks/pusz-why-great-cpp-libraries-fail/">Mateusz Pusz Built C++&#x27;s Gold-Standard Open-Source Repo and Still Writes 91% of It Alone</a></h3>
-            <p class="spotlight-summary" id="confSpotlightSummary">Mateusz Pusz uses eight years of building mp-units to lay out eleven practical upgrades for library onboarding, CI, and docs - while his public commit ledger shows 90.8% solo authorship ahead of P3045R10.</p>
+            <div style="font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); margin-bottom: 4px;" id="confSpotlightMeta">{esc(cs_first["meta"])}</div>
+            <h3 class="spotlight-title"><a id="confSpotlightTitleLink" href="{esc(cs_first["href"])}">{esc(cs_first["title"])}</a></h3>
+            <p class="spotlight-summary" id="confSpotlightSummary">{esc(cs_first["summary"])}</p>
           </div>
           <div class="spotlight-foot">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <a id="confSpotlightCta" href="talks/pusz-why-great-cpp-libraries-fail/"><strong>Read Review &rarr;</strong></a>
-              <button class="feedback-trigger" type="button" data-feedback-target="Conference Spotlight - Mateusz Pusz Talk Review" title="Report issue on this conference spotlight">Feedback</button>
+              <a id="confSpotlightCta" href="{esc(cs_first["href"])}"><strong>{esc(cs_first["cta"])}</strong></a>
+              <button class="feedback-trigger" type="button" data-feedback-target="Conference Spotlight - {esc(cs_first["title"])}" title="Report issue on this conference spotlight">Feedback</button>
             </div>
-            <button class="pill-btn" id="confSpotlightCycleBtn" type="button" title="Preview daily rotation (Talk Reviews &amp; Conference Expositions)">Next View &rarr;</button>
+            <button class="pill-btn" id="confSpotlightCycleBtn" type="button" title="Preview daily rotation (Talk Review Lenses &amp; Conference Expositions)">Next View &rarr;</button>
           </div>
         </div>
 
@@ -2558,41 +2713,7 @@ def write_front_page(
     }})();
 
     (function() {{
-      const confItems = [
-        {{
-          img: 'assets/talks/pusz-why-great-cpp-libraries-fail.jpg',
-          alt: 'Meeting C++ 2026 keynote title slide showing Mateusz Pusz at the Berlin lectern',
-          bannerText: '',
-          kind: 'Talk Review', kindCls: 'pill pill-ai',
-          lens: 'National Body Lens', lensCls: 'pill pill-gold',
-          meta: 'Meeting C++ 2026 · Mateusz Pusz · 2:03:10',
-          title: "Mateusz Pusz Built C++'s Gold-Standard Open-Source Repo and Still Writes 91% of It Alone",
-          summary: 'Mateusz Pusz uses eight years of building mp-units to lay out eleven practical upgrades for library onboarding, CI, and docs - while his public commit ledger shows 90.8% solo authorship ahead of P3045R10.',
-          href: 'talks/pusz-why-great-cpp-libraries-fail/', cta: 'Read Review →'
-        }},
-        {{
-          img: '',
-          alt: 'Meeting C++ 2026 Berlin & Online',
-          bannerText: 'Meeting C++ 2026 · Berlin & Online',
-          kind: 'Conference Recap', kindCls: 'pill pill-green',
-          lens: 'Nov 26-28, 2026', lensCls: 'pill pill-wg21',
-          meta: 'Post-Buzios Plenary Track · 1 Talk Reviewed',
-          title: 'Meeting C++ 2026 Gathers Post-Buzios Ecosystem in Berlin Around Library Craft and C++26 Fallout',
-          summary: 'Hybrid three-day Berlin conference organized by Jens Weller five days after the Buzios plenary, headlined by Mateusz Pusz and Kate Gregory.',
-          href: 'conferences/meeting-cpp-2026/', cta: 'Open Conference →'
-        }},
-        {{
-          img: '',
-          alt: 'C++Online 2027 Virtual Conference',
-          bannerText: 'C++Online 2027 · Mar 10-12, 2027',
-          kind: 'Upcoming Event', kindCls: 'pill pill-blue',
-          lens: 'Virtual', lensCls: 'pill pill-wg21',
-          meta: '3 Days Before Istanbul Plenary · Schedule Preview',
-          title: 'C++Online 2027 Opens Virtual Track Three Days Ahead of WG21 Istanbul Plenary',
-          summary: 'Three-day international online C++ conference offering accessible live sessions, pre-conference workshops, and virtual hallway tables ahead of Istanbul.',
-          href: 'conferences/cpponline-2027/', cta: 'Preview Event →'
-        }}
-      ];
+      const confItems = {conf_spotlight_json};
       let cIdx = 0;
       const cBtn = document.getElementById('confSpotlightCycleBtn');
       if (!cBtn) return;
@@ -2637,10 +2758,11 @@ def write_company_pages(
     talks: list[dict[str, Any]],
     people_by_slug: dict[str, dict[str, Any]],
     fmt: RichTextFormatter,
+    news_root: Path,
     site_root: Path,
 ) -> int:
-    """Generate /companies/, all /companies/<slug>/ dossiers, and full Briefer/Staker report pages from data/reports/."""
-    reports_root = site_root / "data" / "reports"
+    """Generate /companies/, all /companies/<slug>/ dossiers, and full Briefer/Staker report pages from wg21-news/reports/."""
+    reports_root = news_root / "reports"
     co_root = site_root / "companies"
     if co_root.exists():
         shutil.rmtree(co_root)
@@ -2674,8 +2796,12 @@ def write_company_pages(
     for co in COMPANIES_CATALOG:
         slug = co["slug"]
         name = co["name"]
-        logo_rel = co["logo"]
-        plate_cls = " plate-dark" if co.get("plate") == "dark" else ""
+        logo_rel = str(co.get("logo") or "").strip()
+        has_logo = bool(logo_rel and (site_root / logo_rel).is_file())
+        plate_cls = " plate-dark" if (has_logo and co.get("plate") == "dark") else ""
+        dir_logo_inner = f'<img src="../{esc(logo_rel)}" alt="{esc(name)}">' if has_logo else '<div class="logo-placeholder" aria-hidden="true"></div>'
+        co_logo_inner = f'<img src="../../{esc(logo_rel)}" alt="{esc(name)}">' if has_logo else '<div class="logo-placeholder" aria-hidden="true"></div>'
+        rep_logo_inner = f'<img src="../../../{esc(logo_rel)}" alt="{esc(name)}">' if has_logo else '<div class="logo-placeholder" aria-hidden="true"></div>'
         co_people = [(sl, people_by_slug[sl]["name"]) for sl in co["contributors"] if sl in people_by_slug]
         co_slug_set = {sl for sl, _ in co_people}
         co_editorials = [ed for ed in editorials if any(a in co_slug_set for a in ed["authorSlugs"])]
@@ -2703,7 +2829,7 @@ def write_company_pages(
             f"""          <tr>
             <td>
               <div style="display: flex; align-items: center; gap: 12px;">
-                <a class="dir-logo-thumb{plate_cls}" href="{esc(slug)}/"><img src="../{esc(logo_rel)}" alt="{esc(name)}"></a>
+                <a class="dir-logo-thumb{plate_cls}" href="{esc(slug)}/">{dir_logo_inner}</a>
                 <strong><a href="{esc(slug)}/">{esc(name)} &rarr;</a></strong>
               </div>
             </td>
@@ -2916,7 +3042,7 @@ def write_company_pages(
         <div class="logo-frame">
           <div class="logo-inset">
             <div class="logo-box{plate_cls}">
-              <img src="../../{esc(logo_rel)}" alt="{esc(name)}">
+              {co_logo_inner}
             </div>
           </div>
         </div>
@@ -3026,13 +3152,20 @@ def write_company_pages(
         <p style="font-family: var(--serif); font-size: 17px; font-weight: 600; margin-top: 0; margin-bottom: 10px;">{format_report_inline(parsed["deck"])}</p>
         {verdict_html}
         <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../../people/{esc(parsed['deskSlug'])}/">Synthetic Analyst Desk</a></span>
+          <span>&middot;</span>
           <span>Subject: <a class="person-link" href="../">{esc(name)}</a></span>
           <span>&middot;</span>
           <span>{esc(parsed["byline"])}</span>
         </div>
 
+        {('<ul class="hero-bullets" style="margin-bottom: 20px;">' + ''.join(f'<li>{format_report_inline(t)}</li>' for t in parsed['takeaways']) + '</ul>') if parsed['takeaways'] else ''}
+
         <div class="editorial-prose report-prose">
 {parsed["bodyHtml"]}
+        <hr class="editorial-hr">
+        <p class="editorial-colophon"><em>{esc(EDITORIAL_DISCLAIMER_TEXT)}</em></p>
+        <p class="editorial-colophon"><em>{esc(parsed["publishedAt"])} - {esc(parsed["model"])}</em></p>
         </div>
       </article>
 
@@ -3044,9 +3177,13 @@ def write_company_pages(
         <div class="docket-row">
           <div class="docket-label">Organization</div>
           <div class="docket-val">
-            <a class="docket-logo-box{plate_cls}" href="../"><img src="../../../{esc(logo_rel)}" alt="{esc(name)}"></a>
+            <a class="docket-logo-box{plate_cls}" href="../">{rep_logo_inner}</a>
             <a class="person-link" href="../"><strong>{esc(name)}</strong></a>
           </div>
+        </div>
+        <div class="docket-row">
+          <div class="docket-label">Analysis Desk</div>
+          <div class="docket-val"><a class="person-link" href="../../../people/synthetic-analyst-desk/">Synthetic Analyst Desk</a></div>
         </div>
         <div class="docket-row">
           <div class="docket-label">Report Sections</div>
@@ -3144,21 +3281,24 @@ def _render_talk_review_html(
         if all(extra_l != k for k, _ in ordered_lens_pairs):
             ordered_lens_pairs.append((extra_l, extra_rv["lensLabel"]))
 
-    lens_tabs: list[str] = []
+    lens_options: list[str] = []
+    lens_docket_links: list[str] = []
     for l_slug, l_label in ordered_lens_pairs:
         if l_slug in revs_by_lens:
-            cls = "lens-tab active" if l_slug == rv["lens"] else "lens-tab"
             href = f"{rel_prefix}talks/{esc(t_slug)}/{esc(l_slug)}/"
-            lens_tabs.append(f'<a class="{cls}" href="{href}">{esc(l_label)}</a>')
+            sel_attr = " selected" if l_slug == rv["lens"] else ""
+            lens_options.append(f'<option value="{href}"{sel_attr}>{esc(l_label)} Lens</option>')
+            pill_cls = "pill pill-gold" if l_slug == rv["lens"] else "pill pill-wg21"
+            lens_docket_links.append(f'<a class="{pill_cls}" href="{href}">{esc(l_label)}</a>')
         else:
-            lens_tabs.append(
-                f'<span class="lens-tab queued" title="Scheduled lazily for a future 08:00 AM PT release cycle">{esc(l_label)} &middot; Scheduled</span>'
-            )
+            lens_options.append(f'<option value="" disabled>{esc(l_label)} Lens (Scheduled)</option>')
 
+    live_count = len(revs_by_lens)
     lens_bar_html = (
         '<div class="lens-bar" aria-label="Reader lens switcher">'
-        '<span class="lens-bar-label">Reader Lens:</span>'
-        + "".join(lens_tabs)
+        '<label class="lens-bar-label" for="lensSelect">Reader Lens:</label>'
+        f'<select id="lensSelect" class="lens-select" aria-label="Select reader lens">{"".join(lens_options)}</select>'
+        f'<span class="lens-count">{live_count} Published</span>'
         + "</div>"
     )
 
@@ -3357,6 +3497,10 @@ def _render_talk_review_html(
           </div>
         </div>
         <div class="docket-row">
+          <div class="docket-label">Published Lenses ({live_count})</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;">{"".join(lens_docket_links)}</div>
+        </div>
+        <div class="docket-row">
           <div class="docket-label">Category</div>
           <div class="docket-val"><a class="cat-link" href="{rel_prefix}monitor/?category={esc(rv["category"])}">{esc(rv["categoryLabel"])}</a></div>
         </div>
@@ -3375,6 +3519,13 @@ def _render_talk_review_html(
 
 {THEME_SCRIPT_HTML}
   <script>
+    (function() {{
+      const sel = document.getElementById('lensSelect');
+      if (!sel) return;
+      sel.addEventListener('change', () => {{
+        if (sel.value) window.location.href = sel.value;
+      }});
+    }})();
     (function() {{
       const btn = document.getElementById('txToggleBtn');
       const body = document.getElementById('txBody');
@@ -3605,6 +3756,8 @@ def write_conference_and_talk_pages(
         <h1 class="editorial-title">{esc(cf["headline"])}</h1>
 
         <div class="editorial-byline">
+          <span>By <a class="person-link" href="../../people/synthetic-conf-desk/">Synthetic Conf Desk</a></span>
+          <span>&middot;</span>
           <span><strong>{esc(c_name)}</strong></span>
           <span>&middot;</span>
           <span>{esc(cf["location"])}</span>
@@ -4825,9 +4978,14 @@ def update_person_spec_table(people_by_slug: dict[str, dict[str, Any]], site_roo
         "| Contributor / Desk | Slug | Portrait Filename |",
         "| --- | --- | --- |",
     ]
+    SYNTHETIC_DESK_ORDER = {
+        "synthetic-nb-desk": 0,
+        "synthetic-analyst-desk": 1,
+        "synthetic-conf-desk": 2,
+    }
     ordered = sorted(
         people_by_slug.items(),
-        key=lambda kv: (0 if kv[0] == "synthetic-nb-desk" else 1, kv[1]["name"].lower()),
+        key=lambda kv: (SYNTHETIC_DESK_ORDER.get(kv[0], 9), kv[1]["name"].lower()),
     )
     for sl, rec in ordered:
         if rec.get("kind") in ("person", "synthetic-desk") and rec.get("portrait"):
@@ -4909,6 +5067,7 @@ def build_site(news_root: Path = DEFAULT_NEWS_ROOT, site_root: Path = SITE_ROOT)
         talks=talks,
         people_by_slug=people_by_slug,
         fmt=fmt,
+        news_root=news_root,
         site_root=site_root,
     )
     conf_pages, talk_pages = write_conference_and_talk_pages(

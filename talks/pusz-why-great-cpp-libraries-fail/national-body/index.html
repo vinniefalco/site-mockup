@@ -92,7 +92,7 @@
 
     <div class="editorial-layout">
       <article class="editorial-article">
-        <div class="lens-bar" aria-label="Reader lens switcher"><span class="lens-bar-label">Reader Lens:</span><a class="lens-tab active" href="../../../talks/pusz-why-great-cpp-libraries-fail/national-body/">National Body</a><span class="lens-tab queued" title="Scheduled lazily for a future 08:00 AM PT release cycle">Working C++ Dev &middot; Scheduled</span><span class="lens-tab queued" title="Scheduled lazily for a future 08:00 AM PT release cycle">Student &middot; Scheduled</span></div>
+        <div class="lens-bar" aria-label="Reader lens switcher"><label class="lens-bar-label" for="lensSelect">Reader Lens:</label><select id="lensSelect" class="lens-select" aria-label="Select reader lens"><option value="../../../talks/pusz-why-great-cpp-libraries-fail/national-body/" selected>National Body Lens</option><option value="" disabled>Working C++ Dev Lens (Scheduled)</option><option value="../../../talks/pusz-why-great-cpp-libraries-fail/student/">Student Lens</option></select><span class="lens-count">2 Published</span></div>
 
         <div class="card-meta-row" style="margin-bottom: 6px;">
           <div class="card-meta-left">
@@ -607,6 +607,10 @@
           </div>
         </div>
         <div class="docket-row">
+          <div class="docket-label">Published Lenses (2)</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;"><a class="pill pill-gold" href="../../../talks/pusz-why-great-cpp-libraries-fail/national-body/">National Body</a><a class="pill pill-wg21" href="../../../talks/pusz-why-great-cpp-libraries-fail/student/">Student</a></div>
+        </div>
+        <div class="docket-row">
           <div class="docket-label">Category</div>
           <div class="docket-val"><a class="cat-link" href="../../../monitor/?category=tooling-modules-and-abi">Tooling, Modules &amp; ABI</a></div>
         </div>
@@ -763,6 +767,13 @@
     })();
   </script>
   <script>
+    (function() {
+      const sel = document.getElementById('lensSelect');
+      if (!sel) return;
+      sel.addEventListener('change', () => {
+        if (sel.value) window.location.href = sel.value;
+      });
+    })();
     (function() {
       const btn = document.getElementById('txToggleBtn');
       const body = document.getElementById('txBody');

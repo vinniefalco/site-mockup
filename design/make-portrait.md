@@ -19,3 +19,13 @@ Generate one 1:1 square image (`<kebab-name>-graphite-portrait.png`) from the ve
 ## 3. Backlit Shadowed Fallback
 
 When no reliable reference photo can be verified, render a 1:1 monochrome graphite portrait on the same off-white paper with tall sunlit windows directly behind the figure so deep 6B/8B crosshatched shadow obscures facial features while preserving a natural rim-lit hair silhouette, collar, and tailored dark wool shoulders appropriate to the subject (defaulting to a structured dark blazer over a crisp open collar when gender is unknown).
+
+## 4. Synthetic Track Personas (Humanoid Robots)
+
+Every AI-generated track persona (`Synthetic NB Desk`, `Synthetic Analyst Desk`, `Synthetic Conf Desk`) is rendered in the same 1:1 monochrome graphite pencil style on off-white paper, depicting a **humanoid robot** (segmented matte-plastic and porcelain plates with exposed dark mechanical metal joints and calm optical eyes) dressed in tailored attire matching its beat:
+
+- **Zero organic hair or facial hair:** Robots never have real hair, bristles, or fur. Any hair, brow, or mustache silhouette must be rendered as a sculpted matte-metal or brushed-steel faceplate with crisp graphite shading.
+- **Distinct facial geometry:** Vary head proportions and jawline/cheek paneling across personas so each desk has its own recognizable silhouette rather than reusing one face mold.
+- **Papers (`Synthetic NB Desk`):** Tailored dark wool suit, dress shirt, and tie inside a sunlit parliamentary/library hall.
+- **Companies (`Synthetic Analyst Desk`):** Otto von Bismarck-inspired Prussian officer peaked cap (Schirmmütze with light crown, dark band, and cockade), double-breasted frock coat with standing collar and braided epaulettes, smooth solid cheeks, and a sculpted brushed-metal mustache plate inside a sunlit map room.
+- **Conferences & Talks (`Synthetic Conf Desk`):** Left-facing reporter with smooth clean cheeks, double-breasted trench coat over vest and tie, and a classic press fedora hat with a blank press card in the hatband inside a sunlit conference auditorium.
