@@ -26,7 +26,8 @@ Desktop grid is `minmax(0, 1fr) 315px` (`24px` gap), collapsing to 1 column at `
    - **Metadata row:** `Synthetic Editorial` pill (`pill-ai`), all target WG pills from `groups` (`pill-ewg`, `pill-lewg`, `pill-cwg`, `pill-lwg`, `pill-sg` for `SG*`, `Plenary` in `pill-wg21`), Disposition pill (`Adopted YYYY-MM` or `In Review`), linked Paper ID (`/mailing/<YYYY-MM>/<PAPER_ID>/`), and top-right clickable Category link (`/monitor/?category=<slug>`).
    - **Headline (`.editorial-title`):** `25-33px` Georgia serif (`font-weight: 600`, `line-height: 1.22`), sourced from line 1 `# {Title}` of the Markdown body.
    - **Byline strip (`.editorial-byline`):** `By Synthetic NB Desk` (clickable to `/people/synthetic-nb-desk/`), `Published <published_at>`, and `Paper authors:` with every individual author from `paper_authors` linked to `/people/<slug>/`.
-   - **Lead Artwork (optional `.hero-media`):** When a featured mailing artwork asset exists for the paper (such as `assets/artwork/p2688r7-artwork.jpg`), display the uncropped 16:9 graphite illustration in its recessed gold-bordered frame with caption bar directly above the prose.
+   - **Lead Artwork (optional `.hero-media`):** When a featured mailing artwork asset exists for the paper (such as `assets/artwork/p2688r7-artwork.jpg`), display the uncropped 16:9 graphite illustration in its recessed gold-bordered frame with its caption bar populated from `<artwork-caption>` (rendered as inline Markdown with linked authors and paper IDs).
+   - **Key Takeaways Box (`.hero-bullets`):** Recessed 3-bullet docket summary rendered from the paper's `<takeaways>` XML block (`- **Label:** Sentence.`), placed directly above `.editorial-prose`.
    - **Rendered Markdown prose (`.editorial-prose`, `max-width: 72ch`):**
      - Body paragraphs at `16px`, `line-height: 1.72`.
      - Standalone bold lead-in paragraphs (`**...**`) styled as `.lead-in` (`color: var(--text); font-weight: 600; margin-top: 22px;`).

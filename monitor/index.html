@@ -194,6 +194,16 @@
     function escapeHtml(s) {
       return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
+    function formatInlineMd(s) {
+      const codes = [];
+      let out = escapeHtml(s).replace(/`([^`]+)`/g, (_, c) => {
+        codes.push(`<code>${c}</code>`);
+        return `\x00C${codes.length - 1}\x00`;
+      });
+      out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      out = out.replace(/\b(P\d{4}R\d+)\b/g, '<a class="paper-id-link" href="https://wg21.org/mailing/2026-12/$1/" target="_blank" rel="noopener">$1</a>');
+      return out.replace(/\x00C(\d+)\x00/g, (_, i) => codes[Number(i)]);
+    }
     function getWgPill(wg) {
       if (wg === 'EWG') return { cls: 'pill-ewg', label: 'EWG' };
       if (wg === 'LEWG') return { cls: 'pill-lewg', label: 'LEWG' };
@@ -273,7 +283,7 @@
               </span>
             </div>
             <h3><a href="${item.mailing}/${item.paperId}/">${escapeHtml(item.headline)}</a></h3>
-            <p>${escapeHtml(item.summary)}</p>
+            <p>${formatInlineMd(item.summary)}</p>
             <div class="archive-row-foot">
               <span>Paper authors: ${formatAuthorLinks(item.authors)}</span>
               <span>Published: ${item.publishedAt}</span>

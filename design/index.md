@@ -71,16 +71,16 @@ All secondary cards (Sub-leads, Mailing Desk, The Wire, Community Wire) remain t
 ### 3. Left Column - The Wire (`.col-wire`)
 
 - **What it is:** Reverse-chronological ticker mixing internal mailing coverage with external C++ community posts.
-- **Data shown:** ~9 compact entries, each with a two-part monospace kicker (including linked `<PAPER_ID>` on mailing entries), serif headline, and clickable author/desk byline (`/people/<slug>/`) + date.
-- **How to get it:** Merge and sort by publication timestamp from cached `MonitorEditorial` records and cached `ExternalFeedItem` records (`isocpp.org` + podcast feeds).
+- **Data shown:** ~9 compact entries, each with a two-part monospace kicker (including linked `<PAPER_ID>` on mailing entries), serif headline (drawn from `<wire-headline>` on mailing entries), and clickable author/desk byline (`/people/<slug>/`) + date.
+- **How to get it:** Merge and sort by publication timestamp from cached `MonitorEditorial` records (using `wire_headline` parsed from `<wire-headline>`) and cached `ExternalFeedItem` records (`isocpp.org` + podcast feeds).
 
 ### 4. Center Column - Lead Story & Sub-Leads (`.hero-box`, `.sublead-grid`)
 
 - **What it is:** Flagship editorial analysis paired with two secondary dispatches directly underneath.
 - **Data shown:**
-  - **Lead Story:** Pills (`Lead Story`, `Synthetic Editorial`, WG pill + `C++29` pill), linked paper ID, title-case serif headline (`font-weight: 600`), uncropped 16:9 graphite artwork with caption underneath (`.hero-media`), summary deck (with any referenced prior revision like `P2688R5` linked to its exact mailing `/mailing/2025-01/P2688R5/`), 3-bullet systems takeaways box (sibling papers like `P4688R0` linked), clickable `Synthetic NB Desk` byline, `Read Full Editorial ->`, and `Primary Paper` link.
-  - **Sub-Lead Cards (2-up):** Top row has WG/vote/editorial pills + linked paper ID on the left and a clickable category link (`/monitor/?category=<slug>`) on the right; below that, serif headline and 1-2 sentence summary (no bottom horizontal rule and no `Read ->` footer).
-- **How to get it:** Source text and YAML metadata from `wg21-news/output/<YYYY-MM>/<P####R#>.md`, with a curation manifest or admin flag pinning the Lead Story and two Sub-Leads per mailing cycle.
+  - **Lead Story:** Pills (`Lead Story`, `Synthetic Editorial`, WG pill + `C++29` pill), linked paper ID, title-case serif headline (`font-weight: 600`), uncropped 16:9 graphite artwork with caption underneath (`.hero-media`, populated from `<artwork-caption>` with inline Markdown + author/paper linking), summary deck (populated from `<summary>`), 3-bullet systems takeaways box (populated from `<takeaways>`), clickable `Synthetic NB Desk` byline, `Read Full Editorial ->`, and `Primary Paper` link.
+  - **Sub-Lead Cards (2-up):** Top row has WG/vote/editorial pills + linked paper ID on the left and a clickable category link (`/monitor/?category=<slug>`) on the right; below that, serif headline and 1-2 sentence `<summary>` rendered with inline Markdown (no bottom horizontal rule and no `Read ->` footer).
+- **How to get it:** Source prose, YAML frontmatter, and the four trailing XML supplement blocks (`<wire-headline>`, `<summary>`, `<takeaways>`, `<artwork-caption>`) from `wg21-news/output/<YYYY-MM>/<P####R#>.md` (schema in `monitor.md`), with a curation manifest or admin flag pinning the Lead Story and two Sub-Leads per mailing cycle.
 
 ### 5. Right Column - Next 2 Meetings & Cons (`#calendar`)
 
@@ -106,7 +106,7 @@ All secondary cards (Sub-leads, Mailing Desk, The Wire, Community Wire) remain t
 ### 8. Shelf 1 - `2026-12` Mailing Desk (`#mailing-desk`)
 
 - **What it is:** Filterable 3-column preview of synthetic journalist paper analyses for the active mailing, headed by Working Group filter pills (`All`, `EWG`, `LEWG`, `CWG / LWG`, `Adopted`) and an AI editorial transparency bar linking to `/monitor/` (`Browse All 134 Editorials ->`) and `/mailing/<YYYY-MM>/`.
-- **Data shown:** Text-only cards matching the Sub-Lead layout: exact `wg21.org` WG/status pills + linked paper ID at top-left, clickable category link (`/monitor/?category=<slug>`) at top-right, serif headline, and 1-2 line summary (no horizontal footer rule or `Read ->`).
+- **Data shown:** Text-only cards matching the Sub-Lead layout: exact `wg21.org` WG/status pills + linked paper ID at top-left, clickable category link (`/monitor/?category=<slug>`) at top-right, serif headline, and `<summary>` rendered with inline Markdown (no horizontal footer rule or `Read ->`).
 - **How to get it:** Slice the top 6-9 curated or newest `MonitorEditorial` rows for the current mailing, enriched with `EvalDocument` / `Mailing.extra` WG tags.
 
 ### 9. Shelf 2 - Community Wire (`#community-wire`)

@@ -113,6 +113,12 @@
 
         
 
+        <ul class="hero-bullets" style="margin-bottom: 20px;">
+          <li><strong>Dual evaluation modes:</strong> <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P0917R5/" target="_blank" rel="noopener">P0917R5</a> pairs eager three-argument overloads for <code>std::simd</code> blends and expression templates with a <code>= default</code> rewrite for lazy scalar conditionals, while giving built-in ternary rules absolute priority to prevent P2600R0 lookup breakage.</li>
+          <li><strong>Defaulted rewrite pitfalls:</strong> Allowing code to take the address of a <code>= default</code> overload demands new ABI symbol mangling across GCC, Clang, MSVC, and EDG, while the prototype&#x27;s <code>static_cast</code> synthesis punches through explicit conversion guards and breaks guaranteed copy elision.</li>
+          <li><strong>Unsettled trait boundaries:</strong> Non-defaulted overloads returning expression-template proxies can leak into <code>std::common_type</code>, and naming <code>std::common_type</code> in a defaulted <code>operator?:</code> return type risks infinite template recursion on unspecialized type pairs.</li>
+        </ul>
+
         <div class="editorial-prose">
           <p>You have to appreciate an author who opens a changelog with &quot;I messed up submission of R4 (submitted the draft), so here&#x27;s a new one.&quot; After seven years on ice, Matthias Kretz brought P0917R5 back to EWG in the December 2026 post-Búzios mailing to tackle the last glaring hole in C++ operator overloading: <code>operator?:</code>. The earlier revision cleared EWG-I back in Belfast in late 2019, then stalled out while Kretz spent years nursing <code>std::simd</code> into C++26 via P1928 and untangling an ugly argument-dependent lookup hazard that threatened to turn overloadable ternary into a silent breaking change. Now he is back for C++29 with a full rewrite, a working GCC trunk branch on Compiler Explorer, and 28 passing test cases.</p>
 <p class="lead-in"><strong>The design splits a thirty-year logjam into two distinct modes instead of waiting for lazy function arguments.</strong></p>

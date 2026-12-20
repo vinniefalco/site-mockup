@@ -113,6 +113,12 @@
 
         
 
+        <ul class="hero-bullets" style="margin-bottom: 20px;">
+          <li><strong>Forwarding-Only Scope Cut:</strong> Restricting <code>universal template</code> parameters to template-argument forwarding avoids expression-parser disambiguation while unblocking <code>std::ranges::to</code> for inline-capacity containers, generic allocator rebinding, and mixed-kind specialization traits.</li>
+          <li><strong>Type Identity and ABI:</strong> Symbolic deferred template arguments turn equal <code>constexpr</code> variables, parenthesized expressions, and integer literals into distinct specialization types while addressing cross-vendor mangling in just two Itanium ABI sentences.</li>
+          <li><strong>Wording and Compiler Gaps:</strong> Untouched R3 wording clashes with R4&#x27;s <code>decltype(auto)</code> and variable-template traits and specifies deferred matching only for partial specializations, while C++26 prerequisite P2841R7 remains partial even in Clang 22.</li>
+        </ul>
+
         <div class="editorial-prose">
           <p>Near the end of P2989R4, mailed on December 15, 2026 after the Búzios meeting, Corentin Jabot and Gašper Ažman tell EWG that they hope to settle design and syntax &quot;in Kona&quot; and urge the committee to advance P2841R0 first so that concepts and variable templates can work as template arguments. Kona was November 2023. P2841R7 was adopted into C++26 at Hagenberg nearly two years ago, and P2989R4&#x27;s own wording already builds on top of it, alongside C++26 reflection&#x27;s splice syntax - even while the prose two pages earlier still quotes 2022&#x27;s P1240R2 and treats reflection as a theoretical future.</p>
 <p>It would be easy to chuckle at the three-year-old zombie paragraphs and set the paper aside. That would be a mistake, because underneath the stale framing sits one of the more disciplined scope cuts Evolution has seen in a while - paired with one genuinely subtle design choice that turns out to be anything but simple.</p>

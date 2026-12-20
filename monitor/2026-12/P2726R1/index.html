@@ -113,6 +113,12 @@
 
         
 
+        <ul class="hero-bullets" style="margin-bottom: 20px;">
+          <li><strong>Protocol and array asymmetry:</strong> Restricting <code>operator[]</code> to <code>std::tuple</code> keeps generic code on <code>std::get</code> for pairs and subranges, while standard arrays implicitly convert <code>std::cw</code> to an integer and turn out-of-bounds constants into runtime undefined behavior.</li>
+          <li><strong>Wording and constraint bugs:</strong> Adding a non-virtual member template to <code>std::tuple</code> preserves shipping toolchain ABIs, yet the proposed three-line specification misses a closing parenthesis, drops <code>noexcept</code>, triggers hard instantiation errors on invalid constant wrappers while accepting booleans and characters, and breaks derived-class forwarding.</li>
+          <li><strong>Narrowed concision and governance:</strong> Replacing P2725&#x27;s literals with P2781R9&#x27;s <code>std::cw</code> trims a fourteen-character <code>std::get</code> call to thirteen, forcing LEWG to revisit Issaquah&#x27;s question of waiting for core-language <code>t[0]</code> indexing via P1045 while debugging uncompiled wording.</li>
+        </ul>
+
         <div class="editorial-prose">
           <p>Count the characters in the opening comparison of Zach Laine&#x27;s P2726R1, which arrived in the December 2026 post-Búzios mailing for LEWG. Calling <code>std::get</code> with a zero index on a tuple takes fourteen characters; subscripting that same tuple with <code>std::cw</code> takes thirteen. You save a single keystroke while keeping the namespace prefix, keeping the angle brackets, and adding square brackets on top.</p>
 <p>Four years ago, the pitch had real teeth. When P2726R0 appeared in November 2022, it rode alongside P2725&#x27;s proposed user-defined literals for integral constants, which let you trim a fourteen-character call down to six. That really did look like Boost.Hana&#x27;s terse tuple indexing. P2725 never happened, C++26 adopted <code>std::cw</code> through P2781R9 instead, and P2726R1 simply runs find-and-replace on the old examples without admitting that most of the advertised concision disappeared in transit.</p>

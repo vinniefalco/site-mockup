@@ -50,7 +50,7 @@ Clean text-only chronological rows (no card thumbnails) with:
   - Left: Mailing pill (`pill-wg21`), Working Group pill (`pill-ewg`, `pill-lewg`, `pill-cwg`, `pill-lwg`, `pill-sg`, or `Plenary` in `pill-wg21`), Disposition pill (`Adopted`, `Forwarded`, `Rejected`, `In Review`), and linked Paper ID (`/mailing/<YYYY-MM>/<PAPER_ID>/`).
   - Right: Clickable Category link (`cat-link`) filtering/navigating to `?category=<slug>`.
 - **Headline:** Georgia serif (`19px`, `font-weight: 600`) opening the editorial (`/monitor/<YYYY-MM>/<PAPER_ID>/` or slide-over drawer).
-- **Summary:** 1-2 sentence editorial lead.
+- **Summary:** 1-2 sentence `<summary>` block rendered with inline Markdown (`code`, `strong`, `em`, and auto-linked `P####R#` IDs).
 - **Footer line:** `Paper authors:` with **every individual author split and linked** to `/people/<slug>/`, plus `Published: YYYY-MM-DD`.
 - **Pagination:** Server-side pagination at 25-50 rows per page once full 130+ paper mailings are loaded.
 
@@ -62,9 +62,11 @@ Clicking any editorial headline in `/monitor/` opens its permanent two-column ar
 
 ---
 
-## 4. `wg21-news` YAML Frontmatter & Ingestion Spec
+## 4. `wg21-news` YAML Frontmatter, Appended XML Supplement & Ingestion Spec
 
-`wg21-news/scripts/generate_mailing.py` (backed by `scripts/frontmatter.py` and `scripts/backfill_frontmatter.py`) emits deterministic YAML frontmatter at the top of every `output/<YYYY-MM>/<P####R#>.md` file:
+`wg21-news/scripts/generate_mailing.py` (backed by `scripts/frontmatter.py`, `scripts/backfill_frontmatter.py`, and `data/write-supplement.md`) writes each `output/<YYYY-MM>/<P####R#>.md` file with three deterministic regions:
+
+1. **Leading YAML Frontmatter** above `# {Title}`:
 
 ```yaml
 ---
@@ -84,6 +86,31 @@ model: gemini-4-neon-1m-high
 ---
 ```
 
-- **Two-stage category assignment:** `scripts/frontmatter.py` computes a deterministic first-pass `category` from target `groups` and `paper_title`; on live runs, the writer agent verifies the suggestion after reading the paper and can override via `<!-- category: <Allowed Category> -->` before `generate_mailing.py` validates against the 10-value taxonomy and attaches frontmatter.
-- **Backfilled corpus:** All 134 existing files in `wg21-news/output/2026-12/` carry this exact validated frontmatter (`python scripts/backfill_frontmatter.py --check`).
-- **Django model (`MonitorEditorial`):** Store `(mailing, paper_id)` unique key, `paper_title`, `paper_authors` (JSON/M2M), `groups` (JSON list), `disposition`, `category`, `wg21_url`, `canonical_url`, `headline`, `summary`, `body_markdown`, `published_at`, `model`, `is_featured_lead`, `is_featured_sublead`, and `debate_rank`.
+2. **Unwrapped Editorial Markdown Body** starting at `# {Title}` and ending at `*YYYY-MM-DD - model*`.
+
+3. **Trailing 4-Tag XML Supplement** appended below `*YYYY-MM-DD - model*` by a fresh post-editorial subagent (`data/write-supplement.md`):
+
+```xml
+<wire-headline>
+P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles
+</wire-headline>
+
+<summary>
+Michael Park's P2688R7 tightens the prefix `match` redesign that won 33-11-2-0-0 EWG consensus in Búzios and begins C++29 core wording around ordinary C++ declarations. Shipping the feature now depends on keeping `<meta>` out of `<type_traits>`, aligning customization traits with library companion P4688R0, and finishing module serialization and normative wording.
+</summary>
+
+<takeaways>
+- **Prefix Syntax Payoff:** Placing contextual `match` up front and reusing ordinary C++ declarations with restricted initialization rules prevents silent `std::variant` conversion hijacking while passing Chromium and LLVM collision audits.
+- **Header and Protocol Drift:** Housing reflection-backed customization traits inside `<type_traits>` risks pulling `<meta>` into freestanding builds, while P2688R7 and library companion P4688R0 already specify incompatible trait hooks and `std::variant` projections.
+- **Runtime and Toolchain Hurdles:** Template-dependent `dynamic_cast` dispatch, residual states that fall through in void matches yet terminate in expressions, in-memory Clang tables that block C++20 module serialization, and unfinished core wording all require resolution before C++29.
+</takeaways>
+
+<artwork-caption>
+Replacing postfix syntax with prefix `match` and ordinary declarations turned Hagenberg's C++26 stall into a 33-11-2-0-0 Búzios consensus, shifting P2688R7's C++29 test to headers, modules, and core wording.
+</artwork-caption>
+```
+
+- **Line-anchored parsing (never XML DOM):** Because `<summary>`, `<takeaways>`, and `<artwork-caption>` carry inline Markdown and raw C++ angle brackets (`<type_traits>`, `<meta>`), extract them with line-anchored regexes (`^<(wire-headline|summary|takeaways|artwork-caption)>[ \t]*\n(.*?)\n</\1>[ \t]*$`, implemented in `wg21-news/scripts/frontmatter.py:split_document`).
+- **Two-stage category assignment:** `scripts/frontmatter.py` computes a deterministic first-pass `category` from target `groups` and `paper_title`; on live runs, the writer agent verifies the suggestion after reading the paper and can override via `<!-- category: <Allowed Category> -->` before `generate_mailing.py` validates against the 10-value taxonomy.
+- **Backfilled corpus:** All 134 files in `wg21-news/output/2026-12/` carry both validated YAML frontmatter and all four trailing XML supplement blocks (`python scripts/backfill_frontmatter.py --mailing 2026-12 --check --require-supplement`).
+- **Django model (`MonitorEditorial`):** Store `(mailing, paper_id)` unique key, `paper_title`, `paper_authors` (JSON/M2M), `groups` (JSON list), `disposition`, `category`, `wg21_url`, `canonical_url`, `headline`, `wire_headline`, `summary`, `takeaways` (JSON list of 3 strings), `artwork_caption`, `body_markdown`, `published_at`, `model`, `is_featured_lead`, `is_featured_sublead`, and `debate_rank`.

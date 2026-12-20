@@ -113,6 +113,12 @@
 
         
 
+        <ul class="hero-bullets" style="margin-bottom: 20px;">
+          <li><strong>Safe Core Adoption:</strong> Adding &quot;0o&quot; and &quot;0O&quot; preserves existing C++ ABI and conforming code while giving MISRA-regulated projects a clear syntax for POSIX permission masks, though WG21 should follow N3353 in ruling out any future plan to reinterpret leading-zero literals as decimal.</li>
+          <li><strong>Toolchain and Liaison Wins:</strong> Clang 21 already accepts &quot;0o&quot; as a C++ extension and GCC 15 and 16 implemented it for C2y pending WG21 action, while the P0085 authors caught a C2y wording gap that spared &quot;000&quot; and secured an SG22 vote urging WG14 to deprecate multi-digit zero literals too.</li>
+          <li><strong>Inverted Library Rebase Claim:</strong> Although <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P0085R5/" target="_blank" rel="noopener">P0085R5</a> predicts <code>std::from_chars</code> will inherit &quot;0o&quot; parsing from <code>std::strtol</code> when C++ rebases onto C2y, <code>std::from_chars</code> accepts only unprefixed digits for an explicit base and will instead require an LWG carve-out rejecting &quot;0o&quot; and &quot;0O&quot; for base 8 alongside &quot;0x&quot; and &quot;0b&quot;.</li>
+        </ul>
+
         <div class="editorial-prose">
           <p>Some WG21 proposals arrive on a fast track backed by a dozen engineers and still stall out. Others wait quietly for a decade, bounce through ISO C, and come back ready to pass. P0085R5, written by CERN&#x27;s Jolly Chen, Axel Naumann, and Michael Jonker and published in the post-Búzios 2026-12 mailing after its November adoption into C++29, belongs firmly to the second category. The original P0085R0 landed all the way back in 2015, sat untouched through three C++ standards, and only woke up in 2025 after WG14 adopted the same idea for C2y in N3353.</p>
 <p>What finally went into the C++29 working draft is refreshingly small and clean. Integer literals can now use &quot;0o&quot; or &quot;0O&quot; as an explicit octal prefix, completing the set alongside &quot;0x&quot; for hexadecimal and C++14&#x27;s &quot;0b&quot; for binary. At the same time, every unprefixed octal literal other than single-digit &quot;0&quot; is now formally deprecated, a feature-test macro marks compiler support, and the specification table for <code>std::filesystem::perms</code> swaps its bare leading-zero constants for explicit &quot;0o&quot; spellings.</p>

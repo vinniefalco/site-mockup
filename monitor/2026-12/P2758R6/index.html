@@ -113,6 +113,12 @@
 
         
 
+        <ul class="hero-bullets" style="margin-bottom: 20px;">
+          <li><strong>Trial Evaluation Hazard:</strong> Promoting a compile-time warning to an error halts evaluation before later runtime operations run, turning a clean dynamic initializer into a build-breaking constant expression.</li>
+          <li><strong>Unnameable Tag Wrappers:</strong> Validating tags through an exposition-only <code>consteval</code> type blocks third-party <code>constexpr</code> wrappers from forwarding tag arguments cleanly, while the proposed tag character set permits empty strings and already diverges from GCC 16.</li>
+          <li><strong>Freestanding Header Coupling:</strong> Moving eight string-view overloads and constrained tag constructors into <code>&lt;debugging&gt;</code> pulls <code>&lt;string_view&gt;</code> and its transitive dependencies into a tiny freestanding C++26 header built for hardware debugger traps.</li>
+        </ul>
+
         <div class="editorial-prose">
           <p>Anyone who has debugged a broken <code>std::format</code> call knows how absurd C++ compile-time error reporting still is. A library detects an invalid format specifier during constant evaluation, has every piece of information needed to explain the mistake, and can only communicate by deliberately crashing the evaluator - calling an undefined non-constexpr helper or letting an exception escape. The user then gets twenty lines of internal library stack frames instead of a single clear sentence.</p>
 <p>Barry Revzin&#x27;s P2758R6, landing in the December 2026 post-Búzios mailing for C++29, takes another serious swing at fixing that. The paper has been traveling through WG21 since early 2023, back when user-generated static assertion messages from P2741R3 were still on the drawing board. Static assertions made C++26, while compile-time printing, warnings, and errors missed the train during wording review. This sixth revision arrives with actual prototype mileage in GCC 16 and a Clang fork, and Revzin uses that experience to make three substantial design changes from P2758R5: turning the error function into a non-returning <code>consteval</code> call, rewriting the core specification around evaluations that halt immediately on error, and relocating the entire API out of the type-traits header into <code>&lt;debugging&gt;</code>.</p>

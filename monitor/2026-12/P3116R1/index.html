@@ -113,6 +113,12 @@
 
         
 
+        <ul class="hero-bullets" style="margin-bottom: 20px;">
+          <li><strong>Braced list conversions:</strong> Copy-list-initialization has implicitly converted braced lists through non-<code>explicit</code> zero-argument and multi-argument constructors since C++11, which is why nullary <code>explicit</code> enforces tag safety at compile time and why P1976R2 made two-argument fixed-extent <code>std::span</code> constructors conditionally <code>explicit</code> to prevent undefined behavior.</li>
+          <li><strong>Generic wrapper constructors:</strong> Vocabulary wrappers such as <code>std::pair</code>, tuples, <code>std::optional</code>, and expected types rely on conditional <code>explicit</code> across nullary, unary, and multi-argument constructors to mirror their wrapped types, making conditional <code>explicit</code> guidance essential for any workable SD-9 policy.</li>
+          <li><strong>Testable conversion criteria:</strong> Replacing P1655R0&#x27;s four concrete checks for data preservation, low cost, non-throwing execution, and memory safety with <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3116R1/" target="_blank" rel="noopener">P3116R1</a>&#x27;s &quot;fundamentally the same&quot; phrasing violates P2267R1&#x27;s clarity bar and leaves everyday string, view, and pointer conversions open to debate.</li>
+        </ul>
+
         <div class="editorial-prose">
           <p>Reading P3116R1 in the December 2026 mailing feels like opening a time capsule from two and a half years ago. Zach Laine&#x27;s paper proposes a Library Evolution policy on when to mark standard library constructors and conversion operators <code>explicit</code>, intended for standing document SD-9. It still opens by calling P2267R1 &quot;recently-adopted&quot; even though LEWG adopted that framework in late 2023, still reports the exact same 721-hit count of <code>explicit</code> across the library clauses from February 2024 as if three years of C++26 additions never happened, and even invites the LEWG chairs to consider polling whether copy and move constructors should stay non-<code>explicit</code>.</p>
 <p>LEWG already took that poll in St. Louis in June 2024. It passed 15 to 0 with four weakly in favor and one neutral, and yet P3116R1 neither records the outcome nor adds it to the proposed SD-9 text.</p>

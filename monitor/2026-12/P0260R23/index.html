@@ -113,6 +113,12 @@
 
         
 
+        <ul class="hero-bullets" style="margin-bottom: 20px;">
+          <li><strong>Unverified Normative Wording:</strong> Zero-argument emplace requirements reject non-default-constructible elements, missing opt-in tags and <code>noexcept</code> qualifiers break concept satisfaction on the bounded queue, and async adaptors query stop tokens from sender attributes instead of receiver environments.</li>
+          <li><strong>Premature Status Enumerator:</strong> Welding non-blocking calls and <code>std::execution</code> senders into one bounded queue introduces a permanent busy-async status that permits indefinite producer starvation while <a class="paper-id-link" href="https://wg21.org/mailing/2026-12/P3669R5/" target="_blank" rel="noopener">P3669R5</a> is already addressing non-blocking scheduling for C++29.</li>
+          <li><strong>Embedded Workload Mismatch:</strong> Mandating sender support pulls <code>&lt;execution&gt;</code>, intrusive waiter lists, and stop-callback plumbing into the bounded queue while omitting freestanding support and forcing embedded callers to write custom allocators for static storage.</li>
+        </ul>
+
         <div class="editorial-prose">
           <p>Nearly fifteen years into its life on the C++ committee, the concurrent queue proposal has reached a strange milestone. P0260R23, authored by Detlef Vollmann, Lawrence Crowl, Chris Mysen, and Gor Nishanov for the December 2026 post-Búzios mailing, traces its lineage back to N3353 in January 2012 and has now cycled through twenty-four numbered revisions under its current paper ID. Yet open the document to its review checklist and you find two unresolved design questions still waiting on LEWG, followed by an LWG wording review section whose remaining-work list consists of a single word: &quot;all.&quot; Worse, the paper&#x27;s sole concrete class does not even satisfy the concepts that the same paper asserts it models.</p>
 <p>That is not a cheap shot at an early draft. Every systems programmer who has written a thread pool or a producer-consumer pipeline in C++ knows why a standard concurrent queue has been on the wish list since C++11. Standard sequential deques hand out references to internal elements, which cannot be synchronized safely across threads. Moving to value-based push and pop operations with a built-in close signal - so waiting threads wake up cleanly without leaking condition variables into user code - has been sound engineering since 2012.</p>
