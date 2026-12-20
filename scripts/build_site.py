@@ -252,7 +252,6 @@ SCHEDULED_TALK_LENSES: tuple[tuple[str, str], ...] = (
     ("national-body", "National Body"),
     ("cpp-user", "Working C++ Dev"),
     ("student", "Student"),
-    ("reddit", "Reddit"),
 )
 
 
@@ -1512,7 +1511,7 @@ CONFERENCES_CATALOG: tuple[dict[str, Any], ...] = (
         "summary": "Flagship North American C++ conference operated by the Standard C++ Foundation in Aurora, Colorado, supplying dozens of recorded sessions across Back to Basics, Tooling, and WG21 tracks.",
         "exposition": (
             "Operated by the Standard C++ Foundation in Aurora, Colorado, CppCon 2026 gathered over a thousand attendees and six concurrent tracks in September 2026 just ahead of the October ISO/IEC 14882 enquiry ballot close. Its YouTube archive represents the largest annual release of recorded C++ talks in the ecosystem.\n\n"
-            "As individual CppCon 2026 sessions clear source verification, The WG21 Monitor schedules them lazily across National Body, Working C++ Dev, Student, and Reddit lenses."
+            "As individual CppCon 2026 sessions clear source verification, The WG21 Monitor schedules them lazily across National Body, Working C++ Dev, and Student lenses."
         ),
     },
 )
@@ -3183,10 +3182,25 @@ def _render_talk_review_html(
     hero_media_html = ""
     if rv["artwork"]:
         cap_html = fmt.format_inline(rv["artworkCaption"], rel_prefix=rel_prefix, link_people=True)
+        yt_link_cap = (
+            f' <a href="{esc(rv["canonicalUrl"])}" target="_blank" rel="noopener">Watch on YouTube &nearr;</a>'
+            if rv["canonicalUrl"]
+            else ""
+        )
+        if rv["videoId"]:
+            media_inner = (
+                f'<div class="video-poster-wrap" id="talkVideoWrap" data-video-id="{esc(rv["videoId"])}">'
+                f'<img src="{rel_prefix}{esc(rv["artwork"])}" alt="{esc(rv["artworkAlt"])}">'
+                f'<button class="video-play-btn" id="talkPlayBtn" type="button" aria-label="Play YouTube video inline">'
+                f'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+                f'<span>Play Video</span></button></div>'
+            )
+        else:
+            media_inner = f'<img src="{rel_prefix}{esc(rv["artwork"])}" alt="{esc(rv["artworkAlt"])}">'
         hero_media_html = (
             f'<div class="hero-media" style="margin-bottom: 20px;">'
-            f'<img src="{rel_prefix}{esc(rv["artwork"])}" alt="{esc(rv["artworkAlt"])}">'
-            f'<div class="hero-caption">{cap_html} <button class="feedback-trigger" type="button" data-feedback-target="{esc(t_slug)} ({esc(rv["lensLabel"])}) - Thumbnail &amp; Caption" title="Report issue on this thumbnail or caption">Feedback</button></div>'
+            f'{media_inner}'
+            f'<div class="hero-caption">{cap_html}{yt_link_cap} <button class="feedback-trigger" type="button" data-feedback-target="{esc(t_slug)} ({esc(rv["lensLabel"])}) - Thumbnail &amp; Caption" title="Report issue on this thumbnail or caption">Feedback</button></div>'
             f"</div>"
         )
 
@@ -3368,6 +3382,22 @@ def _render_talk_review_html(
       btn.addEventListener('click', () => {{
         const open = body.classList.toggle('open');
         btn.textContent = open ? 'Hide Transcript' : 'Show Transcript';
+      }});
+    }})();
+    (function() {{
+      const wrap = document.getElementById('talkVideoWrap');
+      const playBtn = document.getElementById('talkPlayBtn');
+      if (!wrap || !playBtn) return;
+      playBtn.addEventListener('click', () => {{
+        const vid = wrap.dataset.videoId;
+        if (!vid) return;
+        const ifr = document.createElement('iframe');
+        ifr.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1';
+        ifr.title = 'YouTube video player';
+        ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        ifr.allowFullscreen = true;
+        wrap.innerHTML = '';
+        wrap.appendChild(ifr);
       }});
     }})();
   </script>
@@ -3664,7 +3694,7 @@ def write_conference_and_talk_pages(
         <div>
           <div class="archive-eyebrow">CONFERENCES TRACK &middot; EVENTS &amp; MULTI-LENS PRESENTATION REVIEWS</div>
           <h1 class="archive-title">Conferences &amp; Talks</h1>
-          <p class="archive-sub">Coverage of major C++ conferences alongside fact-checked presentation reviews. Each talk is ingested once and reviewed lazily over time through multiple reader lenses (National Body, Working C++ Dev, Student, and Reddit).</p>
+          <p class="archive-sub">Coverage of major C++ conferences alongside fact-checked presentation reviews. Each talk is ingested once and reviewed lazily over time through multiple reader lenses (National Body, Working C++ Dev, and Student).</p>
         </div>
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
           <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>

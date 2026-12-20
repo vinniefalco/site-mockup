@@ -92,7 +92,7 @@
 
     <div class="editorial-layout">
       <article class="editorial-article">
-        <div class="lens-bar" aria-label="Reader lens switcher"><span class="lens-bar-label">Reader Lens:</span><a class="lens-tab active" href="../../../talks/pusz-why-great-cpp-libraries-fail/national-body/">National Body</a><span class="lens-tab queued" title="Scheduled lazily for a future 08:00 AM PT release cycle">Working C++ Dev &middot; Scheduled</span><span class="lens-tab queued" title="Scheduled lazily for a future 08:00 AM PT release cycle">Student &middot; Scheduled</span><span class="lens-tab queued" title="Scheduled lazily for a future 08:00 AM PT release cycle">Reddit &middot; Scheduled</span></div>
+        <div class="lens-bar" aria-label="Reader lens switcher"><span class="lens-bar-label">Reader Lens:</span><a class="lens-tab active" href="../../../talks/pusz-why-great-cpp-libraries-fail/national-body/">National Body</a><span class="lens-tab queued" title="Scheduled lazily for a future 08:00 AM PT release cycle">Working C++ Dev &middot; Scheduled</span><span class="lens-tab queued" title="Scheduled lazily for a future 08:00 AM PT release cycle">Student &middot; Scheduled</span></div>
 
         <div class="card-meta-row" style="margin-bottom: 6px;">
           <div class="card-meta-left">
@@ -119,7 +119,7 @@
           <button class="feedback-trigger" type="button" data-feedback-target="pusz-why-great-cpp-libraries-fail (National Body) - Talk Review" title="Report issue on this talk review">Feedback</button>
         </div>
 
-        <div class="hero-media" style="margin-bottom: 20px;"><img src="../../../assets/talks/pusz-why-great-cpp-libraries-fail.jpg" alt="Meeting C++ 2026 keynote title slide showing bronze gears inside a profile silhouette alongside speaker Mateusz Pusz at the Berlin lectern."><div class="hero-caption"><a class="person-link" href="../../../people/mateusz-pusz/">Mateusz Pusz</a> opens Meeting C++ 2026 in Berlin days after WG21 Buzios with an eleven-point playbook drawn from eight years maintaining <code>mp-units</code> and <a class="paper-id-link" href="https://wg21.link/p3045r10" target="_blank" rel="noopener">P3045R10</a>. <button class="feedback-trigger" type="button" data-feedback-target="pusz-why-great-cpp-libraries-fail (National Body) - Thumbnail &amp; Caption" title="Report issue on this thumbnail or caption">Feedback</button></div></div>
+        <div class="hero-media" style="margin-bottom: 20px;"><div class="video-poster-wrap" id="talkVideoWrap" data-video-id="BgAnBrGb5Lw"><img src="../../../assets/talks/pusz-why-great-cpp-libraries-fail.jpg" alt="Meeting C++ 2026 keynote title slide showing bronze gears inside a profile silhouette alongside speaker Mateusz Pusz at the Berlin lectern."><button class="video-play-btn" id="talkPlayBtn" type="button" aria-label="Play YouTube video inline"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play Video</span></button></div><div class="hero-caption"><a class="person-link" href="../../../people/mateusz-pusz/">Mateusz Pusz</a> opens Meeting C++ 2026 in Berlin days after WG21 Buzios with an eleven-point playbook drawn from eight years maintaining <code>mp-units</code> and <a class="paper-id-link" href="https://wg21.link/p3045r10" target="_blank" rel="noopener">P3045R10</a>. <a href="https://www.youtube.com/watch?v=BgAnBrGb5Lw" target="_blank" rel="noopener">Watch on YouTube &nearr;</a> <button class="feedback-trigger" type="button" data-feedback-target="pusz-why-great-cpp-libraries-fail (National Body) - Thumbnail &amp; Caption" title="Report issue on this thumbnail or caption">Feedback</button></div></div>
         <ul class="hero-bullets" style="margin-bottom: 20px;"><li><strong>Hospitality in Production:</strong> Seeded GitHub Actions matrix sampling, prebuilt dev containers, ProperDocs and MrDocs guides, and pinned Compiler Explorer links directly address the build friction keeping 56.5% of C++ teams compiling third-party source in-tree.</li><li><strong>Adoption Versus Maintenance:</strong> Across 5,836 commits since 2018, Pusz wrote 5,299 commits (90.8%) and 90 of the last 100, showing that C++20-to-C++26 portability macros and <code>static_assert</code> metaprogramming lower consumer friction while raising contributor barriers.</li><li><strong>Toolchain and Stagecraft Lessons:</strong> Unbackported Clang 19 and Clang 22 bugs knocked out two LLVM streams and Apple Clang 17.0, while a 123-minute runtime ended in a sharp Q&amp;A clash over whether every dependency is a burden.</li></ul>
 
         <div class="editorial-prose">
@@ -770,6 +770,22 @@
       btn.addEventListener('click', () => {
         const open = body.classList.toggle('open');
         btn.textContent = open ? 'Hide Transcript' : 'Show Transcript';
+      });
+    })();
+    (function() {
+      const wrap = document.getElementById('talkVideoWrap');
+      const playBtn = document.getElementById('talkPlayBtn');
+      if (!wrap || !playBtn) return;
+      playBtn.addEventListener('click', () => {
+        const vid = wrap.dataset.videoId;
+        if (!vid) return;
+        const ifr = document.createElement('iframe');
+        ifr.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1';
+        ifr.title = 'YouTube video player';
+        ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        ifr.allowFullscreen = true;
+        wrap.innerHTML = '';
+        wrap.appendChild(ifr);
       });
     })();
   </script>
