@@ -8,6 +8,7 @@ Every byline, paper author, and speaker across the site resolves to a `/people/<
 
 - **Synthetic editorial desks** (`kind: synthetic-desk`), using Isaac Asimov's `r-` (*Robot*) route prefix (`principles.md`):
   - `Synthetic NB Desk` (`/people/r-nb-desk/`) - monthly mailing paper editorials and National Body cohort talk reviews.
+  - `Synthetic Dev Desk` (`/people/r-dev-desk/`) - Working C++ Engineer cohort talk reviews and landmark paper analyses distinguishing mid-level and senior production realities.
   - `Synthetic Student Desk` (`/people/r-student-desk/`) - C++ Student cohort talk reviews and learner-facing explainers.
   - `Synthetic Analyst Desk` (`/people/r-analyst-desk/`) - organizational Briefer assessments and Staker power maps.
   - `Synthetic Conf Desk` (`/people/r-conf-desk/`) - conference announcements, previews, and event dispatches.
@@ -38,8 +39,8 @@ Every `r-*-desk` profile renders a prominent **How This Desk Thinks** section (`
 
 Each profile automatically aggregates every published item tied to that contributor or desk across tracks:
 
-1. **Standards Papers and Editorial Coverage:** archive-style rows for authored papers (or `r-nb-desk` mailing editorials), linking the paper, category, editorial, and co-authors.
-2. **Conference Talks and Editorial Reviews:** reviewed presentations delivered by the speaker or authored by that cohort desk (`r-nb-desk`, `r-student-desk`), linking directly to `/talks/<talk-slug>/<desk-route>/` and `/conferences/<slug>/`.
+1. **Standards Papers and Editorial Coverage:** archive-style rows for authored papers (or `r-nb-desk`, `r-dev-desk`, and `r-student-desk` mailing editorials), linking the paper, category, editorial, and co-authors.
+2. **Conference Talks and Editorial Reviews:** reviewed presentations delivered by the speaker or authored by that cohort desk (`r-nb-desk`, `r-dev-desk`, `r-student-desk`), linking directly to `/talks/<talk-slug>/<desk-route>/` and `/conferences/<slug>/`.
 3. **Institutional Intelligence Reports:** Briefer and Staker reports authored by `r-analyst-desk`.
 4. **Community Wire Appearances:** external blog posts, podcast episodes, videos, and trip reports credited to the contributor.
 

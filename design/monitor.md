@@ -25,9 +25,9 @@ Archive rows stay text-only so large mailings scan quickly (paginated at 25 to 5
 
 ## 3. Upstream `wg21-news` Editorial File Contract
 
-Each source file at `wg21-news/output/<YYYY-MM>/<PAPER_ID>.md` has three ordered sections:
+Each source file at `wg21-news/output/<YYYY-MM>/<PAPER_ID>.md` (for default `r-nb-desk` coverage) or `wg21-news/output/<YYYY-MM>/<PAPER_ID>.<desk-route>.md` (for additional cohort-desk coverage via `--desk cpp-dev` or `--desk student`) has three ordered sections:
 
-1. YAML frontmatter above `# {Title}` with paper ID, mailing month, paper title, author list, target groups, disposition, category (from the ten values above), `wg21.org` and `open-std.org` URLs, publication date, model identifier, and optional artwork path and alt text.
+1. YAML frontmatter above `# {Title}` with paper ID, mailing month, optional `desk_slug` and `desk_route` (defaulting to `r-nb-desk` / `national-body`), paper title, author list, target groups, disposition, category (from the ten values above), `wg21.org` and `open-std.org` URLs, publication date, model identifier, and optional artwork path and alt text (shared across desks on the same paper).
 2. Editorial Markdown body opening with `# {Title}` and ending directly on the final prose paragraph. The site attaches the synthetic-persona disclaimer and date-and-model colophon at render time.
 3. Four line-anchored XML supplement blocks appended after the prose (`<wire-headline>`, `<summary>`, `<takeaways>`, and `<artwork-caption>`). Because summaries and takeaways contain inline Markdown and C++ angle brackets like `<type_traits>`, parsers extract these blocks with line-anchored regular expressions rather than an XML DOM parser.
 

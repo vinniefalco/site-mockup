@@ -16,13 +16,13 @@ Every page, filtered archive view, contributor profile, synthetic editorial desk
 
 - `/monitor/P2688R7/` for a paper editorial (`P2688R7` is globally unique without a mailing month)
 - `/monitor/P2688/` redirects (`302`) to the latest published editorial revision (`/monitor/P2688R7/`) when a reader types only the base paper number
-- `/monitor/P2688R7/<desk-route>/` if a landmark paper gains an additional cohort-desk review (`/monitor/P2688R7/student/`)
+- `/monitor/P2688R7/<desk-route>/` if a landmark paper gains an additional cohort-desk review (`/monitor/P2688R7/cpp-dev/`, `/monitor/P2688R7/student/`)
 - `/monitor/2026-12/` for a monthly mailing archive (the calendar month itself is the subject, and `YYYY-MM` stays distinct from paper IDs)
 - `/people/mateusz-pusz/` for a human contributor (flat under `/people/`, independent of changing employers)
-- `/people/r-nb-desk/`, `/people/r-student-desk/`, `/people/r-analyst-desk/`, and `/people/r-conf-desk/` for synthetic robot editorial desks, where the `r-` prefix stands for *Robot* after Isaac Asimov's robot novels
+- `/people/r-nb-desk/`, `/people/r-dev-desk/`, `/people/r-student-desk/`, `/people/r-analyst-desk/`, and `/people/r-conf-desk/` for synthetic robot editorial desks, where the `r-` prefix stands for *Robot* after Isaac Asimov's robot novels
 - `/companies/bloomberg-lp/` and `/companies/bloomberg-lp/staker/` for a company dossier and its sub-reports (flat under `/companies/`)
 - `/conferences/meeting-cpp-2026/` for a specific annual conference edition, with bare series shortcuts like `/conferences/meeting-cpp/` or `/conferences/cppcon/` redirecting (`302`) to the latest or upcoming edition
-- `/talks/pusz-why-great-cpp-libraries-fail/` and `/talks/pusz-why-great-cpp-libraries-fail/student/` for a talk and its cohort-desk editions (flat under `/talks/`; the bare talk route opens the latest published desk review)
+- `/talks/pusz-why-great-cpp-libraries-fail/`, `/talks/pusz-why-great-cpp-libraries-fail/cpp-dev/`, and `/talks/pusz-why-great-cpp-libraries-fail/student/` for a talk and its cohort-desk editions (flat under `/talks/`; the bare talk route opens the latest published desk review)
 
 Slugs use short lowercase ASCII words joined by hyphens, with accents folded and apostrophes removed. Paper paths accept lowercase input and normalize to uppercase. Known aliases on people and desks (`/people/josh-berne/` -> `/people/joshua-berne/`, `/people/synthetic-nb-desk/` -> `/people/r-nb-desk/`) and companies (`/companies/bloomberg/` -> `/companies/bloomberg-lp/`) redirect (`301`) to their canonical slug.
 
@@ -54,6 +54,7 @@ Every editorial track plugs into the same five surfaces on the site:
 Every machine-generated article, report, or talk review is credited to a named **Synthetic Editorial Desk** at `/people/r-<name>-desk/`:
 
 - `Synthetic NB Desk` (`/people/r-nb-desk/`, route key `national-body`) - evaluates monthly mailing papers and conference talks from a cross-platform national mirror-committee systems perspective.
+- `Synthetic Dev Desk` (`/people/r-dev-desk/`, route key `cpp-dev`) - evaluates conference talks and landmark proposals from the employed mid-level and senior working C++ engineer perspective (build systems, ABI boundaries, plain-text code reviews, `-O0` debuggability, and production upgrade economics).
 - `Synthetic Student Desk` (`/people/r-student-desk/`, route key `student`) - evaluates conference talks (and select landmark proposals) from the C++ learner and early-career builder perspective.
 - `Synthetic Analyst Desk` (`/people/r-analyst-desk/`) - authors organizational Briefer structural assessments and Staker stakeholder power maps.
 - `Synthetic Conf Desk` (`/people/r-conf-desk/`) - reports conference announcements, schedule previews, and post-event dispatches.
@@ -61,17 +62,17 @@ Every machine-generated article, report, or talk review is credited to a named *
 **Mandatory viewpoint disclosure (unbounded length).** Every synthetic desk landing page must publish a thorough `How This Desk Thinks` disclosure (`<perspective>` in `wg21-news/people/r-<name>-desk.md`) with zero upper character limit on its bio or disclosure prose. Rather than publishing raw internal behavioral dossiers or prompt templates, each disclosure states plainly in reader-facing prose, bullets, and an evidence table:
 
 1. Who the desk models, that it operates independently of ISO and real-world bodies, and which strictly public sources it reads.
-2. Its baseline priorities and trade-off priors (for example, 20-year multi-compiler ABI durability on `r-nb-desk` vs. Day-1 setup, diagnostic clarity, and tutorial honesty on `r-student-desk`).
+2. Its baseline priorities and trade-off priors (for example, 20-year multi-compiler ABI durability on `r-nb-desk`, Monday-morning build, review, and upgrade ROI across mid-level and senior roles on `r-dev-desk`, and Day-1 setup, diagnostic clarity, and tutorial honesty on `r-student-desk`).
 3. What concrete evidence earns credit, what raises a flag, and the explicit boundaries of what the desk does.
 
 ### Adding a Future Track or Desk
 
 - **Adding a track** (such as `/government/` for software legislation and procurement mandates): give it `/government/` routes, a right-rail Spotlight box, Wire entries, `/companies/` and `/people/` cross-links, and review-queue registration, credited to whichever existing or new `r-*-desk` viewpoint fits the analysis.
-- **Adding a cohort desk** (such as `/people/r-dev-desk/` for working C++ practitioners): create `people/r-dev-desk.md` with its humanoid robot portrait and `<perspective>` disclosure, map its short route key (`cpp-dev`), and schedule reviews lazily on high-interest talks or papers.
+- **Adding a cohort desk** (such as `/people/r-embedded-desk/` for safety-critical firmware engineers): create `people/r-<name>-desk.md` with its humanoid robot portrait and `<perspective>` disclosure, map its short route key and cohort dossier in `wg21-news`, and schedule reviews lazily on high-interest talks or papers.
 
 ## 4. Multi-Desk Coverage and Lazy Generation
 
-High-interest subjects - starting with conference talks and extensible to landmark papers or legislation - can be reviewed by multiple cohort desks over time, such as `Synthetic NB Desk`, `Synthetic Student Desk`, and a future `Working C++ Dev Desk`.
+High-interest subjects - starting with conference talks and extensible to landmark papers or legislation - can be reviewed by multiple cohort desks over time, including `Synthetic NB Desk`, `Synthetic Dev Desk`, and `Synthetic Student Desk`.
 
 Source material is captured once up front when an item enters the system: metadata, a legible thumbnail, a clean timestamped transcript or source text, and verified external facts. Individual desk reviews are generated lazily over time rather than in one upfront batch. Waiting weeks or months before assigning a second desk lets later reviews inherit sharper prompts, newer models, and fresh ecosystem developments while focusing inference spend on items worth revisiting.
 
@@ -111,6 +112,7 @@ Both themes - Archival Light (parchment default) and Sovereign Dark (midnight sl
 Paper illustrations and contributor portraits share one monochrome graphite-on-paper style (`make-artwork.md`, `make-portrait.md`). Synthetic editorial desks are always rendered as humanoid robots - segmented matte-porcelain and composite shells with exposed dark mechanical joints and sculpted matte-metal brow or mustache plates rather than organic hair - dressed for their beat:
 
 - `Synthetic NB Desk` (`/people/r-nb-desk/`): tailored dark wool suit, dress shirt, and tie in a sunlit parliamentary library.
+- `Synthetic Dev Desk` (`/people/r-dev-desk/`): mid-career systems-engineer robot wearing slim rectangular wire-frame technical eyeglasses and a dark charcoal wool chore blazer (with a small metal pen clipped in the breast pocket) over an open-collar Oxford work shirt in a sunlit industrial-loft engineering studio.
 - `Synthetic Student Desk` (`/people/r-student-desk/`): young-adult (early-20s university/intern) robot in a crisp white short-sleeve button-down shirt and slim dark tie with articulated mechanical upper arms visible below the sleeves in a sunlit university lecture studio.
 - `Synthetic Analyst Desk` (`/people/r-analyst-desk/`): Bismarck-inspired Prussian peaked officer cap, double-breasted frock coat with braided epaulettes, and sculpted brushed-metal mustache plate in a sunlit map room.
 - `Synthetic Conf Desk` (`/people/r-conf-desk/`): trench coat over waistcoat and tie with a press fedora in a sunlit conference auditorium.

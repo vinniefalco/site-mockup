@@ -60,23 +60,7 @@ def verify_all(news_root: Path, site_root: Path) -> int:
 
     errors: list[str] = []
 
-    # 1. Verify wg21-news editorials and 16:9 artworks
-    ed_files = sorted((news_root / "output").glob("*/*.md"))
-    if not ed_files:
-        errors.append("Zero editorial markdown files found in wg21-news/output/")
-    for md_path in ed_files:
-        raw = md_path.read_text(encoding="utf-8")
-        try:
-            meta, _ = validate_frontmatter_document(raw, require_supplement=True, require_artwork=True)
-            img_path = md_path.parent / str(meta["artwork"])
-            with Image.open(img_path) as im:
-                w, h = im.size
-                if im.format != "JPEG" or abs((w / float(h)) - (16.0 / 9.0)) > 0.15:
-                    errors.append(f"Invalid artwork dimensions/format on {img_path}: {im.format} {w}x{h}")
-        except Exception as exc:
-            errors.append(f"Editorial validation failed ({md_path.name}): {exc}")
-
-    # 2. Verify wg21-news people records, synthetic desk disclosures, and 1:1 portraits
+    # 1. Verify wg21-news people records, synthetic desk disclosures, and 1:1 portraits
     people_dir = news_root / "people"
     person_files = sorted(people_dir.glob("*.md"))
     synthetic_desks: set[str] = set()
@@ -96,6 +80,28 @@ def verify_all(news_root: Path, site_root: Path) -> int:
                         errors.append(f"Invalid portrait dimensions/format on {img_path}: {im.format} {w}x{h}")
         except Exception as exc:
             errors.append(f"Person validation failed ({p_path.name}): {exc}")
+
+    # 2. Verify wg21-news editorials and 16:9 artworks (including optional .<desk-route>.md variants)
+    ed_files = sorted((news_root / "output").glob("*/*.md"))
+    if not ed_files:
+        errors.append("Zero editorial markdown files found in wg21-news/output/")
+    for md_path in ed_files:
+        raw = md_path.read_text(encoding="utf-8")
+        is_alt_desk = "." in md_path.stem
+        try:
+            meta, _ = validate_frontmatter_document(raw, require_supplement=True, require_artwork=not is_alt_desk)
+            ed_desk = str(meta.get("desk_slug") or "")
+            if ed_desk and ed_desk not in synthetic_desks:
+                errors.append(f"Editorial {md_path.name}: desk_slug {ed_desk!r} does not match a verified synthetic-desk in people/")
+            art_val = str(meta.get("artwork") or "")
+            if art_val:
+                img_path = md_path.parent / art_val
+                with Image.open(img_path) as im:
+                    w, h = im.size
+                    if im.format != "JPEG" or abs((w / float(h)) - (16.0 / 9.0)) > 0.15:
+                        errors.append(f"Invalid artwork dimensions/format on {img_path}: {im.format} {w}x{h}")
+        except Exception as exc:
+            errors.append(f"Editorial validation failed ({md_path.name}): {exc}")
 
     # 2b. Verify wg21-news talks, desk_slug links, 16:9 thumbnails, and transcripts
     talks_dir = news_root / "talks"

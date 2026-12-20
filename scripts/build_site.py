@@ -204,11 +204,20 @@ def load_news_corpus(news_root: Path) -> tuple[list[dict[str, Any]], dict[str, d
                 if pu not in priority_order:
                     priority_order.append(pu)
 
+        route_to_default_desk = {rk: (d_sl, d_nm) for rk, d_sl, d_nm in EDITORIAL_TALK_DESKS}
         month_items: list[dict[str, Any]] = []
+        alt_by_paper: dict[str, list[dict[str, Any]]] = {}
         for md_path in sorted(m_dir.glob("*.md")):
             raw_doc = md_path.read_text(encoding="utf-8")
             meta, body, supp = split_document(raw_doc)
+            stem_parts = md_path.stem.split(".", 1)
             pid = str(meta["paper_id"]).strip().upper()
+            inferred_route = stem_parts[1].strip().lower() if len(stem_parts) > 1 else "national-body"
+            desk_route = str(meta.get("desk_route") or inferred_route).strip().lower()
+            default_d_sl, default_d_nm = route_to_default_desk.get(desk_route, ("r-nb-desk", "Synthetic NB Desk"))
+            raw_desk_slug = str(meta.get("desk_slug") or default_d_sl).strip()
+            desk_slug = alias_to_slug.get(raw_desk_slug, raw_desk_slug)
+            desk_name = people_by_slug[desk_slug]["name"] if desk_slug in people_by_slug else default_d_nm
             cat_label = str(meta["category"]).strip()
             cat_slug = CATEGORY_SLUGS.get(cat_label, slugify(cat_label))
             disp_raw = str(meta.get("disposition") or "in-review").strip().lower()
@@ -228,37 +237,57 @@ def load_news_corpus(news_root: Path) -> tuple[list[dict[str, Any]], dict[str, d
             clean_takeaways = [re.sub(r"^-\s+", "", ln) for ln in raw_takeaways]
 
             art_rel = str(meta.get("artwork") or "").strip()
+            if not art_rel and (m_dir / "images" / f"{pid}.jpg").is_file():
+                art_rel = f"images/{pid}.jpg"
             has_art = bool(art_rel and (m_dir / art_rel).is_file())
             site_art_rel = f"assets/artwork/{pid.lower()}-artwork.jpg" if has_art else ""
+            is_primary = len(stem_parts) == 1 and desk_route == "national-body"
+            ed_href = f"monitor/{pid}/" if is_primary else f"monitor/{pid}/{desk_route}/"
 
-            month_items.append(
-                {
-                    "paperId": pid,
-                    "mailing": m_id,
-                    "paperTitle": str(meta.get("paper_title") or pid),
-                    "authors": canon_authors,
-                    "authorSlugs": author_slugs,
-                    "groups": [str(g) for g in (meta.get("groups") or ["WG21"])],
-                    "disposition": disp_key,
-                    "dispositionLabel": disp_label,
-                    "dispositionClass": disp_cls,
-                    "category": cat_slug,
-                    "categoryLabel": cat_label,
-                    "wg21Url": str(meta.get("wg21_url") or f"https://wg21.org/mailing/{m_id}/{pid}/"),
-                    "canonicalUrl": str(meta.get("canonical_url") or ""),
-                    "publishedAt": str(meta.get("published_at") or ""),
-                    "model": str(meta.get("model") or ""),
-                    "headline": extract_headline(body),
-                    "wireHeadline": supp.get("wire-headline") or extract_headline(body),
-                    "summary": supp.get("summary") or "",
-                    "takeaways": clean_takeaways,
-                    "artworkCaption": supp.get("artwork-caption") or "",
-                    "artwork": site_art_rel,
-                    "artworkAlt": str(meta.get("artwork_alt") or f"Graphite editorial illustration for {pid}"),
-                    "srcArtworkPath": str((m_dir / art_rel).resolve()) if has_art else "",
-                    "bodyMarkdown": body,
-                }
+            item_rec = {
+                "paperId": pid,
+                "mailing": m_id,
+                "deskSlug": desk_slug,
+                "deskRoute": desk_route,
+                "deskName": desk_name,
+                "isPrimaryDesk": is_primary,
+                "editorialHref": ed_href,
+                "paperTitle": str(meta.get("paper_title") or pid),
+                "authors": canon_authors,
+                "authorSlugs": author_slugs,
+                "groups": [str(g) for g in (meta.get("groups") or ["WG21"])],
+                "disposition": disp_key,
+                "dispositionLabel": disp_label,
+                "dispositionClass": disp_cls,
+                "category": cat_slug,
+                "categoryLabel": cat_label,
+                "wg21Url": str(meta.get("wg21_url") or f"https://wg21.org/mailing/{m_id}/{pid}/"),
+                "canonicalUrl": str(meta.get("canonical_url") or ""),
+                "publishedAt": str(meta.get("published_at") or ""),
+                "model": str(meta.get("model") or ""),
+                "headline": extract_headline(body),
+                "wireHeadline": supp.get("wire-headline") or extract_headline(body),
+                "summary": supp.get("summary") or "",
+                "takeaways": clean_takeaways,
+                "artworkCaption": supp.get("artwork-caption") or "",
+                "artwork": site_art_rel,
+                "artworkAlt": str(meta.get("artwork_alt") or f"Graphite editorial illustration for {pid}"),
+                "srcArtworkPath": str((m_dir / art_rel).resolve()) if has_art else "",
+                "bodyMarkdown": body,
+                "deskEditions": [],
+            }
+            if is_primary:
+                month_items.append(item_rec)
+            else:
+                alt_by_paper.setdefault(pid, []).append(item_rec)
+
+        for item_rec in month_items:
+            editions = [item_rec] + sorted(
+                alt_by_paper.get(item_rec["paperId"], []),
+                key=lambda r: SYNTHETIC_DESK_ORDER.get(r["deskSlug"], 9),
             )
+            for ed_var in editions:
+                ed_var["deskEditions"] = editions
 
         rank_lookup = {pid: idx for idx, pid in enumerate(priority_order)}
         month_items.sort(key=lambda item: (rank_lookup.get(item["paperId"], 9999), item["paperId"]))
@@ -269,15 +298,16 @@ def load_news_corpus(news_root: Path) -> tuple[list[dict[str, Any]], dict[str, d
 
 EDITORIAL_TALK_DESKS: tuple[tuple[str, str, str], ...] = (
     ("national-body", "r-nb-desk", "Synthetic NB Desk"),
+    ("cpp-dev", "r-dev-desk", "Synthetic Dev Desk"),
     ("student", "r-student-desk", "Synthetic Student Desk"),
-    ("cpp-dev", "r-dev-desk", "Working C++ Dev Desk"),
 )
 
 SYNTHETIC_DESK_ORDER: dict[str, int] = {
     "r-nb-desk": 0,
-    "r-student-desk": 1,
-    "r-analyst-desk": 2,
-    "r-conf-desk": 3,
+    "r-dev-desk": 1,
+    "r-student-desk": 2,
+    "r-analyst-desk": 3,
+    "r-conf-desk": 4,
 }
 
 
@@ -885,75 +915,99 @@ def write_editorials_data_js(editorials: list[dict[str, Any]], site_root: Path) 
     (site_root / "editorials-data.js").write_text(payload, encoding="utf-8", newline="\n")
 
 
-def write_editorial_detail_pages(
-    editorials: list[dict[str, Any]],
+def _render_editorial_detail_html(
+    ed: dict[str, Any],
     *,
-    active_mailing: str,
-    masthead_date: str,
-    breaking_items: list[dict[str, Any]],
+    rel_prefix: str,
+    shell: str,
     fmt: RichTextFormatter,
-    site_root: Path,
-) -> int:
-    rel_prefix = "../../"
-    shell = render_shell_header(
-        rel_prefix=rel_prefix,
-        active_nav="editorials",
-        active_mailing=active_mailing,
-        masthead_date=masthead_date,
-        breaking_items=breaking_items,
+) -> str:
+    m_id = ed["mailing"]
+    pid = ed["paperId"]
+    d_slug = ed.get("deskSlug") or "r-nb-desk"
+    d_name = ed.get("deskName") or "Synthetic NB Desk"
+    d_route = ed.get("deskRoute") or "national-body"
+    editions = ed.get("deskEditions") or [ed]
+
+    desk_bar_html = ""
+    desk_docket_row_html = ""
+    if len(editions) > 1:
+        ed_tabs: list[str] = []
+        ed_links: list[str] = []
+        for var in editions:
+            v_href = f"{rel_prefix}{var['editorialHref']}"
+            is_act = var["deskRoute"] == d_route
+            tab_cls = "desk-tab active" if is_act else "desk-tab"
+            pill_cls = "pill pill-gold" if is_act else "pill pill-wg21"
+            ed_tabs.append(f'<a class="{tab_cls}" href="{v_href}">{esc(var["deskName"])}</a>')
+            ed_links.append(f'<a class="{pill_cls}" href="{v_href}">{esc(var["deskName"])}</a>')
+        desk_bar_html = (
+            '<div class="desk-bar" aria-label="Editorial desk switcher">'
+            '<span class="desk-bar-label">Editorial Desk:</span>'
+            f'{"".join(ed_tabs)}'
+            "</div>"
+        )
+        desk_docket_row_html = f"""        <div class="docket-row">
+          <div class="docket-label">Desk Editions ({len(editions)})</div>
+          <div class="docket-val" style="display: flex; gap: 6px; flex-wrap: wrap;">{"".join(ed_links)}</div>
+        </div>
+"""
+
+    canon_btn = (
+        f'<a class="btn-nav" href="{esc(ed["canonicalUrl"])}" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>'
+        if ed["canonicalUrl"]
+        else ""
     )
-    count = 0
-    for ed in editorials:
-        m_id = ed["mailing"]
-        pid = ed["paperId"]
-        dest_dir = site_root / "monitor" / pid
-        dest_dir.mkdir(parents=True, exist_ok=True)
+    canon_docket = (
+        f'<a href="{esc(ed["canonicalUrl"])}" target="_blank" rel="noopener">open-std.org Source &nearr;</a>'
+        if ed["canonicalUrl"]
+        else ""
+    )
 
-        canon_btn = (
-            f'<a class="btn-nav" href="{esc(ed["canonicalUrl"])}" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">open-std.org Source &nearr;</a>'
-            if ed["canonicalUrl"]
-            else ""
-        )
-        canon_docket = (
-            f'<a href="{esc(ed["canonicalUrl"])}" target="_blank" rel="noopener">open-std.org Source &nearr;</a>'
-            if ed["canonicalUrl"]
-            else ""
+    hero_media_html = ""
+    if ed["artwork"]:
+        cap_html = fmt.format_inline(ed["artworkCaption"], rel_prefix=rel_prefix, link_people=True)
+        hero_media_html = (
+            f'<div class="hero-media" style="margin-bottom: 20px;">'
+            f'<img src="{rel_prefix}{esc(ed["artwork"])}" alt="{esc(ed["artworkAlt"])}">'
+            f'<div class="hero-caption">{cap_html} <button class="feedback-trigger" type="button" data-feedback-target="{esc(pid)} - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div>'
+            f"</div>"
         )
 
-        hero_media_html = ""
-        if ed["artwork"]:
-            cap_html = fmt.format_inline(ed["artworkCaption"], rel_prefix=rel_prefix, link_people=True)
-            hero_media_html = (
-                f'<div class="hero-media" style="margin-bottom: 20px;">'
-                f'<img src="{rel_prefix}{esc(ed["artwork"])}" alt="{esc(ed["artworkAlt"])}">'
-                f'<div class="hero-caption">{cap_html} <button class="feedback-trigger" type="button" data-feedback-target="{esc(pid)} - Artwork &amp; Caption" title="Report issue on this inference-derived item">Feedback</button></div>'
-                f"</div>"
-            )
+    takeaways_html = ""
+    if ed["takeaways"]:
+        lis = "".join(f"<li>{fmt.format_inline(t, rel_prefix=rel_prefix)}</li>" for t in ed["takeaways"])
+        takeaways_html = f'<ul class="hero-bullets" style="margin-bottom: 20px;">{lis}</ul>'
 
-        takeaways_html = ""
-        if ed["takeaways"]:
-            lis = "".join(f"<li>{fmt.format_inline(t, rel_prefix=rel_prefix)}</li>" for t in ed["takeaways"])
-            takeaways_html = f'<ul class="hero-bullets" style="margin-bottom: 20px;">{lis}</ul>'
+    prose_html = fmt.render_prose(ed["bodyMarkdown"], rel_prefix=rel_prefix)
+    ed_disclaimer = (
+        EDITORIAL_DISCLAIMER_TEXT
+        if d_slug == "r-nb-desk"
+        else (
+            f"Written by {d_name} via an automated, machine-assisted pipeline and "
+            "fact-checked against primary mailing papers, ISO Directives, and open repositories. "
+            "Opinions expressed belong to the synthetic desk persona rather than any real person "
+            "or organization, and machine-assisted analysis may contain errors."
+        )
+    )
+    colophon_parts = [
+        '<hr class="editorial-hr">',
+        f'<p class="editorial-colophon"><em>{esc(ed_disclaimer)}</em></p>',
+    ]
+    if ed["publishedAt"] and ed["model"]:
+        colophon_parts.append(
+            f'<p class="editorial-colophon"><em>{esc(ed["publishedAt"])} - {esc(ed["model"])}</em></p>'
+        )
+    elif ed["publishedAt"] or ed["model"]:
+        colophon_parts.append(
+            f'<p class="editorial-colophon"><em>{esc(ed["publishedAt"] or ed["model"])}</em></p>'
+        )
+    prose_with_colophon_html = prose_html + "\n" + "\n".join(colophon_parts)
+    authors_html = format_author_links_html(ed["authors"], ed["authorSlugs"], rel_prefix)
+    wg_pills_html = render_wg_pills_html(ed["groups"])
+    title_html = fmt.format_inline(ed["paperTitle"], rel_prefix=rel_prefix)
 
-        prose_html = fmt.render_prose(ed["bodyMarkdown"], rel_prefix=rel_prefix)
-        colophon_parts = [
-            '<hr class="editorial-hr">',
-            f'<p class="editorial-colophon"><em>{esc(EDITORIAL_DISCLAIMER_TEXT)}</em></p>',
-        ]
-        if ed["publishedAt"] and ed["model"]:
-            colophon_parts.append(
-                f'<p class="editorial-colophon"><em>{esc(ed["publishedAt"])} - {esc(ed["model"])}</em></p>'
-            )
-        elif ed["publishedAt"] or ed["model"]:
-            colophon_parts.append(
-                f'<p class="editorial-colophon"><em>{esc(ed["publishedAt"] or ed["model"])}</em></p>'
-            )
-        prose_with_colophon_html = prose_html + "\n" + "\n".join(colophon_parts)
-        authors_html = format_author_links_html(ed["authors"], ed["authorSlugs"], rel_prefix)
-        wg_pills_html = render_wg_pills_html(ed["groups"])
-        title_html = fmt.format_inline(ed["paperTitle"], rel_prefix=rel_prefix)
-
-        page_html = f"""<!DOCTYPE html>
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -979,6 +1033,7 @@ def write_editorial_detail_pages(
 
     <div class="editorial-layout">
       <article class="editorial-article">
+        {desk_bar_html}
         <div class="card-meta-row" style="margin-bottom: 6px;">
           <div class="card-meta-left">
             <span class="pill pill-ai">Synthetic Editorial</span>
@@ -994,12 +1049,12 @@ def write_editorial_detail_pages(
         <h2 class="editorial-title">{esc(ed["headline"])}</h2>
 
         <div class="editorial-byline">
-          <span>By <a class="person-link" href="{rel_prefix}people/r-nb-desk/">Synthetic NB Desk</a></span>
+          <span>By <a class="person-link" href="{rel_prefix}people/{esc(d_slug)}/">{esc(d_name)}</a></span>
           <span>&middot;</span>
           <span>Published {esc(ed["publishedAt"])}</span>
           <span>&middot;</span>
           <span>Paper authors: {authors_html}</span>
-          <button class="feedback-trigger" type="button" data-feedback-target="{esc(pid)} - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
+          <button class="feedback-trigger" type="button" data-feedback-target="{esc(pid)} ({esc(d_name)}) - Editorial Analysis &amp; Takeaways" title="Report issue on this inference-derived editorial">Feedback</button>
         </div>
 
         {hero_media_html}
@@ -1041,11 +1096,11 @@ def write_editorial_detail_pages(
         <div class="docket-row">
           <div class="docket-label">Editorial Desk</div>
           <div class="docket-val">
-            <a class="person-link" href="{rel_prefix}people/r-nb-desk/">Synthetic NB Desk</a>
-            <br><small style="color: var(--text-dim); font-family: var(--mono);">{esc(ed["model"])} &middot; <a href="{rel_prefix}people/r-nb-desk/#how-this-desk-thinks">How this desk thinks &rarr;</a></small>
+            <a class="person-link" href="{rel_prefix}people/{esc(d_slug)}/">{esc(d_name)}</a>
+            <br><small style="color: var(--text-dim); font-family: var(--mono);">{esc(ed["model"])} &middot; <a href="{rel_prefix}people/{esc(d_slug)}/#how-this-desk-thinks">How this desk thinks &rarr;</a></small>
           </div>
         </div>
-        <div class="docket-row">
+{desk_docket_row_html}        <div class="docket-row">
           <div class="docket-label">Primary Record</div>
           <div class="docket-val" style="display: flex; flex-direction: column; gap: 5px;">
             <a href="{esc(ed["wg21Url"])}" target="_blank" rel="noopener">wg21.org Paper Page &nearr;</a>
@@ -1062,8 +1117,53 @@ def write_editorial_detail_pages(
 </body>
 </html>
 """
-        (dest_dir / "index.html").write_text(page_html, encoding="utf-8", newline="\n")
+
+
+def write_editorial_detail_pages(
+    editorials: list[dict[str, Any]],
+    *,
+    active_mailing: str,
+    masthead_date: str,
+    breaking_items: list[dict[str, Any]],
+    fmt: RichTextFormatter,
+    site_root: Path,
+) -> int:
+    shell_lvl2 = render_shell_header(
+        rel_prefix="../../",
+        active_nav="editorials",
+        active_mailing=active_mailing,
+        masthead_date=masthead_date,
+        breaking_items=breaking_items,
+    )
+    shell_lvl3 = render_shell_header(
+        rel_prefix="../../../",
+        active_nav="editorials",
+        active_mailing=active_mailing,
+        masthead_date=masthead_date,
+        breaking_items=breaking_items,
+    )
+    count = 0
+    for ed in editorials:
+        pid = ed["paperId"]
+        dest_dir = site_root / "monitor" / pid
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        (dest_dir / "index.html").write_text(
+            _render_editorial_detail_html(ed, rel_prefix="../../", shell=shell_lvl2, fmt=fmt),
+            encoding="utf-8",
+            newline="\n",
+        )
         count += 1
+        for alt in ed.get("deskEditions") or []:
+            if alt is ed or alt.get("isPrimaryDesk"):
+                continue
+            alt_dir = dest_dir / alt["deskRoute"]
+            alt_dir.mkdir(parents=True, exist_ok=True)
+            (alt_dir / "index.html").write_text(
+                _render_editorial_detail_html(alt, rel_prefix="../../../", shell=shell_lvl3, fmt=fmt),
+                encoding="utf-8",
+                newline="\n",
+            )
+            count += 1
     return count
 
 
@@ -1543,7 +1643,7 @@ CONFERENCES_CATALOG: tuple[dict[str, Any], ...] = (
         "summary": "Flagship North American C++ conference operated by the Standard C++ Foundation in Aurora, Colorado, supplying dozens of recorded sessions across Back to Basics, Tooling, and WG21 tracks.",
         "exposition": (
             "Operated by the Standard C++ Foundation in Aurora, Colorado, CppCon 2026 gathered over a thousand attendees and six concurrent tracks in September 2026 just ahead of the October ISO/IEC 14882 enquiry ballot close. Its YouTube archive represents the largest annual release of recorded C++ talks in the ecosystem.\n\n"
-            "As individual CppCon 2026 sessions clear source verification, The WG21 Monitor schedules them lazily across the Synthetic NB Desk, Synthetic Student Desk, and Working C++ Dev Desk."
+            "As individual CppCon 2026 sessions clear source verification, The WG21 Monitor schedules them lazily across the Synthetic NB Desk, Synthetic Dev Desk, and Synthetic Student Desk."
         ),
     },
 )
@@ -1839,8 +1939,13 @@ def write_people_pages(
     </div>
 """
 
-        if sl == "r-nb-desk":
-            person_eds = list(editorials)
+        if is_desk:
+            person_eds = [
+                ed_var
+                for e in editorials
+                for ed_var in (e.get("deskEditions") or [e])
+                if ed_var.get("deskSlug") == sl
+            ]
         else:
             person_eds = [e for e in editorials if sl in e["authorSlugs"]]
 
@@ -1903,8 +2008,8 @@ def write_people_pages(
                 f'<a class="pill pill-green" href="{rel_prefix}companies/{esc(co_slug)}/" title="Verified employer dossier">Employer: {esc(co_name)} &rarr;</a>'
             )
         if person_eds:
-            lbl_p = "Editorial" if len(person_eds) == 1 and sl == "r-nb-desk" else (
-                "Editorials" if sl == "r-nb-desk" else ("Paper / Editorial" if len(person_eds) == 1 else "Papers / Editorials")
+            lbl_p = "Editorial" if len(person_eds) == 1 and is_desk else (
+                "Editorials" if is_desk else ("Paper / Editorial" if len(person_eds) == 1 else "Papers / Editorials")
             )
             stat_pills.append(f'<span class="pill pill-wg21">{len(person_eds)} {lbl_p}</span>')
         if person_talk_revs:
@@ -1930,7 +2035,7 @@ def write_people_pages(
         if person_eds:
             sec_title = (
                 f"Published Mailing Editorials ({len(person_eds)})"
-                if sl == "r-nb-desk"
+                if is_desk
                 else "Standards Papers &amp; Editorial Coverage"
             )
             ed_rows: list[str] = []
@@ -1938,6 +2043,8 @@ def write_people_pages(
                 wg_html = render_wg_pills_html(ed["groups"])
                 sum_html = fmt.format_inline(ed["summary"], rel_prefix=rel_prefix, link_people=True)
                 auth_html = format_author_links_html(ed["authors"], ed["authorSlugs"], rel_prefix)
+                ed_rel = ed.get("editorialHref") or f"monitor/{ed['paperId']}/"
+                ed_link_href = f"{rel_prefix}{ed_rel}"
                 ed_rows.append(
                     f"""          <article class="archive-row">
             <div class="card-meta-row">
@@ -1951,7 +2058,7 @@ def write_people_pages(
                 <a class="cat-link" href="{rel_prefix}monitor/?category={esc(ed["category"])}">{esc(ed["categoryLabel"])}</a>
               </span>
             </div>
-            <h3><a href="{rel_prefix}monitor/{esc(ed["paperId"])}/">{esc(ed["headline"])}</a></h3>
+            <h3><a href="{esc(ed_link_href)}">{esc(ed["headline"])}</a></h3>
             <p>{sum_html}</p>
             <div class="archive-row-foot">
               <span>Paper authors: {auth_html}</span>
@@ -4061,7 +4168,7 @@ def write_conference_and_talk_pages(
         <div>
           <div class="archive-eyebrow">CONFERENCES TRACK &middot; EVENTS &amp; MULTI-DESK PRESENTATION REVIEWS</div>
           <h1 class="archive-title">Conferences &amp; Talks</h1>
-          <p class="archive-sub">Coverage of major C++ conferences by the <a class="person-link" href="../people/r-conf-desk/">Synthetic Conf Desk</a> alongside fact-checked presentation reviews. Each talk is ingested once and reviewed lazily over time across cohort desks (<a class="person-link" href="../people/r-nb-desk/">Synthetic NB Desk</a>, <a class="person-link" href="../people/r-student-desk/">Synthetic Student Desk</a>, and future practitioner desks).</p>
+          <p class="archive-sub">Coverage of major C++ conferences by the <a class="person-link" href="../people/r-conf-desk/">Synthetic Conf Desk</a> alongside fact-checked presentation reviews. Each talk is ingested once and reviewed lazily over time across cohort desks (<a class="person-link" href="../people/r-nb-desk/">Synthetic NB Desk</a>, <a class="person-link" href="../people/r-dev-desk/">Synthetic Dev Desk</a>, and <a class="person-link" href="../people/r-student-desk/">Synthetic Student Desk</a>).</p>
         </div>
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
           <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; Home</a>
@@ -5055,8 +5162,8 @@ def write_admin_queue_page(
     cat_last_day: dict[str, int] = {}
     base_date = dt.date(2026, 12, 21)
     daily_entity_releases = [
+        ("Talk Review: Mateusz Pusz Keynote (Synthetic Dev Desk)", "../../talks/pusz-why-great-cpp-libraries-fail/cpp-dev/", "Conference Spotlight: Mateusz Pusz Keynote (Synthetic Dev Desk)"),
         ("Talk Review: Mateusz Pusz Keynote (Synthetic Student Desk)", "../../talks/pusz-why-great-cpp-libraries-fail/student/", "Conference Spotlight: Mateusz Pusz Keynote (Synthetic Student Desk)"),
-        ("Company Dossier: Bloomberg L.P.", "../../companies/bloomberg-lp/", "Company Spotlight: Bloomberg L.P. (Briefer)"),
         ("Briefer Report: Bloomberg L.P. + Golden-Rectangle Logo", "../../companies/bloomberg-lp/briefer/", "Company Spotlight: Bloomberg L.P. (Briefer)"),
         ("Staker Report: WG21 + 2 Person Affiliations", "../../companies/wg21/staker/", "Company Spotlight: WG21 (Staker)"),
         ("Conference Dispatch: C++Online 2027 Schedule Preview", "../../conferences/cpponline-2027/", "Conference Spotlight: C++Online 2027"),

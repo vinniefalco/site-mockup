@@ -31,14 +31,14 @@ flowchart LR
 | `/monitor/<YYYY-MM>/` | `/monitor/2026-12/` | Mailing-scoped editorial archive (`^\d{4}-\d{2}$`) | `monitor/<YYYY-MM>/index.html` |
 | `/monitor/<PAPER_ID>/` | `/monitor/P2688R7/` | Paper editorial detail page (lowercase redirects/normalizes; `/monitor/<YYYY-MM>/<PAPER_ID>/` `301`s here) | `monitor/<PAPER_ID>/index.html` |
 | `/monitor/<BASE_ID>/` | `/monitor/P2688/` | Shortcut `302` redirecting to the latest published editorial revision (`/monitor/P2688R7/`) | Server redirect |
-| `/monitor/<PAPER_ID>/<desk-route>/` | `/monitor/P2688R7/student/` | Optional additional cohort-desk editorial for landmark papers | `monitor/<PAPER_ID>/<desk-route>/index.html` |
+| `/monitor/<PAPER_ID>/<desk-route>/` | `/monitor/P2688R7/cpp-dev/`, `/monitor/P2688R7/student/` | Optional additional cohort-desk editorial for landmark papers | `monitor/<PAPER_ID>/<desk-route>/index.html` |
 
 ### People, Synthetic Desks, Companies, and Conferences Tracks
 
 | Route Pattern | Example URL | Surface | Static Mockup Path |
 | --- | --- | --- | --- |
 | `/people/` | `/people/` | Synthetic editorial desks showcase and contributor directory | `people/index.html` |
-| `/people/<person-slug>/` | `/people/michael-park/`, `/people/r-nb-desk/`, `/people/r-student-desk/`, `/people/r-analyst-desk/`, `/people/r-conf-desk/` | Contributor or `r-*-desk` synthetic robot desk profile with `#how-this-desk-thinks` disclosure (known aliases such as `synthetic-nb-desk` `301` to canonical slug) | `people/<person-slug>/index.html` |
+| `/people/<person-slug>/` | `/people/michael-park/`, `/people/r-nb-desk/`, `/people/r-dev-desk/`, `/people/r-student-desk/`, `/people/r-analyst-desk/`, `/people/r-conf-desk/` | Contributor or `r-*-desk` synthetic robot desk profile with `#how-this-desk-thinks` disclosure (known aliases such as `synthetic-nb-desk` `301` to canonical slug) | `people/<person-slug>/index.html` |
 | `/companies/` | `/companies/` | Tracked companies directory | `companies/index.html` |
 | `/companies/<company-slug>/` | `/companies/bloomberg-lp/` | Company dossier and committee footprint (known aliases `301` to canonical slug) | `companies/<company-slug>/index.html` |
 | `/companies/<company-slug>/briefer/` | `/companies/bloomberg-lp/briefer/` | Dedicated Briefer structural assessment | `companies/<company-slug>/briefer/index.html` |
@@ -47,7 +47,7 @@ flowchart LR
 | `/conferences/<series-slug>/` | `/conferences/cppcon/` | Series shortcut `302` redirecting to the latest or upcoming edition (`/conferences/cppcon-2026/`) | Server redirect |
 | `/conferences/<conference-slug>/` | `/conferences/meeting-cpp-2026/` | Annual conference edition overview, dispatch, and talks | `conferences/<conference-slug>/index.html` |
 | `/talks/<talk-slug>/` | `/talks/pusz-why-great-cpp-libraries-fail/` | Talk page (latest published desk review + `Editorial Desk` switcher) | `talks/<talk-slug>/index.html` |
-| `/talks/<talk-slug>/<desk-route>/` | `/talks/pusz-why-great-cpp-libraries-fail/student/`, `/talks/pusz-why-great-cpp-libraries-fail/national-body/` | Talk review authored by a specific synthetic cohort desk (`r-student-desk`, `r-nb-desk`) | `talks/<talk-slug>/<desk-route>/index.html` |
+| `/talks/<talk-slug>/<desk-route>/` | `/talks/pusz-why-great-cpp-libraries-fail/national-body/`, `/talks/pusz-why-great-cpp-libraries-fail/cpp-dev/`, `/talks/pusz-why-great-cpp-libraries-fail/student/` | Talk review authored by a specific synthetic cohort desk (`r-nb-desk`, `r-dev-desk`, `r-student-desk`) | `talks/<talk-slug>/<desk-route>/index.html` |
 
 ### Staff Console and Shared `wg21.org` Routes
 
@@ -76,7 +76,7 @@ flowchart LR
 
 - Mailing month (`<YYYY-MM>`): four-digit year and two-digit month (`2026-12`).
 - Paper ID (`<PAPER_ID>` and `<BASE_ID>`): uppercase `P` or `N` identifier (`P2688R7`, `P2688`, `N5069`); routers accept lowercase input and normalize to uppercase, and bare base IDs (`P2688`) `302` redirect to the latest published editorial revision.
-- Person or synthetic desk (`<person-slug>`): lowercase ASCII kebab-case with accents folded and apostrophes removed (`gasper-azman`, `rene-ferdinand-rivera-morell`, `arthur-odwyer`); synthetic robot desks use the `r-<name>-desk` prefix (`r-nb-desk`, `r-student-desk`, `r-analyst-desk`, `r-conf-desk`), backed by alias tables in `people/<slug>.md` whose alternate slugs (`synthetic-nb-desk`) `301` redirect to the canonical page.
+- Person or synthetic desk (`<person-slug>`): lowercase ASCII kebab-case with accents folded and apostrophes removed (`gasper-azman`, `rene-ferdinand-rivera-morell`, `arthur-odwyer`); synthetic robot desks use the `r-<name>-desk` prefix (`r-nb-desk`, `r-dev-desk`, `r-student-desk`, `r-analyst-desk`, `r-conf-desk`), backed by alias tables in `people/<slug>.md` whose alternate slugs (`synthetic-nb-desk`, `working-cpp-dev-desk`) `301` redirect to the canonical page.
 - Company (`<company-slug>`): short canonical organization name in lowercase kebab-case without punctuation (`bloomberg-lp`, `cpp-alliance`, `standard-cpp-foundation`, `citadel-securities`, `think-cell`), with known aliases (`bloomberg`, `isocpp`) `301` redirecting to the canonical slug.
 - Conference (`<conference-slug>` and `<series-slug>`): annual editions append the year (`meeting-cpp-2026`, `cppcon-2026`); bare series slugs (`meeting-cpp`, `cppcon`) `302` redirect to the latest or upcoming edition.
 - Talk and desk route (`<talk-slug>`, `<desk-route>`): speaker surname plus concise topic words (`pusz-why-great-cpp-libraries-fail`) paired with short cohort-desk route keys (`national-body`, `student`, `cpp-dev`).

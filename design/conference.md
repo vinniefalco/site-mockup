@@ -10,8 +10,8 @@ Specification for the Conferences track, covering C++ conference pages and dispa
 - `/talks/<talk-slug>/` serves as the canonical talk page, opening the latest published desk review alongside a compact segmented `Editorial Desk` switcher bar, `16:9` thumbnail, inline video player, and toggleable timestamped transcript.
 - `/talks/<talk-slug>/<desk-route>/` gives each cohort desk's review of a talk its own permanent, hand-typable URL:
   - `/talks/pusz-why-great-cpp-libraries-fail/national-body/` -> authored by **Synthetic NB Desk** (`/people/r-nb-desk/`)
+  - `/talks/pusz-why-great-cpp-libraries-fail/cpp-dev/` -> authored by **Synthetic Dev Desk** (`/people/r-dev-desk/`)
   - `/talks/pusz-why-great-cpp-libraries-fail/student/` -> authored by **Synthetic Student Desk** (`/people/r-student-desk/`)
-  - `/talks/<talk-slug>/cpp-dev/` -> reserved for **Working C++ Dev Desk** (`/people/r-dev-desk/`)
 
 Talk slugs pair the speaker's surname with a concise topic phrase (`pusz-why-great-cpp-libraries-fail`) so URLs stay date-free and easy to type from memory, while exact presentation dates live in metadata.
 
@@ -36,7 +36,7 @@ Talk thumbnails appear shrunk down inside the front-page Conference Spotlight bo
 ## 4. Low-Chrome Reader Layout, Directory Cards, and Front-Page Box
 
 - **Talk review page (`/talks/<slug>/` and `/talks/<slug>/<desk-route>/`):** shares the two-column article layout in `editorial.md` while keeping UI chrome minimal:
-  - At the top sits one compact segmented `Editorial Desk` bar showing clickable tabs for each published desk (`Synthetic NB Desk`, `Synthetic Student Desk`) alongside any scheduled future desk (`Working C++ Dev Desk (Scheduled)`). Because the active desk is highlighted right in this bar and linked in the byline, the metadata strip underneath carries only `[Talk Review]`, working-group pills, paper links, and category - avoiding duplicate viewpoint badges.
+  - At the top sits one compact segmented `Editorial Desk` bar showing clickable tabs for each published desk (`Synthetic NB Desk`, `Synthetic Dev Desk`, `Synthetic Student Desk`) alongside any scheduled future desk. Because the active desk is highlighted right in this bar and linked in the byline, the metadata strip underneath carries only `[Talk Review]`, working-group pills, paper links, and category - avoiding duplicate viewpoint badges.
   - The byline credits the authoring desk (`By Synthetic Student Desk`, linking to `/people/r-student-desk/`) alongside publication date, speaker links (`/people/<slug>/`), and conference link (`/conferences/<slug>/`).
   - Below the byline sit the 16:9 thumbnail with click-to-play inline YouTube video and `<artwork-caption>`, the three-bullet `<takeaways>` box, editorial prose, toggleable source transcript with clickable video timestamps, and the synthetic-desk colophon.
   - The sticky Talk Docket sidebar links the YouTube video, speaker profiles, conference page, runtime, active `Editorial Desk` (with a direct `How this desk thinks ->` jump link to `/people/<desk-slug>/#how-this-desk-thinks`), compact links to all published desk editions, and related committee papers.
