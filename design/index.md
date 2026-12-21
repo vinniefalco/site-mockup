@@ -9,6 +9,7 @@ Layout and component specification for the `wg21.org` front page. Palette, URL d
 - `conference.md` - Conferences track (`/conferences/`, `/talks/`), Conference Spotlight, and multi-desk talk switcher
 - `person.md` - Contributor and `r-*-desk` synthetic desk profiles (`/people/`, `/people/<slug>/`)
 - `admin.md` and `backend.md` - human review console, publication queue, and Django implementation blueprint
+- `rollout.md` - phased staging checkpoint (December offline seed), post-January live inference activation, and reverse-chronological monthly backfill plan
 
 ## 1. Visual Restraint on the Front Page
 

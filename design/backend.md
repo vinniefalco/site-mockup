@@ -1,6 +1,6 @@
 # Backend and Pipeline Blueprint (`wg21-website` Integration)
 
-Implementation blueprint for adding The WG21 Monitor to the production `wg21-website` Django 5, PostgreSQL, Celery, and Jinja2 codebase on `upstream/develop`. Product and visual rules live in `principles.md` and the sibling page specs (`index.md`, `monitor.md`, `editorial.md`, `person.md`, `company.md`, `conference.md`, `admin.md`, `links.md`). This file covers database tables, state transitions, background workers, caching, storage, and security boundaries.
+Implementation blueprint for adding The WG21 Monitor to the production `wg21-website` Django 5, PostgreSQL, Celery, and Jinja2 codebase on `upstream/develop`. Product and visual rules live in `principles.md` and the sibling page specs (`index.md`, `monitor.md`, `editorial.md`, `person.md`, `company.md`, `conference.md`, `admin.md`, `links.md`, `rollout.md`). This file covers database tables, state transitions, background workers, caching, storage, and security boundaries.
 
 ## 1. App Boundary and Reuse of Existing Tables
 
