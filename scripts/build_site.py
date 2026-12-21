@@ -5693,6 +5693,24 @@ def write_agora_pages(
       btn.setAttribute('aria-expanded', String(open));
     }});
     renderLedger();
+    (function() {{
+      const themeBtn = document.getElementById('themeToggle');
+      if (!themeBtn) return;
+      themeBtn.addEventListener('click', () => {{
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {{
+          document.documentElement.removeAttribute('data-theme');
+          try {{ localStorage.setItem('wg21-theme', 'light'); }} catch(e) {{}}
+          themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+          themeBtn.setAttribute('title', 'Switch to dark theme');
+        }} else {{
+          document.documentElement.setAttribute('data-theme', 'dark');
+          try {{ localStorage.setItem('wg21-theme', 'dark'); }} catch(e) {{}}
+          themeBtn.setAttribute('aria-label', 'Switch to light theme');
+          themeBtn.setAttribute('title', 'Switch to light theme');
+        }}
+      }});
+    }})();
   </script>
 </body>
 </html>
@@ -5822,6 +5840,24 @@ def write_agora_pages(
           btn.textContent = prev;
           btn.classList.remove('copied');
         }}, 1600);
+      }});
+    }})();
+    (function() {{
+      const themeBtn = document.getElementById('themeToggle');
+      if (!themeBtn) return;
+      themeBtn.addEventListener('click', () => {{
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {{
+          document.documentElement.removeAttribute('data-theme');
+          try {{ localStorage.setItem('wg21-theme', 'light'); }} catch(e) {{}}
+          themeBtn.setAttribute('aria-label', 'Switch to dark theme');
+          themeBtn.setAttribute('title', 'Switch to dark theme');
+        }} else {{
+          document.documentElement.setAttribute('data-theme', 'dark');
+          try {{ localStorage.setItem('wg21-theme', 'dark'); }} catch(e) {{}}
+          themeBtn.setAttribute('aria-label', 'Switch to light theme');
+          themeBtn.setAttribute('title', 'Switch to light theme');
+        }}
       }});
     }})();
   </script>
