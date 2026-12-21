@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P2716R0 - C++ White Paper Train - Agora - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 20, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="../../conferences/">Conferences</a>
+          <a href="../../people/">People</a>
+          <a href="../../agora/" class="active">Agora</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ag-thread-wrap">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+        <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; All Agora Threads</a>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <a class="btn-nav" href="https://wg21.link/P2716R0" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">Official Paper P2716R0 &nearr;</a>
+          <a class="btn-gold" href="../../monitor/P2716R0/">Read Monitor Editorial &rarr;</a>
+        </div>
+      </div>
+
+      <article class="ag-submission" id="post">
+        <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+          <a class="ag-paper-code" href="https://wg21.link/P2716R0" target="_blank" rel="noopener">P2716R0</a>
+          <span class="ag-chip ag-chip-wg21">Plenary</span>
+          <span style="font-size: 12px; color: var(--text-dim);">Posted by <span class="ag-user">u/release_train_conductor</span> &middot; Paper date 2026-12-14</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#post" title="Direct link to thread post">#post</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="post" title="Copy link to this post">Copy link</button>
+          </span>
+        </div>
+        <h1>P2716R0 - C++ White Paper Train</h1>
+        <div class="ag-submission-body"><p><strong>Document:</strong> <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p2716r0.html">P2716R0</a> · <strong>Author:</strong> René Ferdinand Rivera Morell · <strong>Date:</strong> 2026-12-14 · <strong>Audience:</strong> WG21 · <strong>Revision:</strong> R0 · <strong>Related:</strong> <a href="https://wg21.link/p1000r9">P1000R9</a></p>
+      <p data-role="summary">In the wake of the disapproved C++26 Draft International Standard and last month's Búzios plenary, SG15 chair and long-time Boost release manager René Ferdinand Rivera Morell dust-offs a paper number from 2022 to propose replacing WG21's three-year International Standard schedule with a two-tier “White Paper Train.” Under P2716R0, WG21 would vote once every 12 months to forward its current working draft to SC 22 as a free-to-read White Paper (WP) voted on by National Bodies, and if an NB vote disapproves a yearly WP, the train keeps moving and comments roll into the next 12-month cycle.</p>
+      <p>Meanwhile, ISO/IEC 14882 International Standard (IS) editions would drop to once every six years as a pure “rebranding” snapshot of an already agreed WP, skipping CD stages and jumping straight into the ISO Enquiry (DIS) ballot. Section 7 leaves open whether yearly drops get called <code>C++-YY</code> or <code>C++-YY.MM</code>, how compiler flags track them, and closes with an explicit disclaimer that while an unpublished early draft used Claude for expediency, every word of R0 was rewritten “by own 10 fingers.”</p></div>
+        <div class="ag-submission-foot">
+          <span>&#9650; 418 points (74% upvoted) &middot; 72 comments</span>
+          <span>Synthetic discussion &middot; Updated daily at 08:00 AM PT <button class="feedback-trigger" type="button" data-feedback-target="Agora Thread P2716R0">Feedback</button></span>
+        </div>
+      </article>
+
+      <section class="ag-comments-list" aria-label="Thread comments">
+      <article class="ag-comment is-mod-pin" id="c1" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/AutoModerator</span>
+          
+          <span class="ag-chip ag-chip-ewg">Pinned</span>
+          <span class="ag-comment-score">1 point</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c1" title="Direct link to reply #c1">#c1</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c1" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><strong>Paper Metadata</strong> - <strong>Document:</strong> <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p2716r0.html">P2716R0</a> · <strong>Title:</strong> C++ White Paper Train · <strong>Author:</strong> René Ferdinand Rivera Morell · <strong>Date:</strong> 2026-12-14 · <strong>Audience:</strong> WG21</p>
+      <p>Note: <code>wg21.link/p2716r0</code> has not indexed the post-Búzios mailing yet; use the direct <code>open-std.org</code> link above. Reminder: be civil. Paper authors read these threads.</p>
+      <p><em>I am a bot, and this action was performed automatically. Please contact the moderators if you have any questions.</em></p></div>
+      </article>
+      <article class="ag-comment is-mod-pin" id="c2" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/paper_trail_2019</span>
+          
+          <span class="ag-chip ag-chip-ewg">Pinned</span>
+          <span class="ag-comment-score">1 point</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c2" title="Direct link to reply #c2">#c2</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c2" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Keep this thread on the P2716R0 release-model proposal and ISO/SC 22 publication mechanics. If you just want to relitigate whether <code>pre</code> and <code>post</code> belong in C++26, we already have four active threads from the post-Búzios mailing for that.</p></div>
+      </article>
+      <article class="ag-comment" id="c3" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_everything_99</span>
+          <span class="ag-chip ag-chip-wg21">C++23</span>
+          
+          <span class="ag-comment-score">384 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c3" title="Direct link to reply #c3">#c3</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c3" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><blockquote><p>No, Claude (Anthropic) was not used in this version. An initial, unpublished, version of this did use Claude for expediency. But all of the text got rewritten by own 10 fingers.</p></blockquote>
+      <p>Between “by own 10 fingers,” “ISO/IE 14882,” and “THis proposal,” this might be the only provably human-authored governance paper in the entire December 2026 mailing.</p></div>
+      </article>
+      <article class="ag-comment" id="c4" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ub_enjoyer_420</span>
+          
+          
+          <span class="ag-comment-score">149 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c4" title="Direct link to reply #c4">#c4</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c4" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Organic artisanal typos are the new cryptographic proof-of-personhood on r/wg21.</p></div>
+      </article>
+      <article class="ag-comment" id="c5" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/daily_linker_error</span>
+          <span class="ag-chip ag-chip-wg21">SG15 survivor</span>
+          
+          <span class="ag-comment-score">87 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c5" title="Direct link to reply #c5">#c5</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c5" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait until someone proposes <code>std::human_written_tag</code> for C++-27.11 and it fails the NB White Paper vote because two countries want <code>std::ten_fingers_t</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c6" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/former_boost_janitor</span>
+          
+          
+          <span class="ag-comment-score">64 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c6" title="Direct link to reply #c6">#c6</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c6" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Also notice the document number: <code>P2716R0</code>. That slot was allocated back around late 2022 when we were in the P27xx range. Man has been holding this emergency glass-break number in his pocket for four years waiting for the release train to actually hit a wall.</p></div>
+      </article>
+      <article class="ag-comment" id="c7" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/release_train_conductor</span>
+          
+          
+          <span class="ag-comment-score">41 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c7" title="Direct link to reply #c7">#c7</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c7" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Good catch - P2726 and P2728 in the same mailing are on R1 and R17 from 2022/2023. Section 2.1 literally says “Initial text, but freshly written to account for events at the Búzios, 2026, meeting.”</p></div>
+      </article>
+      <article class="ag-comment" id="c8" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/compiles_first_try</span>
+          <span class="ag-chip ag-chip-wg21">-std=c++2c</span>
+          
+          <span class="ag-comment-score">276 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c8" title="Direct link to reply #c8">#c8</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c8" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wake up honey, Ubuntu LTS release numbering for C++ just dropped. Can't wait to tell junior devs on Stack Overflow that their <code>constexpr</code> bug was fixed in <code>-std=c++28.11</code>, deprecated in <code>-std=c++29.11</code>, and won't be allowed in corporate MISRA builds until the 2032 IS snapshot.</p></div>
+      </article>
+      <article class="ag-comment" id="c9" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/segfault_sommelier</span>
+          
+          
+          <span class="ag-comment-score">118 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c9" title="Direct link to reply #c9">#c9</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c9" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Bold of you to assume your company isn't still migrating off C++14 in 2032.</p></div>
+      </article>
+      <article class="ag-comment" id="c10" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/adjunct_constexpr</span>
+          <span class="ag-chip ag-chip-wg21">CS202 / C++</span>
+          
+          <span class="ag-comment-score">53 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c10" title="Direct link to reply #c10">#c10</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c10" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Jokes aside, Section 7's naming question is way scarier for teaching and documentation than a two-paragraph open question makes it look.</p>
+            <blockquote><p>Should we instead use a C++-YY.MM moniker for WPs and reserve the C++-YY moniker for the ISs?</p></blockquote>
+            <p>Think about what happens on <a href="https://en.cppreference.com/w/cpp">cppreference</a> if you have six yearly WPs between IS editions. Right now every signature badge says <code>(since C++20)</code> or <code>(until C++26)</code>. Under a yearly WP train where features can also be adjusted or yanked in the next WP (“Defects and design errors are fixed in the next WP, not in the next edition”), you get documentation badges that read <code>(since WP 27.11, changed in WP 28.11, IS 2032)</code>. When my undergrads pass <code>-std=c++28</code> on GCC 18 and Clang 23, does that flag mean the 2028 WP, or does it track trunk WPs, or do vendors refuse to add yearly <code>-std=</code> modes at all? Rust makes six-week releases work because Cargo editions (2018, 2021, 2024) gate breaking syntax on a three-year cadence while library additions are additive on one compiler. C++ has four independent front ends and no edition hygiene.</p></div>
+      </article>
+      <article class="ag-comment" id="c11" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/not_a_real_cpp_dev</span>
+          
+          
+          <span class="ag-comment-score">29 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c11" title="Direct link to reply #c11">#c11</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c11" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>And CMake's <code>CMAKE_CXX_STANDARD</code> integer property literally breaks if the standard version becomes <code>27.11</code>. Everyone's <code>if(CMAKE_CXX_STANDARD GREATER_EQUAL 23)</code> logic across 50,000 open-source repos just catches fire overnight.</p></div>
+      </article>
+      <article class="ag-comment" id="c12" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/jtc1_directives_nerd</span>
+          <span class="ag-chip ag-chip-wg21">Committee Process</span>
+          
+          <span class="ag-comment-score">214 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c12" title="Direct link to reply #c12">#c12</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c12" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>I actually read the whole thing with the ISO/IEC Directives and JTC 1 Consolidated Supplement open on my second monitor, and there is a load-bearing procedural contradiction right through the middle of Sections 4.2, 4.3, and 6 that kills the central premise as written.</p>
+      <p>Look at how Section 6 (“Less bureaucracy”) describes the two vehicles:</p>
+      <blockquote><p>A WP has no ISO project stages, no committee draft ballot, no DIS ballot, and no ballot resolution meetings. Publication only requires WG21 approval, a vote in SC22, and approval by NBs. ... The IS can skip the preliminary, proposal, preparatory, and committee stages as those are continuously accounted for with the WPs. The IS can start with the enquiry stage by sending the relabeled WP as the C++ DIS for publication approval by the NBs.</p></blockquote>
+      <p>There are three separate problems stacked on top of each other here:</p>
+      <p>1. <strong>What an SC 22 White Paper actually is in JTC 1.</strong> If you click Footnote 1's link to SC 22's documents page, JTC 1 White Papers are non-normative, informational or promotional overview documents - things like study group landscape reports. They are free from behind the ISO paywall <em>specifically because</em> ISO Central Secretariat only waives copyright paywalls on non-normative documents or explicit Publicly Available Standards (PAS). The day SC 22 tries to publish the full 2,200-page normative text of ISO/IEC 14882 every 12 months for $0 under a “White Paper” label so nobody has to buy the six-year IS, ISO Central Secretariat and ANSI/BSI/DIN revenue desks will shut that down before the PDF finishes uploading. WG21 cannot even post its post-DIS ballot drafts publicly right now because of ISO copyright rules.</p>
+      <p>2. <strong>Fast-track / Stage-40 Enquiry entry doesn't waive formatting or NB veto power.</strong> Skipping stages 10-30 and entering directly at Stage 40 (Enquiry / DIS) is essentially ISO's Fast-Track or direct-DIS revision path. Section 6 says “WPs do not have to follow those same [ISO formatting] rules,” and Section 4.3 says the 6-year IS is “<strong>only</strong> a 'rebranding' of a chosen, and previously agreed upon, WP” sent straight to DIS. Except the moment that WP becomes a DIS at Stage 40, the ISO Central Secretariat editorial rules apply in full all at once after six years of drift, <em>and</em> ISO/IEC Directives Part 1 Clause 2.6.3 applies in full: you still need ≥ 66.7% P-member approval and ≤ 25% negative votes.</p>
+      <p>3. <strong>It misdiagnoses why the C++26 DIS failed.</strong> The C++26 DIS did not fail because NBs were surprised after three years of silence - NBs filed formal removal comments on the 2025 CD (<a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4443r0.pdf">P4443R0</a> documents this timeline cleanly), WG21 rejected those removal requests by majority vote, and opposition <em>grew</em> to 41% negative at DIS. Under P2716R0, if 30% of NBs vote No on WP-2027 over a contentious feature, Section 4.2 step 4 says WG21 “would consider and address any comments for the next WP cycle.” If WG21 refuses to pull the feature from the single working draft, every annual WP ballot fails in a row, or if WPs only need a simple SC 22 majority, all six years of unresolved sustained opposition detonate simultaneously on the 6-year Stage-40 DIS ballot - except now you have six years of features held hostage instead of three.</p></div>
+      </article>
+      <article class="ag-comment" id="c13" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/plum_hall_veteran</span>
+          <span class="ag-chip ag-chip-wg21">WG21 Historian</span>
+          
+          <span class="ag-comment-score">96 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c13" title="Direct link to reply #c13">#c13</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c13" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Point 3 is crucial context when you look at where the paper is coming from in the post-Búzios stack. Rivera Morell isn't writing from a detached process-neutral perch here - he's SG15 chair, longtime Boost release manager, and a co-author on both <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4433r1.pdf">P4433R1</a> (“Do not remove Contracts from C++26”) and <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4472r0.html">P4472R0</a> responding to Bjarne's <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4465r0.pdf">P4465R0</a>.</p>
+            <p>The technical observations in P2716R0 about release pressure and late implementation feedback stand or fall on their own merits, and as Boost release manager he obviously knows continuous release engineering inside out. But the core design choice here - keeping a <em>single</em> monolithic trunk working draft that keeps rolling even when an NB vote fails, rather than splitting disputed features out of the trunk - aligns directly with the pro-retention view that once WG21 plenary puts something in the working draft, an NB ballot failure shouldn't force feature removal. Before WG21 treats a 1-year WP / 6-year IS schedule as a neutral fix for governance deadlock, the committee is going to want independent procedural sign-off from SC 22 officers and delegates on the other side of the DIS split.</p></div>
+      </article>
+      <article class="ag-comment" id="c14" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/frontend_abi_plumber</span>
+          <span class="ag-chip ag-chip-wg21">Compiler Dev</span>
+          
+          <span class="ag-comment-score">78 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c14" title="Direct link to reply #c14">#c14</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c14" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Forget SC 22 copyright politics for a second - look at it from inside a compiler front end and standard library team, because P2716R0 makes a huge assumption about us in Section 5:</p>
+                  <blockquote><p>Because of the process of C++ tools implementation our current model makes it challenging for implementors to commit to anything except official releases. ... Implementations can use the shorter time frame of WPs to provide the ecosystem with the functionality. WG21 can obtain usage experience before the specification becomes an IS.</p></blockquote>
+                  <p>With respect to René, that is backwards from why GCC, Clang, and MSVC hesitate to ship unbaked working-draft features unguarded. We don't hold back because three years is magically too long; we hold back because the moment libstdc++, libc++, or MSVC STL ships a symbol or mangling in a default mode, <strong>ABI freezes on contact with users</strong>. Remember the Technical Specifications era after C++14? Filesystem TS, Library Fundamentals TS, Networking TS, Concepts TS, Coroutines TS, Ranges TS. The explicit promise was “ship it in <code>std::experimental</code>, gather field experience, break it if needed before merging to the IS.” Almost nobody deployed TSes at scale in production, implementers burned out maintaining parallel <code>experimental::</code> dialects alongside trunk, and we still had ABI lock-in headaches.</p>
+                  <p>Now P2716R0 puts the 12-month White Paper directly into namespace <code>std</code> on the <em>single</em> working draft train, AND claims in Section 6 that “Defects and design errors are fixed in the next WP, not in the next edition.” Which is it? Either WP-2027 carries ABI and source stability promises (so we cannot fix design errors incompatibly in WP-2028), or WP-2027 is unstable (so enterprise users treat WPs like <code>-std=c++2c</code> today and wait six years for the IS anyway).</p></div>
+      </article>
+      <article class="ag-comment" id="c15" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/semver_train_enjoyer</span>
+          <span class="ag-chip ag-chip-wg21">Build &amp; Release</span>
+          
+          <span class="ag-comment-score">51 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c15" title="Direct link to reply #c15">#c15</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c15" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>I think you're conflating the TS failure mode with what a yearly trunk checkpoint actually changes for library and compiler scheduling. TSes failed because they were <em>feature branches</em> off to the side (<a href="https://wg21.link/p1000r9">P1000R9</a> literally calls them TS “feature branches”). Because they lived in <code>std::experimental</code>, a paper author had to design the feature twice - once for the TS and once three years later when LEWG bike-shedded every overload name during the merge to trunk. Naturally vendors stopped implementing TSes until the merge happened.</p>
+                        <p>What P2716R0 is pointing at in Section 5 (“Extreme feature pressure to not miss a release”) is a real pathology of the 3-year cliff. Every cycle around the Kona/Hagenberg feature freeze, EWG and LEWG turn into a fire-sale bazaar because missing the train means waiting until 2029 or 2032. If there is a named, citable SC 22 snapshot every 12 months, telling an author “hold this one more year to get a second Clang implementation” stops feeling like a career death sentence. You don't have to break ABI between WP-27 and WP-28 to get 80% of the benefit; just taking the 3-year cliff panic out of plenary lowers the defect rate going into the draft in the first place.</p></div>
+      </article>
+      <article class="ag-comment" id="c16" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/frontend_abi_plumber</span>
+          <span class="ag-chip ag-chip-wg21">Compiler Dev</span>
+          
+          <span class="ag-comment-score">62 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c16" title="Direct link to reply #c16">#c16</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c16" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Except look at the two claims in P2716R0 side by side. You cannot simultaneously pitch:</p>
+                              <p>(a) “the horizon to wait for the next opportunity is only 'next year'” so features don't rush in unimplemented, AND<br>
+                              (b) “WG21 can obtain usage experience before the specification becomes an IS” + “Defects and design errors are fixed in the next WP, not in the next edition.”</p>
+                              <p>If you only merge features into WP-27 when they are already rock-solid and ABI-frozen, then WP-27 is just a 1-year IS in disguise - you haven't gained any pre-IS room to fix design errors, because MSVC and libstdc++ still cannot break <code>std::whatever</code> in WP-28 once RHEL or Visual Studio ships WP-27! Conversely, if WG21 treats WP-27 as pre-IS bake time where design errors <em>can</em> be fixed incompatibly in WP-28, look at what happens to feature-test macros in user headers:</p>
+<pre><code>#if __cplusplus &gt;= 202711L &amp;&amp; __cpp_contracts == 202711L
+  // WP-27 syntax before WP-28 NB comments changed constification
+#elif __cplusplus &gt;= 202811L &amp;&amp; __cpp_contracts &gt;= 202811L
+  // WP-28 syntax
+#endif</code></pre>
+                              <p>Section 7 brushes this off with “They can continue to implement features, adjust the feature macros, and optionally indicate which WP or IS they fully implement.” Maintaining six distinct language-mode epochs per IS cycle inside Clang's <code>LangOptions</code> and overload resolution tables would melt our QA matrix.</p></div>
+      </article>
+      <article class="ag-comment" id="c17" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/semver_train_enjoyer</span>
+          <span class="ag-chip ag-chip-wg21">Build &amp; Release</span>
+          
+          <span class="ag-comment-score">47 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c17" title="Direct link to reply #c17">#c17</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c17" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Fair - I'll concede that point. Once something lands in <code>namespace std</code> or core grammar without an experimental fence, ABI makes “we'll fix design errors in next year's WP” wishful thinking for anything beyond narrow DRs.</p>
+                                    <p>Which honestly suggests P2716R0 is trying to solve two orthogonal problems with one mechanism: (1) de-escalating the 3-year feature-freeze cliff, and (2) getting real field experience before freezing ABI. For libraries, projects like <a href="https://github.com/bemanproject/beman">the Beman Project</a> and Boost already solve (2) way better via vcpkg/Conan packages in their own namespace than an ISO White Paper ever could. For core language features, you still need compiler flags like <code>-fcontracts</code> before you touch the working draft at all. A yearly WP only works if it's strictly monotonic and additive between 6-year IS snapshots - and the paper definitely needs to pick one story instead of promising both.</p></div>
+      </article>
+      <article class="ag-comment" id="c18" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/eel_is_bookmark</span>
+          
+          
+          <span class="ag-comment-score">44 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c18" title="Direct link to reply #c18">#c18</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c18" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, don't we already publish <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/n5070.pdf">N5070</a> (the working draft) for free after every single meeting, plus <a href="https://eel.is/c++draft/">eel.is/c++draft</a>? Why does Section 6 claim “The specification is no longer officially behind a pay wall” like nobody can read the working draft today?</p></div>
+      </article>
+      <article class="ag-comment" id="c19" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/jtc1_directives_nerd</span>
+          <span class="ag-chip ag-chip-wg21">Committee Process</span>
+          
+          <span class="ag-comment-score">69 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c19" title="Direct link to reply #c19">#c19</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c19" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Because N5070 has a giant watermark warning on page 1 that it is an unapproved working draft, not an official ISO publication, and the specific N-numbers that actually correspond to a CD, DIS, or FDIS (like N5050) are locked with a password on the WG21 wiki and cannot be distributed publicly. So if your defense contract or procurement spec requires citing an <em>officially approved</em> document rather than a mutable GitHub working draft, you currently have to buy the CHF 200+ PDF from ISO or a cheaper national reprint from BSI/INCITS. René's trick is trying to get an SC 22 stamp on a free document - which is exactly why ISO Geneva's finance office will treat it like tax evasion.</p></div>
+      </article>
+      <article class="ag-comment" id="c20" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/iso26262_auditor</span>
+          <span class="ag-chip ag-chip-wg21">Embedded / ASIL-D</span>
+          
+          <span class="ag-comment-score">112 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c20" title="Direct link to reply #c20">#c20</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c20" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Everyone cheering for a 6-year International Standard cadence needs to do the downstream math for regulated industries (ISO 26262 automotive, DO-178C avionics, IEC 62304 medical).</p>
+      <p>Section 6 claims:</p>
+      <blockquote><p>Users get features quicker from the WPs. But can choose to adopt the stable IS snapshot if required for their industry.</p></blockquote>
+      <p>In automotive and avionics, we cannot legally qualify a compiler toolchain against a non-IS SC 22 White Paper. Our certification baseline requires:</p>
+      <p>1. Published ISO/IEC 14882 International Standard (say, under this model, C++32 instead of C++26 + C++29).<br>
+      2. MISRA C++ or AUTOSAR coding guidelines updated to cover that IS edition (historically +2 to +4 years after IS publication; MISRA C++:2023 barely caught up to C++17).<br>
+      3. TÜV-qualified safety compiler release from Green Hills, Wind River, QNX, or Ferrocene-style LLVM qualification (+1 to +2 years).</p>
+      <p>Pushing IS snapshots to 6 years doesn't give safety-critical shops “stability” - it turns a 5-year lag behind upstream C++ into a 9-to-11-year lag. Notice the irony right next door in Section 6: “New circumstances, such as new safety requirements or new hardware, can be addressed on a short horizon.” Not if the actual industries subject to safety regulations are prohibited by their assessors from touching WPs until the 6-year IS lands!</p>
+      <p class="edit">Edit: Before someone replies “just use C++23 forever,” hardware vendors don't wait 10 years. SIMD intrinsics, <code>float16_t</code>, cache-line atomics, and deterministic hardening hooks are exactly the things we <em>do</em> want standardized in an IS more often than once a decade.</p></div>
+      </article>
+      <article class="ag-comment" id="c21" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/bare_metal_cortex</span>
+          <span class="ag-chip ag-chip-wg21">STM32 / No Heap</span>
+          
+          <span class="ag-comment-score">43 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c21" title="Direct link to reply #c21">#c21</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c21" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>On the flip side, ask any safety compiler vendor whether they want to re-run full ISO 26262 tool qualification artifacts every 3 years vs every 6 years. Half of my embedded clients jumped straight from C++03 to C++17 and skipped C++11/14/20 completely anyway, treating every second standard as a de facto 6-year LTS.</p></div>
+      </article>
+      <article class="ag-comment" id="c22" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/iso26262_auditor</span>
+          <span class="ag-chip ag-chip-wg21">Embedded / ASIL-D</span>
+          
+          <span class="ag-comment-score">58 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c22" title="Direct link to reply #c22">#c22</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c22" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Skipping every other 3-year IS is a choice each shop gets to make on its own product cycle: Shop A locks onto C++17 in 2019, Shop B starting a greenfield ECU in 2022 locks onto C++20 instead of being forced back to a 2017 baseline. When the committee only mints an IS every 6 years, a project starting in year 5 of the cycle is stuck certifying against a 5-year-old standard for the next 8 years of production.</p></div>
+      </article>
+      <article class="ag-comment" id="c23" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/throwaway_misra_victim</span>
+          
+          
+          <span class="ag-comment-score">24 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c23" title="Direct link to reply #c23">#c23</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c23" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, you guys get C++17? My avionics lead still thinks <code>constexpr</code> allocates heap memory at runtime.</p></div>
+      </article>
+      <article class="ag-comment" id="c24" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ballot_math_checker</span>
+          
+          
+          <span class="ag-comment-score">89 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c24" title="Direct link to reply #c24">#c24</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c24" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Has anyone actually checked the bureaucracy arithmetic in Section 5 (“High administrative overhead”)? Read these four sentences slowly:</p>
+      <blockquote><p>Optimistically one third of the time for each current IS release is waiting on the multi-stage voting process. ... By changing the frequency of the heavyweight IS approval process to once every six years we change this to at most one sixth of the development time. By having NBs process WPs yearly we move some of that burden as we can cut out some of the steps in the process and expect that the required steps to be frictionless.</p></blockquote>
+      <p>Let's count ballots over a 6-year window:</p>
+      <p>- <strong>Current P1000 model (two 3-year IS cycles):</strong> 2 CD ballots + 2 DIS ballots = <strong>4 NB ballots</strong> in 6 years (plus FDIS only if needed).<br>
+      - <strong>P2716R0 model (yearly WPs + 6-year IS):</strong> 5 or 6 annual SC 22 White Paper NB ballots + 1 Stage-40 IS DIS ballot (+ FDIS) = <strong>6 to 8 NB ballots</strong> in 6 years.</p>
+      <p>You haven't cut administrative overhead from 1/3 to 1/6! You replaced two CD+DIS cycles with an <em>annual</em> NB review and voting cycle at SC 22, and simply declared by fiat that “we expect that the required steps to be frictionless.” Have you ever watched INCITS, BSI, DIN, or AFNOR convene a national mirror ballot? Even a 60-day SC 22 CIB ballot requires circulating the 2,200-page draft, scheduling national body review telecons, collating national comments, and voting plenary positions. Doing that every single November means WG21 and the NBs are <em>permanently</em> in ballot season.</p></div>
+      </article>
+      <article class="ag-comment" id="c25" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/national_body_scribe</span>
+          
+          
+          <span class="ag-comment-score">49 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c25" title="Direct link to reply #c25">#c25</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c25" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>As someone who sits on a small European NB mirror committee with seven active volunteers: thank you. Reviewing a full working-draft diff once every 18 months (CD then DIS) already stretches volunteer bandwidth to the breaking point. If WG21 sends us a monolithic 2,200-page White Paper ballot every 12 months, smaller NBs will either rubber-stamp Abstain out of sheer exhaustion or vote automatic Disapprove whenever they didn't have time to audit a big merge. Which, ironically, reproduces the exact engagement asymmetry <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4454r0.pdf">P4454R0</a> and <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4476r0.pdf">P4476R0</a> just warned about.</p></div>
+      </article>
+      <article class="ag-comment" id="c26" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/process_cynic_2020</span>
+          
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c26" title="Direct link to reply #c26">#c26</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c26" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>“We solved bureaucracy by multiplying the number of votes by 1.75x and renaming them.” Peak WG21 engineering.</p></div>
+      </article>
+      <article class="ag-comment" id="c27" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/borrow_checker_evangelist</span>
+          <span class="ag-chip ag-chip-wg21">oxidized</span>
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c27" title="Direct link to reply #c27">#c27</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c27" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wild watching WG21 slowly reinvent Rust's RFC + nightly/stable/edition release train from first principles while refusing to leave ISO. Just move the spec to a GitHub repo under a foundation, ship a reference toolchain every 6 weeks, and stop letting diplomatic standards bureaucrats vote on programming language semantics.</p></div>
+      </article>
+      <article class="ag-comment" id="c28" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/msvc_stl_consumer</span>
+          
+          
+          <span class="ag-comment-score">67 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c28" title="Direct link to reply #c28">#c28</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c28" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Cool, quick question: which of Microsoft, Apple, Red Hat, Google, Intel, EDG, and Nvidia gets to own the single “reference toolchain” repo when they disagree on ABI or language direction? Because ISO neutrality is the only reason four competing trillion-dollar vendors sit in the same room instead of shipping incompatible proprietary C++ dialects like it's 1993.</p></div>
+      </article>
+      <article class="ag-comment" id="c29" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">[deleted]</span>
+          
+          
+          <span class="ag-comment-score">-18 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c29" title="Direct link to reply #c29">#c29</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c29" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>[removed by moderator]</p></div>
+      </article>
+      <article class="ag-comment" id="c30" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/paper_trail_2019</span>
+          
+          
+          <span class="ag-comment-score">14 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c30" title="Direct link to reply #c30">#c30</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c30" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Rule 2. Knock off the personal attacks on individual delegates.</p></div>
+      </article>
+      <article class="ag-comment" id="c31" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ub_enjoyer_420</span>
+          
+          
+          <span class="ag-comment-score">22 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c31" title="Direct link to reply #c31">#c31</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c31" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Every post-Búzios thread speedruns Rule 2 in under four hours, impressive consistency.</p></div>
+      </article>
+      <article class="ag-comment" id="c32" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/tc39_observer</span>
+          
+          
+          <span class="ag-comment-score">38 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c32" title="Direct link to reply #c32">#c32</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c32" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>You don't even have to look at Rust - look at ECMA TC39 (JavaScript). After the ES4 meltdown in 2008, TC39 eventually switched from massive multi-year releases (ES6/ES2015) to annual snapshots starting with ES2016, <em>paired with</em> a rigid Stage 0 to Stage 4 maturity gate where nothing lands in the annual snapshot until two independent shipping implementations pass <code>test262</code> conformance tests. Notice what P2716R0 copies from TC39 (the 12-month snapshot cadence) and what it leaves out completely (requiring two shipping implementations <em>before</em> merging into the draft).</p></div>
+      </article>
+      <article class="ag-comment" id="c33" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/library_staging_skeptic</span>
+          <span class="ag-chip ag-chip-wg21">LEWG lurker</span>
+          
+          <span class="ag-comment-score">74 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c33" title="Direct link to reply #c33">#c33</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c33" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Stepping back from ISO procedure, look at the two hidden premises you have to accept before P2716R0's whole argument works:</p>
+      <p><strong>Premise 1:</strong> That WG21's bottleneck is <em>publication cadence</em> rather than <em>premature trunk merging</em>. Look at <a href="https://wg21.link/p1000r9">P1000R9</a>'s FAQ on “Pick the release time vs. pick the features.” The 2012 train model only works if WG21 ruthlessly keeps unready features out of the trunk working draft (or yanks them when they aren't ready, like Concepts in C++11, Contracts in C++20, or trivial relocation in C++26). P2716R0 assumes that shortening the train from 36 months to 12 months will relieve pressure to rush half-baked features onto the train. Why would it? If a multi-year feature has no off-trunk staging branch with real users, proponents will fight just as hard to merge into WP-2027 so compilers implement it.</p>
+      <p><strong>Premise 2:</strong> That a single monolithic document must simultaneously serve as the fast-feedback experimental vehicle AND the ultra-stable industry standard. Look at <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4476r0.pdf">P4476R0</a> from the Direction Group and <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4465r0.pdf">P4465R0</a> from Stroustrup: both explicitly examined carrying a contested feature in a <em>separate</em> white paper vs. baking it into the trunk, and warned that baking an unagreed design into an official snapshot turns it into an immovable status quo. P2716R0 puts the <em>entire language</em> into the annual White Paper.</p></div>
+      </article>
+      <article class="ag-comment" id="c34" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_ship_packages</span>
+          <span class="ag-chip ag-chip-wg21">App Dev</span>
+          
+          <span class="ag-comment-score">56 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c34" title="Direct link to reply #c34">#c34</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c34" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Honestly Premise 1 is the whole ballgame for standard library features, and it baffles me that the chair of SG15 (Tooling) wrote a paper about getting faster user feedback without mentioning package managers or incubator orgs once.</p>
+            <p>When we wanted <code>std::format</code> field experience before C++20, nobody waited for an SC 22 White Paper - we pulled <code>fmt</code> from <a href="https://github.com/fmtlib/fmt">github.com/fmtlib/fmt</a> via <a href="https://vcpkg.io">vcpkg</a> or <a href="https://conan.io">Conan</a>, ran it in production for five years, found the compile-time bottlenecks, and then standardized what worked. Same story with <a href="https://github.com/NVIDIA/stdexec">NVIDIA/stdexec</a> for <code>P2300</code> and <a href="https://github.com/bemanproject/beman">Beman Project</a> repos for C++26/29 library papers:</p>
+<pre><code>// Today, in C++20/23, zero ISO ballots required:
+#include &lt;beman/optional26/optional.hpp&gt;
+
+auto process(beman::optional26::optional&lt;Config&gt; cfg) {
+    for (auto&amp; c : cfg) { // P3168 range support in prod today
+        run(c);
+    }
+}</code></pre>
+            <p>Why do we need 25 National Bodies to vote every 12 months on a 2,200-page PDF just so library users can test drive new components?</p></div>
+      </article>
+      <article class="ag-comment" id="c35" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/consteval_necromancer</span>
+          <span class="ag-chip ag-chip-wg21">SG7 / Metaprogramming</span>
+          
+          <span class="ag-comment-score">63 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c35" title="Direct link to reply #c35">#c35</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c35" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Now try <code>vcpkg install</code> for <code>^^T</code> reflection splices, <code>template for</code>, pattern matching (<code>P2688</code>), or contract assertions.</p>
+                  <p>Beman and Boost solve the 40% of WG21 that is pure headers. None of C++26's actual DIS crisis was over <code>views::concat</code> or <code>std::optional&lt;T&amp;&gt;</code>. Every existential food fight in WG21 - Concepts in 2011, Coroutines and Modules in 2020, Contracts in 2026 - is a core-language syntax + semantics + ABI feature where no user can write a line of code until EDG, Clang, GCC, and MSVC wire up parser and AST support. And corporate compiler managers rarely fund full front-end engineering on a P-paper until it crosses a formal WG21 milestone.</p></div>
+      </article>
+      <article class="ag-comment" id="c36" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_ship_packages</span>
+          <span class="ag-chip ag-chip-wg21">App Dev</span>
+          
+          <span class="ag-comment-score">41 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c36" title="Direct link to reply #c36">#c36</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c36" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Counterexample: <code>P2996</code> Reflection sailed through C++26 with near-universal praise <em>precisely</em> because Bloomberg funded an open-source Clang fork (<a href="https://github.com/bloomberg/clang-p2996">bloomberg/clang-p2996</a>), put it live on <a href="https://godbolt.org">Compiler Explorer</a> two years before CD, and EDG implemented it alongside them before EWG locked the design. And as <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4480r0.html">P4480R0</a> notes, Contracts <em>already</em> shipped in GCC 16 plus two Clang branches and EDG, and the DIS still blew up!</p>
+                        <p>That proves P2716R0's diagnosis in Section 5 (“Low opportunity for implementation experience”) wasn't what killed C++26. You can have four compiler implementations and still fail DIS when half the National Bodies hate the semantics.</p></div>
+      </article>
+      <article class="ag-comment" id="c37" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/consteval_necromancer</span>
+          <span class="ag-chip ag-chip-wg21">SG7 / Metaprogramming</span>
+          
+          <span class="ag-comment-score">48 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c37" title="Direct link to reply #c37">#c37</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c37" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Okay, that's a sharp distinction. There's <em>implementer</em> experience (can GCC parse and emit gimple for <code>pre(x &gt; 0)</code>?) and there's <em>ecosystem</em> experience (what happens when 500 libraries mix <code>observe</code> and <code>enforce</code> across shared-object boundaries for two years?). Reflection needed mostly the first; Contracts desperately needed the second. Still agree with you that a 12-month White Paper doesn't magically buy ecosystem experience if vendors have to freeze ABI on day one anyway.</p></div>
+      </article>
+      <article class="ag-comment" id="c38" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/c_compat_liaison</span>
+          <span class="ag-chip ag-chip-wg21">SG22 / CWG</span>
+          
+          <span class="ag-comment-score">46 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c38" title="Direct link to reply #c38">#c38</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c38" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Two groups are going to read Section 4.2's four-bullet sketch and immediately ask where the rest of the paper is:</p>
+      <p>1. <strong>CWG and LWG wording review:</strong> Right now under <a href="https://wg21.link/p1000r9">P1000R9</a>, CWG and LWG spend roughly two years draining the EWG/LEWG queue and then two entire meetings doing dedicated CD wording cleanup before a ballot. Under a 12-month WP train where “At one meeting each year WG21 would vote to forward a white paper,” one of WG21's three annual face-to-face meetings is permanently consumed by cutting and shipping the annual WP, and the next meeting is consumed by resolving last year's failed/commented WP items. When does CWG ever review big multi-paper wording like Pattern Matching or Concurrent Queues without half-reviewed clauses leaking into an annual SC 22 snapshot?</p>
+      <p>2. <strong>SG22 (C/C++ Liaison) and WG14:</strong> WG14 C standards (C23, C2y) rebase normative references against published ISO/IEC 14882 editions, and C++ rebases <code>&lt;cmath&gt;</code> and <code>&lt;stdatomic.h&gt;</code> against ISO/IEC 9899. ISO normative reference rules (Directives Part 2, Clause 10) restrict what non-IS documents an International Standard may normatively cite. P2716R0 devotes zero sentences to how CWG/LWG freeze windows or ISO normative cross-references work when 14882 only updates once every six years.</p></div>
+      </article>
+      <article class="ag-comment" id="c39" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/lwg_issue_wrangler</span>
+          
+          
+          <span class="ag-comment-score">28 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c39" title="Direct link to reply #c39">#c39</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c39" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>LWG volunteers reading “publication plenary every 12 months” just collectively stared into the middle distance and closed their laptops. LWG's tentacle queue is already 18 months deep on a 3-year cycle.</p></div>
+      </article>
+      <article class="ag-comment" id="c40" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/posix_dinosaur</span>
+          
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c40" title="Direct link to reply #c40">#c40</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c40" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Same problem for POSIX (Austin Group) and SYCL / Khronos specs that normatively layer on top of ISO C++. Khronos can cite an ISO IS; citing an unnumbered SC 22 White Paper gets kicked straight back by legal review.</p></div>
+      </article>
+      <article class="ag-comment" id="c41" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/nanosecond_arb</span>
+          <span class="ag-chip ag-chip-wg21">Low Latency / HFT</span>
+          
+          <span class="ag-comment-score">52 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c41" title="Direct link to reply #c41">#c41</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c41" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>From a trading-infra / toolchain team perspective: we actually <em>like</em> living on trunk GCC and Clang, and even I don't understand who the customer for an annual WP is.</p>
+      <p>Today there are basically two kinds of C++ shops:</p>
+      <p>- <strong>Aggressive single-toolchain shops (HFT, big tech monorepos):</strong> We pin our own Clang/GCC build from upstream commits every quarter, turn on <code>-std=c++2c</code>, cherry-pick specific features via warning/feature flags, and ignore whether ISO has stamped the PDF yet.<br>
+      - <strong>Multi-platform / konservativ shops (game engines, enterprise SDKs, banks, defense):</strong> They wait until MSVC, Apple Clang, upstream Clang, Sony/Nintendo SDKs, and CUDA <code>nvcc</code> all implement the exact same ISO edition cleanly - which takes 3 to 5 years after an IS ships.</p>
+      <p>Group 1 already moves faster than 12 months without needing SC 22 White Papers. Group 2 cannot touch a yearly WP until Apple Clang and <code>nvcc</code> match it, which means Group 2 waits for the 6-year IS anyway. Who is in Group 1.5?</p></div>
+      </article>
+      <article class="ag-comment" id="c42" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/frame_budget_16ms</span>
+          <span class="ag-chip ag-chip-wg21">AAA Engine</span>
+          
+          <span class="ag-comment-score">37 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c42" title="Direct link to reply #c42">#c42</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c42" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>AAA engine dev here: co-signed. Unreal just got comfortable requiring C++20 across console SDKs. If middleware vendors start shipping headers gated on <code>C++-27.11</code> vs <code>C++-28.11</code> while console toolchains trail by two WPs, third-party integration turns into an <code>#ifdef</code> swamp worse than the pre-C++11 Boost.Config dark ages.</p></div>
+      </article>
+      <article class="ag-comment" id="c43" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cuda_host_compiler_pain</span>
+          
+          
+          <span class="ag-comment-score">26 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c43" title="Direct link to reply #c43">#c43</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c43" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><em>cries in <code>nvcc</code> front-end error when a system libstdc++ header uses one new token from last Tuesday's WP</em></p></div>
+      </article>
+      <article class="ag-comment" id="c44" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/former_boost_janitor</span>
+          
+          
+          <span class="ag-comment-score">21 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c44" title="Direct link to reply #c44">#c44</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c44" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Devil's advocate: Group 1.5 is WG21 itself! Think of the WP not as a user ship vehicle, but as forcing WG21 to pass a clean, integrated NB sanity check every 3 meetings instead of letting technical debt and political denial pile up for 9 meetings until a DIS explodes. Like CI nightly builds vs release tags - you don't run nightly CI for customers, you run it so trunk doesn't stay red for three years.</p></div>
+      </article>
+      <article class="ag-comment" id="c45" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/nanosecond_arb</span>
+          <span class="ag-chip ag-chip-wg21">Low Latency / HFT</span>
+          
+          <span class="ag-comment-score">33 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c45" title="Direct link to reply #c45">#c45</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c45" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>If it were framed purely as an <em>internal</em> annual CD-lite temperature poll with NBs - without renaming <code>C++-YY</code>, without stretching IS releases from 3 years to 6 years, and without telling compilers to ship annual WP modes - it would actually be a super clean proposal! Stretching the real IS to 6 years is the poison pill.</p></div>
+      </article>
+      <article class="ag-comment" id="c46" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/c0x_survivor</span>
+          <span class="ag-chip ag-chip-wg21">0x == 0xB</span>
+          
+          <span class="ag-comment-score">47 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c46" title="Direct link to reply #c46">#c46</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c46" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Anyone old enough to remember waiting from 1998 to 2011 while <code>C++0x</code> slipped from 2007 to 2008 to 2009 to hexadecimal <code>0xB</code> gets cold sweats reading “International Standard: Every 6 years” in Table 1.</p>
+      <p>Go rewatch Herb Sutter's classic <a href="https://www.youtube.com/watch?v=u_ij0YNkFUs">CppCon keynote on the release train</a> or read <a href="https://wg21.link/p1000r9">P1000R9</a>'s Fred Brooks section (“Take no small slips”). When an IS happens every 6 years, missing the 2032 IS snapshot means your feature isn't in an ISO International Standard until <strong>2038</strong>. For any industry or corporate coding standard that mandates an IS (banks, defense, automotive, standard-C liaison), a 6-year IS doesn't reduce feature pressure - it turns Year 5 of every 6-year cycle into twice the cage match Kona 2025 was.</p></div>
+      </article>
+      <article class="ag-comment" id="c47" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/template_wizard_1998</span>
+          
+          
+          <span class="ag-comment-score">25 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c47" title="Direct link to reply #c47">#c47</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c47" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>C++3x where <code>x</code> is base-36.</p></div>
+      </article>
+      <article class="ag-comment" id="c48" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/xavier_compromise_reader</span>
+          
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c48" title="Direct link to reply #c48">#c48</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c48" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Compare this with <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4478r1.html">P4478R1</a> (“Stopping the train as the least bad option”) in the same mailing, which argues the literal exact opposite reaction to Búzios: stop adding new features entirely, freeze the train, and just fix bugs until WG21 and NBs agree. Half the committee wants a 1-year bullet train and the other half wants to pull the emergency brake.</p></div>
+      </article>
+      <article class="ag-comment" id="c49" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/build_system_victim</span>
+          <span class="ag-chip ag-chip-wg21">CMake trauma</span>
+          
+          <span class="ag-comment-score">61 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c49" title="Direct link to reply #c49">#c49</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c49" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, René maintains <a href="https://github.com/bfgroup/b2">B2 (Boost.Build)</a> AND chairs SG15, right? Can we cut a deal where WG21 gets annual White Papers if and only if C++27.11 ships a standard CPS package description so I never have to debug <code>FindBoost.cmake</code> or Jamfiles ever again?</p></div>
+      </article>
+      <article class="ag-comment" id="c50" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/daily_linker_error</span>
+          <span class="ag-chip ag-chip-wg21">SG15 survivor</span>
+          
+          <span class="ag-comment-score">39 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c50" title="Direct link to reply #c50">#c50</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c50" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Joke's on you, SG15's Common Package Specification IS an ecosystem white-paper-style spec outside 14882, and it's unironically making faster progress than Modules build-system support ever did inside 14882. Maybe the real lesson is “publish tooling and experimental specs as Standing Documents, leave 14882 on its 3-year cycle.”</p></div>
+      </article>
+      <article class="ag-comment" id="c51" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/modules_in_2030</span>
+          
+          
+          <span class="ag-comment-score">27 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c51" title="Direct link to reply #c51">#c51</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c51" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Reminder that C++20 Modules shipped in an IS six years ago and <code>import std;</code> still requires sacrificing a goat to Ninja and your exact patch version of CMake.</p></div>
+      </article>
+      <article class="ag-comment" id="c52" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/jamfile_archaeologist</span>
+          
+          
+          <span class="ag-comment-score">16 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c52" title="Direct link to reply #c52">#c52</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c52" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hey put some respect on <code>b2</code>, it's the only build system whose syntax doubles as an encrypted puzzle from Myst.</p></div>
+      </article>
+      <article class="ag-comment" id="c53" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/latex_draft_contributor</span>
+          <span class="ag-chip ag-chip-wg21">editorial PRs</span>
+          
+          <span class="ag-comment-score">59 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c53" title="Direct link to reply #c53">#c53</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c53" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Underrated gem in Section 6 that only people who watch the <a href="https://github.com/cplusplus/draft">cplusplus/draft</a> repo will appreciate:</p>
+      <blockquote><p>For every CD and DIS that WG21 approves the ISO editors comment that we need to follow the ISO formatting rules and tooling. For those times we ask for an exception to those rules. But WPs do not have to follow those same rules.</p></blockquote>
+      <p>For anyone who doesn't know the lore: ISO Central Secretariat periodically demands that committees submit standards in Microsoft Word or ISO XML templates using rigid boilerplate clause structures (“Terms and definitions,” mandatory Foreword phrasing, font rules) instead of WG21's custom 90,000-line LaTeX setup, and Thomas Köppe + the project editors have to get special exemptions every single cycle so ISO doesn't mangle grammar productions and code blocks. That pain is 100% real - though as u/jtc1_directives_nerd pointed out above, you still hit the exact same ISO editorial boss fight at year 6 when you submit the DIS.</p></div>
+      </article>
+      <article class="ag-comment" id="c54" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/word_macro_horror</span>
+          
+          
+          <span class="ag-comment-score">34 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c54" title="Direct link to reply #c54">#c54</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c54" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Imagine maintaining <code>[over.match.funcs]</code> and <code>[temp.deduct]</code> in <code>ISO_14882_v8_FINAL_FINAL_revised2.docx</code> with Track Changes turned on. Instant Lovecraftian sanity loss.</p></div>
+      </article>
+      <article class="ag-comment" id="c55" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/eel_is_bookmark</span>
+          
+          
+          <span class="ag-comment-score">18 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c55" title="Direct link to reply #c55">#c55</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c55" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, ISO unironically asks for Word docs in 2026? Suddenly CHF 218 per PDF makes sense, they're paying hazard pay to whoever clicks Export to PDF without crashing Word.</p></div>
+      </article>
+      <article class="ag-comment" id="c56" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/networking_before_retirement</span>
+          
+          
+          <span class="ag-comment-score">33 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c56" title="Direct link to reply #c56">#c56</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c56" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Can we please just get networking in the standard before we invent a meta-train for scheduling sub-trains of White Papers?</p></div>
+      </article>
+      <article class="ag-comment" id="c57" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/asio_in_prod</span>
+          
+          
+          <span class="ag-comment-score">21 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c57" title="Direct link to reply #c57">#c57</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c57" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Best I can do is <code>C++-29.11 White Paper Edition</code> with three incompatible sender allocator customization points and still no socket.</p></div>
+      </article>
+      <article class="ag-comment" id="c58" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/strict_iso_realist</span>
+          
+          
+          <span class="ag-comment-score">-34 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c58" title="Direct link to reply #c58">#c58</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c58" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Unpopular truth on this sub: the 3-year P1000 train didn't break in 2026. It worked <em>for the first time</em>. For fourteen years WG21 treated ISO National Body ballots like a ceremonial rubber stamp on whatever 2:1 room poll happened in EWG. In October 2026 the enquiry ballot actually caught a feature that lacked broad international consensus and stopped it from becoming permanent ABI debt. Writing papers like P2716R0 to route around DIS ballots with annual White Papers is like deleting your unit test suite because a test finally turned red.</p></div>
+      </article>
+      <article class="ag-comment" id="c59" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sg21_exhausted</span>
+          
+          
+          <span class="ag-comment-score">42 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c59" title="Direct link to reply #c59">#c59</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c59" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Calling a last-minute lobbying blitz of NBs that never attended a single WG21 meeting (<a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4454r0.pdf">see P4454R0 Section 2.3</a>) a “unit test” is certainly one way to describe torching ten years of engineering work two yards from the finish line.</p></div>
+      </article>
+      <article class="ag-comment" id="c60" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/strict_iso_realist</span>
+          
+          
+          <span class="ag-comment-score">-11 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c60" title="Direct link to reply #c60">#c60</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c60" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Read P2716R0 Section 4.2 line 2 again: “forward a white paper, with an appropriate vote, to SC22 for consideration and voting by National Bodies.” Those exact same SC 22 P-member National Bodies vote on the White Paper too! You don't escape one-country-one-vote by changing the document cover from DIS to WP.</p></div>
+      </article>
+      <article class="ag-comment" id="c61" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/yet_another_cmake_victim</span>
+          
+          
+          <span class="ag-comment-score">24 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c61" title="Direct link to reply #c61">#c61</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c61" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Look at <a href="https://news.ycombinator.com/item?id=50239748">the HN thread when the C++26 DIS failed</a> back in October - 900 comments of outsiders assuming C++ was dead because a ballot failed. Imagine explaining to tech journalists every November that “C++ White Paper 2028 failed its SC 22 vote, which is actually fine and expected under the White Paper Train model.” The PR headlines write themselves.</p></div>
+      </article>
+      <article class="ag-comment" id="c62" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/recruiter_brain_cpp</span>
+          
+          
+          <span class="ag-comment-score">17 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c62" title="Direct link to reply #c62">#c62</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c62" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Job postings in 2030: “Required: 8+ years of experience in C++-28.11 White Paper R2 (strictly excluding disapproved WP-27.11 dialects).”</p></div>
+      </article>
+      <article class="ag-comment" id="c63" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/semver_train_enjoyer</span>
+          <span class="ag-chip ag-chip-wg21">Build &amp; Release</span>
+          
+          <span class="ag-comment-score">29 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c63" title="Direct link to reply #c63">#c63</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c63" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>I thought about this more after the ABI exchange upthread, and there actually <em>is</em> one version of P2716R0 that could work within JTC 1 rules without breaking ABI or ISO copyright:</p>
+      <p>1. Keep the <strong>3-year IS train</strong> (<a href="https://wg21.link/p1000r9">P1000</a>) intact so regulated industries, WG14 C liaison, and compiler <code>-std=c++XX</code> modes stay on a predictable 3-year cadence.<br>
+      2. Replace the single year-2 CD ballot with <strong>two annual Committee Draft (CD) checkpoints</strong> at Year 1 and Year 2 of the 3-year cycle.<br>
+      3. Publish an annual free SC 22 White Paper that contains <em>only the delta rationale and design overview</em> of what merged that year (with links to Beman / compiler flags for experimental feedback), rather than trying to publish the copyrighted 14882 normative text as a WP.</p>
+      <p>That gives René early NB alignment every 12 months, zero copyright fight with ISO Geneva, and zero 6-year drought between real standards.</p></div>
+      </article>
+      <article class="ag-comment" id="c64" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/jtc1_directives_nerd</span>
+          <span class="ag-chip ag-chip-wg21">Committee Process</span>
+          
+          <span class="ag-comment-score">35 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c64" title="Direct link to reply #c64">#c64</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c64" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Write that up as a P-paper for Istanbul 2027. Multiple Stage-30 CD consultations during a project are 100% legal under ISO/IEC Directives Part 1 Clause 2.5, require zero SC 22 special exemptions, and would have surfaced the C++26 NB split in 2024 instead of October 2026.</p></div>
+      </article>
+      <article class="ag-comment" id="c65" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/release_train_conductor</span>
+          
+          
+          <span class="ag-comment-score">14 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c65" title="Direct link to reply #c65">#c65</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c65" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>When a Reddit sub-thread accidentally produces R1 of the paper before the Istanbul pre-meeting mailing closes.</p></div>
+      </article>
+      <article class="ag-comment" id="c66" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/definitely_knows_volatile</span>
+          
+          
+          <span class="ag-comment-score">18 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c66" title="Direct link to reply #c66">#c66</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c66" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><blockquote><p>Thanks to those that provided feedback on early drafts. No, I'm not naming names, as I am entirely to blame for the content.</p></blockquote>
+      <p>After <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4384r0.pdf">P4384R0</a> put 200 people's names in an AI-scored sentiment spreadsheet, “No, I'm not naming names” is the healthiest boundary set in a WG21 paper all year.</p></div>
+      </article>
+      <article class="ag-comment" id="c67" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_everything_99</span>
+          <span class="ag-chip ag-chip-wg21">C++23</span>
+          
+          <span class="ag-comment-score">12 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c67" title="Direct link to reply #c67">#c67</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c67" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Witness protection program for pre-mailing paper reviewers.</p></div>
+      </article>
+      <article class="ag-comment" id="c68" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/c89_was_enough</span>
+          
+          
+          <span class="ag-comment-score">9 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c68" title="Direct link to reply #c68">#c68</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c68" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>WG14 ships C standards roughly once a decade (C89, C99, C11, C23) with 1/10th the drama and 1/5th the page count. Maybe the problem isn't the 3-year clock, maybe the problem is trying to stuff 154 papers per mailing into one language.</p></div>
+      </article>
+      <article class="ag-comment" id="c69" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/c_compat_liaison</span>
+          <span class="ag-chip ag-chip-wg21">SG22 / CWG</span>
+          
+          <span class="ag-comment-score">15 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c69" title="Direct link to reply #c69">#c69</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c69" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Tell me you weren't in the room for WG14's <code>realloc(p, 0)</code> UB battle in C23 without telling me.</p></div>
+      </article>
+      <article class="ag-comment" id="c70" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/crypto_quant_10x_ai</span>
+          
+          
+          <span class="ag-comment-score">-14 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c70" title="Direct link to reply #c70">#c70</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c70" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Why wait 6 years for ISO when our LLM transpiler migrates legacy C++17 to memory-safe Mojo/Rust in one click? Join our waitlist!</p></div>
+      </article>
+      <article class="ag-comment" id="c71" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/segfault_sommelier</span>
+          
+          
+          <span class="ag-comment-score">6 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c71" title="Direct link to reply #c71">#c71</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c71" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Report spam and move on, folks.</p></div>
+      </article>
+      <article class="ag-comment" id="c72" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_a_coroutine_hater</span>
+          
+          
+          <span class="ag-comment-score">4 points</span>
+          <span class="ag-comment-time">&middot; 1 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c72" title="Direct link to reply #c72">#c72</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c72" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>So if C++ switches to a White Paper Train and that train also gets stuck at Búzios Junction, do we propose a Postcard Scooter in 2028?</p></div>
+      </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.ag-copy-btn');
+        if (!btn) return;
+        const anchor = btn.dataset.copyAnchor;
+        const base = window.location.origin + window.location.pathname;
+        const url = anchor ? base + '#' + anchor : base;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).catch(() => fallbackCopy(url));
+        } else {
+          fallbackCopy(url);
+        }
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove('copied');
+        }, 1600);
+      });
+    })();
+  </script>
+</body>
+</html>

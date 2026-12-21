@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P3955R3 - It&#x27;s Scopes All the Way Down - Agora - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 20, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="../../conferences/">Conferences</a>
+          <a href="../../people/">People</a>
+          <a href="../../agora/" class="active">Agora</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ag-thread-wrap">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+        <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; All Agora Threads</a>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <a class="btn-nav" href="https://wg21.link/P3955R3" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">Official Paper P3955R3 &nearr;</a>
+          <a class="btn-gold" href="../../monitor/P3955R3/">Read Monitor Editorial &rarr;</a>
+        </div>
+      </div>
+
+      <article class="ag-submission" id="post">
+        <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+          <a class="ag-paper-code" href="https://wg21.link/P3955R3" target="_blank" rel="noopener">P3955R3</a>
+          <span class="ag-chip ag-chip-lewg">LEWG</span>
+          <span style="font-size: 12px; color: var(--text-dim);">Posted by <span class="ag-user">u/uring_ringmaster_26</span> &middot; Paper date 2026-12-12</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#post" title="Direct link to thread post">#post</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="post" title="Copy link to this post">Copy link</button>
+          </span>
+        </div>
+        <h1>P3955R3 - It&#x27;s Scopes All the Way Down</h1>
+        <div class="ag-submission-body"><p><strong>Document:</strong> P3955R3 · <strong>Author:</strong> Robert Leahy · <strong>Date:</strong> 2026-12-12 · <strong>Audience:</strong> LEWG · <strong>Paper:</strong> <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3955r3.pdf">open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3955r3.pdf</a></p>
+        <p data-role="summary">C++26 shipped <code>std::execution</code> as a sender-based model for async functions, leaving async object lifetime stuck with manual teardown - most visibly <code>execution::simple_counting_scope</code> and <code>counting_scope</code> (<a href="https://wg21.link/p3149r7">P3149R7</a>), whose synchronous destructors call <code>std::terminate</code> unless you manually connect and run <code>join()</code> first. Continuing Kirk Shoop's <a href="https://wg21.link/p2849r0">P2849R0</a> exploration, Robert Leahy's P3955R3 decouples scope boundaries from storage: an <code>enter_scope_sender</code> is a higher-order sender whose value completion produces an infallible <code>exit_scope_sender</code>, composed with <code>within(sndr, scope)</code>, <code>enter_scopes</code> (concurrent), and <code>nest_scopes</code> (LIFO).</p>
+        <p>On top of scopes, an async <code>object</code> is a unary factory taking raw storage <code>T*</code> and returning an <code>enter_scope_sender</code>, driven by <code>execution::lifetime(f, objects...)</code> (plus <code>sync_object&lt;T, Args...&gt;</code> so immovable types like async mutexes live directly in the operation state without <code>just(...) | let_value(...)</code> move chains). SG1 forwarded R2 to LEWG for C++29 in Búzios (4-2-0-0-0) with a tweak making <code>within</code> non-pipeable, and R3 updates the <code>std::meta::info</code> reflection metaprogramming and six suggested design polls for LEWG.</p></div>
+        <div class="ag-submission-foot">
+          <span>&#9650; 342 points (85% upvoted) &middot; 56 comments</span>
+          <span>Synthetic discussion &middot; Updated daily at 08:00 AM PT <button class="feedback-trigger" type="button" data-feedback-target="Agora Thread P3955R3">Feedback</button></span>
+        </div>
+      </article>
+
+      <section class="ag-comments-list" aria-label="Thread comments">
+      <article class="ag-comment is-mod-pin" id="c1" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/AutoModerator</span>
+          <span class="ag-chip ag-chip-wg21">Bot</span>
+          <span class="ag-chip ag-chip-ewg">Pinned</span>
+          <span class="ag-comment-score">1 point</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c1" title="Direct link to reply #c1">#c1</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c1" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><strong>Paper metadata:</strong> P3955R3 - <em>It's Scopes All the Way Down</em> by Robert Leahy (2026-12-12). Target audience: LEWG. Reminder: Rule 2 is strictly enforced - paper authors and committee members read these threads. Critique the design and wording, not the people.</p></div>
+      </article>
+      <article class="ag-comment" id="c2" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/curly_brace_purist</span>
+          <span class="ag-chip ag-chip-wg21">C++17 retiree</span>
+          
+          <span class="ag-comment-score">467 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c2" title="Direct link to reply #c2">#c2</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c2" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><blockquote>
+              <p>“It is becoming apparent that all the sender/receiver features are language features being implemented in library.”</p>
+            </blockquote>
+            <p>Putting that quote on page 1 and treating it like a victory lap instead of a cry for help is peak WG21. First <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4320r2.pdf">P4320</a> standardized the semicolon, <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4329r1.pdf">P4329</a> standardized <code>if</code>/<code>else</code>, and now we have 48 pages of <code>consteval</code> reflection splices to standardize <code>{</code> and <code>}</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c3" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_masochist</span>
+          
+          
+          <span class="ag-comment-score">218 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c3" title="Direct link to reply #c3">#c3</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c3" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait until C++32 when we get <code>std::execution::while_loop</code> and a 60-page paper for <code>std::execution::goto_considered_harmful_sender</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c4" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/monad_in_disguise</span>
+          <span class="ag-chip ag-chip-wg21">Haskell refugee</span>
+          
+          <span class="ag-comment-score">94 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c4" title="Direct link to reply #c4">#c4</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c4" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Have you seen <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4014r3.pdf">P4014R3</a>? Literally calls it “The Sender Sub-Language” and opens with Plotkin 1975 CPS, Moggi's monads, and Danvy &amp; Filinski delimited continuations. Greenspun's Tenth Rule is out; we are building a statically typed GHC STG machine inside C++ template instantiation and daring Clang's AST allocator to blink first.</p></div>
+      </article>
+      <article class="ag-comment" id="c5" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/build_farm_janitor</span>
+          
+          
+          <span class="ag-comment-score">53 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c5" title="Direct link to reply #c5">#c5</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c5" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><em>laughs in 32GB per TU</em></p>
+                              <p>Notice how R2 casually rewrote the type checking on top of C++26 <code>^^</code> reflection splices (<code>[:exit_scope_sender_of_type(^^Sndr, {^^Env...}):]</code>) just so the compiler doesn't die instantiating trait packs the old way. Progress!</p></div>
+      </article>
+      <article class="ag-comment" id="c6" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/co_await_enjoyer</span>
+          <span class="ag-chip ag-chip-wg21">coroutines &gt; pipelines</span>
+          
+          <span class="ag-comment-score">148 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c6" title="Direct link to reply #c6">#c6</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c6" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Look at pages 18-20 of the PDF. The author puts the <code>std::execution::lifetime</code> socket pair side-by-side with the normal <code>std::execution::task&lt;void&gt;</code> coroutine version, and accidentally makes the strongest possible advertisement for coroutines.</p>
+            <p>In a normal C++26 coroutine, you already get lexical C++ scopes! You write <code>file_descriptor server(ctx, co_await socket(...));</code>, normal stack-like RAII variables live in the coroutine frame, and normal destructors run in reverse lexical order on exception or <code>co_return</code> or frame destruction upon cancellation. The entire motivation on page 20 boils down to: “well, the coroutine destructor has to call synchronous <code>::close(fd)</code> instead of submitting <code>IORING_OP_CLOSE</code>.” Who is rewriting readable linear code into nested <code>lifetime([&amp;](file_descriptor&amp; accepted) { ... }, accept_object(server))</code> pyramid-of-doom callbacks just to avoid a 400-nanosecond <code>close()</code> on a TCP socket?</p></div>
+      </article>
+      <article class="ag-comment" id="c7" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sqpoll_absolutist</span>
+          <span class="ag-chip ag-chip-wg21">io_uring / epoll</span>
+          
+          <span class="ag-comment-score">89 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c7" title="Direct link to reply #c7">#c7</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c7" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Anyone running registered direct descriptors (<code>IORING_OP_SOCKET_DIRECT</code>) or <code>IORING_SETUP_SQPOLL</code> / <code>DEFER_TASKRUN</code> rings where a reactor thread has zero business issuing a blocking VFS syscall, for one. Direct descriptors aren't even POSIX fd table entries - you literally cannot pass them to <code>::close(int)</code>; the only way to release a direct slot is <code>IORING_OP_CLOSE</code> on the ring.</p>
+                  <p>And even if you ignore <code>io_uring</code> completely, coroutines still fall flat on their face the second teardown itself must suspend: TLS <code>close_notify</code>, flushing buffered WAL blocks, returning a pooled DB session cleanly, or joining a <code>counting_scope</code>. C++ forbids <code>~T()</code> from being a coroutine, so inside <code>task&lt;void&gt;</code> you're right back to manual <code>co_await scope.join()</code> before every exit path or eating <code>std::terminate</code> when an earlier <code>co_await</code> throws.</p></div>
+      </article>
+      <article class="ag-comment" id="c8" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/coro_frame_surgeon</span>
+          <span class="ag-chip ag-chip-wg21">Concurrency</span>
+          
+          <span class="ag-comment-score">64 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c8" title="Direct link to reply #c8">#c8</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c8" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Fair point on direct descriptors and <code>counting_scope::join()</code>, though notice you don't have to abandon coroutines to consume P3955's primitives. Look closely at lines 618-621 of that exact io_uring example:</p>
+<pre><code>return std::execution::lifetime(
+  [&amp;](file_descriptor&amp; server, file_descriptor&amp; client)
+    -&gt; std::execution::task&lt;void&gt;
+  { ... },
+  object, object);</code></pre>
+                        <p>Because <code>std::execution::task&lt;void&gt;</code> (<a href="https://wg21.link/p3552r3">P3552R3</a>) satisfies <code>sender</code>, the lambda passed to <code>lifetime</code> <em>is</em> a coroutine! What bugs me is the ergonomics at the boundary: every single async-scoped variable introduces another nested <code>co_await std::execution::lifetime([&amp;](auto&amp; x) -&gt; task&lt;void&gt; { ... }, make_x())</code> lambda frame, which allocates another coroutine frame unless HALO heroically sees through <code>let_value</code> + <code>within</code> + <code>variant</code> state machines (spoiler: it won't).</p></div>
+      </article>
+      <article class="ag-comment" id="c9" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sqpoll_absolutist</span>
+          <span class="ag-chip ag-chip-wg21">io_uring / epoll</span>
+          
+          <span class="ag-comment-score">51 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c9" title="Direct link to reply #c9">#c9</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c9" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Sure, inner <code>task</code> frames allocate unless you pass a frame allocator via the environment, which is why Leahy pushes pure sender pipelines for the leaf operations (see lines 647-651 where the inner <code>accepted</code> read is a plain sender, no <code>task</code> needed). And if you have three resources in the same scope, <code>lifetime(f, a, b, c)</code> packs all three into one operation state with zero heap allocations and enters them concurrently.</p></div>
+      </article>
+      <article class="ag-comment" id="c10" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/coro_frame_surgeon</span>
+          <span class="ag-chip ag-chip-wg21">Concurrency</span>
+          
+          <span class="ag-comment-score">119 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c10" title="Direct link to reply #c10">#c10</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c10" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hold on - since you brought up environments and cancellation, I went and checked the actual wording for <code>within</code> and <code>scope-compose-state</code>, and there is a massive hole between the paper's prose rationale and what its receivers actually do.</p>
+                                    <p>On pages 9-10, the paper goes out of its way to explain why <code>enter_scope_sender_in</code> and <code>exit_scope_sender_of_type</code> cannot check <code>exit_scope_sender_in</code> in the outer environment:</p>
+                                    <blockquote>
+                                      <p>“This cannot be rolled into exit_scope_sender_of_type because the exit scope sender may not run in the same environment as the enter scope sender (due to, for example, changes in stop token).”</p>
+                                    </blockquote>
+                                    <p>Now turn to pages 27, 29, 32, and 34:</p>
+                                    <p>1. In <code>within-state::exit-receiver</code> (p. 27) and <code>scope-compose-state::exit-receiver</code> (p. 32), <code>get_env()</code> is literally <code>return execution::get_env(rcvr);</code> - the exact unmodified outer receiver environment, still carrying the outer stop token!</p>
+                                    <p>2. In both <code>impls-for&lt;within_t&gt;::check-types</code> (p. 29) and <code>impls-for&lt;scopes-cpo-t&gt;::check-types</code> (p. 34), the wording immediately runs <code>check_exit_scope_sender(exit, {^^Env...})</code> against that exact same outer <code>Env...</code> anyway.</p>
+                                    <p>Think about what happens at runtime when a user cancels an in-flight <code>within(body, socket_scope)</code> or <code>IORING_OP_CLOSE</code> teardown! <code>body</code> stops via the outer stop token, <code>within</code> transitions to <code>exit-op-t</code>, and connects <code>exit</code> to <code>exit-receiver</code> whose <code>get_env()</code> hands <code>exit</code> an <em>already-triggered</em> <code>stop_token</code>. If <code>IORING_OP_CLOSE</code> or <code>tls_shutdown</code> respects its receiver's stop token, two disastrous things happen: first, its completion signatures include <code>set_stopped_t()</code>, so it fails <code>exit_scope_sender_in</code> (which mandates <code>same_as&lt;..., completion_signatures&lt;set_value_t()&gt;&gt;</code>) unless every single scope author remembers to manually wrap their exit sender in <code>execution::unstoppable</code>; second, if it reads the environment stop token at runtime, your cleanup operation immediately cancels itself instead of closing the resource! Why doesn't <code>exit-receiver::get_env()</code> strip/replace <code>get_stop_token</code> with <code>never_stop_token</code> by default?</p>
+                                    <p class="edit">Edit: Checked <code>scope_object</code> on p. 15 and <code>sync_object</code> on p. 41 - those only pass <code>exit_scope_sender_in</code> because <code>counting_scope::join()</code> and <code>just() | then(noexcept)</code> happen to ignore stop tokens. The moment an exit sender uses an actual I/O scheduler or timer that queries <code>get_stop_token(get_env(rcvr))</code>, passing the triggered outer environment straight into <code>exit-receiver</code> breaks the paper's own io_uring pitch.</p></div>
+      </article>
+      <article class="ag-comment" id="c11" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sqpoll_absolutist</span>
+          <span class="ag-chip ag-chip-wg21">io_uring / epoll</span>
+          
+          <span class="ag-comment-score">68 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c11" title="Direct link to reply #c11">#c11</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c11" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>...Okay, I just checked <a href="https://github.com/NVIDIA/stdexec/pull/1790">stdexec PR #1790</a> and p. 43 of the PDF, and you nailed a real trap. Look at p. 43 under “Accidental Error and Stopped Completions”: Leahy explicitly notes “It's easy to accidentally forget <code>noexcept</code> or <code>unstoppable</code> and cause a sender to have error or stopped completions.” So the design intentionally puts the burden on the <em>exit sender producer</em> to wrap in <code>unstoppable</code>, rather than masking <code>get_stop_token</code> in <code>within</code>'s <code>exit-receiver</code>.</p>
+                                          <p>Which makes the prose on page 10 (“due to, for example, changes in stop token”) completely backwards: <code>within</code> never changes the stop token, and if <code>within</code> <em>did</em> wrap <code>exit-receiver</code>'s env with <code>never_stop_token</code>, <code>check-types</code> on p. 29 would have to pass that modified env type to <code>check_exit_scope_sender</code> instead of raw <code>{^^Env...}</code>. Honestly LEWG should ask why <code>within</code> doesn't provide <code>never_stop_token</code> to exit operations automatically - async destructors being unstoppable-by-outer-scope is the only sane default, unless someone explicitly opts into bounded-time teardown.</p></div>
+      </article>
+      <article class="ag-comment" id="c12" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/async_scope_plumber</span>
+          <span class="ag-chip ag-chip-wg21">Library Design</span>
+          
+          <span class="ag-comment-score">77 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c12" title="Direct link to reply #c12">#c12</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c12" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hold on - section “Examples: <code>let_async_scope</code>” on page 14 claims:</p>
+            <blockquote>
+              <p>“Therefore one of the value adds of the proposed std::execution::let_async_scope [5] can be provided via an async object”</p>
+            </blockquote>
+            <p>Let's be very clear for anyone who hasn't read Anthony Williams's <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3296r6.html">P3296R6</a> (which is already in LWG review): that 15-line <code>scope_object</code> snippet does <em>one</em> fraction of what <code>let_async_scope</code> does, and silently drops the hardest parts.</p>
+            <p>1. In P3955's <code>scope_object</code>, if your body throws or completes with <code>set_error</code> after spawning child tasks onto the <code>counting_scope</code>, <code>within</code> merely calls <code>ptr-&gt;join()</code>. It never calls <code>ptr-&gt;request_stop()</code>! Your detached/spawned background tasks keep running cheerfully until natural completion instead of getting canceled on error.</p>
+            <p>2. <code>counting_scope::spawn</code> requires senders that don't fail (or handle their own errors). <code>let_async_scope</code> / <code>let_async_scope_with_error&lt;Errors...&gt;</code> builds an internal receiver and error-variant storage so spawned tasks can complete with errors, triggers stop across sibling tasks when one fails, and surfaces the error out of the scope.</p>
+            <p>3. <code>let_async_scope</code> propagates the outer receiver's environment (scheduler, allocator, stop token) into every task spawned through the scope token. <code>scope_object</code> is a raw <code>new(storage) Scope()</code> with zero environment wiring.</p>
+            <p>Calling <code>let_async_scope</code> “a narrow solution” on page 3 when <code>scope_object</code> doesn't even cancel children on body failure or propagate child errors is overselling it.</p></div>
+      </article>
+      <article class="ag-comment" id="c13" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/mailing_archaeologist</span>
+          <span class="ag-chip ag-chip-wg21">Committee Process</span>
+          
+          <span class="ag-comment-score">62 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c13" title="Direct link to reply #c13">#c13</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c13" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>It helps to view P3955 in the context of Leahy's broader “Towards Async Everything” campaign (he gave two back-to-back talks with that exact title at <a href="https://youtube.com/results?search_query=CppNow+2026+Robert+Leahy+Towards+Async+Everything">C++Now 2026</a>). Almost the entire reference section of this paper is an interconnected stack of his own C++29 papers:</p>
+                  <p>- <a href="https://wg21.link/p4191r0">P4191</a> (<code>is_nothrow_connectable_in</code>)<br>
+                  - <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4288r3.pdf">P4288</a> (<code>storage_for_completion_signatures</code>, “Stop the Decay”)<br>
+                  - <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4320r2.pdf">P4320</a> (<code>execution::sequence</code> concatenating child datums)<br>
+                  - <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4329r1.pdf">P4329</a> (<code>variant_sender</code>)<br>
+                  - <a href="https://wg21.link/p4357r0">P4357</a> (<code>get_completion_signatures_type</code> via <code>std::meta::info</code>)</p>
+                  <p>The technical decomposition in P3955 is super clean on its own terms, and he's completely upfront about building the whole cathedral. Still, LEWG is going to want independent implementation and usage feedback from folks outside the “sender-everything” camp before treating general async RAII as a substitute for targeted facilities like P3296 - especially since adopting P3955's wording literally requires landing five unshipped C++29 papers underneath it first.</p></div>
+      </article>
+      <article class="ag-comment" id="c14" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/algebraic_plumber</span>
+          <span class="ag-chip ag-chip-wg21">stdexec contributor</span>
+          
+          <span class="ag-comment-score">49 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c14" title="Direct link to reply #c14">#c14</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c14" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>To be fair to P3955, the wording literally says “<em>one of</em> the value adds of the proposed <code>let_async_scope</code>” - specifically deterministic join on scope exit - not that 12 lines of <code>scope_object</code> replaces error aggregation. And the reason there's a 5-paper stack underneath it is that C++26 shipped <code>std::execution</code> missing half its foundational vocabulary! You couldn't write a generic algorithm that stores arbitrary reference-preserving completions without P4288, or branches between cleanup vs no-op rollback without P4329's <code>variant_sender</code>. Would you rather P3955 copy-paste 600 lines of bespoke exposition-only tuple/variant machinery like P2300 had to?</p></div>
+      </article>
+      <article class="ag-comment" id="c15" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/async_scope_plumber</span>
+          <span class="ag-chip ag-chip-wg21">Library Design</span>
+          
+          <span class="ag-comment-score">44 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c15" title="Direct link to reply #c15">#c15</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c15" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>I'm all for factoring out reusable building blocks instead of more <code>decayed-tuple</code> exposition pasta. My concern is architectural coupling plus API ergonomics. Look at what P4320R2 had to do just to serve P3955's <code>nest_scopes</code>: <code>execution::sequence(a, b, c)</code> in <a href="https://github.com/facebookexperimental/libunifex">libunifex</a> and <a href="https://github.com/NVIDIA/stdexec">stdexec</a> discarded void intermediate completions and forwarded the final sender. Because <code>nest_scopes</code> wanted <code>sequence</code> to collect every child's <code>exit_scope_sender</code> into a pack, P4320R2 changed <code>sequence</code> into a tuple-concatenating dual of <code>when_all</code> that rejects multi-signature children!</p>
+                              <p>And even with all five papers, you still can't cleanly express <code>let_async_scope</code>'s cancellation-on-error inside P3955's <code>exit_scope_sender</code> protocol, because an <code>exit_scope_sender</code> takes zero arguments (<code>set_value_t()</code>) - it has no idea whether the body completed with <code>set_value</code>, <code>set_error</code>, or <code>set_stopped</code>! Compare Python's <code>__aexit__(exc_type, exc_val, exc_tb)</code> or C++'s <code>std::uncaught_exceptions()</code> (which enabled <code>scope_fail</code> / <code>scope_success</code> in <a href="https://wg21.link/p0052r10">P0052</a>, a paper P3955 itself cites as [6]!).</p></div>
+      </article>
+      <article class="ag-comment" id="c16" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/algebraic_plumber</span>
+          <span class="ag-chip ag-chip-wg21">stdexec contributor</span>
+          
+          <span class="ag-comment-score">39 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c16" title="Direct link to reply #c16">#c16</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c16" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Okay, <em>that</em> second point is genuinely sharp. Because <code>exit_scope_sender</code> is already materialized as a sender value by the time <code>enter_scope_sender</code> finishes, and <code>within</code> just connects and starts <code>exit</code> blindly in both <code>body-complete</code> and the <code>catch</code> block without telling <code>exit</code> which channel <code>body</code> completed on, you cannot write an async <code>scope_fail</code> (e.g. <code>ROLLBACK</code> transaction on error/stopped, <code>COMMIT</code> on value) as a scope sender!</p>
+                                    <p>In sync C++, <code>scope_fail</code> queries thread-local <code>std::uncaught_exceptions()</code> in <code>~scope_fail()</code>. In async <code>std::execution</code>, errors and cancellations travel on <code>set_error</code> and <code>set_stopped</code> channels with zero thread-local state, so <code>exit_scope_sender</code> is completely blind to outcome. That's a real expressiveness gap relative to P0052.</p></div>
+      </article>
+      <article class="ag-comment" id="c17" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/quorum_skeptic</span>
+          
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c17" title="Direct link to reply #c17">#c17</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c17" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Also did anyone look at the Búzios SG1 forwarding poll on page 44? <code>SF: 4, F: 2, N: 0, A: 0, SA: 0</code>, Attendance: <code>?? IP, ?? online</code>. Six total votes in SG1 to forward a 48-page async object model for C++29. Glad LEWG is taking a fresh pass.</p></div>
+      </article>
+      <article class="ag-comment" id="c18" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/libcxx_wording_gremlin</span>
+          <span class="ag-chip ag-chip-wg21">Standard Library Implementer</span>
+          
+          <span class="ag-comment-score">83 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c18" title="Direct link to reply #c18">#c18</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c18" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Took a pass through the proposed wording (pages 35-42) with my implementer hat on. Beyond the high-level design, there are two flat-out bugs in the R3 specification that wouldn't survive instantiation, plus a wild default in <code>lifetime</code>:</p>
+            <p><strong>1. Swapped template arguments in <code>lifetime-state</code>'s <code>noexcept</code> clause (p. 39 vs p. 25):</strong><br>
+            In R1/R2/R3, <code>within</code> was flipped from <code>within(scope, sndr)</code> to <code>within(sndr, scope)</code>. The constructor body of <code>lifetime-state</code> on line 1425 got updated:</p>
+<pre><code>within(
+  just() | let_value(body-wrapper&lt;F, Objects...&gt;{...}),
+  invoke(std::forward&lt;Factory&gt;(factory), ...))</code></pre>
+            <p>Look six lines up at lines 1415-1418 in the constructor's <code>noexcept</code> specification:</p>
+<pre><code>is_nothrow_invocable_v&lt;
+  within_t,
+  enter-scope-sender-t&lt;Factory, Objects...&gt;,
+  body-sender-t&lt;F, Objects...&gt;&gt;</code></pre>
+            <p>First, the arguments are still in the R0 order <code>(scope, body)</code>! Unless the body sender also happens to model <code>object</code> or whatever <code>Scope</code> is, <code>is_nothrow_invocable_v</code> evaluates to <code>false</code> (making <code>lifetime-state</code> spuriously <code>noexcept(false)</code>) or gives completely wrong answers. Second, line 1388 defines an exposition-only alias <code>within-t</code> inside the same scope while line 1416 names <code>within_t</code> (the CPO struct). Readers are going to lose their minds telling <code>within-t</code> and <code>within_t</code> apart.</p>
+            <p><strong>2. Missing pack expansion <code>...</code> in <code>sync_object::operator()</code> (p. 41):</strong><br>
+            Lines 1524-1527:</p>
+<pre><code>auto&amp;&amp; [...args] = std::move(ts);
+const auto ptr = construct_at(
+  storage,
+  std::forward&lt;decltype(args)&gt;(args));</code></pre>
+            <p><code>args</code> is a structured binding pack (C++26 P1061), and <code>std::forward&lt;decltype(args)&gt;(args)</code> has no <code>...</code> pack expansion! For any 0-arg or 2+-arg constructor (including <code>sync_object&lt;async_mutex&gt;{}</code> from the paper's own example on page 17!), that fails to compile with an unexpanded parameter pack error. Also line 1512 has an extra closing paren <code>)))</code> on <code>noexcept</code>.</p>
+            <p><strong>3. <code>lifetime(f, a, b, c)</code> constructs and destroys in parallel via <code>enter_scopes</code>, not LIFO via <code>nest_scopes</code>!</strong><br>
+            Page 12 calls <code>lifetime</code> “the asynchronous analogue of variables with automatic storage duration.” Automatic variables in C++ construct left-to-right and destroy in reverse order. Yet <code>lifetime(f, objects...)</code> defaults to <code>enter_scopes</code> (<code>when_all</code>), and on page 42 the author proposes a poll to <em>remove</em> the factory overload altogether because “the author has never encountered a situation wherein the construction of the various async objects was relevant.” Anyone who has ever constructed a <code>tls_stream</code> over a <code>socket</code>, or a <code>prepared_statement</code> on a <code>db_connection</code>, or two lock guards in deterministic lock-hierarchy order knows construction/destruction order matters constantly!</p></div>
+      </article>
+      <article class="ag-comment" id="c19" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/deadlock_detective</span>
+          <span class="ag-chip ag-chip-wg21">Concurrency</span>
+          
+          <span class="ag-comment-score">58 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c19" title="Direct link to reply #c19">#c19</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c19" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait a second on #3 - re-read the Asynchronous Mutex example on page 16! The paper writes:</p>
+<pre><code>auto snd = std::execution::within(
+  std::move(critical_section),
+  std::execution::enter_scopes(a.acquire(), b.acquire(), c.acquire()));</code></pre>
+                  <p>Hold everything. <code>enter_scopes</code> runs <code>a.acquire()</code>, <code>b.acquire()</code>, and <code>c.acquire()</code> <em>concurrently</em> via <code>when_all</code>! Unlike <code>std::scoped_lock(a, b, c)</code>, which runs a deadlock-avoidance try-and-back-off protocol (<a href="https://en.cppreference.com/w/cpp/thread/lock"><code>std::lock</code></a>), queuing three unconditional async mutex acquisitions concurrently across two fibers/tasks is a textbook ABBA deadlock! Task 1 acquires <code>a</code> and parks waiting in <code>b</code>'s waiter queue; Task 2 acquires <code>b</code> and parks waiting in <code>a</code>'s waiter queue; neither fails or cancels, so <code>enter_scopes</code>'s rollback path never triggers and both tasks hang forever!</p>
+                  <p>To avoid deadlock without try-lock backoff, you <em>must</em> acquire locks sequentially in a fixed canonical order using <code>nest_scopes(a.acquire(), b.acquire(), c.acquire())</code>! Using <code>enter_scopes</code> for multi-mutex acquisition on pages 16-17 is an active footgun.</p></div>
+      </article>
+      <article class="ag-comment" id="c20" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/gate_keeper_sg1</span>
+          
+          
+          <span class="ag-comment-score">37 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c20" title="Direct link to reply #c20">#c20</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c20" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>100% this. Lucian Teodorescu's <a href="https://wg21.link/p4215r0">P4215R0</a> (“Primitives for Non-Local Concurrency”, cited as [22] in P3955) explicitly discusses safety + progress composition for <code>serial_gate</code>: two concurrent unconditional reservations on two shared gates without ordering or cancellation-backoff violates progress immediately under contention. Calling <code>enter_scopes(a.acquire(), b.acquire(), c.acquire())</code> “acquiring several mutexes at the same time” confuses issuing requests concurrently with atomic multi-lock acquisition.</p></div>
+      </article>
+      <article class="ag-comment" id="c21" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/libcxx_wording_gremlin</span>
+          <span class="ag-chip ag-chip-wg21">Standard Library Implementer</span>
+          
+          <span class="ag-comment-score">29 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c21" title="Direct link to reply #c21">#c21</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c21" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hah, I completely glossed over the prose examples while staring at <code>[exec.objects.algos.lifetime]</code>, and you're totally right. In synchronous C++ nobody thinks <code>std::lock(a, b, c)</code> means “spawn three threads to call <code>a.lock()</code>, <code>b.lock()</code>, <code>c.lock()</code> simultaneously.” That alone kills the suggested poll on page 42 to delete the <code>Factory</code> customization overload of <code>lifetime</code> - if anything, <code>nest_scopes</code> (sequential construction, reverse destruction) is the safer default when mimicking C++ block scope.</p></div>
+      </article>
+      <article class="ag-comment" id="c22" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/version_header_bot_irl</span>
+          <span class="ag-chip ag-chip-wg21">&lt;version&gt; police</span>
+          
+          <span class="ag-comment-score">24 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c22" title="Direct link to reply #c22">#c22</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c22" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Add #4 to your wording checklist for LEWG: search the PDF for <code>__cpp_lib_</code> or <code>&lt;version&gt;</code>. Zero hits. Page 22 says “All wording which follows is additive” and dumps four new sender adaptors/factories (<code>within</code>, <code>enter_scopes</code>, <code>nest_scopes</code>, <code>lifetime</code>), four concepts, four <code>consteval</code> reflection functions, and <code>sync_object</code> into <code>&lt;execution&gt;</code> without either a new <code>__cpp_lib_execution_scopes</code> macro or a bump to <code>__cpp_lib_execution</code>. Cross-standard portable libraries like <code>stdexec</code> / Boost wrappers need a feature-test macro to detect whether <code>std::execution::lifetime</code> and <code>within</code> exist before falling back to polyfills.</p></div>
+      </article>
+      <article class="ag-comment" id="c23" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/wal_flush_survivor</span>
+          <span class="ag-chip ag-chip-wg21">Storage Engines</span>
+          
+          <span class="ag-comment-score">71 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c23" title="Direct link to reply #c23">#c23</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c23" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Storage engine dev here (we run direct-I/O NVMe + <code>io_uring</code> in production). I want to push on the foundational axiom of <code>exit_scope_sender_in</code> (page 9 / page 23):</p>
+            <blockquote>
+              <p>“Additionally checks if the sender can be nothrow connected in the environment [8], and that it completes in exactly one way: set_value_t() (i.e. checks that it always succeeds and doesn't send any 'result datums').”</p>
+            </blockquote>
+            <p>In synchronous C++, <code>~T() noexcept</code> was forced on us because stack unwinding cannot merge two active exceptions without calling <code>std::terminate</code>. Why on earth are we importing synchronous C++'s biggest I/O footgun into a greenfield async model whose entire selling point on page 1 is “homogeneous completions for both the value and error channels”?!</p>
+            <p>Even the paper's own flagship justification - <code>IORING_OP_CLOSE</code> on Linux - returns a signed 32-bit <code>cqe-&gt;res</code> that can fail with <code>-EIO</code>, <code>-ENOSPC</code> (on NFS/CIFS/FUSE writeback flush during close), or <code>-EBADF</code>! In a database or distributed storage client, silently swallowing <code>-EIO</code> on file/segment close corrupts durability assumptions. If my body sender succeeded with <code>set_value()</code> and the scope-exit flush/close fails with <code>-EIO</code>, there isn't even a double-error conflict - the overall <code>within</code> operation <em>could</em> propagate <code>set_error</code>! Forcing every <code>exit_scope_sender</code> to pretend teardown is mathematically infallible means every real <code>io_uring</code> wrapper has to silently eat <code>cqe-&gt;res &lt; 0</code> or log-and-pray inside a <code>then</code> block.</p></div>
+      </article>
+      <article class="ag-comment" id="c24" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/algebraic_plumber</span>
+          <span class="ag-chip ag-chip-wg21">stdexec contributor</span>
+          
+          <span class="ag-comment-score">42 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c24" title="Direct link to reply #c24">#c24</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c24" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>And what happens when <code>enter_scopes(s1, s2, s3)</code> fails on <code>s3</code> after <code>s1</code> and <code>s2</code> entered, and then <code>s1</code>'s exit sender <em>also</em> fails with <code>set_error(e1)</code> while <code>s2</code>'s exit sender fails with <code>set_error(e2)</code>? Now you have three simultaneous errors (<code>e_enter3</code>, <code>e1</code>, <code>e2</code>) and you have to either drop two of them on the floor (like Python's <code>ExceptionGroup</code> debate or P3296 picking one nondeterministically) or synthesize a tuple of errors that explodes every downstream <code>completion_signatures</code> set.</p>
+                  <p>Same rule as synchronous C++: anything whose failure matters to program correctness (<code>file.flush()</code>, <code>tx.commit()</code>) is an explicit step at the end of the body, and the scope destructor is best-effort reclamation of the descriptor/memory.</p></div>
+      </article>
+      <article class="ag-comment" id="c25" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/wal_flush_survivor</span>
+          <span class="ag-chip ag-chip-wg21">Storage Engines</span>
+          
+          <span class="ag-comment-score">38 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c25" title="Direct link to reply #c25">#c25</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c25" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>If explicit <code>co_await file.close()</code> at the end of the happy path is still mandatory whenever close errors matter, and synchronous <code>::close(fd)</code> in <code>~file_descriptor()</code> only fires as the rare fallback on error/cancellation paths... then look back at pages 18-20: the entire argument for why <code>file_descriptor</code> needed <code>execution::lifetime</code> instead of a normal coroutine variable with a synchronous fallback destructor evaporates by 90%.</p></div>
+      </article>
+      <article class="ag-comment" id="c26" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/borrow_checker_evangelist</span>
+          <span class="ag-chip ag-chip-wg21">oxidized</span>
+          
+          <span class="ag-comment-score">52 points†</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c26" title="Direct link to reply #c26">#c26</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c26" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wild watching WG21 speedrun the exact same <a href="https://sabrinajewson.org/blog/async-drop"><code>AsyncDrop</code></a> tarpit Rust has been agonizing over for five years, except instead of compiler-checked linear types or poll-drop state machines in the language, C++ bolts it onto 14 layers of library concepts and <code>reinterpret_cast&lt;type*&gt;(buffer)</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c27" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/pin_project_ptsd</span>
+          
+          
+          <span class="ag-comment-score">88 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c27" title="Direct link to reply #c27">#c27</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c27" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Have you actually followed Rust's <code>AsyncDrop</code> / async destructor problem? Rust is stuck specifically because every <code>Future</code> in Rust can be synchronously dropped at any <code>.await</code> point via <code>mem::drop</code> (poll-based cancellation)! So Rust literally <em>cannot</em> guarantee an async destructor runs unless you invent <code>!Leak</code> / linear types that can't be dropped synchronously.</p>
+                  <p><code>std::execution</code> doesn't have synchronous drop-cancellation! Once an operation state is <code>start()</code>ed, it is pinned by contract and <em>must</em> run to one of <code>set_value</code>, <code>set_error</code>, or <code>set_stopped</code> before its lifetime ends. That one design choice in P2300 makes P3955 possible in pure library code while Rust is still debating <code>?Drop</code> trait bounds on every generic parameter in <code>core</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c28" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/tokio_select_victim</span>
+          
+          
+          <span class="ag-comment-score">46 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c28" title="Direct link to reply #c28">#c28</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c28" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Can confirm, I write Rust all day and losing a buffered half-written frame because someone wrapped a future in <code>tokio::time::timeout</code> or <code>select!</code> and silently dropped the state machine mid-flight is our #1 production bug factory. Say what you want about sender template vomit, completion-based cancellation + immovable operation states was the right call.</p></div>
+      </article>
+      <article class="ag-comment" id="c29" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">[deleted]</span>
+          
+          
+          <span class="ag-comment-score">-19 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c29" title="Direct link to reply #c29">#c29</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c29" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>[removed by moderator]</p></div>
+      </article>
+      <article class="ag-comment" id="c30" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/paper_trail_2019</span>
+          
+          
+          <span class="ag-comment-score">14 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c30" title="Direct link to reply #c30">#c30</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c30" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Rule 2. Take the language tribalism to r/programmingcirclejerk.</p></div>
+      </article>
+      <article class="ag-comment" id="c31" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/bare_metal_cortex</span>
+          <span class="ag-chip ag-chip-wg21">STM32 / zero-heap</span>
+          
+          <span class="ag-comment-score">49 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c31" title="Direct link to reply #c31">#c31</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c31" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Unpopular opinion in this sub: <code>sync_object&lt;T, Args...&gt;</code> + <code>execution::lifetime</code> is unironically the piece we've been missing on bare-metal Cortex-M where heap allocation is banned and coroutines are dead on arrival because HALO isn't guaranteed across translation units.</p>
+            <p>Right now in <code>stdexec</code> on embedded, any time you need an <code>inplace_stop_source</code>, a DMA descriptor ring guard, or an immovable SPI bus lock to live for the duration of an async chain without an exterior stack frame, <code>just(T{}) | let_value(...)</code> chokes because <code>T</code> isn't movable. Having <code>lifetime</code> reserve aligned storage directly inside the statically-sized operation state and construct in place on <code>start()</code> means zero heap, zero moves, and deterministic stack/op-state footprint.</p></div>
+      </article>
+      <article class="ag-comment" id="c32" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_pedant</span>
+          <span class="ag-chip ag-chip-wg21">CWG nitpicker</span>
+          
+          <span class="ag-comment-score">34 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c32" title="Direct link to reply #c32">#c32</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c32" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Agreed on zero-heap op-states, though speaking of <code>storage-for</code> on page 37-38:</p>
+<pre><code>alignas(type) char buffer[sizeof(type)];
+constexpr type* ptr() noexcept {
+  return reinterpret_cast&lt;type*&gt;(buffer);
+}</code></pre>
+                  <p>Someone tell LWG that marking <code>ptr()</code> <code>constexpr</code> while writing <code>reinterpret_cast&lt;type*&gt;(buffer)</code> on a <code>char</code> array is never a constant expression! If the whole operation state is marked <code>constexpr</code> (every constructor and receiver method in P3955 is marked <code>constexpr</code>!), <code>storage-for&lt;Object&gt;</code> needs an anonymous <code>union { type val; };</code> so <code>std::construct_at(&amp;val, ...)</code> actually works in constant evaluation instead of hitting <code>reinterpret_cast</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c33" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/bare_metal_cortex</span>
+          <span class="ag-chip ag-chip-wg21">STM32 / zero-heap</span>
+          
+          <span class="ag-comment-score">22 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c33" title="Direct link to reply #c33">#c33</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c33" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Good catch - plus <code>char buffer[sizeof(type)]</code> breaks for zero-sized / empty types if someone ever combines it with <code>[[no_unique_address]]</code>, whereas a union handles non-trivial active member lifetime cleanly in <code>constexpr</code> since C++20.</p></div>
+      </article>
+      <article class="ag-comment" id="c34" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/bikeshed_architect</span>
+          <span class="ag-chip ag-chip-wg21">API Ergonomics</span>
+          
+          <span class="ag-comment-score">63 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c34" title="Direct link to reply #c34">#c34</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c34" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Can we talk about naming for two minutes?</p>
+            <p>1. Grabbing the unqualified identifier <code>object</code> inside <code>namespace std::execution</code> (for a <em>concept</em> describing a unary storage-pointer factory, not even an object!) is going to cause horrific chaos for every tutorial and codebase doing <code>using namespace std::execution;</code> (which <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4014r3.pdf">P4014</a> explicitly recommends!). And then the adapter for synchronous objects is named <code>sync_object</code>, which sounds like a synchronization primitive (mutex/event) rather than “synchronous RAII wrapper”!</p>
+            <p>2. Look at the <code>within</code> parameter order poll on page 44. In R1, <code>within(scope, sndr)</code> was flipped to <code>within(sndr, scope)</code> solely so you could write <code>sndr | within(scope)</code>. Then in Búzios SG1 killed pipeability on <code>within</code>! So now we're stuck with non-pipeable <code>within(critical_section, m.acquire())</code> where a 40-line lambda body comes <em>first</em> and the lock you're acquiring is a tiny trailer on line 42, visually backwards from how the execution actually runs (enter scope first, then body) and backwards from <code>lifetime(f, objects...)</code> vs <code>with_lock(m, [&amp;] { ... })</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c35" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/naming_things_is_hard</span>
+          
+          
+          <span class="ag-comment-score">41 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c35" title="Direct link to reply #c35">#c35</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c35" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><blockquote>
+                    <p>“Maybe we should've called a 'scope' [4] a 'nursery.' The author is not particularly attached to the names in this paper and imagines they will be changed.”</p>
+                  </blockquote>
+                  <p>Translation: “I am throwing LEWG a sacrificial bikeshed bone on page 8 so they spend 90 minutes voting between <code>async_resource</code>, <code>scoped_lifetime</code>, and <code>nursery</code> instead of bikeshedding my <code>std::meta::info</code> completion signature traits.” Honestly, veteran move.</p></div>
+      </article>
+      <article class="ag-comment" id="c36" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/trio_structured_fan</span>
+          
+          
+          <span class="ag-comment-score">26 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c36" title="Direct link to reply #c36">#c36</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c36" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Nathaniel Smith's <a href="https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/">Notes on Structured Concurrency</a> coined “nursery” in 2018 and WG21 still renamed it to <code>counting_scope</code> so C++ now has lexical scopes, <code>counting_scope</code>, <code>simple_counting_scope</code>, <code>let_async_scope</code>, <code>enter_scope_sender</code>, and <code>scope_fail</code>, none of which are the same concept. Truly scopes all the way down.</p></div>
+      </article>
+      <article class="ag-comment" id="c37" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sender_ergonomics</span>
+          <span class="ag-chip ag-chip-wg21">Library Design</span>
+          
+          <span class="ag-comment-score">33 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c37" title="Direct link to reply #c37">#c37</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c37" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>While LEWG looks at the polls on page 43-44, I really hope they say YES to Gašper Ažman's suggestion (“Enter Scope Sender Value Completion Arity &gt; 1”). Think about how clean <code>within</code> becomes if an enter scope sender completes with <code>set_value(exit_sender, GuardArgs...)</code> and feeds <code>GuardArgs...</code> into the body!</p>
+                  <p>Right now, <code>m.acquire()</code> returns an <code>enter_scope_sender</code> that produces <em>only</em> the unlock sender, so your critical section still has to capture raw unguarded state by reference from outside instead of receiving a <code>lock_token&amp;</code> or <code>leased_connection&amp;</code> directly from entering the scope. Letting enter-scope senders yield <code>(exit_sender, values...)</code> bridges pure scopes and value-producing RAII leases without needing raw pointer <code>T*</code> placement-new gymnastics for everything.</p></div>
+      </article>
+      <article class="ag-comment" id="c38" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/prof_templates_101</span>
+          <span class="ag-chip ag-chip-wg21">Teaching C++</span>
+          
+          <span class="ag-comment-score">44 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c38" title="Direct link to reply #c38">#c38</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c38" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Look at pages 42-43 (“Mandate <code>noexcept</code>” and “Accidental Error and Stopped Completions”). A user writes:</p>
+<pre><code>just() | then([ptr]() {
+  destroy_at(ptr);
+})</code></pre>
+            <p>Because they forgot one <code>noexcept</code> keyword on the inner lambda, <code>then</code> adds <code>set_error_t(exception_ptr)</code> to its completion signatures, <code>exit_scope_sender_in</code> quietly evaluates to <code>false</code>, and <code>within</code> rejects the entire pipeline.</p>
+            <p>I already spend two full lectures explaining why forgetting <code>noexcept</code> on a move constructor silently degrades <code>std::vector::push_back</code> from move to copy. Now forgetting <code>noexcept</code> on a cleanup lambda makes a 6-layer consteval reflection pipeline throw an unspecified compile-time exception inside <code>check_exit_scope_sender</code> (<a href="https://wg21.link/p3164r4">P3164R4</a> style). Eric Niebler's suggestion to make <code>exit_scope_sender_in</code> hard-error with a clear diagnostic instead of SFINAE-ing to <code>false</code> isn't optional - without it, mortal developers will never figure out why their scope sender failed concept checking.</p></div>
+      </article>
+      <article class="ag-comment" id="c39" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/concept_diagnostics_rip</span>
+          
+          
+          <span class="ag-comment-score">27 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c39" title="Direct link to reply #c39">#c39</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c39" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, read lines 834-841 on page 23! In R3's wording, <code>check_exit_scope_sender</code> <em>already</em> throws <code>except</code> (a non-<code>dependent_sender_error</code> consteval exception) when <code>exit_scope_sender_in</code> is <code>false</code>, which turns into a compile error during <code>check-types()</code>! What's wild is that throwing an unnamed <code>unspecified class type Except</code> at consteval time gives the compiler zero structured message to print unless implementations customize the exception's <code>what()</code> string.</p></div>
+      </article>
+      <article class="ag-comment" id="c40" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/contracts_battle_scarred</span>
+          
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c40" title="Direct link to reply #c40">#c40</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c40" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Did anyone else catch the spicy drive-by citation [21] on page 43?</p>
+                        <blockquote>
+                          <p>“...or deliberately leaves it off because they believe that operations which facially do not throw may be induced to throw by some post hoc design [21].”</p>
+                        </blockquote>
+                        <p>[21] is Leahy's <a href="https://wg21.link/p4254r0">P4254R0</a> (“Throwing Violation Handlers Are Post Hoc Library Design”) dunking on throwing contract violation handlers in C++26 contracts! Subtle cross-paper shade in a sender wording rationale, 10/10.</p></div>
+      </article>
+      <article class="ag-comment" id="c41" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/unifex_veteran</span>
+          <span class="ag-chip ag-chip-wg21">libunifex -&gt; stdexec</span>
+          
+          <span class="ag-comment-score">39 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c41" title="Direct link to reply #c41">#c41</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c41" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Credit where due: pages 5-7 explaining why Kirk Shoop's <a href="https://wg21.link/p2849r0">P2849R0</a> <code>async_construct</code> / <code>async_destruct</code> two-method protocol broke down on rvalue-qualified move-only arguments is genuinely great library design writing.</p>
+            <p>In P2849, if an object factory has both <code>async_construct(storage&amp;)</code> and <code>async_destruct(storage&amp;)</code>, you can't move-consume the factory during construction because you still need the factory alive later to call <code>async_destruct</code>! Having <code>enter_scope_sender</code> consume the curried constructor state on entry and <em>emit</em> the <code>exit_scope_sender</code> as its value completion solves the two-phase move problem cleanly with linear ownership.</p></div>
+      </article>
+      <article class="ag-comment" id="c42" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/monad_in_disguise</span>
+          <span class="ag-chip ag-chip-wg21">Haskell refugee</span>
+          
+          <span class="ag-comment-score">28 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c42" title="Direct link to reply #c42">#c42</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c42" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Yep! Anyone who has worked with Haskell's <code>ResourceT</code> / <code>Acquire</code> or Cats Effect's <code>Resource[F, A]</code> (which is literally <code>F[(A, F[Unit])]</code> - an effect that acquires <code>A</code> alongside its finalizer <code>F[Unit]</code>) will recognize P3955's <code>enter_scope_sender</code> immediately. Once Gašper's arity &gt; 1 tweak lets it yield <code>(exit_sender, A...)</code>, it becomes completely isomorphic to Scala's <code>Resource</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c43" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ship_it_friday</span>
+          <span class="ag-chip ag-chip-wg21">App Dev</span>
+          
+          <span class="ag-comment-score">35 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c43" title="Direct link to reply #c43">#c43</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c43" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>I just want to connect to Postgres, run two queries with a timeout, and return JSON without reading five papers on higher-order curried scope senders. Look at the 60 lines of boilerplate on page 18 just to send <code>"Hello world!"</code> over a loopback socket.</p></div>
+      </article>
+      <article class="ag-comment" id="c44" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/asio_since_2011</span>
+          
+          
+          <span class="ag-comment-score">21 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c44" title="Direct link to reply #c44">#c44</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c44" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Can we please just get networking in the standard before I retire? Boost.Asio + <code>co_await</code> has shipped in production for six years while WG21 reinvents <code>socket</code> and <code>close</code> from first principles every three mailings.</p></div>
+      </article>
+      <article class="ag-comment" id="c45" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/uring_ringmaster_26</span>
+          
+          
+          <span class="ag-comment-score">18 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c45" title="Direct link to reply #c45">#c45</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c45" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>To be fair, half of page 18 is raw POSIX <code>sockaddr_in</code> + <code>memset</code> + <code>getsockname</code> scaffolding because C++ still doesn't have standard endpoint types. A real library wraps <code>socket_object</code> + bind/connect behind <code>tcp::connect(ctx, endpoint)</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c46" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cacheline_accountant</span>
+          <span class="ag-chip ag-chip-wg21">Low Latency / HFT</span>
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c46" title="Direct link to reply #c46">#c46</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c46" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>One nice mechanical detail in <code>within-state</code> (page 27) for anyone who cares about operation state byte footprint: <code>variant&lt;enter-state, body-state, exit-op-t&gt; op;</code> overlays the storage of the enter operation, the body operation, and the exit operation in a single union instead of keeping all three child op-states alive simultaneously, and constructs each in place via <code>emplace-from</code>.</p>
+            <p>Watch out for <code>scope-compose-state</code> on page 32 though: <code>exit-t</code> wraps every single child's exit sender in <code>variant_sender&lt;decltype(just()), ExitSndr&gt;</code> even on the happy path when all children succeeded! Actually wait - compare line 1147 vs line 1182: <code>enter-receiver::set_value()</code> on line 1147 calls <code>execution::set_value(std::move(rcvr), reverse-scope-algo(*std::move(std::get&lt;Is&gt;(state.exit-senders))...))</code> (unwrapped!), while <code>rollback</code> on line 1194 connects <code>reverse-scope-algo(make-variant-sender(...))</code> inside <code>scope-compose-state</code>. So the <code>variant_sender</code> overhead only hits the rollback branch inside <code>enter_scopes</code>/<code>nest_scopes</code>, not the returned happy-path exit sender. Pretty slick.</p></div>
+      </article>
+      <article class="ag-comment" id="c47" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/libcxx_wording_gremlin</span>
+          <span class="ag-chip ag-chip-wg21">Standard Library Implementer</span>
+          
+          <span class="ag-comment-score">25 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c47" title="Direct link to reply #c47">#c47</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c47" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait - you just spotted <em>another</em> subtle wording interaction on line 1147! When <code>sizeof...(Sndrs) &gt;= 2</code>, <code>enter_scopes(s1, s2)</code> returns an exit sender of type <code>decltype(when_all(e2, e1))</code>. Does <code>when_all(e2, e1)</code> satisfy <code>exit_scope_sender_in</code>? Only if <code>when_all</code> does NOT hallucinate <code>set_stopped_t()</code> when given unstoppable children! Which is why page 10 quietly notes “assuming P4217 [23] and P4269 [24] are adopted” - in C++26 status quo without <a href="https://wg21.link/p4269r0">P4269</a>, <code>when_all</code> creates an <code>inplace_stop_source</code> and adds <code>set_stopped_t()</code> unconditionally, which would make <code>enter_scopes(s1, s2)</code> fail its own <code>exit_scope_sender_in</code> check!</p></div>
+      </article>
+      <article class="ag-comment" id="c48" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cacheline_accountant</span>
+          <span class="ag-chip ag-chip-wg21">Low Latency / HFT</span>
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c48" title="Direct link to reply #c48">#c48</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c48" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Good lord, so make that <em>seven</em> companion papers in the dependency graph (P4191, P4217, P4269, P4288, P4320, P4329, P4357). LWG's merge queue in 2027 is going to need a topological sort solver.</p></div>
+      </article>
+      <article class="ag-comment" id="c49" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/template_backtrace_8k</span>
+          
+          
+          <span class="ag-comment-score">27 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c49" title="Direct link to reply #c49">#c49</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c49" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Look at line 750 in <code>[execution.syn]</code>:</p>
+<pre><code>template&lt;enter_scope_sender Sndr, class... Env&gt;
+using exit_scope_sender_of_t =
+  [:exit_scope_sender_of_type(^^Sndr, {^^Env...}):];</code></pre>
+            <p>Seeing <code>^^Sndr</code> and <code>[: ... :]</code> splices in standard library header synopses still feels like reading alien syntax from the future. C++26 reflection really is eating every single trait in <code>&lt;execution&gt;</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c50" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_masochist</span>
+          
+          
+          <span class="ag-comment-score">16 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c50" title="Direct link to reply #c50">#c50</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c50" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Honestly 10x more readable than 80 lines of mutually recursive partial template specializations with <code>void_t</code> SFINAE crumbs. Now if only <code>-ftime-trace</code> agreed with me.</p></div>
+      </article>
+      <article class="ag-comment" id="c51" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/abseil_survivor</span>
+          
+          
+          <span class="ag-comment-score">23 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c51" title="Direct link to reply #c51">#c51</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c51" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><blockquote>
+              <p>“Two phase init could clearly be used here, but that is widely regarded as an antipattern in general (the Google style guide, for example, has historically been much-maligned for featuring/requiring it).”</p>
+            </blockquote>
+            <p>Page 3 casually dunking on the Google C++ Style Guide to motivate async constructors. Based.</p></div>
+      </article>
+      <article class="ag-comment" id="c52" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/curly_brace_purist</span>
+          <span class="ag-chip ag-chip-wg21">C++17 retiree</span>
+          
+          <span class="ag-comment-score">15 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c52" title="Direct link to reply #c52">#c52</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c52" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Irony check: an <code>execution::object</code> takes raw uninitialized <code>T*</code> storage first and runs async construction later when <code>start()</code> fires. Congratulations, we defeated two-phase init by inventing four-phase curried placement-new init.</p></div>
+      </article>
+      <article class="ag-comment" id="c53" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/epoll_and_switch_case</span>
+          
+          
+          <span class="ag-comment-score">-34 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c53" title="Direct link to reply #c53">#c53</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c53" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Skill issue. A 200-line non-blocking state machine around <code>io_uring_prep_socket</code> and <code>io_uring_prep_close</code> in C11 compiles in 40 milliseconds, fits in L1i cache, handles <code>-EIO</code> on close explicitly, and doesn't require a PhD in consteval category theory.</p></div>
+      </article>
+      <article class="ag-comment" id="c54" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/segfault_sommelier</span>
+          
+          
+          <span class="ag-comment-score">14 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c54" title="Direct link to reply #c54">#c54</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c54" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Now add cancellation halfway through DNS resolution + TLS handshake across 14 endpoints and show me your C11 switch statement that doesn't leak a single fd or double-free a buffer under fuzzing.</p></div>
+      </article>
+      <article class="ag-comment" id="c55" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/quant_bootcamp_ai_2026</span>
+          
+          
+          <span class="ag-comment-score">-11 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c55" title="Direct link to reply #c55">#c55</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c55" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Struggling to master C++26 Senders &amp; Receivers for HFT interviews? 10x your C++ async skills in 14 days with our AI-powered Low-Latency Systems Cohort - use code SCOPE50 at checkout!</p></div>
+      </article>
+      <article class="ag-comment" id="c56" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/build_farm_janitor</span>
+          
+          
+          <span class="ag-comment-score">7 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c56" title="Direct link to reply #c56">#c56</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c56" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Spam bot, report and move on.</p></div>
+      </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.ag-copy-btn');
+        if (!btn) return;
+        const anchor = btn.dataset.copyAnchor;
+        const base = window.location.origin + window.location.pathname;
+        const url = anchor ? base + '#' + anchor : base;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).catch(() => fallbackCopy(url));
+        } else {
+          fallbackCopy(url);
+        }
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove('copied');
+        }, 1600);
+      });
+    })();
+  </script>
+</body>
+</html>

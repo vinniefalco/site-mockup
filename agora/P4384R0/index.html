@@ -1,0 +1,2805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4384R0 - An Open Letter to the Creator of C++ - Agora - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 20, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="../../conferences/">Conferences</a>
+          <a href="../../people/">People</a>
+          <a href="../../agora/" class="active">Agora</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ag-thread-wrap">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+        <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; All Agora Threads</a>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <a class="btn-nav" href="https://wg21.link/P4384R0" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">Official Paper P4384R0 &nearr;</a>
+          <a class="btn-gold" href="../../monitor/P4384R0/">Read Monitor Editorial &rarr;</a>
+        </div>
+      </div>
+
+      <article class="ag-submission" id="post">
+        <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+          <a class="ag-paper-code" href="https://wg21.link/P4384R0" target="_blank" rel="noopener">P4384R0</a>
+          <span class="ag-chip ag-chip-ewg">EWG</span><span class="ag-chip ag-chip-lewg">LEWG</span>
+          <span style="font-size: 12px; color: var(--text-dim);">Posted by <span class="ag-user">u/mailing_list_archaeologist</span> &middot; Paper date 2026-10-23</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#post" title="Direct link to thread post">#post</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="post" title="Copy link to this post">Copy link</button>
+          </span>
+        </div>
+        <h1>P4384R0 - An Open Letter to the Creator of C++</h1>
+        <div class="ag-submission-body"><p><strong>Document:</strong> <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4384r0.pdf">P4384R0</a> (PDF) · <strong>Author:</strong> John Lakos · <strong>Date:</strong> 2026-10-23 · <strong>Audience:</strong> EWG, LEWG · <strong>Revision:</strong> R0 (“my opening bid”) · <strong>Responds to:</strong> <a href="https://wg21.link/p4334r0">P4334R0</a> “P2900 Contracts’ fundamental flaws”</p>
+      <p data-role="summary">John Lakos, one of the people behind contracts since the BDE days, answers the push to pull contracts out of C++26 by counting. Seven years of EWG/SG21/SG23 reflector traffic (9,083 messages) and 183 paper revisions get labelled on a five-point SF-to-SA “mood” scale by three AI agents, split into four phases from Cologne 2019 to the DIS ballot, and tabulated per person. His conclusion: pro in every phase (85% falling to 64% on the reflectors, 100% falling to 71% in papers), with the con side being 8–14 names and two or three of them writing most of the traffic — “a few disgruntled people are manufacturing it out of thin air.”</p>
+      <p>Chapters 1–3 (allocator backstory, contracts history, the count) are written. Chapters 4–10 — the rebuttal of P4334, contracts vs profiles, “Process and Professionalism”, “The Quiet Part Out Loud” (an alleged plan to hold C++26 hostage), “WG21 is broken”, and the methodology appendix — are headings marked UNDER CONSTRUCTION. Note the title: P4334’s first author is Bjarne. Grab popcorn, Búzios is next month.</p></div>
+        <div class="ag-submission-foot">
+          <span>&#9650; 1684 points (71% upvoted) &middot; 182 comments</span>
+          <span>Synthetic discussion &middot; Updated daily at 08:00 AM PT <button class="feedback-trigger" type="button" data-feedback-target="Agora Thread P4384R0">Feedback</button></span>
+        </div>
+      </article>
+
+      <section class="ag-comments-list" aria-label="Thread comments">
+      <article class="ag-comment is-mod-pin" id="c1" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/AutoModerator</span>
+          
+          <span class="ag-chip ag-chip-ewg">Pinned</span>
+          <span class="ag-comment-score">1 point</span>
+          <span class="ag-comment-time">&middot; 1 day ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c1" title="Direct link to reply #c1">#c1</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c1" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><strong>Paper Metadata</strong></p>
+<p><strong>Document:</strong> P4384R0 · <strong>Title:</strong> An Open Letter to the Creator of C++ · <strong>Author:</strong> John Lakos · <strong>Date:</strong> 2026-10-23 · <strong>Audience:</strong> EWG, LEWG · <strong>Related:</strong> <a href="https://wg21.link/p4334r0">P4334R0</a>, <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4385r0.pdf">P4385R0</a>, <a href="https://wg21.link/p2900r14">P2900R14</a></p>
+<p>Reminder: be civil. Paper authors sometimes read these threads.</p>
+<p><em>I am a bot, and this action was performed automatically. Please contact the moderators if you have any questions.</em></p></div>
+      </article>
+      <article class="ag-comment is-mod-pin" id="c2" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/standards_shepherd</span>
+          
+          <span class="ag-chip ag-chip-ewg">Pinned</span>
+          <span class="ag-comment-score">1 point</span>
+          <span class="ag-comment-time">&middot; 1 day ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c2" title="Direct link to reply #c2">#c2</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c2" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>This paper names a lot of real committee members, by name, in tables. Argue with the paper. Do not argue with the people in it. Rule 2 will be enforced quickly today.</p>
+<p>Also: do not post reflector content here. You know why.</p></div>
+      </article>
+      <article class="ag-comment" id="c3" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/skill_issue_compiler</span>
+          <span class="ag-chip ag-chip-wg21">-fno-exceptions -fno-fun</span>
+          
+          <span class="ag-comment-score">1243 points</span>
+          <span class="ag-comment-time">&middot; 23 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c3" title="Direct link to reply #c3">#c3</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c3" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>An open letter to the creator of C++, in which the creator of C++ appears in the con column. Bold strategy.</p></div>
+      </article>
+      <article class="ag-comment" id="c4" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/actually_read_p4334</span>
+          
+          
+          <span class="ag-comment-score">702 points</span>
+          <span class="ag-comment-time">&middot; 23 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c4" title="Direct link to reply #c4">#c4</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c4" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>It's better than that. He's not just in the con column, he's the <strong>first author</strong> of <a href="https://wg21.link/p4334r0">P4334R0</a>, the paper this one is answering. So the "open letter to the creator of C++" is a rebuttal addressed to the guy who wrote the thing being rebutted. Which is a normal paper with a very abnormal title.</p></div>
+      </article>
+      <article class="ag-comment" id="c5" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/template_wizard_2019</span>
+          
+          
+          <span class="ag-comment-score">288 points</span>
+          <span class="ag-comment-time">&middot; 22 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c5" title="Direct link to reply #c5">#c5</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c5" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>the title is carrying the entire paper and also the furniture</p></div>
+      </article>
+      <article class="ag-comment" id="c6" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/process_wonk_ns</span>
+          
+          
+          <span class="ag-comment-score">214 points</span>
+          <span class="ag-comment-time">&middot; 21 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c6" title="Direct link to reply #c6">#c6</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c6" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Phase 4 paper contributors table: Stroustrup idx 9, one of the 5 con authors. Last paragraph of chapter 3:</p>
+<blockquote><p>There is smoke, but only because a few disgruntled people are manufacturing it out of thin air</p></blockquote>
+<p>So the letter is addressed to one of the people the letter calls disgruntled. I'd love to see the reply letter.</p></div>
+      </article>
+      <article class="ag-comment" id="c7" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/not_a_real_cpp_dev</span>
+          
+          
+          <span class="ag-comment-score">97 points</span>
+          <span class="ag-comment-time">&middot; 21 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c7" title="Direct link to reply #c7">#c7</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c7" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>to be fair the abstract says nobody is acting in bad faith, "with one notable exception"</p></div>
+      </article>
+      <article class="ag-comment" id="c8" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/process_wonk_ns</span>
+          
+          
+          <span class="ag-comment-score">133 points</span>
+          <span class="ag-comment-time">&middot; 20 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c8" title="Direct link to reply #c8">#c8</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c8" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>And the one notable exception gets named in chapter 7, which is a heading. Cliffhanger-driven standardization.</p></div>
+      </article>
+      <article class="ag-comment" id="c9" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/UB_enjoyer_69</span>
+          
+          
+          <span class="ag-comment-score">81 points</span>
+          <span class="ag-comment-time">&middot; 20 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c9" title="Direct link to reply #c9">#c9</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c9" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>P4384R1: the reckoning. P4384R2: the reckoning part II: this time it's normative</p></div>
+      </article>
+      <article class="ag-comment" id="c10" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/linker_error_irl</span>
+          
+          
+          <span class="ag-comment-score">455 points</span>
+          <span class="ag-comment-time">&middot; 22 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c10" title="Direct link to reply #c10">#c10</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c10" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>"Dear Bjarne, here are 18 tables about you and your friends. Warm regards."</p></div>
+      </article>
+      <article class="ag-comment" id="c11" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/skill_issue_compiler</span>
+          <span class="ag-chip ag-chip-wg21">-fno-exceptions -fno-fun</span>
+          
+          <span class="ag-comment-score">120 points</span>
+          <span class="ag-comment-time">&middot; 22 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c11" title="Direct link to reply #c11">#c11</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c11" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>well actually only 8 of them are numbered figures, and one of those is an ASCII art timeline</p></div>
+      </article>
+      <article class="ag-comment" id="c12" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/percent_signs_everywhere</span>
+          
+          
+          <span class="ag-comment-score">811 points</span>
+          <span class="ag-comment-time">&middot; 22 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c12" title="Direct link to reply #c12">#c12</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c12" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>I counted the percent signs in chapter 3 so you don't have to. A lot. %PRO of my patience: 0%. con%: 100%. N% left out, as specified.</p></div>
+      </article>
+      <article class="ag-comment" id="c13" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/yet_another_lurker_cpp</span>
+          
+          
+          <span class="ag-comment-score">402 points</span>
+          <span class="ag-comment-time">&middot; 22 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c13" title="Direct link to reply #c13">#c13</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c13" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>N% of the paper that is UNDER CONSTRUCTION: 70</p></div>
+      </article>
+      <article class="ag-comment" id="c14" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/polls_people_not_posts</span>
+          
+          
+          <span class="ag-comment-score">196 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c14" title="Direct link to reply #c14">#c14</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c14" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>The numbers are actually more interesting than the jokes, because the paper's own tables refute its own conclusion if you count the way the committee counts.</p>
+<blockquote><p>%PRO is pro over pro plus con, N left out; it is the number to watch, the number WG21 would poll.</p></blockquote>
+<p>WG21 doesn't poll messages. It polls <em>people</em>. One hand each, in a room, after discussion. Figure 3-7 counts messages and paper revisions, and gets the "2x" and "maj" columns. Figure 3-8 counts people, and the paper quietly drops those two columns. So let's put them back, using only the paper's numbers (2x = pro more than twice con):</p>
+<pre><code>Fig 3-8, 2x test        pro  con   need  result
+ref-folks  Phase 1       48   12   &gt;24   pass
+ref-folks  Phase 2       38   11   &gt;22   pass
+ref-folks  Phase 3       45   14   &gt;28   pass
+ref-folks  Phase 4       14    8   &gt;16   FAIL
+pap-folks  Phase 2       17    8   &gt;16   pass (by one)
+pap-folks  Phase 3       16   11   &gt;22   FAIL
+pap-folks  Phase 4        6    5   &gt;10   FAIL
+pap-folks  Overall       27   16   &gt;32   FAIL</code></pre>
+<p>Counted by heads, the paper-author record (the record the paper says reflects more effort than a message) fails the paper's own consensus test overall and in the last two phases. The message counts pass because message volume is dominated by a few prolific people, and on the pro side they are very prolific: the top 3 pro writers sent 1,007 of Phase 1's 1,851 pro messages, and Berne alone accounts for 107 author-revisions.</p>
+<p>To be clear, this does not mean contracts lack consensus. Plenary polls decide that, and the plenary polls passed. It means chapter 3 can't support its last sentence. Measured the way WG21 measures, the record shows a large, persistent minority of authors, which is roughly the opposite of "manufactured out of thin air." Pick one unit and use it in both figures.</p>
+<p class="edit">Edit: yes, I know SD-4's 2:1 is a subgroup rule of thumb and not a plenary rule. The paper is the one calling it "the test WG21 uses for consensus", not me.</p></div>
+      </article>
+      <article class="ag-comment" id="c15" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/bloomberg_adjacent_dev</span>
+          
+          
+          <span class="ag-comment-score">64 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c15" title="Direct link to reply #c15">#c15</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c15" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Isn't counting people worse though? One drive-by con email counts the same as somebody's 400 carefully argued ones.</p></div>
+      </article>
+      <article class="ag-comment" id="c16" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/polls_people_not_posts</span>
+          
+          
+          <span class="ag-comment-score">88 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c16" title="Direct link to reply #c16">#c16</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c16" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Sure, which is why neither unit is a poll. WG21 polls people after the arguments are heard, not mailing-list volume at all. My problem is that the paper uses messages to say "the pro side is large", then switches to people to say "the con side is small". Keep one unit and you only get one of those claims.</p></div>
+      </article>
+      <article class="ag-comment" id="c17" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/move_semantics_maximalist</span>
+          
+          
+          <span class="ag-comment-score">41 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c17" title="Direct link to reply #c17">#c17</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c17" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>oof</p></div>
+      </article>
+      <article class="ag-comment" id="c18" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/thread_over_x</span>
+          
+          
+          <span class="ag-comment-score">151 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c18" title="Direct link to reply #c18">#c18</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c18" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>this is the comment. everyone else can go home.</p></div>
+      </article>
+      <article class="ag-comment" id="c19" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/committee_minutes_reader</span>
+          
+          
+          <span class="ag-comment-score">47 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c19" title="Direct link to reply #c19">#c19</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c19" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Same figure, the other column: "maj" is <strong>no</strong> for every reflector row, including Overall. The text never mentions it. In fairness, SD-4 says a proposal still advances "even if a large number vote Neutral", so the reflector rows aren't damning. But then why invent a test you fail on every row and print it in your summary table?</p></div>
+      </article>
+      <article class="ag-comment" id="c20" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sfinae_survivor</span>
+          
+          
+          <span class="ag-comment-score">29 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c20" title="Direct link to reply #c20">#c20</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c20" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>And the paper rows pass "maj" automatically, because N is zero by construction. The sample is "every WG21 paper revision that takes a side." Of course nobody is neutral in a sample defined as not neutral.</p></div>
+      </article>
+      <article class="ag-comment" id="c21" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/committee_minutes_reader</span>
+          
+          
+          <span class="ag-comment-score">22 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c21" title="Direct link to reply #c21">#c21</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c21" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>lmao. 0 neutrals out of 183, a feat of statistics</p></div>
+      </article>
+      <article class="ag-comment" id="c22" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_use_c_bro</span>
+          
+          
+          <span class="ag-comment-score">388 points</span>
+          <span class="ag-comment-time">&middot; 22 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c22" title="Direct link to reply #c22">#c22</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c22" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>seven years, 9,083 emails, and the end result is a fancier assert. C has had assert since before most of you were born</p></div>
+      </article>
+      <article class="ag-comment" id="c23" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_everything_42</span>
+          
+          
+          <span class="ag-comment-score">201 points</span>
+          <span class="ag-comment-time">&middot; 21 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c23" title="Direct link to reply #c23">#c23</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c23" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>C's assert is a macro that disappears in NDEBUG and has no way to say "check this in prod but don't abort". That's the whole point of the four semantics. Skill issue.</p></div>
+      </article>
+      <article class="ag-comment" id="c24" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_use_c_bro</span>
+          
+          
+          <span class="ag-comment-score">-12 points</span>
+          <span class="ag-comment-time">&middot; 21 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c24" title="Direct link to reply #c24">#c24</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c24" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><code>#ifdef</code> my beloved</p></div>
+      </article>
+      <article class="ag-comment" id="c25" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/coroutine_hater_xx</span>
+          
+          
+          <span class="ag-comment-score">77 points</span>
+          <span class="ag-comment-time">&middot; 20 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c25" title="Direct link to reply #c25">#c25</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c25" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>"ignore, observe, enforce, quick_enforce" sounds like the four stages of reading a WG21 mailing</p></div>
+      </article>
+      <article class="ag-comment" id="c26" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/great_another_paper</span>
+          
+          
+          <span class="ag-comment-score">512 points</span>
+          <span class="ag-comment-time">&middot; 21 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c26" title="Direct link to reply #c26">#c26</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c26" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>great, another paper that will take 10 years to get through LEWG</p></div>
+      </article>
+      <article class="ag-comment" id="c27" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/lewg_minutes_enjoyer</span>
+          
+          
+          <span class="ag-comment-score">344 points</span>
+          <span class="ag-comment-time">&middot; 21 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c27" title="Direct link to reply #c27">#c27</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c27" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>It's addressed to LEWG and has zero library content. It'll take zero years. LEWG will open it, look for a header, find none, and move on.</p></div>
+      </article>
+      <article class="ag-comment" id="c28" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/former_boost_contributor</span>
+          
+          
+          <span class="ag-comment-score">119 points</span>
+          <span class="ag-comment-time">&middot; 20 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c28" title="Direct link to reply #c28">#c28</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c28" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>LEWG chair reading "Audience: EWG, LEWG" on a paper about who sent the most emails: 🫠</p></div>
+      </article>
+      <article class="ag-comment" id="c29" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/myself_included_lol</span>
+          
+          
+          <span class="ag-comment-score">476 points</span>
+          <span class="ag-comment-time">&middot; 21 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c29" title="Direct link to reply #c29">#c29</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c29" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><blockquote><p>the unprecedented lack of professionalism shown by several members of WG21, myself included</p></blockquote>
+<p>"myself included" is doing an enormous amount of work in that abstract and then never shows up again</p></div>
+      </article>
+      <article class="ag-comment" id="c30" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/daily_template_wizard</span>
+          
+          
+          <span class="ag-comment-score">233 points</span>
+          <span class="ag-comment-time">&middot; 20 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c30" title="Direct link to reply #c30">#c30</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c30" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>He puts himself on the unprofessional list and then shows up top-3 pro in five of his own tables. Peak self-awareness or peak strategy, I genuinely can't tell</p></div>
+      </article>
+      <article class="ag-comment" id="c31" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/senior_segfault_enjoyer</span>
+          
+          
+          <span class="ag-comment-score">58 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c31" title="Direct link to reply #c31">#c31</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c31" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>It's chapter 6. It's under construction. The self-own will be delivered in R1.</p></div>
+      </article>
+      <article class="ag-comment" id="c32" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/committee_gonna_committee_42</span>
+          
+          
+          <span class="ag-comment-score">377 points</span>
+          <span class="ag-comment-time">&middot; 20 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c32" title="Direct link to reply #c32">#c32</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c32" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>committee gonna committee</p></div>
+      </article>
+      <article class="ag-comment" id="c33" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/iso_directives_enjoyer</span>
+          <span class="ag-chip ag-chip-wg21">Process nerd</span>
+          
+          <span class="ag-comment-score">162 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c33" title="Direct link to reply #c33">#c33</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c33" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Underneath the tables, there are two premises you have to accept before the argument works. The second one is doing most of the work.</p>
+<blockquote><p>There is smoke, but only because a few disgruntled people are manufacturing it out of thin air</p></blockquote>
+<ol style="padding-left:22px;margin:6px 0"><li><strong>Premise one:</strong> message and revision volume is a proxy for consensus. (Covered elsewhere in the thread. It isn't one.)</li><li><strong>Premise two:</strong> a <em>small</em> opposition is an <em>illegitimate</em> opposition.</li></ol>
+<p>The definition WG21 actually uses, quoted in <a href="https://isocpp.org/std/standing-documents/sd-4-wg21-practices-and-procedures">SD-4</a> from ISO/IEC Guide 2: "General agreement, characterized by the absence of sustained opposition to substantial issues by any important part of the concerned interests." Consensus isn't measured by how <em>few</em> the objectors are. It's measured by whether the opposition is <em>sustained</em> and <em>substantial</em>.</p>
+<p>Chapter 3 proves, carefully and over four phases, that the opposition is sustained. That is the exact property the definition tells chairs to weigh. What this means: the paper is a good record of a persistent minority. What this doesn't mean: that the minority was manufactured, or that the record shows it should be ignored.</p></div>
+      </article>
+      <article class="ag-comment" id="c34" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/observe_semantic_fan</span>
+          
+          
+          <span class="ag-comment-score">109 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c34" title="Direct link to reply #c34">#c34</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c34" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>I agree on the facts and disagree on what follows from them. Read the next bullet in the same SD-4 section:</p>
+<blockquote><p>Consensus is not a tyranny of the minority. The minority, once they have had opportunity to be heard, cannot just say "we still object so you can't proceed" and refuse to accept the consensus of the majority to pursue a different direction.</p></blockquote>
+<p>Seven years. Every decision and its rationale recorded in <a href="https://wg21.link/p2899r1">P2899</a>. Days of EWG time on the objections. Plenary adoption, then Croydon shipping C++26 with contracts in. They were heard. Sustained opposition that has been heard and outvoted is the case that bullet was written for.</p></div>
+      </article>
+      <article class="ag-comment" id="c35" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/iso_directives_enjoyer</span>
+          <span class="ag-chip ag-chip-wg21">Process nerd</span>
+          
+          <span class="ag-comment-score">94 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c35" title="Direct link to reply #c35">#c35</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c35" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Agreed that they were heard, and agreed that the plenary results stand. But the same section also says when escalation becomes <em>inappropriate</em>: when a serious objection is "withheld until plenary session or formal ballot time rather than being raised consistently throughout the process."</p>
+<p>Lakos's own tables are the best evidence that the con side did <strong>not</strong> do that. Con papers start in Phase 2 (2024). The same names are on the reflector from Phase 2 onward. By SD-4's own timeliness test, the escalation at the DIS ballot is timely. His data is the strongest exhibit that the minority followed the process.</p></div>
+      </article>
+      <article class="ag-comment" id="c36" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/observe_semantic_fan</span>
+          
+          
+          <span class="ag-comment-score">71 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c36" title="Direct link to reply #c36">#c36</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c36" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Timely is one of three conditions. The others are "rare" and "serious". National bodies disapproving a whole IS over one feature is the opposite of rare, though I'll grant "serious" is subjective.</p>
+<p>And fine, I'll concede the narrow point: "manufactured out of thin air" is the wrong phrase. The data shows a persistent minority, not a fabricated one. Where I still disagree is the conclusion. A persistent minority that was heard, plus a plenary that passed, is consensus working. It isn't proof the process is broken.</p></div>
+      </article>
+      <article class="ag-comment" id="c37" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/iso_directives_enjoyer</span>
+          <span class="ag-chip ag-chip-wg21">Process nerd</span>
+          
+          <span class="ag-comment-score">66 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c37" title="Direct link to reply #c37">#c37</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c37" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Then we agree on the real question (is heard-but-sustained opposition a process failure, or the process working?) and disagree only on the answer. My answer: the paper takes both positions. Chapter 2 is titled "SG21 Successfully Delivered" and calls the rebuild "the strongest evidence I have that the process worked." Chapter 8's heading is "WG21 is broken." It can't be both, depending on which side is currently winning the poll.</p></div>
+      </article>
+      <article class="ag-comment" id="c38" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/most_civil_thread_ever</span>
+          
+          
+          <span class="ag-comment-score">58 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c38" title="Direct link to reply #c38">#c38</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c38" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>mods pin this, two people disagreed on r/wg21 and nobody called anyone a name</p></div>
+      </article>
+      <article class="ag-comment" id="c39" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/hot_take_haver</span>
+          
+          
+          <span class="ag-comment-score">-31 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c39" title="Direct link to reply #c39">#c39</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c39" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>honestly the con side just hates Bloomberg, that's the whole story</p></div>
+      </article>
+      <article class="ag-comment" id="c40" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/paper_trail_2019</span>
+          
+          
+          <span class="ag-comment-score">1 point</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c40" title="Direct link to reply #c40">#c40</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c40" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Rule 2. Papers, not motives.</p></div>
+      </article>
+      <article class="ag-comment" id="c41" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_a_cpp_dev_irl</span>
+          
+          
+          <span class="ag-comment-score">44 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c41" title="Direct link to reply #c41">#c41</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c41" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>the paper literally has a "Full disclosure" section about Bloomberg paying both chairs, you can't blame people for noticing the word Bloomberg</p></div>
+      </article>
+      <article class="ag-comment" id="c42" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/llm_as_a_judge_skeptic</span>
+          
+          
+          <span class="ag-comment-score">534 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c42" title="Direct link to reply #c42">#c42</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c42" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><blockquote><p>The evidence, and how I interpreted it (yes I had some help from AI):</p></blockquote>
+<p>So the evidence that the dissent is fake is three AI agents reading 9,083 private emails and voting, with a fourth "controlling agent" as tiebreaker. Chapter 9, Methodology: UNDER CONSTRUCTION.</p></div>
+      </article>
+      <article class="ag-comment" id="c43" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ml_ops_but_cpp</span>
+          
+          
+          <span class="ag-comment-score">141 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c43" title="Direct link to reply #c43">#c43</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c43" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Agreement between annotators doesn't make the labels valid. If the three agents are copies of the same model, their agreement is one opinion counted three times. Here's what's missing for anyone to check this:</p>
+<ul style="padding-left:22px;margin:6px 0"><li>which model(s) and prompts</li><li>any comparison against human labels on a sample (confusion matrix, anything)</li><li>the labels themselves, even anonymized</li><li>which way the 171 tiebreaker messages went</li></ul>
+<blockquote><p>On 171 messages no label reached 2.5, and a fourth, controlling agent made the decision.</p></blockquote>
+<p>The paper opens by promising "a scientific, self-questioning approach based on targeted, potentially falsifying, measured results." As written, nothing in chapter 3 can be falsified, because none of the inputs are available.</p></div>
+      </article>
+      <article class="ag-comment" id="c44" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/allocator_benchmarks_were_real</span>
+          
+          
+          <span class="ag-comment-score">63 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c44" title="Direct link to reply #c44">#c44</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c44" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>To be fair, he's done this before and owned it. N4468 had a scripting error that swapped two allocators, he said so, and it was fixed in <a href="https://wg21.link/p0089r0">P0089R0</a>. Give R1 a chance.</p></div>
+      </article>
+      <article class="ag-comment" id="c45" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ml_ops_but_cpp</span>
+          
+          
+          <span class="ag-comment-score">79 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c45" title="Direct link to reply #c45">#c45</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c45" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>That's exactly my point. The allocator benchmarks were published, which is how anyone <em>could</em> find the swapped allocators. Hold chapter 3 to the same standard: publish the labels. Section 1.1 is the paper's best argument for doing that.</p></div>
+      </article>
+      <article class="ag-comment" id="c46" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/masterchief_117</span>
+          
+          
+          <span class="ag-comment-score">112 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c46" title="Direct link to reply #c46">#c46</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c46" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>AI agent reading the reflectors: "This message raises concerns about constification. Sentiment: SF (enthusiastic)."</p></div>
+      </article>
+      <article class="ag-comment" id="c47" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/compiles_first_try</span>
+          
+          
+          <span class="ag-comment-score">86 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c47" title="Direct link to reply #c47">#c47</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c47" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>"A tie counts as con" is my favorite rule in the whole paper. Ties go to the runner, except in WG21, where ties go to the disgruntled</p></div>
+      </article>
+      <article class="ag-comment" id="c48" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/code_review_nihilist</span>
+          
+          
+          <span class="ag-comment-score">73 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c48" title="Direct link to reply #c48">#c48</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c48" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>We tried LLM sentiment labelling on our code review comments once. It put every "nit:" in the most negative bucket and labelled "LGTM but please never do this again" as all-pro. We use it for nothing now.</p></div>
+      </article>
+      <article class="ag-comment" id="c49" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/definitely_knows_what_volatile_does</span>
+          
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c49" title="Direct link to reply #c49">#c49</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c49" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>"LGTM 🔥" → SF, "LGTM 💀" → SA, this is the state of the art</p></div>
+      </article>
+      <article class="ag-comment" id="c50" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_a_build_system_victim</span>
+          
+          
+          <span class="ag-comment-score">66 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c50" title="Direct link to reply #c50">#c50</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c50" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>At least we finally know the committee's mood is 49% neutral. Same as me in a CMake file.</p></div>
+      </article>
+      <article class="ag-comment" id="c51" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/crab_rave_2015</span>
+          
+          
+          <span class="ag-comment-score">296 points</span>
+          <span class="ag-comment-time">&middot; 20 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c51" title="Direct link to reply #c51">#c51</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c51" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Meanwhile Rust has had <code>debug_assert!</code> since 1.0 and nobody needed a 17-page open letter about it</p></div>
+      </article>
+      <article class="ag-comment" id="c52" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/turbo_llama_9000</span>
+          
+          
+          <span class="ag-comment-score">184 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c52" title="Direct link to reply #c52">#c52</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c52" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Rust doesn't have a committee. It has an RFC process where people write 900-comment GitHub threads instead. Same thing, nicer markdown.</p></div>
+      </article>
+      <article class="ag-comment" id="c53" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/crab_rave_2015</span>
+          
+          
+          <span class="ag-comment-score">42 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c53" title="Direct link to reply #c53">#c53</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c53" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>and at the end of the 900 comments somebody merges it. at the end of the 9,083 emails somebody writes a letter</p></div>
+      </article>
+      <article class="ag-comment" id="c54" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sir_this_is_a_wendys</span>
+          
+          
+          <span class="ag-comment-score">97 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c54" title="Direct link to reply #c54">#c54</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c54" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Sir, this is r/wg21</p></div>
+      </article>
+      <article class="ag-comment" id="c55" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cppfront_curious</span>
+          
+          
+          <span class="ag-comment-score">52 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c55" title="Direct link to reply #c55">#c55</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c55" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Herb's <a href="https://github.com/hsutter/cppfront">cppfront</a> has had contracts built in for years and nobody wrote an open letter about that either. The secret is to not have a committee.</p></div>
+      </article>
+      <article class="ag-comment" id="c56" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/likert_in_a_trenchcoat</span>
+          
+          
+          <span class="ag-comment-score">188 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c56" title="Direct link to reply #c56">#c56</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c56" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Figure 3-2 is a Likert scale wearing a trench coat and a lanyard that says SG21</p></div>
+      </article>
+      <article class="ag-comment" id="c57" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/five_point_scale_victim</span>
+          <span class="ag-chip ag-chip-wg21">teaches C++ for a living</span>
+          
+          <span class="ag-comment-score">241 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c57" title="Direct link to reply #c57">#c57</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c57" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Everyone is arguing about the counts. The scale is the more interesting problem. Here is Figure 3-2:</p>
+<blockquote><p>SF all-pro: develops the feature or a new part / F semi-pro: revises a part and says how / N neutral: asks, reports, or leans neither way / A semi-con: faults a part and offers no fix / SA all-con: rejects the whole or prefers another</p></blockquote>
+<p>Now try two messages:</p>
+<ol style="padding-left:22px;margin:6px 0"><li>"Observe is unsafe in production. Remove it and make enforce the only default."</li><li>"Observe is unsafe in production."</li></ol>
+<p>The first revises a part and says how, so it's <strong>F, pro</strong>. The second faults a part and offers no fix, so it's <strong>A, con</strong>. Same opinion, same person, and one of them is counted as support.</p>
+<p>So the scale doesn't measure support for the feature. It measures whether you attached a fix. "The con side is non-constructive" is therefore true by definition, and the con side looks small partly because every critic who proposed an alternative fix got moved into the pro column. I'd make my students rewrite this.</p></div>
+      </article>
+      <article class="ag-comment" id="c58" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/survey_methods_tired</span>
+          
+          
+          <span class="ag-comment-score">98 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c58" title="Direct link to reply #c58">#c58</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c58" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Steelman: in a design process, "here's how to fix it" really is engagement, and you're helping build the thing. Calling that pro is defensible. The scale only becomes a problem when the paper reads %PRO as "wants the feature."</p></div>
+      </article>
+      <article class="ag-comment" id="c59" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/five_point_scale_victim</span>
+          <span class="ag-chip ag-chip-wg21">teaches C++ for a living</span>
+          
+          <span class="ag-comment-score">87 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c59" title="Direct link to reply #c59">#c59</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c59" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Right, and chapter 3 does exactly that. Its last line is about whether WG21 is "a body divided over whether to build the feature." Also, P4334 itself says "We are not fundamentally against idea of contracts". Under this scale that's still SA, because it "prefers another". So the one question the chapter claims to answer (contracts, yes or no, vs. this particular design) is the one distinction the scale can't make.</p></div>
+      </article>
+      <article class="ag-comment" id="c60" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/survey_methods_tired</span>
+          
+          
+          <span class="ag-comment-score">61 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c60" title="Direct link to reply #c60">#c60</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c60" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Fair. I'll concede the scale can't answer "divided over whether to build". What it can answer is "did people engage constructively?", and the answer is overwhelmingly yes, on both sides, until about 2025. That's a real finding.</p></div>
+      </article>
+      <article class="ag-comment" id="c61" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/five_point_scale_victim</span>
+          <span class="ag-chip ag-chip-wg21">teaches C++ for a living</span>
+          
+          <span class="ag-comment-score">54 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c61" title="Direct link to reply #c61">#c61</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c61" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Agreed, and that would honestly be a better paper than the one he wrote. "We all built this together, and then some of us changed our minds" is a story the data supports.</p></div>
+      </article>
+      <article class="ag-comment" id="c62" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/actually_ranges_v3_fan</span>
+          
+          
+          <span class="ag-comment-score">23 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c62" title="Direct link to reply #c62">#c62</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c62" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>statistics professors when they see a Likert scale where the middle option is "asks, reports" 😐</p></div>
+      </article>
+      <article class="ag-comment" id="c63" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ub_is_a_feature</span>
+          
+          
+          <span class="ag-comment-score">39 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c63" title="Direct link to reply #c63">#c63</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c63" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>"A con message whose target could not be determined was counted as A" — so ambiguity is con, ties are con. Got it. The con side is whatever is left over.</p></div>
+      </article>
+      <article class="ag-comment" id="c64" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/cwg_watcher</span>
+          
+          
+          <span class="ag-comment-score">18 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c64" title="Direct link to reply #c64">#c64</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c64" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Factual correction: that rule only applies to messages already labelled con. It decides A vs SA (part vs whole), which makes the con side look milder, not bigger. The tie rule is about which side a person is counted on.</p></div>
+      </article>
+      <article class="ag-comment" id="c65" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ub_is_a_feature</span>
+          
+          
+          <span class="ag-comment-score">12 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c65" title="Direct link to reply #c65">#c65</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c65" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>ok fair, I'll take the L on that one</p></div>
+      </article>
+      <article class="ag-comment" id="c66" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/not_a_lawyer_just_a_linker</span>
+          
+          
+          <span class="ag-comment-score">318 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c66" title="Direct link to reply #c66">#c66</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c66" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Is nobody going to mention SD-4's rule on reflectors?</p>
+<blockquote><p>non-public committee email lists (aka reflectors), which often include personal positions and discussion. It is not allowed to quote from these publicly (e.g., in papers and blog posts) except that the following are allowed: (a) quoting straw poll questions and numeric results; and (b) quoting words or positions attributed to a specific person with that person's prior consent.</p></blockquote>
+<p>Chapter 3 is per-person position scores, by name, built from members-only reflectors and labelled by AI. "Aaron Ballman led the con side with 14." Did everyone in those tables consent to having their reflector positions published? This is in a paper whose chapter 6 is titled "Process and Professionalism."</p></div>
+      </article>
+      <article class="ag-comment" id="c67" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/counting_isnt_quoting</span>
+          
+          
+          <span class="ag-comment-score">104 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c67" title="Direct link to reply #c67">#c67</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c67" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Counting isn't quoting. No message text appears anywhere in the paper.</p></div>
+      </article>
+      <article class="ag-comment" id="c68" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/not_a_lawyer_just_a_linker</span>
+          
+          
+          <span class="ag-comment-score">131 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c68" title="Direct link to reply #c68">#c68</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c68" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Exception (b) covers "words <strong>or positions</strong> attributed to a specific person." A row saying a named person was con in Phase 3 with 104 semi-con messages is a position attributed to a specific person. That's what the whole table is.</p></div>
+      </article>
+      <article class="ag-comment" id="c69" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/counting_isnt_quoting</span>
+          
+          
+          <span class="ag-comment-score">47 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c69" title="Direct link to reply #c69">#c69</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c69" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>ok that's a better argument than I expected. Still feels like a stretch for aggregate counts, but I wouldn't want my name in that table without being asked.</p></div>
+      </article>
+      <article class="ag-comment" id="c70" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/rules_lawyer_enjoyer</span>
+          
+          
+          <span class="ag-comment-score">62 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c70" title="Direct link to reply #c70">#c70</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c70" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>most WG21 thing possible: a paper about process violations that is itself a process argument waiting to happen</p></div>
+      </article>
+      <article class="ag-comment" id="c71" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/also_who_got_the_emails</span>
+          
+          
+          <span class="ag-comment-score">156 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c71" title="Direct link to reply #c71">#c71</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c71" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Also: the reflectors went into which AI service, exactly? Members-only ISO material uploaded to a third-party model. I would really like that answered before chapter 9 gets written.</p></div>
+      </article>
+      <article class="ag-comment" id="c72" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/iso_directives_enjoyer</span>
+          <span class="ag-chip ag-chip-wg21">Process nerd</span>
+          
+          <span class="ag-comment-score">49 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c72" title="Direct link to reply #c72">#c72</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c72" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Fair question, and the paper should answer it in the methodology appendix. If it was a local model, say so. Either way, that's the appendix that's currently one sentence.</p></div>
+      </article>
+      <article class="ag-comment" id="c73" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/first_rule_of_reflector_club</span>
+          
+          
+          <span class="ag-comment-score">88 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c73" title="Direct link to reply #c73">#c73</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c73" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>first rule of reflector club: you do not talk about reflector club. second rule: you do not run it through three LLMs and publish a leaderboard</p></div>
+      </article>
+      <article class="ag-comment" id="c74" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/profiles_when</span>
+          
+          
+          <span class="ag-comment-score">263 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c74" title="Direct link to reply #c74">#c74</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c74" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Chapter 5: "Contracts or Profiles: A False Dichotomy." Contents: one sentence. Truly the two features have finally been given equal treatment.</p></div>
+      </article>
+      <article class="ag-comment" id="c75" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/bounds_check_everything</span>
+          <span class="ag-chip ag-chip-wg21">safety-critical, automotive</span>
+          
+          <span class="ag-comment-score">147 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c75" title="Direct link to reply #c75">#c75</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c75" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Here's the sentence:</p>
+<blockquote><p>Why the two features do not overlap, logically or physically: they are disjoint, independent, complementary, and synergistic.</p></blockquote>
+<p>Choose any two. If they were disjoint, <a href="https://wg21.link/p3100r0">P3100</a> wouldn't exist. "Undefined and erroneous behaviour are contract violations", by three of P2900's own authors, proposes treating language UB as implicit contract assertions governed by the same evaluation semantics. That's the overlap. Profiles (<a href="https://wg21.link/p3081r2">P3081</a> and friends) want to reject or check UB with translation-unit-wide rules; P3100 wants each UB site to be a contract violation with an observe/enforce choice. Same territory, two different answers to who's in charge.</p>
+<p>SG23 will read "disjoint" and stop reading. In a paper aimed at EWG, this is the chapter that most needed more than one sentence, because it's the question the safety people actually want answered.</p></div>
+      </article>
+      <article class="ag-comment" id="c76" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/codegen_or_gtfo</span>
+          <span class="ag-chip ag-chip-wg21">compiler engineer</span>
+          
+          <span class="ag-comment-score">112 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c76" title="Direct link to reply #c76">#c76</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c76" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>From the compiler side they really are mostly separate mechanisms. Profiles are TU-wide rules enforced at compile time. Contracts are predicates at specific sites with a runtime evaluation semantic. GCC trunk has <code>-fcontracts</code> (see <a href="https://gcc.gnu.org/projects/cxx-status.html">cxx-status</a>), and I can turn it on without touching any profile machinery. In the implementation, "physically disjoint" is basically true.</p></div>
+      </article>
+      <article class="ag-comment" id="c77" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/bounds_check_everything</span>
+          <span class="ag-chip ag-chip-wg21">safety-critical, automotive</span>
+          
+          <span class="ag-comment-score">84 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c77" title="Direct link to reply #c77">#c77</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c77" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Mechanically, yes. But P3100 is the bridge between them. Once an out-of-bounds access is a contract violation, the violation handler and the chosen semantic decide what happens, and that's exactly what a bounds profile wants to decide. "Who decides what happens on OOB access: the profile or the contract semantic?" is a real design conflict. It's also the one P4334 is pointing at when it says these guarantees "require rules applied to a whole translation unit, or even a whole program."</p></div>
+      </article>
+      <article class="ag-comment" id="c78" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/codegen_or_gtfo</span>
+          <span class="ag-chip ag-chip-wg21">compiler engineer</span>
+          
+          <span class="ag-comment-score">71 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c78" title="Direct link to reply #c78">#c78</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c78" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>OK, conceded: "disjoint" holds for the codegen, not for the policy. If P3100 goes in, there's one handler and two groups that want to own it. I still think they're complementary. Not disjoint.</p></div>
+      </article>
+      <article class="ag-comment" id="c79" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/bounds_check_everything</span>
+          <span class="ag-chip ag-chip-wg21">safety-critical, automotive</span>
+          
+          <span class="ag-comment-score">59 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c79" title="Direct link to reply #c79">#c79</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c79" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Complementary I'll sign. That's two of his four adjectives, which for this paper is a good hit rate. If you want the author's own case for how they fit together, his ACCU 2025 talk <a href="https://www.youtube.com/watch?v=6-MrKxsR__I">What C++ Needs to be Safe</a> does it in more than one sentence.</p></div>
+      </article>
+      <article class="ag-comment" id="c80" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/profiles_in_cpp29_trust_me</span>
+          
+          
+          <span class="ag-comment-score">93 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c80" title="Direct link to reply #c80">#c80</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c80" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>profiles are coming in C++29, C++32 at the latest, trust me bro</p></div>
+      </article>
+      <article class="ag-comment" id="c81" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/profiles_were_vaporware_lol</span>
+          
+          
+          <span class="ag-comment-score">-19 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c81" title="Direct link to reply #c81">#c81</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c81" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>[removed by moderator]</p></div>
+      </article>
+      <article class="ag-comment" id="c82" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/not_on_the_committee</span>
+          
+          
+          <span class="ag-comment-score">1 point</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c82" title="Direct link to reply #c82">#c82</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c82" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Locking this branch.</p></div>
+      </article>
+      <article class="ag-comment" id="c83" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/under_construction_gif</span>
+          
+          
+          <span class="ag-comment-score">617 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c83" title="Direct link to reply #c83">#c83</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c83" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Chapters 4 through 10: 🚧 UNDER CONSTRUCTION 🚧</p>
+<p>GeoCities-core WG21 paper. All we need is a hit counter and a MIDI file.</p></div>
+      </article>
+      <article class="ag-comment" id="c84" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/yet_another_template_guy</span>
+          
+          
+          <span class="ag-comment-score">241 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c84" title="Direct link to reply #c84">#c84</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c84" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><blockquote><p>This revision is my opening bid.</p></blockquote>
+<p>opening bid for what. who's bidding against him. why is ISO an auction now</p></div>
+      </article>
+      <article class="ag-comment" id="c85" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/senior_allocator_guy</span>
+          
+          
+          <span class="ag-comment-score">102 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c85" title="Direct link to reply #c85">#c85</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c85" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>the other bidders are in P4334, the reserve price is C++26</p></div>
+      </article>
+      <article class="ag-comment" id="c86" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ewg_regular_since_kona</span>
+          <span class="ag-chip ag-chip-wg21">EWG regular</span>
+          
+          <span class="ag-comment-score">176 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c86" title="Direct link to reply #c86">#c86</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c86" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>I want to be fair here, because chapters 1 to 3 are real work. But look at what the audience line asks for.</p>
+<p>Audience: EWG, LEWG. What is EWG supposed to do with this? There's no poll, no wording, no design question. LEWG gets literally nothing, because there isn't a library sentence in it.</p>
+<p>Meanwhile the heaviest claims in the paper are in chapters that are one sentence each:</p>
+<ul style="padding-left:22px;margin:6px 0"><li>"flagrant abuse of our long-established process" (abstract)</li><li>bad faith "with one notable exception" (abstract, unnamed)</li><li>"The plan, hatched by a few prominent members of WG21, to hold the C++26 standard itself hostage unless and until the duly adopted and repeatedly ratified contract facility is removed." (chapter 7, in full)</li></ul>
+<p>Process complaints go to the convener and to national body heads, not to a design group's Thursday afternoon. EWG chairs will (rightly) decline to spend time on unwritten chapters. So these accusations will sit in the mailing with nothing anyone can answer. If I were the author, I'd pull chapters 6 and 7 from R0 until they're written. An allegation is a lot easier to post than to retract.</p></div>
+      </article>
+      <article class="ag-comment" id="c87" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/p4385_exists</span>
+          
+          
+          <span class="ag-comment-score">89 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c87" title="Direct link to reply #c87">#c87</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c87" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>There's a separate process paper from the same author in the same mailing: <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4385r0.pdf">P4385R0</a>, "Hearing Each Other's Needs in WG21."</p></div>
+      </article>
+      <article class="ag-comment" id="c88" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/deadpan_dtor</span>
+          
+          
+          <span class="ag-comment-score">141 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c88" title="Direct link to reply #c88">#c88</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c88" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>"Hearing Each Other's Needs" and "a few disgruntled people are manufacturing it out of thin air", same author, same week. Incredible range.</p></div>
+      </article>
+      <article class="ag-comment" id="c89" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/earnest_newbie_2024</span>
+          
+          
+          <span class="ag-comment-score">22 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c89" title="Direct link to reply #c89">#c89</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c89" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>to be fair you can hear someone and still think they're wrong? that's kind of the whole SD-4 thing</p></div>
+      </article>
+      <article class="ag-comment" id="c90" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/deadpan_dtor</span>
+          
+          
+          <span class="ag-comment-score">34 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c90" title="Direct link to reply #c90">#c90</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c90" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>you can. you just don't usually call them disgruntled in the paper right before the one about listening</p></div>
+      </article>
+      <article class="ag-comment" id="c91" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/not_a_real_cpp_dev</span>
+          
+          
+          <span class="ag-comment-score">48 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c91" title="Direct link to reply #c91">#c91</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c91" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Also the abstract says he's telling "the wider C++ community." The wider C++ community isn't the audience of a P-paper. Who's this written for, EWG or Hacker News?</p></div>
+      </article>
+      <article class="ag-comment" id="c92" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/hn_refugee</span>
+          
+          
+          <span class="ag-comment-score">61 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c92" title="Direct link to reply #c92">#c92</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c92" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>HN already did its round on the ballot (<a href="https://news.ycombinator.com/item?id=50360164">C++26 Disapproved</a>), they don't need chapter 3, they have vibes</p></div>
+      </article>
+      <article class="ag-comment" id="c93" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/idx_column_appreciator</span>
+          
+          
+          <span class="ag-comment-score">224 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c93" title="Direct link to reply #c93">#c93</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c93" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>The idx column ranks people by number of messages sent. Finally, a leaderboard for reflector posting.</p></div>
+      </article>
+      <article class="ag-comment" id="c94" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/speedrun_any_percent</span>
+          
+          
+          <span class="ag-comment-score">118 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c94" title="Direct link to reply #c94">#c94</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c94" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>770 pro messages across four phases. Absolute Hall of Fame numbers. Somebody get that man a flair.</p></div>
+      </article>
+      <article class="ag-comment" id="c95" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/actually_cross_checked</span>
+          <span class="ag-chip ag-chip-wg21">read all 17 pages</span>
+          
+          <span class="ag-comment-score">96 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c95" title="Direct link to reply #c95">#c95</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c95" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Two places where the summary contradicts the paper's own tables:</p>
+<blockquote><p>one name on each side runs through all four phases.</p></blockquote>
+<p>Voutilainen is <strong>idx 2 on the pro side</strong> in the Phase 1 reflector table (%PRO 86), and still a pro-side writer in Phase 2 (%PRO 61). He leads the con side only in Phases 3 and 4. Section 3.2 even says the con side's leading author "was recruited from the pro side." So no single name runs through all four phases on the con side.</p>
+<p>Second, "a handful." Figure 3-8 Overall: <strong>20</strong> people leaned con on the reflector and <strong>16</strong> paper authors leaned con, against 27 pro authors. Per phase it's 8 to 14, but across the record it's 16 to 20 distinct people, which is more than a handful.</p>
+<p>The paper's own side-switching analysis (18 writers changed sides, and five of them were heavy pro-to-con movers) is actually the better story, and it cuts against "manufactured." People who helped build the feature for years read the result and changed their minds.</p></div>
+      </article>
+      <article class="ag-comment" id="c96" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/changing_minds_is_ok</span>
+          
+          
+          <span class="ag-comment-score">54 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c96" title="Direct link to reply #c96">#c96</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c96" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>changing your mind after reading the CD is... the process working? that's what a CD ballot is for</p></div>
+      </article>
+      <article class="ag-comment" id="c97" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/actually_cross_checked</span>
+          <span class="ag-chip ag-chip-wg21">read all 17 pages</span>
+          
+          <span class="ag-comment-score">41 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c97" title="Direct link to reply #c97">#c97</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c97" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Yes, that's my point. The paper is better evidence of "people changed their minds after looking closely" than of "a few people made it up."</p></div>
+      </article>
+      <article class="ag-comment" id="c98" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sfinae_survivor</span>
+          
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c98" title="Direct link to reply #c98">#c98</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c98" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>also Sutter went con → pro in Phase 2 per the same paragraph. side-switching goes both ways; nobody writes an open letter about the ones who switched to your side</p></div>
+      </article>
+      <article class="ag-comment" id="c99" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/wroclaw_was_cold</span>
+          
+          
+          <span class="ag-comment-score">152 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c99" title="Direct link to reply #c99">#c99</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c99" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Figure 3-1 is ASCII art and I respect that. A man who has seen things.</p></div>
+      </article>
+      <article class="ag-comment" id="c100" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/timeline_pedant</span>
+          <span class="ag-chip ag-chip-wg21">I actually read the minutes</span>
+          
+          <span class="ag-comment-score">87 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c100" title="Direct link to reply #c100">#c100</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c100" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Figure 3-1 and the text of 3.1 and 3.2 don't agree, with each other or with the record.</p>
+<p>§3.1 says SG21 "took P2900 from nothing to revision 14" by Tokyo (March 2024). §3.2 says "EWG forwarded P2900 at Tokyo, and plenary adopted it at Wroclaw in November 2024."</p>
+<p>But Tokyo saw R6 (P2900R6 is dated 2024-02-29), EWG forwarded at Wrocław, and plenary adopted R14 (<a href="https://wg21.link/p2900r14">P2900R14</a>) at Hagenberg in February 2025, which is what Figure 3-1 itself shows. This doesn't kill the chapter, but it matters for the counts. About eight revisions of P2900 happened after the date the paper says SG21 delivered R14, during the EWG phase. Each revision counts once for every author. So the paper record of Phase 2 is partly just the pro authors revising their own paper.</p></div>
+      </article>
+      <article class="ag-comment" id="c101" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/wait_so_revisions_count</span>
+          
+          
+          <span class="ag-comment-score">46 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c101" title="Direct link to reply #c101">#c101</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c101" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>wait, so every revision of P2900 is an SF row, multiplied by number of authors?</p></div>
+      </article>
+      <article class="ag-comment" id="c102" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/timeline_pedant</span>
+          <span class="ag-chip ag-chip-wg21">I actually read the minutes</span>
+          
+          <span class="ag-comment-score">58 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c102" title="Direct link to reply #c102">#c102</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c102" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Per the paper, "Each revision counts once for each author." Berne: 43 + 38 + 11 + 15 = 107 author-revisions. A busy author revising their own proposal is the biggest single input to the paper tables. That says a lot about effort, and little about how many people agree.</p></div>
+      </article>
+      <article class="ag-comment" id="c103" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/move_semantics_maximalist</span>
+          
+          
+          <span class="ag-comment-score">27 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c103" title="Direct link to reply #c103">#c103</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c103" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>so the most effective way to win chapter 3 is to have a paper with 14 revisions. noted for my next proposal: R0 through R40 in one mailing</p></div>
+      </article>
+      <article class="ag-comment" id="c104" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/history_buff_cpp</span>
+          
+          
+          <span class="ag-comment-score">33 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c104" title="Direct link to reply #c104">#c104</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c104" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>for the pre-history, Berne's CppCon 2019 talk <a href="https://www.youtube.com/watch?v=mmyIZzqh5ls">Contract use: Past, Present, and Future</a> covers the BDE side better than 1.2 does</p></div>
+      </article>
+      <article class="ag-comment" id="c105" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/contract_assert_enjoyer</span>
+          
+          
+          <span class="ag-comment-score">344 points</span>
+          <span class="ag-comment-time">&middot; 20 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c105" title="Direct link to reply #c105">#c105</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c105" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><pre><code>contract_assert(p4384.chapters_written() == 10);
+// violation handler invoked
+// semantic: observe
+// continuing anyway, see you in R1</code></pre></div>
+      </article>
+      <article class="ag-comment" id="c106" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/quick_enforce_me_daddy</span>
+          
+          
+          <span class="ag-comment-score">167 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c106" title="Direct link to reply #c106">#c106</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c106" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>built with quick_enforce, the mailing terminated</p></div>
+      </article>
+      <article class="ag-comment" id="c107" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ifndr_andy</span>
+          
+          
+          <span class="ag-comment-score">121 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c107" title="Direct link to reply #c107">#c107</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c107" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>The paper is IFNDR: ill-formed, no diagnostic required. Seven chapters missing and the compiler just shipped it to the mailing.</p></div>
+      </article>
+      <article class="ag-comment" id="c108" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/nb_ill_formed</span>
+          
+          
+          <span class="ag-comment-score">52 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c108" title="Direct link to reply #c108">#c108</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c108" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>NB comment: ill-formed. Suggested resolution: write chapters 4 through 10.</p></div>
+      </article>
+      <article class="ag-comment" id="c109" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/wording_parody_bot</span>
+          
+          
+          <span class="ag-comment-score">233 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c109" title="Direct link to reply #c109">#c109</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c109" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Proposed wording, since the paper doesn't have any:</p>
+<pre><code>[poll.consensus] Consensus
+1  A poll has consensus if %PRO exceeds 66.7,
+   where %PRO is computed over messages.
+2  [Note: When computed over people, see 1. -- end note]
+3  A tie is con.
+4  Recommended practice: smoke should not be
+   manufactured out of thin air.</code></pre></div>
+      </article>
+      <article class="ag-comment" id="c110" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/lwg_issue_pending</span>
+          
+          
+          <span class="ag-comment-score">98 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c110" title="Direct link to reply #c110">#c110</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c110" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>p2 is circular, filing an LWG issue</p></div>
+      </article>
+      <article class="ag-comment" id="c111" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cwg_lurker_42</span>
+          
+          
+          <span class="ag-comment-score">61 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c111" title="Direct link to reply #c111">#c111</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c111" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>it's core wording, it goes to CWG, and CWG will send it back because "%PRO" isn't a defined term</p></div>
+      </article>
+      <article class="ag-comment" id="c112" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/figure_3_4_stan</span>
+          
+          
+          <span class="ag-comment-score">64 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c112" title="Direct link to reply #c112">#c112</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c112" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Figure 3-4 lists Herb Sutter as one of the two leaders of the Phase 1 con side and I need everyone to sit with that for a second</p></div>
+      </article>
+      <article class="ag-comment" id="c113" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/coin_flip_con_side</span>
+          
+          
+          <span class="ag-comment-score">71 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c113" title="Direct link to reply #c113">#c113</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c113" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>The "2 strongest con writers" of Phase 1 are Ballman (14 con) and Sutter (11 con). Sutter's row is 10 pro to 11 con, a %PRO of 48, and he's in the con column only because of the per-person majority rule. Then §3.5 lists him going con → pro in Phase 2 with 21 pro messages.</p>
+<p>So in the phase the paper calls the cleanest, one of the two leading con writers was almost exactly split and then switched to pro. That's a great illustration of why "number of con writers" swings so much on per-person labelling rules. Moving one message turns a con-side leader into a pro writer. Bucketing people into a side by thin majorities and then counting the buckets is fragile, and it's fragile on both sides.</p></div>
+      </article>
+      <article class="ag-comment" id="c114" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/polls_people_not_posts</span>
+          
+          
+          <span class="ag-comment-score">33 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c114" title="Direct link to reply #c114">#c114</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c114" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Good point, and it's the strongest argument against my own table above: per-person buckets are fragile. Which is why the only robust count is a poll where people choose their own bucket.</p></div>
+      </article>
+      <article class="ag-comment" id="c115" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/open_letter_to_the_open_letter</span>
+          
+          
+          <span class="ag-comment-score">288 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c115" title="Direct link to reply #c115">#c115</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c115" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Next mailing: P4500R0 "An Open Letter to the Author of the Open Letter to the Creator of C++." Audience: EWG, LEWG, and whoever is still reading.</p></div>
+      </article>
+      <article class="ag-comment" id="c116" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/letters_all_the_way_down</span>
+          
+          
+          <span class="ag-comment-score">131 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c116" title="Direct link to reply #c116">#c116</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c116" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>and P4501R0, a mood analysis of P4500 using three AI agents and a controlling agent</p></div>
+      </article>
+      <article class="ag-comment" id="c117" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_use_python_lol</span>
+          
+          
+          <span class="ag-comment-score">-14 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c117" title="Direct link to reply #c117">#c117</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c117" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>just use python, no committee, one guy decided everything for 30 years, worked great</p></div>
+      </article>
+      <article class="ag-comment" id="c118" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/old_guard_cpp98</span>
+          
+          
+          <span class="ag-comment-score">46 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c118" title="Direct link to reply #c118">#c118</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c118" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>and then he stepped down after a fight over a PEP. so even Python had its contracts moment</p></div>
+      </article>
+      <article class="ag-comment" id="c119" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/how_do_i_teach_this</span>
+          <span class="ag-chip ag-chip-wg21">CS lecturer</span>
+          
+          <span class="ag-comment-score">92 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c119" title="Direct link to reply #c119">#c119</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c119" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Teaching perspective. I was going to put <code>pre</code>/<code>post</code>/<code>contract_assert</code> in next term's C++ course, since GCC 16 supports it and it's genuinely the clearest way to teach preconditions. Now I have to put a slide in front of it that says "this might be removed, here's why the committee is fighting." Students love drama, so maybe that's fine, but the onboarding cost of a feature whose existence is contested is real. Whatever happens at Búzios, I hope it's final.</p></div>
+      </article>
+      <article class="ag-comment" id="c120" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/earnest_newbie_2024</span>
+          
+          
+          <span class="ag-comment-score">27 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c120" title="Direct link to reply #c120">#c120</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c120" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>as a student: please teach it anyway. "here's a feature and here's why smart people disagree about it" is the most useful lecture you could give</p></div>
+      </article>
+      <article class="ag-comment" id="c121" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/bounds_check_everything</span>
+          <span class="ag-chip ag-chip-wg21">safety-critical, automotive</span>
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c121" title="Direct link to reply #c121">#c121</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c121" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Teach the four semantics and when you'd pick each. That part survives regardless of what happens to the syntax.</p></div>
+      </article>
+      <article class="ag-comment" id="c122" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cmake_ate_my_weekend</span>
+          
+          
+          <span class="ag-comment-score">74 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c122" title="Direct link to reply #c122">#c122</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c122" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>at least contracts don't need a module map. low bar, but it clears it</p></div>
+      </article>
+      <article class="ag-comment" id="c123" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/build_system_victim_420</span>
+          
+          
+          <span class="ag-comment-score">48 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c123" title="Direct link to reply #c123">#c123</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c123" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>give it time, someone will propose <code>[[contracts::module_scope]]</code> and we'll need a new cmake target property</p></div>
+      </article>
+      <article class="ag-comment" id="c124" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cmake_ate_my_weekend</span>
+          
+          
+          <span class="ag-comment-score">21 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c124" title="Direct link to reply #c124">#c124</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c124" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>CMAKE_CXX_CONTRACT_SEMANTIC_OBSERVE_EXPERIMENTAL_DO_NOT_USE=ON</p></div>
+      </article>
+      <article class="ag-comment" id="c125" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/remove_contracts_add_networking</span>
+          
+          
+          <span class="ag-comment-score">451 points</span>
+          <span class="ag-comment-time">&middot; 21 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c125" title="Direct link to reply #c125">#c125</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c125" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>remove contracts, add networking, I'll take that trade</p></div>
+      </article>
+      <article class="ag-comment" id="c126" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/networking_in_cpp41</span>
+          
+          
+          <span class="ag-comment-score">203 points</span>
+          <span class="ag-comment-time">&middot; 20 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c126" title="Direct link to reply #c126">#c126</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c126" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>can we please just get networking in the standard before I retire</p></div>
+      </article>
+      <article class="ag-comment" id="c127" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/steelman_the_other_paper</span>
+          
+          
+          <span class="ag-comment-score">91 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c127" title="Direct link to reply #c127">#c127</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c127" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Back on topic. P4334's claim has two halves: contracts were contested from the start, and they're contested still. Chapter 3 is good evidence against the first half. Phase 1 is 85% PRO on the reflector, and nobody put a con position on paper for 56 months.</p>
+<p>But it's evidence <em>for</em> the second half, in the paper's own words:</p>
+<blockquote><p>For the first time pro did not exceed twice con, which is the test WG21 uses for consensus</p></blockquote>
+<p>So the paper concedes P4334's present-tense claim in a table, and then concludes the fire isn't there. A better framing would be "the feature had broad support while it was built, and support has narrowed since the CD." That's what the data shows, and it's a much harder sentence to argue with.</p></div>
+      </article>
+      <article class="ag-comment" id="c128" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/small_n_energy</span>
+          
+          
+          <span class="ag-comment-score">38 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c128" title="Direct link to reply #c128">#c128</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c128" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Phase 4 is 226 messages though. Small sample.</p></div>
+      </article>
+      <article class="ag-comment" id="c129" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/steelman_the_other_paper</span>
+          
+          
+          <span class="ag-comment-score">52 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c129" title="Direct link to reply #c129">#c129</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c129" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Agreed, and the paper itself says shares "move more easily" from there on. But small n cuts both ways. You can't call Phase 4 noise and then cite Phases 1 to 3 as proof of the trend.</p></div>
+      </article>
+      <article class="ag-comment" id="c130" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/disclosure_reader</span>
+          
+          
+          <span class="ag-comment-score">138 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c130" title="Direct link to reply #c130">#c130</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c130" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>I'll say what nobody wants to say politely. The "Full disclosure" section is about the two SG21 chairs receiving Bloomberg money. The disclosure that matters more is the author's own: co-author of <a href="https://wg21.link/p0542r5">P0542</a>, the BDE <code>bsls_assert</code> / <code>bsls_review</code> lineage (<a href="https://github.com/bloomberg/bde">bloomberg/bde</a>), and the #3, #1 and #2 pro writer on the reflector in his own count for Phases 1 to 3.</p></div>
+      </article>
+      <article class="ag-comment" id="c131" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/disclosure_reader</span>
+          
+          
+          <span class="ag-comment-score">97 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c131" title="Direct link to reply #c131">#c131</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c131" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>To be clear, none of that makes the counts wrong. The tables stand or fall on their own. But this is an advocate counting the votes in his own favor, and the committee will reasonably want someone with no prior position to reproduce chapter 3 before treating "the fire is simply not present" as settled. An independent replication would do more for contracts than this whole letter.</p></div>
+      </article>
+      <article class="ag-comment" id="c132" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/personal_gain_strawman</span>
+          
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c132" title="Direct link to reply #c132">#c132</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c132" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>he literally says he argues "not on politics or personal gain"</p></div>
+      </article>
+      <article class="ag-comment" id="c133" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/disclosure_reader</span>
+          
+          
+          <span class="ag-comment-score">44 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c133" title="Direct link to reply #c133">#c133</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c133" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Nobody said personal gain. Having a prior position isn't bad faith. It's just the reason you get a second pair of eyes on the counting.</p></div>
+      </article>
+      <article class="ag-comment" id="c134" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/spicer_paragraph_reader</span>
+          
+          
+          <span class="ag-comment-score">73 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c134" title="Direct link to reply #c134">#c134</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c134" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>The disclosure paragraph also includes "John's abdication of his chair responsibilities" and "his anti-contract sentiment" as asides, with nothing in R0 to back them. That's one of the most serious charges in the paper, it's tucked into a subordinate clause, and the chapter that would support it (6) is a heading. If I were the author I'd either substantiate that clause or cut it.</p></div>
+      </article>
+      <article class="ag-comment" id="c135" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/stm32_and_tired</span>
+          <span class="ag-chip ag-chip-wg21">embedded, 64K of flash</span>
+          
+          <span class="ag-comment-score">167 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c135" title="Direct link to reply #c135">#c135</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c135" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Embedded perspective, since every thread needs one. I don't care who sent more email. Here's what I care about: ignore / observe / enforce / quick_enforce gives me a build-time knob for every check in the codebase, with the same syntax. Today that's a macro stack we maintain ourselves, roughly <a href="https://github.com/bloomberg/bde">BDE-style</a> levels with our own handler.</p>
+<p>If contracts come out of C++26, we go back to macros and nothing changes for us. If they stay, I can delete about 400 lines of preprocessor. Somebody write the paper about <em>that</em>, please, instead of a leaderboard.</p></div>
+      </article>
+      <article class="ag-comment" id="c136" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/bounds_check_everything</span>
+          <span class="ag-chip ag-chip-wg21">safety-critical, automotive</span>
+          
+          <span class="ag-comment-score">61 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c136" title="Direct link to reply #c136">#c136</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c136" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Same here, with the caveat that for us <code>observe</code> in a shipped ECU is a non-starter. Which is half of what P4334 is complaining about. Different domains are going to read these two papers very differently.</p></div>
+      </article>
+      <article class="ag-comment" id="c137" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/stm32_and_tired</span>
+          <span class="ag-chip ag-chip-wg21">embedded, 64K of flash</span>
+          
+          <span class="ag-comment-score">39 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c137" title="Direct link to reply #c137">#c137</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c137" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Sure, but then don't build with observe. The semantic is a build choice, not a mandate. I've never understood the "it exists, therefore I'll be forced to ship it" argument.</p></div>
+      </article>
+      <article class="ag-comment" id="c138" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/libassert_stan</span>
+          
+          
+          <span class="ag-comment-score">44 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c138" title="Direct link to reply #c138">#c138</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c138" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>meanwhile <a href="https://github.com/jeremy-rifkin/libassert">libassert</a> prints better diagnostics than any of this and it's a library. sometimes the answer is just a library</p></div>
+      </article>
+      <article class="ag-comment" id="c139" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/nanosecond_counter</span>
+          <span class="ag-chip ag-chip-wg21">HFT, measures everything</span>
+          
+          <span class="ag-comment-score">129 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c139" title="Direct link to reply #c139">#c139</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c139" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Finance perspective. The paper sells itself as data-driven, and the allocator story in 1.1 is genuinely the right model: someone demanded proof, the authors went and measured, the measurements decided it. So why does chapter 3 measure <em>the mood of mailing lists</em>?</p>
+<p>P4334's technical claims ("potential overheads", "bloat") can be checked. Measure <code>contract_assert</code> under ignore vs no check at all, measure enforce in a hot loop, count the pages. That's the Lakos-style answer, and it would have been far more convincing than mood percentages. If you want to try it yourself, <a href="https://github.com/grafikrobot/cpp_contracts_example">grafikrobot/cpp_contracts_example</a> builds P2900 examples against the Clang fork.</p></div>
+      </article>
+      <article class="ag-comment" id="c140" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/allocator_benchmarks_were_real</span>
+          
+          
+          <span class="ag-comment-score">48 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c140" title="Direct link to reply #c140">#c140</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c140" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Yeah, this is my main disappointment. Section 1.1 practically says "this is how you convince WG21," and then chapter 3 does something else.</p></div>
+      </article>
+      <article class="ag-comment" id="c141" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_ship_it_2026</span>
+          
+          
+          <span class="ag-comment-score">27 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c141" title="Direct link to reply #c141">#c141</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c141" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>chapter 4 is supposed to be the technical rebuttal (drawing on Berne's response). it's just not written yet</p></div>
+      </article>
+      <article class="ag-comment" id="c142" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_want_preconditions</span>
+          <span class="ag-chip ag-chip-wg21">backend dev, not a committee person</span>
+          
+          <span class="ag-comment-score">188 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c142" title="Direct link to reply #c142">#c142</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c142" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Application developer here. I just want to write <code>pre(ptr != nullptr)</code> in a header and have my tools understand it. I've used <a href="https://github.com/boostorg/contract">Boost.Contract</a> (macro soup, ripped it out) and <a href="https://github.com/microsoft/GSL">GSL's</a> <code>Expects</code>/<code>Ensures</code> (fine, but it's still a macro). Doumler's <a href="https://www.youtube.com/watch?v=8niXcszTjis">CppCon 2024 talk</a> convinced me the language version is worth having.</p>
+<p>None of this paper helps me. Neither does the one it's answering. Can the grown-ups please finish arguing.</p></div>
+      </article>
+      <article class="ag-comment" id="c143" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cppref_linker</span>
+          
+          
+          <span class="ag-comment-score">59 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c143" title="Direct link to reply #c143">#c143</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c143" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>For the "what even is it" crowd: <a href="https://en.cppreference.com/w/cpp/language/contracts">cppreference's contracts page</a> and Herb's <a href="https://herbsutter.com/2025/10/01/my-other-cppcon-talk-video-is-now-available-the-joy-of-c26-contracts-and-some-myth-conceptions/">The Joy of C++26 Contracts</a> are the two best 20-minute intros. Rainer's <a href="https://www.modernescpp.com/index.php/contracts-in-c26">Contracts in C++26</a> if you prefer text.</p></div>
+      </article>
+      <article class="ag-comment" id="c144" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/api_naming_pedant</span>
+          <span class="ag-chip ag-chip-wg21">library design</span>
+          
+          <span class="ag-comment-score">57 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c144" title="Direct link to reply #c144">#c144</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c144" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Library design perspective: what I actually want answered isn't in either paper. When a standard library function has a narrow contract, does it get <code>pre</code>? If yes, every LWG wording paper for the next decade changes. That's why LEWG is on the audience line, presumably, and it's also why LEWG gets nothing from this R0.</p></div>
+      </article>
+      <article class="ag-comment" id="c145" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_want_preconditions</span>
+          <span class="ag-chip ag-chip-wg21">backend dev, not a committee person</span>
+          
+          <span class="ag-comment-score">21 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c145" title="Direct link to reply #c145">#c145</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c145" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>this is the first comment that made me realise the library question is the actual big one</p></div>
+      </article>
+      <article class="ag-comment" id="c146" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/pmr_survivor</span>
+          
+          
+          <span class="ag-comment-score">143 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c146" title="Direct link to reply #c146">#c146</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c146" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Underrated part of the paper: section 1.1 is a really good short history of std::pmr. Bear Stearns 1997, Mont-Tremblant 2005, scoped allocators at Bellevue, allocator_traits after Concepts got pulled, and then <a href="https://wg21.link/p0089r0">P0089</a> finally proving the point.</p>
+<blockquote><p>Allocators took twenty years from invention to standardization</p></blockquote>
+<p>Contracts are at 22 years since N1613. Patience is the real C++ feature.</p></div>
+      </article>
+      <article class="ag-comment" id="c147" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/pmr_nobody_admits</span>
+          
+          
+          <span class="ag-comment-score">71 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c147" title="Direct link to reply #c147">#c147</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c147" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>pmr is the feature everyone uses in production and nobody admits to in conference talks</p></div>
+      </article>
+      <article class="ag-comment" id="c148" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/senior_allocator_guy</span>
+          
+          
+          <span class="ag-comment-score">38 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c148" title="Direct link to reply #c148">#c148</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c148" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><code>std::pmr::monotonic_buffer_resource</code> my beloved. saved our parser 40% and nobody believed the benchmark either</p></div>
+      </article>
+      <article class="ag-comment" id="c149" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/history_buff_cpp</span>
+          
+          
+          <span class="ag-comment-score">26 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c149" title="Direct link to reply #c149">#c149</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c149" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>and the C++20 removal is worth rereading next to this: <a href="https://wg21.link/p1823r0">P1823R0</a> was 68-0-4 in plenary. compare that with Croydon. the history really isn't "contested from the start"</p></div>
+      </article>
+      <article class="ag-comment" id="c150" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/unpopular_but_right</span>
+          
+          
+          <span class="ag-comment-score">-47 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c150" title="Direct link to reply #c150">#c150</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c150" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>The sentiment analysis is a mess, but the conclusion is still basically right, and you don't need chapter 3 to get there. The plenary is the count. Croydon shipped C++26 with contracts in at 114 for, 12 against, 3 abstaining (<a href="https://herbsutter.com/2026/03/29/c26-is-done-trip-report-march-2026-iso-c-standards-meeting-london-croydon-uk/">trip report</a>). That's people, voting, in a room. The letter would be stronger if it just pointed at that poll and stopped.</p></div>
+      </article>
+      <article class="ag-comment" id="c151" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/downvote_brigade_member</span>
+          
+          
+          <span class="ag-comment-score">-8 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c151" title="Direct link to reply #c151">#c151</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c151" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>you can't just say the plenary is the count on r/wg21, we prefer vibes</p></div>
+      </article>
+      <article class="ag-comment" id="c152" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/polls_people_not_posts</span>
+          
+          
+          <span class="ag-comment-score">23 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c152" title="Direct link to reply #c152">#c152</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c152" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>This is correct and I don't know why it's downvoted. It's the same point I made above, from the other direction: count heads, not emails, and plenary heads have said yes to the C++26 design every time they were asked.</p></div>
+      </article>
+      <article class="ag-comment" id="c153" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/nb_comment_archivist</span>
+          
+          
+          <span class="ag-comment-score">84 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c153" title="Direct link to reply #c153">#c153</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c153" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Weird gap: Phase 3 is literally named "The CD National-Body Ballot", and the paper counts reflector messages and papers but not the NB comments, which are the formal record. The abstract even complains about what's going on "within the US national body and across national bodies." Arthur's <a href="https://quuxplusone.github.io/blog/2025/10/12/nb-comments">tally of the CD comments</a> has the contracts ones collected in one place. National bodies are who actually vote on the DIS. Leaving them out of a chapter about whether there's "a fire" is a strange choice.</p></div>
+      </article>
+      <article class="ag-comment" id="c154" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/iso_directives_enjoyer</span>
+          <span class="ag-chip ag-chip-wg21">Process nerd</span>
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c154" title="Direct link to reply #c154">#c154</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c154" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Agreed. The NB comments are the one record in this whole fight that's both public and formal. If chapter 3 wanted something nobody could dispute, that was it.</p></div>
+      </article>
+      <article class="ag-comment" id="c155" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/crypto_cpp_mentor_2026</span>
+          
+          
+          <span class="ag-comment-score">-9 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c155" title="Direct link to reply #c155">#c155</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c155" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>[removed by moderator]</p></div>
+      </article>
+      <article class="ag-comment" id="c156" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/what_did_they_say</span>
+          
+          
+          <span class="ag-comment-score">14 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c156" title="Direct link to reply #c156">#c156</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c156" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>what did they say?</p></div>
+      </article>
+      <article class="ag-comment" id="c157" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/throwaway_84729</span>
+          
+          
+          <span class="ag-comment-score">22 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c157" title="Direct link to reply #c157">#c157</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c157" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>"learn C++26 contracts in 7 days, 10x your salary," plus a link to a course that takes payment in a coin I've never heard of. the usual</p></div>
+      </article>
+      <article class="ag-comment" id="c158" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">[deleted]</span>
+          
+          
+          <span class="ag-comment-score">11 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c158" title="Direct link to reply #c158">#c158</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c158" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>[deleted]</p></div>
+      </article>
+      <article class="ag-comment" id="c159" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/old_guard_cpp98</span>
+          
+          
+          <span class="ag-comment-score">37 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c159" title="Direct link to reply #c159">#c159</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c159" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>they went after one of the authors by name, got told to read Rule 2 by about nine people, and deleted it. you didn't miss anything</p></div>
+      </article>
+      <article class="ag-comment" id="c160" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/asserts_with_extra_steps</span>
+          
+          
+          <span class="ag-comment-score">-23 points</span>
+          <span class="ag-comment-time">&middot; · 2 children</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c160" title="Direct link to reply #c160">#c160</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c160" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>contracts are just asserts with extra steps, change my mind</p></div>
+      </article>
+      <article class="ag-comment" id="c161" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_everything_42</span>
+          
+          
+          <span class="ag-comment-score">-4 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c161" title="Direct link to reply #c161">#c161</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c161" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><code>assert</code> can't appear on a declaration, can't be seen by a caller's static analyzer, and has exactly one semantic. but sure</p></div>
+      </article>
+      <article class="ag-comment" id="c162" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/asserts_with_extra_steps</span>
+          
+          
+          <span class="ag-comment-score">-11 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c162" title="Direct link to reply #c162">#c162</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c162" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>extra steps confirmed</p></div>
+      </article>
+      <article class="ag-comment" id="c163" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/doomsayer_cpp</span>
+          
+          
+          <span class="ag-comment-score">207 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c163" title="Direct link to reply #c163">#c163</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c163" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>C++26 failed a DIS ballot, the creator of the language co-wrote a paper calling the flagship feature an existential threat, and the other side responds with a spreadsheet of who emailed the most. We're fine. Everything's fine. 🔥🐶☕</p></div>
+      </article>
+      <article class="ag-comment" id="c164" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/its_fine_actually</span>
+          
+          
+          <span class="ag-comment-score">96 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c164" title="Direct link to reply #c164">#c164</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c164" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>it's fine actually. C++11 had concepts pulled, C++20 had contracts pulled, the language survived. this is the committee doing what it always does, just with more tables</p></div>
+      </article>
+      <article class="ag-comment" id="c165" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/doomsayer_cpp</span>
+          
+          
+          <span class="ag-comment-score">41 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c165" title="Direct link to reply #c165">#c165</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c165" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>the difference is that last time it was 68-0-4 and nobody needed a phase diagram</p></div>
+      </article>
+      <article class="ag-comment" id="c166" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/recruiter_brain_cpp</span>
+          
+          
+          <span class="ag-comment-score">-6 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c166" title="Direct link to reply #c166">#c166</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c166" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hiring senior C++ devs with contracts experience, 5+ years required</p></div>
+      </article>
+      <article class="ag-comment" id="c167" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/skill_issue_compiler</span>
+          <span class="ag-chip ag-chip-wg21">-fno-exceptions -fno-fun</span>
+          
+          <span class="ag-comment-score">88 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c167" title="Direct link to reply #c167">#c167</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c167" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>5 years of experience with a feature that's been in a released compiler for about six months. classic</p></div>
+      </article>
+      <article class="ag-comment" id="c168" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/std_proposals_lurker</span>
+          
+          
+          <span class="ag-comment-score">63 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c168" title="Direct link to reply #c168">#c168</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c168" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>If you want the other side's case in their own words without a reflector, the public <a href="https://lists.isocpp.org/std-proposals/2026/08/18927.php">std-proposals thread on P4334</a> from August is the place. Reading that next to this letter makes it pretty clear the two camps are answering different questions. P4334 is about what C++ guarantees. P4384 is about who voted.</p></div>
+      </article>
+      <article class="ag-comment" id="c169" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/p2680_remembers</span>
+          
+          
+          <span class="ag-comment-score">34 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c169" title="Direct link to reply #c169">#c169</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c169" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>And the "different design" side isn't new either. <a href="https://wg21.link/p2680r0">P2680</a>, "Prioritizing Safety", was 2022. Interesting that it doesn't count as a con paper in Phase 1. Under Figure 3-2, "prefers another" is SA.</p></div>
+      </article>
+      <article class="ag-comment" id="c170" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/actually_cross_checked</span>
+          <span class="ag-chip ag-chip-wg21">read all 17 pages</span>
+          
+          <span class="ag-comment-score">28 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c170" title="Direct link to reply #c170">#c170</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c170" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Good catch. Phase 1 Paper Mood is 75 SF, 1 F, zero SA. Either P2680 was labelled pro, or it wasn't counted as taking a side. We can't tell which without the labels, and that's the methodology appendix problem again.</p></div>
+      </article>
+      <article class="ag-comment" id="c171" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/tell_me_without_telling_me</span>
+          
+          
+          <span class="ag-comment-score">172 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c171" title="Direct link to reply #c171">#c171</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c171" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>tell me you've spent seven years on a reflector without telling me</p></div>
+      </article>
+      <article class="ag-comment" id="c172" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/the_real_cpp_dev</span>
+          
+          
+          <span class="ag-comment-score">104 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c172" title="Direct link to reply #c172">#c172</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c172" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>"I have the record of that work, 7 years of it, so I went and counted." Same energy as checking how many times your ex texted first</p></div>
+      </article>
+      <article class="ag-comment" id="c173" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/laughs_in_fcontracts</span>
+          
+          
+          <span class="ag-comment-score">131 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c173" title="Direct link to reply #c173">#c173</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c173" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><em>laughs in -fcontracts</em></p>
+<p>whatever happens at Búzios, my GCC already compiles <code>pre</code>. the standard is a suggestion</p></div>
+      </article>
+      <article class="ag-comment" id="c174" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cwg_lurker_42</span>
+          
+          
+          <span class="ag-comment-score">49 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c174" title="Direct link to reply #c174">#c174</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c174" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>"the standard is a suggestion" is how we got 4 incompatible contract macro libraries in the first place</p></div>
+      </article>
+      <article class="ag-comment" id="c175" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/student_trying_to_learn</span>
+          
+          
+          <span class="ag-comment-score">76 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c175" title="Direct link to reply #c175">#c175</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c175" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Honest question from a student: who's actually right? I read both papers and I can't tell.</p></div>
+      </article>
+      <article class="ag-comment" id="c176" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/five_point_scale_victim</span>
+          <span class="ag-chip ag-chip-wg21">teaches C++ for a living</span>
+          
+          <span class="ag-comment-score">68 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c176" title="Direct link to reply #c176">#c176</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c176" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Honest answer: they're arguing about different things. P4334 makes technical and philosophical claims about the design (overheads, complexity, static guarantees). P4384 R0 doesn't answer those yet, because chapter 4 isn't written. It answers a social claim, "this was always contested," with data that's interesting but measures the wrong thing.</p>
+<p>What you can safely conclude right now: the C++26 design passed every plenary vote it faced, a real minority still objects, and the people who disagree mostly disagree about what C++ should guarantee, not about whether checks are useful. Read Berne's response paper when it lands, and judge chapter 4 against P4334 point by point.</p></div>
+      </article>
+      <article class="ag-comment" id="c177" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/student_trying_to_learn</span>
+          
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c177" title="Direct link to reply #c177">#c177</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c177" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>this is the most useful thing in the thread, thank you</p></div>
+      </article>
+      <article class="ag-comment" id="c178" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sorted_by_controversial</span>
+          
+          
+          <span class="ag-comment-score">58 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c178" title="Direct link to reply #c178">#c178</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c178" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Prediction for Búzios: the removal poll fails, both sides publish a paper saying the result proves their point, and we get P4384R1 with chapter 7 filled in. Book it.</p></div>
+      </article>
+      <article class="ag-comment" id="c179" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/bored_rvalue_ref</span>
+          
+          
+          <span class="ag-comment-score">33 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c179" title="Direct link to reply #c179">#c179</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c179" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>and an r/wg21 thread with 400 comments where we relitigate the 5-point scale</p></div>
+      </article>
+      <article class="ag-comment" id="c180" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/committee_gonna_committee_42</span>
+          
+          
+          <span class="ag-comment-score">41 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c180" title="Direct link to reply #c180">#c180</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c180" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>committee gonna committee</p></div>
+      </article>
+      <article class="ag-comment" id="c181" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_or_bust</span>
+          
+          
+          <span class="ag-comment-score">24 points</span>
+          <span class="ag-comment-time">&middot; 47 min. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c181" title="Direct link to reply #c181">#c181</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c181" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>late to this, but the thing I can't get past: the paper's best evidence (the plenary votes, the SG21 process, P2899's paper trail) is mentioned in passing, and its weakest evidence (AI mood labels on private email) gets 12 pages. Swap the proportions in R1 and this would be a strong paper.</p></div>
+      </article>
+      <article class="ag-comment" id="c182" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/polls_people_not_posts</span>
+          
+          
+          <span class="ag-comment-score">12 points</span>
+          <span class="ag-comment-time">&middot; 38 min. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c182" title="Direct link to reply #c182">#c182</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c182" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>This, basically. The plenary is the vote. Chapter 3 should be a footnote.</p></div>
+      </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.ag-copy-btn');
+        if (!btn) return;
+        const anchor = btn.dataset.copyAnchor;
+        const base = window.location.origin + window.location.pathname;
+        const url = anchor ? base + '#' + anchor : base;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).catch(() => fallbackCopy(url));
+        } else {
+          fallbackCopy(url);
+        }
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove('copied');
+        }, 1600);
+      });
+    })();
+  </script>
+</body>
+</html>

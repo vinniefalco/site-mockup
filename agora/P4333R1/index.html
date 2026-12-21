@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4333R1 - Asynchronous main - Agora - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 20, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="../../conferences/">Conferences</a>
+          <a href="../../people/">People</a>
+          <a href="../../agora/" class="active">Agora</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ag-thread-wrap">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+        <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; All Agora Threads</a>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <a class="btn-nav" href="https://wg21.link/P4333R1" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">Official Paper P4333R1 &nearr;</a>
+          <a class="btn-gold" href="../../monitor/P4333R1/">Read Monitor Editorial &rarr;</a>
+        </div>
+      </div>
+
+      <article class="ag-submission" id="post">
+        <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+          <a class="ag-paper-code" href="https://wg21.link/P4333R1" target="_blank" rel="noopener">P4333R1</a>
+          <span class="ag-chip ag-chip-ewg">EWG</span><span class="ag-chip ag-chip-lewg">LEWG</span><span class="ag-chip ag-chip-sg">SG1</span><span class="ag-chip ag-chip-sg">SG17</span><span class="ag-chip ag-chip-sg">SG18</span>
+          <span style="font-size: 12px; color: var(--text-dim);">Posted by <span class="ag-user">u/run_loop_plumber</span> &middot; Paper date 2026-11-29</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#post" title="Direct link to thread post">#post</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="post" title="Copy link to this post">Copy link</button>
+          </span>
+        </div>
+        <h1>P4333R1 - Asynchronous main</h1>
+        <div class="ag-submission-body"><p><strong>Authors:</strong> Ian Petersen, Jessica Wong, Robert Leahy · <strong>Document:</strong> P4333R1 · <strong>Date:</strong> 2026-11-29 · <strong>Audience:</strong> EWG, LEWG, SG1, SG17, SG18 · <strong>Revision:</strong> R1 (updates P4333R0) · <strong>Link:</strong> <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4333r1.pdf">open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4333r1.pdf</a></p>
+        <p data-role="summary">Now that C++26 shipped <code>std::execution</code>, every async C++ program still starts in a synchronous <code>int main()</code> and has to manually bootstrap an execution environment with <code>std::this_thread::sync_wait</code>. P4333R1 proposes allowing <code>main</code> to be defined as a sender factory (such as <code>std::execution::sender auto main()</code>), constrained by a new <code>std::execution::main_sender</code> concept, and striking the rule in <code>[basic.start.main]</code> that forbids <code>main</code> from being a coroutine.</p>
+        <p>R0 was seen by SG1 in Búzios last month and sent back for stronger motivation and examples. R1 adds a Motivation section, a Tony Table showing how stopped-completion drift turns from a runtime disengaged-<code>optional</code> bug into a compile error, updates <code>main-receiver</code> with <code>sync-wait-env</code>, and opens up both <code>set_value_t(int)</code> and <code>set_error_t(int)</code> alongside nullary <code>set_value_t()</code> and <code>set_error_t(std::exception_ptr)</code> while deliberately rejecting <code>set_stopped_t()</code> at the top level.</p></div>
+        <div class="ag-submission-foot">
+          <span>&#9650; 431 points (84% upvoted) &middot; 68 comments</span>
+          <span>Synthetic discussion &middot; Updated daily at 08:00 AM PT <button class="feedback-trigger" type="button" data-feedback-target="Agora Thread P4333R1">Feedback</button></span>
+        </div>
+      </article>
+
+      <section class="ag-comments-list" aria-label="Thread comments">
+      <article class="ag-comment is-mod-pin" id="c1" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/AutoModerator</span>
+          <span class="ag-chip ag-chip-wg21">Bot</span>
+          <span class="ag-chip ag-chip-ewg">Pinned</span>
+          <span class="ag-comment-score">1 point</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c1" title="Direct link to reply #c1">#c1</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c1" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><strong>Paper Summary:</strong> P4333R1 (<em>Asynchronous main</em>) targets EWG, LEWG, SG1, SG17, and SG18. Reminder: Rule 2 is strictly enforced - paper authors read this subreddit. Criticize the completion signatures, not the people.</p></div>
+      </article>
+      <article class="ag-comment" id="c2" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/segfault_enjoyer_99</span>
+          
+          
+          <span class="ag-comment-score">341 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c2" title="Direct link to reply #c2">#c2</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c2" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Look at the Hello World example on page 8:</p>
+            <pre><code>std::execution::sender auto main(int, const char* const*) {
+  return
+    std::execution::just() |
+    std::execution::then([] { std::cout &lt;&lt; "Hello world!\n"; });
+}</code></pre>
+            <p>We spent ten years designing <code>std::execution</code> so we could turn a four-line synchronous Hello World into a five-line monadic pipeline that allocates nothing, schedules nothing, and takes 900ms longer to parse. Peak C++29.</p></div>
+      </article>
+      <article class="ag-comment" id="c3" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_all_things</span>
+          
+          
+          <span class="ag-comment-score">128 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c3" title="Direct link to reply #c3">#c3</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c3" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wake me up when <code>consteval std::execution::sender auto main()</code> lets me run my entire microservice inside Clang's constant evaluator and emit the HTTP responses into <code>.rodata</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c4" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/linker_error_victim</span>
+          
+          
+          <span class="ag-comment-score">54 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c4" title="Direct link to reply #c4">#c4</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c4" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Careful, someone in SG7 is reading this right now and opening a LaTeX template for the next mailing.</p></div>
+      </article>
+      <article class="ag-comment" id="c5" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/daily_template_wizard</span>
+          
+          
+          <span class="ag-comment-score">47 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c5" title="Direct link to reply #c5">#c5</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c5" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>To be fair, nobody writes Hello World with <code>#[tokio::main]</code> or C#'s <code>async Task Main()</code> to print a string either. You write it so you don't have to explain event loop bootstrapping on day one before calling an async library function.</p></div>
+      </article>
+      <article class="ag-comment" id="c6" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/segfault_enjoyer_99</span>
+          
+          
+          <span class="ag-comment-score">82 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c6" title="Direct link to reply #c6">#c6</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c6" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Right, except in Tokio and C# there is actually an async socket and timer runtime waiting on the other side of <code>main</code>. In standard C++26 what async function are you calling in <code>&lt;execution&gt;</code>? <code>just(42)</code>?</p></div>
+      </article>
+      <article class="ag-comment" id="c7" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/frame_alloc_skeptic</span>
+          <span class="ag-chip ag-chip-wg21">coroutines / stdexec</span>
+          
+          <span class="ag-comment-score">189 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c7" title="Direct link to reply #c7">#c7</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c7" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hold on. Has anyone actually checked the proposed wording against C++26 <code>std::execution::task</code> (<a href="https://wg21.link/p3552r3">P3552R3</a>)? Because unless I am misreading two adjacent sections of this paper, the headline coroutine use case does not compile.</p>
+            <p>In Proposed Design (page 7), the paper explicitly says:</p>
+            <blockquote><p><code>std::execution::sender auto main(int, const char* const*)</code> should be an acceptable signature for <code>main</code> (note this implies that <code>main</code> can be a coroutine).</p></blockquote>
+            <p>And in <code>[basic.start.main]</code> (page 10) it strikes the sentence forbidding <code>main</code> from being a coroutine. Great! What coroutine type did C++26 just ship in <code>std::execution</code>? <code>std::execution::task&lt;T, Environment&gt;</code>. Now check <code>[task.class]</code> in C++26: <code>task&lt;T, E&gt;::completion_signatures</code> <em>unconditionally</em> includes <code>set_stopped_t()</code> (alongside <code>set_value_t(...)</code> and <code>error_types</code>), because the compiler cannot inspect a coroutine body prior to definition to see whether a <code>co_await</code> inside might complete with stopped and trigger <code>unhandled_stopped()</code>.</p>
+            <p>Now look at <code>main-receiver</code> on page 11 of P4333R1:</p>
+            <pre><code>struct main-receiver { // exposition only
+  using receiver_concept = receiver_tag;
+  void set_value() &amp;&amp; noexcept;
+  void set_value(int) &amp;&amp; noexcept;
+  void set_error(int) &amp;&amp; noexcept;
+  void set_error(exception_ptr) &amp;&amp; noexcept;
+  this_thread::sync-wait-env get_env() const noexcept;
+};
+
+template&lt;class Sndr&gt;
+concept main_sender = sender-to&lt;Sndr, main-receiver&gt;;</code></pre>
+            <p><code>main-receiver</code> intentionally omits <code>set_stopped()</code>! Which means <code>receiver-of&lt;main-receiver, completion_signatures_of_t&lt;std::execution::task&lt;int&gt;, sync-wait-env&gt;&gt;</code> evaluates to <code>false</code>. Neither <code>std::execution::task&lt;&gt; main()</code> nor <code>std::execution::task&lt;int&gt; main()</code> satisfies <code>execution::main_sender</code>!</p>
+            <p>To write a coroutine <code>main</code> with the standard library's own coroutine type, you would either have to write a custom unstoppable coroutine type from scratch (since <code>task&lt;T, Env&gt;</code> has no <code>Environment</code> knob in C++26 to suppress <code>set_stopped_t()</code> from its <code>completion_signatures</code>) or wrap a separate coroutine in a non-coroutine sender factory <code>main</code> using <code>let_stopped</code>. Striking the coroutine restriction on <code>main</code> while banning <code>set_stopped_t()</code> makes <code>std::execution::task</code> unusable as the return type of <code>main</code> out of the box.</p>
+            <p class="edit">Edit: Double-checked <code>[exec.snd.concepts]</code> in the working draft too - P4333R1 also writes <code>using receiver_concept = receiver_tag;</code> in <code>main-receiver</code>, whereas C++26 renamed the tag to <code>receiver_t</code> (just like <code>sender_t</code>). Minor wording nit compared to the <code>task</code> issue, though.</p></div>
+      </article>
+      <article class="ag-comment" id="c8" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/run_loop_plumber</span>
+          
+          
+          <span class="ag-comment-score">63 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c8" title="Direct link to reply #c8">#c8</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c8" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait... I didn't even catch that when summarizing it. If <code>std::execution::task&lt;&gt; main()</code> is ill-formed, literally the first program every C++26 tutorial writer tries to compile after reading "this implies that <code>main</code> can be a coroutine" is going to vomit a 90-line concept satisfaction backtrace pointing into <code>sender-to&lt;task&lt;void&gt;, main-receiver&gt;</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c9" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/teach_cpp_2026</span>
+          <span class="ag-chip ag-chip-wg21">CS Lecturer</span>
+          
+          <span class="ag-comment-score">74 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c9" title="Direct link to reply #c9">#c9</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c9" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>From an SG20 / teaching standpoint this is brutal. Every semester students come in knowing Python's <code>async def main():</code> with <code>asyncio.run(main())</code> or Rust's <code>#[tokio::main] async fn main()</code>. All they want to write is:</p>
+                  <pre><code>std::execution::task&lt;int&gt; main() {
+  auto data = co_await fetch_something();
+  std::println("{}", data);
+  co_return 0;
+}</code></pre>
+                  <p>If I have to tell undergrads "yes, C++29 made <code>main</code> work with coroutines, <em>except</em> not with <code>std::execution::task</code> because of unobservable environment stop-token completion signatures, so you still have to write a synchronous wrapper function or roll a 120-line <code>promise_type</code>," they are going to close their laptops and walk across the hall to the Go seminar.</p></div>
+      </article>
+      <article class="ag-comment" id="c10" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/completion_sig_lawyer</span>
+          <span class="ag-chip ag-chip-wg21">SG1 regular</span>
+          
+          <span class="ag-comment-score">41 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c10" title="Direct link to reply #c10">#c10</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c10" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>In fairness to the authors, look at why <code>task</code> advertises <code>set_stopped_t()</code> unconditionally in P3552: its <code>get_completion_signatures</code> isn't environment-dependent on <code>unstoppable_token&lt;stop_token_of_t&lt;Env&gt;&gt;</code> unless the coroutine itself never calls <code>co_await just_stopped()</code>. Even though <code>sync-wait-env</code> provides an <code>never_stop_token</code> by default, a <code>task</code> body can still self-cancel or await a sender with its own stop source (exactly the case Robert Leahy analyzed in <a href="https://wg21.link/p4269r1">P4269R1</a>).</p>
+                        <p>So the tension is real: either <code>task</code> needs an <code>Environment</code> trait to forbid stopped completions, or <code>main</code> has to accept <code>set_stopped_t()</code> after all.</p></div>
+      </article>
+      <article class="ag-comment" id="c11" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/epoll_reactor_gremlin</span>
+          <span class="ag-chip ag-chip-wg21">Networking / I/O</span>
+          
+          <span class="ag-comment-score">52 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c11" title="Direct link to reply #c11">#c11</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c11" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>And <code>main</code> <em>should</em> accept <code>set_stopped_t()</code>, or better yet wire OS signals into the environment's stop source! Look at the Tony Table on page 2: the example is literally <code>run_server()</code>. How does every production server on Linux or Windows shut down cleanly? <code>SIGINT</code> / <code>SIGTERM</code> or <code>SetConsoleCtrlHandler</code> triggering a root stop token, draining in-flight connections, and completing with stopped.</p>
+                              <p>Because <code>sync-wait-env</code> only answers <code>get_scheduler</code> and <code>get_delegation_scheduler</code>, <code>get_stop_token(env)</code> on <code>main-receiver</code> returns <code>never_stop_token</code>. A server entry point that provides zero cancellation token from the host environment and refuses <code>set_stopped_t()</code> forces every real daemon to ignore async <code>main</code> and write its own signal-to-<code>inplace_stop_source</code> harness anyway.</p></div>
+      </article>
+      <article class="ag-comment" id="c12" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/completion_sig_lawyer</span>
+          <span class="ag-chip ag-chip-wg21">SG1 regular</span>
+          
+          <span class="ag-comment-score">38 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c12" title="Direct link to reply #c12">#c12</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c12" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>If <code>main</code> implicitly mapped <code>set_stopped_t()</code> to exit code <code>0</code>, you get the exact silent-failure bug the paper warns about on page 6: some composed child operation stops early (say, a timeout or a cancelled branch in a custom algorithm), bubbles <code>set_stopped</code> all the way out of <code>main</code>, and your CLI tool exits <code>0</code> to systemd or Kubernetes as if the backup succeeded when it actually aborted halfway through.</p>
+                                    <p>And if you map <code>set_stopped_t()</code> to <code>130</code> (<code>128 + SIGINT</code>), that's a POSIX shell convention, not a C or Windows termination code, and there's no guarantee <code>set_stopped</code> came from <code>SIGINT</code> rather than an internal <code>inplace_stop_source</code>. Making the user write <code>| ex::let_stopped([] { return ex::just(0); })</code> at the boundary takes one line and documents whether graceful shutdown is <code>0</code> or <code>EXIT_FAILURE</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c13" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/epoll_reactor_gremlin</span>
+          <span class="ag-chip ag-chip-wg21">Networking / I/O</span>
+          
+          <span class="ag-comment-score">34 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c13" title="Direct link to reply #c13">#c13</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c13" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>A one-line adaptor works for sender pipelines, sure. It does <em>not</em> work when <code>main</code> is a coroutine! You cannot pipe the return value of <code>main</code> into <code>ex::let_stopped</code> when the compiler is the caller of <code>main</code>. That's u/frame_alloc_skeptic's whole point.</p>
+                                          <p>Plus, wiring OS termination signals is full of footguns - just look at the issue trackers on async C++ runtimes or <a href="https://github.com/facebookexperimental/libunifex">libunifex</a> when signal masks aren't set before worker threads spawn. If the standard runtime owns <code>main</code>, only the startup runtime runs early enough to block <code>SIGINT</code>/<code>SIGTERM</code> before static constructors spawn background threads. Once user code is inside <code>main-impl()</code>, it is already too late on pthreads.</p></div>
+      </article>
+      <article class="ag-comment" id="c14" style="margin-left: 132px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/completion_sig_lawyer</span>
+          <span class="ag-chip ag-chip-wg21">SG1 regular</span>
+          
+          <span class="ag-comment-score">29 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c14" title="Direct link to reply #c14">#c14</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c14" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Fair point on both counts - especially the pthread signal mask before static init and the coroutine boundary where there's nowhere outside <code>main</code> to attach <code>let_stopped</code>. That argues for keeping <code>set_stopped</code> disallowed on raw senders <em>unless</em> <code>task</code> gets an unstoppable environment policy, and putting OS signal-to-stop-token setup in a separate SG1/POSIX paper rather than silently eating <code>SIGINT</code> in every C++ binary (which breaks interactive console apps that want default <code>SIGINT</code> termination).</p></div>
+      </article>
+      <article class="ag-comment" id="c15" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cwg_nitpicker</span>
+          <span class="ag-chip ag-chip-wg21">Core / Wording</span>
+          
+          <span class="ag-comment-score">114 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c15" title="Direct link to reply #c15">#c15</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c15" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Read the <code>as-if</code> lowering in <code>[basic.start.main]</code> on page 10 very carefully:</p>
+            <pre><code>int main() {
+  return get&lt;0&gt;(*this_thread::sync_wait(
+    execution::upon_error(
+      execution::then(
+        main-impl(),
+        []&lt;class... Int&gt;(Int... args) noexcept {
+          return (0 + ... + args);
+        }),
+      []&lt;class E&gt;(E e) noexcept(is_same_v&lt;E, int&gt;) -&gt; int {
+        if constexpr (is_same_v&lt;E, int&gt;) {
+          return e;
+        } else {
+          rethrow_exception(std::move(e));
+        }
+      })));
+}</code></pre>
+            <p>Two genuine bugs in those twelve lines:</p>
+            <p>1. What happens when a user returns a sender with completion signatures <code>completion_signatures&lt;set_value_t(), set_value_t(int)&gt;</code> (for example, branching between a void path and an exit-code path via a variant sender)? First, look at <code>main-receiver</code>: it provides both <code>set_value()</code> and <code>set_value(int)</code>, so that sender <em>satisfies</em> <code>execution::main_sender</code>! Now feed it into the lowering above: <code>execution::then</code> maps <code>set_value_t()</code> to <code>set_value_t(int)</code> (via the fold <code>0</code>) and <code>set_value_t(int)</code> to <code>set_value_t(int)</code>. Because <code>completion_signatures</code> deduplicates identical signatures, that part collapses cleanly - <em>unless</em> one path sends <code>const int&amp;</code> or <code>short</code> or anything convertible to <code>int</code>! Look at <code>main-receiver::set_value(int)</code>: a sender with <code>set_value_t(short)</code> or <code>set_value_t(bool)</code> satisfies <code>sender-to&lt;Sndr, main-receiver&gt;</code> via implicit conversion, and then in the lowering <code>(0 + ... + args)</code> still yields <code>int</code>, EXCEPT if the sender has <code>completion_signatures&lt;set_error_t(int)&gt;</code> and <em>zero</em> <code>set_value_t</code> signatures!</p>
+            <p>Check page 3 of the paper: the authors explicitly note that a sender with only <code>completion_signatures&lt;set_error_t(std::exception_ptr)&gt;</code> (or <code>just_error(EXIT_FAILURE)</code>, which is literally their third example on page 8!) need not advertise a value completion. Trace <code>just_error(EXIT_FAILURE)</code> through their lowering: <code>then(just_error(EXIT_FAILURE), ...)</code> has <em>no</em> <code>set_value_t</code> signature. Then <code>upon_error</code> adds <code>set_value_t(int)</code>, so <code>just_error(EXIT_FAILURE)</code> works. Now trace a sender with <code>completion_signatures&lt;set_error_t(std::exception_ptr)&gt;</code> (say, <code>just_error(std::make_exception_ptr(...))</code>): <code>then</code> produces 0 value signatures; <code>upon_error</code>'s lambda has deduced/declared return type <code>-&gt; int</code>, so it adds <code>set_value_t(int)</code> even though the <code>else</code> branch unconditionally throws! Wait - what if the sender has <code>completion_signatures&lt;&gt;</code> (page 3, an infinite server loop)? Zero value signatures, zero error signatures. Neither <code>then</code> nor <code>upon_error</code> adds a <code>set_value_t</code> signature! Then <code>this_thread::sync_wait</code> checks its <em>Mandates</em> in <code>[exec.sync.wait]</code> ("mandates that the input sender has exactly one value completion signature" via <code>sync-wait-result-type</code>) and <strong>hard-errors inside the compiler-generated <code>main</code></strong> even though <code>sender-to&lt;Sndr, main-receiver&gt;</code> was <code>true</code>!</p>
+            <p>2. Even simpler: look at a sender with <code>set_error_t(long)</code> or <code>set_error_t(short)</code> or an enum convertible to <code>int</code>. It satisfies <code>main_sender</code> because <code>main-receiver::set_error(int)</code> accepts anything implicitly convertible to <code>int</code>! Now look at the <code>upon_error</code> lambda in the lowering: <code>if constexpr (is_same_v&lt;E, int&gt;)</code>! For <code>just_error(short{1})</code>, <code>E</code> is <code>short</code>, <code>is_same_v&lt;short, int&gt;</code> is <code>false</code>, and it tries to instantiate <code>std::rethrow_exception(short{1})</code> - ill-formed inside standard scaffolding!</p></div>
+      </article>
+      <article class="ag-comment" id="c16" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/variadic_fold_fan</span>
+          
+          
+          <span class="ag-comment-score">67 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c16" title="Direct link to reply #c16">#c16</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c16" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Good catch on <code>is_same_v&lt;E, int&gt;</code>! It gets worse with <code>const int</code> or reference-sending senders too, though <code>E</code> is passed by value there. If you pass <code>just_error(EXIT_FAILURE)</code> on a platform where someone wrote <code>just_error(1U)</code> or an enum <code>ExitCode : int</code>, <code>main_sender</code> says "come right in, <code>main-receiver::set_error(int)</code> loves you" and then the lowering explodes trying to pass an integer to <code>std::rethrow_exception</code>.</p>
+                  <p>Why on earth is the specification written by desugaring into <code>sync_wait(upon_error(then(...)))</code> instead of connecting directly to an exposition-only receiver the way <a href="https://eel.is/c++draft/exec.sync.wait"><code>[exec.sync.wait]</code></a> itself is specified?</p></div>
+      </article>
+      <article class="ag-comment" id="c17" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/clang_sema_survivor</span>
+          <span class="ag-chip ag-chip-wg21">Frontend Dev</span>
+          
+          <span class="ag-comment-score">79 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c17" title="Direct link to reply #c17">#c17</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c17" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>As someone who works on a C++ frontend: please, I am begging LEWG and EWG, stop specifying core language entry-point semantics in <code>[basic.start.main]</code> as "treated as if replaced by a pipeline of five heavy library templates." Look at what the compiler frontend now has to know about in Clause 6 (<code>[basic.start.main]</code>):</p>
+                        <p>- <code>std::execution::main_sender</code> in <code>[exec.snd.concepts]</code><br>
+                        - <code>std::this_thread::sync_wait</code><br>
+                        - <code>std::execution::upon_error</code> and <code>std::execution::then</code><br>
+                        - <code>std::get&lt;0&gt;</code> and <code>std::rethrow_exception</code></p>
+                        <p>And what happens if a user writes <code>int main()</code>? Zero library headers required. What if a user writes a custom minimal struct modeling <code>main_sender</code> without including <code>&lt;tuple&gt;</code> or full <code>&lt;execution&gt;</code>? Does the compiler implicitly synthesize AST calls to <code>std::this_thread::sync_wait</code> even if its definition hasn't been parsed yet, the way <code>&lt;coroutine&gt;</code> and <code>&lt;initializer_list&gt;</code> force frontend magic lookups? Notice there is not a single word in the paper about header dependencies or a <code>__cpp_async_main</code> / <code>__cpp_lib_async_main</code> feature-test macro!</p></div>
+      </article>
+      <article class="ag-comment" id="c18" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cwg_nitpicker</span>
+          <span class="ag-chip ag-chip-wg21">Core / Wording</span>
+          
+          <span class="ag-comment-score">46 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c18" title="Direct link to reply #c18">#c18</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c18" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, look at one more consequence of that <code>rethrow_exception(std::move(e))</code> in the synthetic <code>int main()</code>! When a normal synchronous <code>main</code> throws an exception and nothing catches it, <code>[except.handle]</code> says whether the stack is unwound before calling <code>std::terminate</code> is <em>implementation-defined</em>.</p>
+                              <p>Now compare async <code>main</code>: <code>main-impl()</code> runs, returns the sender, and any by-value parameters or temporaries died, or if <code>main</code> is a coroutine, its frame is suspended/completed inside <code>sync_wait</code>'s local operation state <code>op</code> on the synthetic <code>main</code>'s stack. Then <code>main-impl()</code> completes via <code>set_error(std::exception_ptr)</code>. <code>upon_error</code> catches that on whatever worker thread completed the operation, calls <code>rethrow_exception</code>, <code>sync_wait</code> catches it in <code>sync-wait-receiver</code>, stores it in <code>state.error</code>, finishes the <code>run_loop</code>, destroys <code>op</code> cleanly, and rethrows out of <code>sync_wait</code> inside synthetic <code>main</code>! That actually changes stack/frame destruction guarantees compared to throwing directly inside <code>main-impl()</code> before returning a sender (which never even reaches <code>sync_wait</code>). And none of that exception-unwinding distinction is discussed.</p></div>
+      </article>
+      <article class="ag-comment" id="c19" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/domain_customizer</span>
+          
+          
+          <span class="ag-comment-score">39 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c19" title="Direct link to reply #c19">#c19</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c19" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>There is an even subtler bug with wrapping <code>main-impl()</code> in <code>upon_error(then(...))</code> before passing it to <code>this_thread::sync_wait</code>: <strong>domain customization</strong>!</p>
+                  <p>In P2300 (<code>[exec.sync.wait]</code>), <code>this_thread::sync_wait(sndr)</code> dispatches via <code>apply_sender(get-domain-early(sndr), sync_wait, sndr)</code> so custom execution domains (like a thread-pool domain, an <code>io_uring</code> context, or GPU scheduler domain) can customize how <code>sync_wait</code> drives progress instead of spinning up a naked <code>execution::run_loop</code>.</p>
+                  <p>When the compiler wraps <code>main-impl()</code> in <code>execution::then</code> and <code>execution::upon_error</code>, does the early domain of <code>main-impl()</code> survive through both adaptors? Only if the sender publishes <code>get_domain</code> on the sender/env in the exact way <code>default_domain</code> forwards it - and any custom <code>sync_wait</code> customization expecting the concrete top-level sender type from <code>main-impl()</code> now receives an unspecified library <code>upon_error_t</code> wrapper instead!</p></div>
+      </article>
+      <article class="ag-comment" id="c20" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_use_tokio_bro</span>
+          
+          
+          <span class="ag-comment-score">-43 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c20" title="Direct link to reply #c20">#c20</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c20" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Or - hear me out - in Rust you slap <code>#[tokio::main]</code> above <code>async fn main() -&gt; Result&lt;(), Box&lt;dyn Error&gt;&gt;</code>, a 15-line proc macro expands it in user space without touching the language specification or bothering five ISO study groups, and you actually get a work-stealing reactor, timers, TCP, UDP, and <code>tokio::signal::ctrl_c()</code> today instead of in 2032.</p></div>
+      </article>
+      <article class="ag-comment" id="c21" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/template_metaprog_god</span>
+          
+          
+          <span class="ag-comment-score">95 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c21" title="Direct link to reply #c21">#c21</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c21" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>And then you pull in 247 crates, wait 4 minutes for <code>syn</code> and <code>quote</code> to recompile from scratch, and discover half your ecosystem only works on Tokio and panics if called from <code>async-std</code> or <code>smol</code> because the executor is hardcoded in the proc macro. The entire point of <code>std::execution</code> is decoupling the sender from the runtime.</p></div>
+      </article>
+      <article class="ag-comment" id="c22" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_use_tokio_bro</span>
+          
+          
+          <span class="ag-comment-score">-19 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c22" title="Direct link to reply #c22">#c22</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c22" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Right, C++ famously decoupled the sender from the runtime so thoroughly that there is <em>no I/O runtime at all</em>, just a single-threaded mutex+condvar <code>run_loop</code> inside <code>sync_wait</code>. Truly galaxy-brain decoupling.</p></div>
+      </article>
+      <article class="ag-comment" id="c23" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">[deleted]</span>
+          
+          
+          <span class="ag-comment-score">-14 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c23" title="Direct link to reply #c23">#c23</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c23" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>[removed by moderator]</p></div>
+      </article>
+      <article class="ag-comment" id="c24" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/paper_trail_2019</span>
+          
+          
+          <span class="ag-comment-score">22 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c24" title="Direct link to reply #c24">#c24</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c24" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Rule 2. Knock off the language-war slapfighting.</p></div>
+      </article>
+      <article class="ag-comment" id="c25" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/process_archaeologist</span>
+          <span class="ag-chip ag-chip-wg21">WG21 Tracker</span>
+          
+          <span class="ag-comment-score">88 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c25" title="Direct link to reply #c25">#c25</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c25" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Look at the Audience line on page 1:</p>
+            <blockquote><p>Audience: EWG, LEWG, SG1, SG17, SG18</p></blockquote>
+            <p>Five groups! Now ctrl-F the PDF for why SG17 (EWG Incubator) and SG18 (LEWG Incubator) are both still on a paper that already went to SG1 in Búzios, and look at what is actually inside the paper for each of those audiences:</p>
+            <p>- For freestanding (usually LEWG/EWG territory), the entire design discussion is literally two sentences in the Proposed Wording making <code>main_sender</code> in freestanding implementation-defined, with zero prose analysis of whether freestanding even has <code>std::this_thread::sync_wait</code> (spoiler: <code>&lt;execution&gt;</code>'s <code>this_thread::sync_wait</code> relies on <code>run_loop</code>, which uses <code>std::mutex</code> and <code>std::condition_variable</code> - neither of which is freestanding!).<br>
+            - For EWG, there is zero analysis of C++20 module attachment, linkage, ODR, or what happens to <code>decltype(main)</code> / reflection in C++26 (<code>^^main</code> in <a href="https://wg21.link/p2996">P2996</a>!). Wait: C++26 just added static reflection where reflecting <code>::main</code> is already a special case in core wording - what does reflecting <code>auto main()</code> do before vs after return-type deduction?<br>
+            - On <a href="https://github.com/cplusplus/papers/issues/2883">cplusplus/papers#2883</a> EWG literally dropped the EWG label in November saying "send back to us after SG1 comes to a conclusion," and SG1 sent R0 back in Búzios because R0 had <em>zero</em> motivation section at all.</p>
+            <p>Routing a paper across five groups simultaneously when the core mechanism hasn't settled whether it's library sugar or compiler magic is how small papers spend three years in incubator purgatory.</p></div>
+      </article>
+      <article class="ag-comment" id="c26" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/baremetal_cortex_m</span>
+          <span class="ag-chip ag-chip-wg21">Embedded / No-Heap</span>
+          
+          <span class="ag-comment-score">64 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c26" title="Direct link to reply #c26">#c26</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c26" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Thank you for mentioning freestanding! I ship C++ firmware on Cortex-M33 and RISC-V targets with no OS, no pthreads, and no <code>std::mutex</code>. One of the biggest selling points of P2300 (<a href="https://github.com/intel/cpp-baremetal-senders-and-receivers">Intel's baremetal senders-and-receivers</a> proved this in production!) is that senders compile down to static operation-state state machines driven by interrupt service routines with zero heap and zero OS primitives.</p>
+                  <p>Embedded is actually the domain that <em>most</em> wants an asynchronous <code>main</code> - enter <code>main</code>, arm DMA and timer senders, sleep the core with <code>WFE</code>/<code>WFI</code> inside a custom platform loop, never return. Tying the normative specification of async <code>main</code> directly to hosted <code>std::this_thread::sync_wait</code> (which drags in <code>run_loop</code>, <code>mutex</code>, <code>condition_variable</code>, and <code>exception_ptr</code>) completely locks bare-metal freestanding out of standard portable semantics and punts us to "implementation-defined."</p></div>
+      </article>
+      <article class="ag-comment" id="c27" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/stm32_register_jockey</span>
+          
+          
+          <span class="ag-comment-score">27 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c27" title="Direct link to reply #c27">#c27</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c27" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>100%. On bare metal if the standard specified async <code>main</code> via an implementation-supplied root environment and root receiver (which on hosted defaults to a <code>run_loop</code> / <code>sync_wait</code> equivalent, and on freestanding can be a <code>wfe</code> loop), both worlds get the exact same model. Hardcoding <code>this_thread::sync_wait</code> into <code>[basic.start.main]</code> bakes hosted threading into Clause 6.</p></div>
+      </article>
+      <article class="ag-comment" id="c28" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sender_world_observer</span>
+          
+          
+          <span class="ag-comment-score">45 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c28" title="Direct link to reply #c28">#c28</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c28" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>It's also worth keeping the broader authorial context in view when reading the Motivation section. Ian Petersen and Robert Leahy are prolific, deeply knowledgeable contributors to the <code>stdexec</code> ecosystem - Petersen co-authored <code>async_scope</code> (<a href="https://wg21.link/p3149r11">P3149R11</a>) and "Towards senders in interfaces" (<a href="https://wg21.link/p4223r2">P4223R2</a>), and Leahy has half a dozen active papers refining sender semantics (<code>P3955</code>, <code>P4001</code>, <code>P4269</code>, <code>P4329</code>). Their thesis across all of those papers is making C++ "senders all the way down" from program start to async teardown.</p>
+                  <p>That vision is coherent on its own terms, and the technical analysis of completion channels in P4333R1 is sharp. At the same time, defining language-level <code>main</code> around <code>std::execution::main_sender</code> privileges sender factories over coroutine-first or executor-agnostic entry points at a moment when C++26 hasn't even shipped in a full production compiler release yet and standard async I/O doesn't exist. EWG and LEWG will probably want input from coroutine-heavy codebases (Folly, Asio, Boost.Cobalt) before baking a sender-specific entry point into <code>[basic.start.main]</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c29" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/argv_dangler</span>
+          <span class="ag-chip ag-chip-wg21">Static Analysis / UB</span>
+          
+          <span class="ag-comment-score">107 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c29" title="Direct link to reply #c29">#c29</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c29" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Let's talk about lifetimes, because there is a gigantic coroutine footgun sitting right in the proposed signature:</p>
+            <pre><code>my_unstoppable_task main(int argc, const char* const* argv)</code></pre>
+            <p> Wait: first, look at the constness mismatch in the paper itself! Under Proposed Design (page 7) and all three Examples (page 8), the authors write:</p>
+            <pre><code>std::execution::sender auto main(int, const char* const*)</code></pre>
+            <p>Now flip to Proposed Wording on page 9:</p>
+            <blockquote><p>an "optionally <code>noexcept</code> function of <code>(int, pointer to pointer to char)</code> returning <code>R</code>"</p></blockquote>
+            <p>In C++, <code>char**</code> and <code>const char* const*</code> are distinct parameter types (though at least <code>int main(int, char**)</code> is the classic standardese wording and implementations optionally allow <code>const</code> extensions, the paper's own examples aren't guaranteed portable by its own wording!).</p>
+            <p>Second, and much more dangerous for everyday code: what happens when a user writes a normal sender factory (<em>not</em> a coroutine) and captures parameters or local variables?</p>
+            <pre><code>std::execution::sender auto main(int argc, char** argv) {
+  std::vector&lt;std::string_view&gt; args(argv, argv + argc);
+  return std::execution::just()
+       | std::execution::then([&amp;args] {
+           std::println("arg0 = {}", args[0]); // instant dangling reference UB!
+         });
+}</code></pre>
+            <p>In synchronous <code>int main()</code>, stack variables declared at the top of <code>main</code> live for the entire duration of the program! Every C++ programmer has muscle memory that locals in <code>main</code> outlive every worker thread joined before <code>return 0;</code>. Turn <code>main</code> into a sender factory, and <code>main-impl()</code> returns <em>before</em> <code>sync_wait</code> even calls <code>connect</code> or <code>start</code>! Every local variable in <code>main</code> - config structs, thread pools, <code>async_scope</code>s, loggers, parsed CLI vectors - is destroyed BEFORE the program's async work even begins executing!</p></div>
+      </article>
+      <article class="ag-comment" id="c30" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/let_value_evangelist</span>
+          
+          
+          <span class="ag-comment-score">49 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c30" title="Direct link to reply #c30">#c30</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c30" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>That's not specific to <code>main</code>, though - that's literally how every sender factory in C++26 works. If you declare a local in <code>make_request()</code> and capture it by reference in <code>then</code>, you dangle. In sender land you bind state into the operation state with <code>just(std::move(args)) | let_value([](auto&amp; args) { ... })</code>, or you make the function a coroutine so its frame lives inside the operation state until completion.</p></div>
+      </article>
+      <article class="ag-comment" id="c31" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/argv_dangler</span>
+          <span class="ag-chip ag-chip-wg21">Static Analysis / UB</span>
+          
+          <span class="ag-comment-score">71 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c31" title="Direct link to reply #c31">#c31</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c31" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Except where does your execution resource live?! Suppose I want a 4-thread pool (say <code>exec::static_thread_pool pool{4};</code>) instead of the single-threaded <code>run_loop</code> inside <code>sync_wait</code>. Where do I put <code>pool</code> in a sender-factory <code>main</code>?</p>
+                        <p>- Put it as a local in <code>main()</code>? Destroyed before <code>start()</code> runs - instant UB.<br>
+                        - Move it into <code>just(exec::static_thread_pool{4})</code>? Immovable type (contains mutexes/threads) - won't compile.<br>
+                        - Put it at namespace/global static scope? Congratulations, now your worker threads outlive <code>main</code> into <code>[basic.start.term]</code> static destruction order chaos, which on Windows inside loader lock or alongside global loggers is a classic deadlock factory.<br>
+                        - So you have to use <code>let_value</code> with an in-place factory or <code>P2849</code> async-RAII scopes that aren't even in C++26 yet! Whereas in status-quo synchronous <code>int main()</code>, you write <code>exec::static_thread_pool pool{4}; sync_wait(...);</code> and RAII just works.</p></div>
+      </article>
+      <article class="ag-comment" id="c32" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/production_asio_graybeard</span>
+          <span class="ag-chip ag-chip-wg21">20y Networking</span>
+          
+          <span class="ag-comment-score">83 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c32" title="Direct link to reply #c32">#c32</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c32" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Bingo. Read that comment twice. Every real server binary we ship at work initializes logging, metrics, crash handlers, allocator arenas, TLS contexts, and an explicit <code>io_context</code> or thread pool with pinned cores in <code>int main()</code>, then runs the root task, then tears those subsystems down in deterministic reverse stack order <em>before</em> returning from <code>main</code> so nothing touches half-destroyed globals in <code>std::exit</code>.</p>
+                              <p>Look at <a href="https://github.com/boostorg/cobalt">Boost.Cobalt</a> (<code>cobalt::main</code>) for comparison: Cobalt makes <code>co_main(int argc, char* argv[])</code> a <em>coroutine</em> directly, sets up a thread-local default executor and <code>signal_set</code> for <code>SIGINT</code>/<code>SIGTERM</code>, and because <code>co_main</code> is a coroutine frame, every RAII object you construct at the top of <code>co_main</code> stays alive across every <code>co_await</code> and destructs in reverse order before <code>main</code> exits. A non-coroutine sender factory <code>main</code> gives you the exact opposite ergonomic profile unless you already have immovable-emplace <code>let_value</code> or async scopes.</p></div>
+      </article>
+      <article class="ag-comment" id="c33" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/exit_code_pedant</span>
+          
+          
+          <span class="ag-comment-score">76 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c33" title="Direct link to reply #c33">#c33</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c33" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Can we talk about page 5? Because the paper calmly proposes that <code>std::execution::just_error(0)</code> (or <code>set_error(rcvr, EXIT_SUCCESS)</code>) should exit the program with status <code>0</code> (success!):</p>
+            <blockquote><p>The first option preserves the termination status explicitly supplied by the author of the program, whereas the second preserves the conventional correspondence between failure of the main asynchronous operation and unsuccessful program termination. Given that the completion disposition and the program termination status are distinct, it is not immediately obvious that the former ought to constrain the latter. The proposed wording therefore permits the first option.</p></blockquote>
+            <p>Wait a second. For two full pages in Value and Error, the authors lecture us that synchronous C APIs overloaded the return channel with sentinel error values, whereas <code>std::execution</code> has "semantically-discriminated value and error completion dispositions." Then in R1, after SG1 feedback in Búzios, they allow <em>both</em>:</p>
+            <p>- <code>set_value(1)</code> -&gt; operation succeeded, program exits with failure status <code>1</code> (their Unix <code>/bin/false</code> example)<br>
+            - <code>set_error(0)</code> -&gt; operation failed on the error channel, program exits with success status <code>0</code>!</p>
+            <p>Imagine debugging a pipeline where a library function sends an integer domain error code via <code>set_error(err)</code> where <code>enum MyErr { Timeout = 0, Disconnected = 1 }</code>. It hits the error channel, triggers <code>when_all</code> cancellation of every sibling task because it's an error disposition, reaches the top of <code>main</code>, and... the process exits <code>0</code> and tells CI everything passed!</p></div>
+      </article>
+      <article class="ag-comment" id="c34" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/unix_greybeard_77</span>
+          
+          
+          <span class="ag-comment-score">58 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c34" title="Direct link to reply #c34">#c34</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c34" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait until someone sends <code>set_error(256)</code> (like an HTTP status or custom error code <code>256</code>) on Linux/POSIX! <code>std::exit(status)</code> on POSIX passes <code>status &amp; 0377</code> to <code>waitpid</code>. <code>256 &amp; 0xFF == 0</code>! So <code>just_error(256)</code> ALSO exits with status <code>0</code> on Linux!</p>
+                  <p>At least synchronous <code>int main()</code> never pretended the return int was a type-safe error channel. Calling <code>set_error(int)</code> a "desired program termination status" invites people to let arbitrary <code>int</code> error codes leak out of inner senders straight into <code>waitpid</code> truncation.</p></div>
+      </article>
+      <article class="ag-comment" id="c35" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/lakos_rule_watcher</span>
+          
+          
+          <span class="ag-comment-score">25 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c35" title="Direct link to reply #c35">#c35</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c35" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Funny thing is, if you read P4333R0, the authors originally argued <em>against</em> <code>set_value_t(int)</code> and had a suggested poll asking whether <code>set_error_t(int)</code> should forbid <code>EXIT_SUCCESS</code>. SG1 in Búzios talked them into allowing both <code>set_value(int)</code> and unconstrained <code>set_error(int)</code>. Classic committee design-by-room-compromise: now both channels take <code>int</code> and do the exact same thing at the exit boundary.</p></div>
+      </article>
+      <article class="ag-comment" id="c36" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/error_code_enjoyer</span>
+          
+          
+          <span class="ag-comment-score">43 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c36" title="Direct link to reply #c36">#c36</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c36" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>And notice what error type is <em>not</em> accepted by <code>main-receiver</code>: <code>std::error_code</code>! Every standard filesystem / networking / OS sender in C++ completes with <code>set_error_t(std::error_code)</code>, not <code>set_error_t(int)</code>. Raw <code>int</code> on <code>set_error</code> isn't even idiomatic in <code>std::execution</code>; <code>std::error_code</code> and <code>std::exception_ptr</code> are. If <code>main-receiver</code> rejects <code>std::error_code</code> while accepting raw <code>int</code>, you still have to write an <code>upon_error</code> adaptor on real code anyway.</p></div>
+      </article>
+      <article class="ag-comment" id="c37" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/scheduler_plumbed</span>
+          
+          
+          <span class="ag-comment-score">69 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c37" title="Direct link to reply #c37">#c37</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c37" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Look closely at the second example on page 8 ("Scheduling Multiple Work Items"):</p>
+            <pre><code>std::execution::sender auto main(int, const char* const*) {
+  return
+    std::execution::read_env(std::execution::get_scheduler) |
+    std::execution::let_value([](std::execution::scheduler auto sch) {
+      return std::execution::when_all(
+        std::execution::schedule(sch) | std::execution::then([] {
+          std::cout &lt;&lt; "Hello world!\n";
+        }),
+        std::execution::schedule(sch) | std::execution::then([] {
+          std::cout &lt;&lt; "Running on run_loop on main thread!\n";
+        }));
+    });
+}</code></pre>
+            <p>Does that actually compile with <code>sync-wait-env</code>?! Check two things:</p>
+            <p>1. First, <code>std::cout &lt;&lt; ...</code> is potentially throwing (not <code>noexcept</code>), so both <code>then</code> branches advertise <code>set_error_t(std::exception_ptr)</code>. Now pass two potentially-failing children into C++26 <code>std::execution::when_all</code>! Even with <a href="https://wg21.link/p4269r1">P4269R1</a> applied, because <code>errors_variant</code> is NOT empty (<code>exception_ptr</code> is present!), <code>when_all</code> creates an <code>inplace_stop_source</code> and injects a stoppable <code>inplace_stop_token</code> into its children's environment! And what does <code>execution::schedule(run_loop_scheduler)</code> advertise when connected in an environment with a stoppable token?! Check <code>[exec.run.loop.types]</code> in C++26: <code>run-loop-sender</code>'s completion signatures include <code>set_stopped_t()</code> unconditionally! Which means <code>when_all(schedule(sch) | then(...), schedule(sch) | then(...))</code> advertises <code>set_stopped_t()</code>! And <code>main-receiver</code> DOES NOT ACCEPT <code>set_stopped_t()</code>!</p>
+            <p>Wait - let me double check <code>[exec.run.loop.types]</code>! On <a href="https://eel.is/c++draft/exec.run.loop">eel.is/c++draft/exec.run.loop</a>, <code>run-loop-sender</code> has completion signatures <code>completion_signatures&lt;set_value_t(), set_error_t(exception_ptr), set_stopped_t()&gt;</code>! Even a single <code>schedule(sch)</code> on <code>run_loop</code> advertises <code>set_stopped_t()</code>! The paper's own second example on page 8 IS ILL-FORMED under its own <code>main_sender</code> concept!</p>
+            <p class="edit">Edit: Just verified against NVIDIA/stdexec on <a href="https://godbolt.org">Compiler Explorer</a>! <code>run_loop::get_scheduler()</code>'s sender unconditionally advertises <code>set_stopped_t()</code> because <code>run_loop::finish()</code> stops queued items when empty/stopped. Connecting Example 2 to a receiver without <code>set_stopped()</code> fails <code>sender_to</code> immediately!</p></div>
+      </article>
+      <article class="ag-comment" id="c38" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/frame_alloc_skeptic</span>
+          <span class="ag-chip ag-chip-wg21">coroutines / stdexec</span>
+          
+          <span class="ag-comment-score">91 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c38" title="Direct link to reply #c38">#c38</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c38" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Oh wow. You're completely right. Look at why the authors' implementation experience didn't catch it! Read page 11 ("Implementation Experience"):</p>
+                  <blockquote><p>This has been implemented against Nvidia's stdexec. Users define <code>async_main</code> instead of <code>main</code>, and then <code>#include &lt;exec/async_main.hpp&gt;</code> (which defines <code>main</code>).</p></blockquote>
+                  <p>In the prototype branch on GitHub, <code>exec/async_main.hpp</code> didn't use <code>this_thread::sync_wait</code> or <code>run_loop</code> at all - it used a bespoke <code>std::mutex</code> + <code>std::condition_variable</code> receiver with <em>no</em> <code>get_env()</code> scheduler, and its test file only tested <code>just()</code>, <code>just_error(5)</code>, and a custom <code>std::thread</code>-detaching sender! When they added <code>sync-wait-env</code> and the <code>run_loop</code> example for R1 after Búzios, nobody compiled Example 2 against <code>main-receiver</code>!</p></div>
+      </article>
+      <article class="ag-comment" id="c39" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/segfault_enjoyer_99</span>
+          
+          
+          <span class="ag-comment-score">112 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c39" title="Direct link to reply #c39">#c39</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c39" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait so let me keep score of what does NOT satisfy <code>main_sender</code> in P4333R1:</p>
+                        <p>1. <code>std::execution::task&lt;int&gt;</code> (advertises <code>set_stopped_t()</code>)<br>
+                        2. <code>std::execution::task&lt;void&gt;</code> (advertises <code>set_stopped_t()</code>)<br>
+                        3. Scheduling work onto <code>main</code>'s own <code>run_loop</code> scheduler via <code>read_env(get_scheduler)</code> - literally Example 2 in the paper (advertises <code>set_stopped_t()</code>)</p>
+                        <p>Good news everyone: <code>just() | then(...)</code> and <code>just_error(EXIT_FAILURE)</code> still work! Ship it!</p></div>
+      </article>
+      <article class="ag-comment" id="c40" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/data_race_enjoyer</span>
+          
+          
+          <span class="ag-comment-score">28 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c40" title="Direct link to reply #c40">#c40</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c40" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Minor side note on Example 2: at least both branches run serially on the single-threaded <code>run_loop</code> on the main thread, because if someone swapped <code>sch</code> for a multi-threaded scheduler, streaming un-synchronized <code>&lt;&lt;</code> to <code>std::cout</code> from two concurrent <code>when_all</code> branches (instead of C++23 <code>std::println</code>) is interleaved output city.</p></div>
+      </article>
+      <article class="ag-comment" id="c41" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cmake_victim_2020</span>
+          
+          
+          <span class="ag-comment-score">53 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c41" title="Direct link to reply #c41">#c41</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c41" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, read the Background section on page 1 again:</p>
+            <blockquote><p>Unfortunately there are limitations to how far a programmer can render a C++ program fundamentally asynchronous as the following cannot be a coroutine or a sender factory: Constructors, Destructors, and <code>main</code></p></blockquote>
+            <p>Please tell me that bullet list isn't foreshadowing P4500 "Sender-Factory Constructors" and P4501 "Asynchronous Destructors" in the 2027 mailings. I barely survived explaining virtual destructors to juniors.</p></div>
+      </article>
+      <article class="ag-comment" id="c42" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/async_raii_believer</span>
+          
+          
+          <span class="ag-comment-score">37 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c42" title="Direct link to reply #c42">#c42</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c42" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Check citation [1] and Robert Leahy's <a href="https://wg21.link/p3955r3">P3955R3</a> ("It's Scopes All the Way Down")! Async teardown / async RAII is already a whole active track in SG1 and LEWG (plus Rust has been agonizing over <code>AsyncDrop</code> for five years for the exact same reason - closing a TLS socket or flushing an <code>io_uring</code> WAL buffer on scope exit is async).</p></div>
+      </article>
+      <article class="ag-comment" id="c43" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cmake_victim_2020</span>
+          
+          
+          <span class="ag-comment-score">44 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c43" title="Direct link to reply #c43">#c43</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c43" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>If stack unwinding ever has to <code>co_await</code> a sender during an exception in C++32, I am retiring to a goat farm in Vermont.</p></div>
+      </article>
+      <article class="ag-comment" id="c44" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/pthread_exit_archaeologist</span>
+          
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c44" title="Direct link to reply #c44">#c44</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c44" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Honestly the wildest paragraph in the whole paper is page 6 ("Foreground Thread"), where one of the authors casually drops that they implemented async <code>main</code> by calling <code>pthread_exit(nullptr)</code> on the main thread and letting whatever background worker finished last call <code>std::exit</code>.</p>
+                  <p>Glad they rejected that in the paper, because on Linux exiting the thread-group leader turns <code>/proc/self</code> state into a zombie <code>[app] &lt;defunct&gt;</code> while the process is still alive, breaks half of <code>ptrace</code>/<code>gdb</code> assumptions, and completely destroys main-thread-affine UI toolkits on macOS (AppKit/Cocoa) and Windows STA COM.</p></div>
+      </article>
+      <article class="ag-comment" id="c45" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/span_argv_dreamer</span>
+          
+          
+          <span class="ag-comment-score">62 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c45" title="Direct link to reply #c45">#c45</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c45" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>From page 7 ("Parameters of <code>main</code>"):</p>
+            <blockquote><p>A modern, C++-native realization of the signature of <code>main</code> would accept a sole parameter of type <code>std::span&lt;const char* const&gt;</code> or <code>std::span&lt;std::string_view&gt;</code>. Changing the signature of <code>main</code> has nothing to do with allowing <code>main</code> to be asynchronous. Therefore it is not proposed.</p></blockquote>
+            <p>Unironically respect the scope discipline here. So many WG21 papers try to bundle three unrelated wishlist items onto one train car and derail the whole thing. Though it is pretty funny that their own <code>exec/async_main.hpp</code> prototype in <code>stdexec</code> actually took <code>std::span&lt;const char* const&gt;</code>!</p></div>
+      </article>
+      <article class="ag-comment" id="c46" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/utf8_everywhere_pls</span>
+          
+          
+          <span class="ag-comment-score">29 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c46" title="Direct link to reply #c46">#c46</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c46" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Thank goodness they didn't touch <code>argv</code>, because the second someone proposes <code>std::span&lt;std::string_view&gt;</code> for <code>main</code>, SG16 materializes out of thin air to remind everyone about Windows <code>wmain(int, wchar_t**)</code>, WTF-8, non-UTF-8 POSIX paths, and allocates a dynamic vector before <code>main</code> starts (<a href="https://wg21.link/p1275">P1275</a> flashbacks).</p></div>
+      </article>
+      <article class="ag-comment" id="c47" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/win32_subsystem_pain</span>
+          
+          
+          <span class="ag-comment-score">33 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c47" title="Direct link to reply #c47">#c47</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c47" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Speaking of Windows: how does compiler-generated async <code>main</code> interact with MSVC's <code>wmain</code> and <code>WinMain</code>? MSVC already treats <code>wmain</code> via linker entry-point selection - if async <code>main</code> is specified purely on <code>::main</code> in <code>[basic.start.main]</code>, Windows console apps using wide argv will need MSVC to mirror the exact same lowering onto <code>wmain</code> as a non-standard extension.</p></div>
+      </article>
+      <article class="ag-comment" id="c48" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/folly_coro_plumber</span>
+          <span class="ag-chip ag-chip-wg21">Production C++</span>
+          
+          <span class="ag-comment-score">48 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c48" title="Direct link to reply #c48">#c48</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c48" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Serious library-design question: why does this need to be a core language change to <code>main</code> in <code>[basic.start.main]</code> at all, rather than a one-line library helper in <code>std::execution</code>?</p>
+            <p>Look at the Tony Table on page 2. The "Status quo" column only looks ugly because <code>this_thread::sync_wait</code> returns <code>optional&lt;tuple&lt;T...&gt;&gt;</code> instead of an exit code:</p>
+            <pre><code>int main() {
+  return std::execution::run_main(run_server());
+}</code></pre>
+            <p>Write a 15-line library function <code>std::execution::run_main(main_sender auto&amp;&amp; s) -&gt; int</code>! Compare what you get with <code>run_main</code> vs compiler-magic <code>auto main()</code>:</p>
+            <p>1. Zero core language changes in Clause 6, zero CWG/EWG/ABI/reflection/module edge cases, works with <code>wmain</code> and <code>WinMain</code> and GoogleTest custom mains out of the box.<br>
+            2. Local variables in <code>int main()</code> (thread pools, loggers, CLI parsers, signal handlers) stay alive on the stack across <code>run_main(...)</code> with normal C++ RAII!<br>
+            3. You can pass an explicit scheduler or environment as a second argument: <code>std::execution::run_main(run_server(), pool.get_scheduler())</code> instead of being stuck with <code>sync_wait</code>'s single-threaded <code>run_loop</code>!<br>
+            4. Stopped-completion type checking works identically because <code>run_main</code> constrains its parameter with <code>main_sender</code>!</p>
+            <p>Python chose <code>asyncio.run(main())</code> in user code instead of magic async file entry points for almost these exact reasons, and nobody in Python complains about typing <code>asyncio.run</code> once per binary.</p></div>
+      </article>
+      <article class="ag-comment" id="c49" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/let_value_evangelist</span>
+          
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c49" title="Direct link to reply #c49">#c49</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c49" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><code>run_main</code> still forces you to write two functions if you want your top-level logic to be a coroutine (<code>task&lt;int&gt; async_main()</code> + <code>int main() { return run_main(async_main()); }</code>). C# added <code>async Task&lt;int&gt; Main</code> in C# 7.1 specifically to kill that two-function boilerplate.</p></div>
+      </article>
+      <article class="ag-comment" id="c50" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/folly_coro_plumber</span>
+          <span class="ag-chip ag-chip-wg21">Production C++</span>
+          
+          <span class="ag-comment-score">42 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c50" title="Direct link to reply #c50">#c50</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c50" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>In C# 7.1, <code>Task&lt;int&gt;</code> already runs on the CLR's ambient global <code>ThreadPool</code> with async sockets, timers, and file I/O wired to IOCP/epoll out of the box! In C++26, <code>sync-wait-env</code> gives you a single-threaded <code>run_loop</code> that has no timers, no I/O reactor, and no thread pool. So in any real C++ program you still have to instantiate an execution context (like <a href="https://github.com/NVIDIA/stdexec"><code>exec::static_thread_pool</code> or <code>exec::io_uring_context</code></a>) before starting the coroutine anyway - which puts you right back to needing two scopes!</p>
+                        <p>(Also, remember an immediately-invoked coroutine lambda <code>run_main([]() -&gt; my_task { ... }())</code> is one function if you really hate naming <code>async_main</code>, modulo the lambda-capture lifetime trap if you capture anything.)</p></div>
+      </article>
+      <article class="ag-comment" id="c51" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/abi_break_enjoyer</span>
+          
+          
+          <span class="ag-comment-score">34 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c51" title="Direct link to reply #c51">#c51</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c51" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Side effect of the wording in <code>[basic.start.main]</code> on page 9 that caught my eye:</p>
+            <blockquote><p>Its type shall have C++ language linkage and it shall have a declared return type of: <code>int</code>, a <em>placeholder-type-specifier</em> of the form <em>type-constraint</em><sub>opt</sub> <code>auto</code>, or a type that satisfies the constraints of <code>execution::main_sender</code> [...] If the declared return type of <code>main</code> contains a placeholder type, the return type deduced for <code>main</code> shall be: <code>int</code>, or a type that satisfies the constraints of <code>execution::main_sender</code>.</p></blockquote>
+            <p>Does this quietly legalize synchronous <code>auto main() { return 0; }</code>?! People have been asking for <code>auto main() -&gt; int</code> / <code>auto main() { return 0; }</code> since C++14 and CWG kept rejecting <code>auto main()</code>! Sneaking <code>auto main() { return 0; }</code> into C++29 on the coattails of <code>std::execution</code> might unironically get more real-world usage than the sender part.</p></div>
+      </article>
+      <article class="ag-comment" id="c52" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cwg_nitpicker</span>
+          <span class="ag-chip ag-chip-wg21">Core / Wording</span>
+          
+          <span class="ag-comment-score">51 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c52" title="Direct link to reply #c52">#c52</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c52" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Look closer at what happens if you write <code>auto main() {}</code> (empty body, flowing off the end)! For <code>int main() {}</code>, flowing off the end is equivalent to <code>return 0;</code>. For <code>auto main() {}</code> with no return statement, C++ return-type deduction deduces <code>void</code> BEFORE checking whether <code>main</code>'s deduced return type is <code>int</code> or <code>main_sender</code>! So <code>int main() {}</code> is valid and returns <code>0</code>, while <code>auto main() {}</code> deduces <code>void</code> and is ill-formed!</p>
+                  <p>And what about <code>decltype(auto) main()</code>? The wording explicitly restricts the placeholder to <code>type-constraint_opt auto</code>, ruling out <code>decltype(auto)</code>, which is good - except it says "If the declared return type of <code>main</code> <em>contains</em> a placeholder type" right below it, which is standardese for things like <code>auto*</code> (already ruled out by the first list, thankfully).</p></div>
+      </article>
+      <article class="ag-comment" id="c53" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/abi_break_enjoyer</span>
+          
+          
+          <span class="ag-comment-score">29 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c53" title="Direct link to reply #c53">#c53</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c53" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Incredible. New C++29 interview trivia question unlocked:</p>
+                        <p>- <code>int main() {}</code> -&gt; well-formed, returns <code>0</code><br>
+                        - <code>auto main() { return 0; }</code> -&gt; well-formed, returns <code>0</code><br>
+                        - <code>auto main() {}</code> -&gt; ill-formed<br>
+                        - <code>auto main() { return std::execution::just(); }</code> -&gt; well-formed, returns <code>0</code><br>
+                        - <code>std::execution::task&lt;&gt; main() { co_return; }</code> -&gt; ill-formed</p>
+                        <p>Truly a language of effortless symmetry.</p></div>
+      </article>
+      <article class="ag-comment" id="c54" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/elf_symbol_spelunker</span>
+          
+          
+          <span class="ag-comment-score">24 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c54" title="Direct link to reply #c54">#c54</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c54" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Also consider linker/ABI mechanics: <code>crt1.o</code> / <code>__libc_start_main</code> on SysV ELF and <code>mainCRTStartup</code> on Windows call unmangled <code>main</code> with the C ABI returning <code>int</code> in <code>eax</code>/<code>w0</code>. Under the "treated as if replaced by <code>int main()</code>" rule, the compiler has to mangle or internalize the user's <code>main-impl</code> (say as <code>__cpp_async_main</code> or internal linkage) and emit the real symbol <code>main</code> for the C runtime stub. Debugger maintainers (GDB, LLDB, Visual Studio) who special-case breakpoints on <code>main</code> so <code>b main</code> lands in user code rather than CRT thunks are going to love having two <code>main</code>s in DWARF/PDB.</p></div>
+      </article>
+      <article class="ag-comment" id="c55" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/networking_in_2038</span>
+          
+          
+          <span class="ag-comment-score">94 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c55" title="Direct link to reply #c55">#c55</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c55" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Can we please just get async sockets and timers in the standard library before we spend five study groups bikeshedding how <code>main</code> returns <code>0</code>? Right now C++26 has the world's most sophisticated heterogeneous async execution framework and the only things in <code>std::</code> you can actually run on it are <code>just()</code> and <code>sleep</code> if you write the timer wheel yourself.</p></div>
+      </article>
+      <article class="ag-comment" id="c56" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/asio_since_boost_1_35</span>
+          
+          
+          <span class="ag-comment-score">41 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c56" title="Direct link to reply #c56">#c56</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c56" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hey now, Dietmar Kühl has been grinding away on async networking on top of <code>std::execution</code>, and there's always Boost.Asio / <a href="https://github.com/boostorg/cobalt">Boost.Cobalt</a> / <a href="https://github.com/facebook/folly">Folly</a> in the meantime. Though none of those return a <code>main_sender</code> without an adapter token anyway.</p></div>
+      </article>
+      <article class="ag-comment" id="c57" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/game_loop_60fps</span>
+          <span class="ag-chip ag-chip-wg21">Engine Programmer</span>
+          
+          <span class="ag-comment-score">26 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c57" title="Direct link to reply #c57">#c57</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c57" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>From a game engine / GUI app angle: nobody in games or SDL3 or Dear ImGui is touching <code>this_thread::sync_wait</code> on thread 0 anyway because the OS window message pump (<code>PeekMessage</code> / <code>NSApplicationMain</code> / browser <code>requestAnimationFrame</code> on Emscripten where blocking <code>main</code> is literally illegal!) owns the main thread. In fact SDL3 just introduced <code>SDL_AppInit</code> / <code>SDL_AppIterate</code> / <code>SDL_AppEvent</code> callbacks specifically to get rid of blocking <code>main()</code> on web, iOS, and Android.</p>
+            <p>Baking <code>this_thread::sync_wait</code> into <code>main</code> assumes a Unix CLI/daemon model where blocking thread 0 on a condition variable is legal. Try calling <code>this_thread::sync_wait</code> on the main browser thread in WebAssembly without JSPI and watch the tab hard-lock.</p></div>
+      </article>
+      <article class="ag-comment" id="c58" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/wasm_emscripten_dev</span>
+          
+          
+          <span class="ag-comment-score">33 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c58" title="Direct link to reply #c58">#c58</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c58" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, that's actually a super interesting missed opportunity! On Emscripten / WebAssembly, an async <code>main</code> that hands its root sender to the host environment's JS event loop <em>without</em> blocking via <code>this_thread::sync_wait</code> would let standard C++ async programs run natively on the web! Remember on page 6 where the authors dismissed detaching from the foreground thread because of <code>pthread_exit</code>? On Wasm or iOS UIKit, handing the operation state to the platform host loop instead of specifying <code>this_thread::sync_wait</code> in <code>[basic.start.main]</code> would have been genuinely useful!</p></div>
+      </article>
+      <article class="ag-comment" id="c59" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/baremetal_cortex_m</span>
+          <span class="ag-chip ag-chip-wg21">Embedded / No-Heap</span>
+          
+          <span class="ag-comment-score">29 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c59" title="Direct link to reply #c59">#c59</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c59" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Notice how both bare-metal firmware AND WebAssembly arrive at the exact same conclusion: <code>[basic.start.main]</code> should specify that the implementation connects the returned sender to an implementation-defined host root receiver whose environment provides a platform scheduler, NOT mandate <code>this_thread::sync_wait</code>! Hosted POSIX/Win32 console targets can implement that root receiver with a <code>run_loop</code>, Wasm can wire it to the browser event loop, and bare-metal can wire it to a <code>WFI</code> interrupt loop.</p></div>
+      </article>
+      <article class="ag-comment" id="c60" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/hft_nanosecond_pin</span>
+          <span class="ag-chip ag-chip-wg21">Low Latency</span>
+          
+          <span class="ag-comment-score">17 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c60" title="Direct link to reply #c60">#c60</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c60" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Quick reality check from finance / HFT: our trading engines use senders in the control plane, and even we will keep <code>int main()</code>. Before any async pipeline starts, <code>main</code> parses config, locks memory with <code>mlockall(MCL_CURRENT | MCL_FUTURE)</code>, isolates NUMA nodes, sets <code>SCHED_FIFO</code> affinity on thread 0, and spins a busy-poll Solarflare/ef_vi loop - definitely not <code>std::execution::run_loop</code> sleeping on a <code>std::condition_variable</code>.</p>
+            <p>Not every binary needs this feature, and that's fine - synchronous <code>int main()</code> isn't going anywhere. Just fix the <code>task&lt;&gt;</code> and <code>run_loop</code> <code>set_stopped_t()</code> bug so the people writing normal CLI tools and services can actually use it.</p></div>
+      </article>
+      <article class="ag-comment" id="c61" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cppcon_binge_watcher</span>
+          
+          
+          <span class="ag-comment-score">21 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c61" title="Direct link to reply #c61">#c61</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c61" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Honestly if you watch Eric Niebler's CppCon talk on structured concurrency (<a href="https://www.youtube.com/watch?v=h-ExnuD6jms">Working with Asynchrony Generically</a>), the dream was always that <code>main</code> is the root of the structured concurrency tree so nothing outlives <code>main</code> via detached threads. Getting rid of ad-hoc detached threads at startup is a worthy goal even if R1's wording still has rough edges.</p></div>
+      </article>
+      <article class="ag-comment" id="c62" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/compile_time_casualty</span>
+          
+          
+          <span class="ag-comment-score">38 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c62" title="Direct link to reply #c62">#c62</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c62" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><em>*laughs in compile times*</em></p>
+            <p>Including <code>&lt;execution&gt;</code> just to return <code>0</code> from <code>main</code> adds 1.4 seconds to every single translation unit with an entry point in your test suite. We have 600 Catch2 / ctest binaries in CI.</p></div>
+      </article>
+      <article class="ag-comment" id="c63" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/modules_will_fix_it</span>
+          
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c63" title="Direct link to reply #c63">#c63</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c63" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><code>import std;</code> makes that ~40ms, grandpa.</p></div>
+      </article>
+      <article class="ag-comment" id="c64" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cmake_victim_2020</span>
+          
+          
+          <span class="ag-comment-score">57 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c64" title="Direct link to reply #c64">#c64</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c64" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Right after Ninja, CMake, clang-scan-deps, our distcc cluster, and three vendor SDKs stop catching fire every time someone touches <code>import std;</code> with differing <code>-D</code> flags.</p></div>
+      </article>
+      <article class="ag-comment" id="c65" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/modules_will_fix_it</span>
+          
+          
+          <span class="ag-comment-score">14 points</span>
+          <span class="ag-comment-time">&middot; 1 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c65" title="Direct link to reply #c65">#c65</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c65" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Skill issue. (Okay fine, we turned <code>import std;</code> back off on our Windows CI runners last Tuesday too.)</p></div>
+      </article>
+      <article class="ag-comment" id="c66" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/junior_dev_confused</span>
+          
+          
+          <span class="ag-comment-score">9 points</span>
+          <span class="ag-comment-time">&middot; 1 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c66" title="Direct link to reply #c66">#c66</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c66" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Genuine question: if <code>main</code> can be a sender factory now, why does page 10 still have the rule "The function <code>main</code> shall not be named by an expression"? What if a unit test wants to connect <code>main</code> to a mock test receiver?</p></div>
+      </article>
+      <article class="ag-comment" id="c67" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/clang_sema_survivor</span>
+          <span class="ag-chip ag-chip-wg21">Frontend Dev</span>
+          
+          <span class="ag-comment-score">23 points</span>
+          <span class="ag-comment-time">&middot; 52 minutes ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c67" title="Direct link to reply #c67">#c67</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c67" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Because in C++ (unlike C), taking the address of <code>main</code> or calling <code>main</code> recursively has always been ill-formed so the compiler can emit startup/teardown thunks around <code>main</code> without worrying about re-entrancy. Put your logic in <code>auto app_main(std::span&lt;const char* const&gt;)</code>, test that with any mock receiver/scheduler you want, and have <code>main</code> be a one-line forwarder.</p></div>
+      </article>
+      <article class="ag-comment" id="c68" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/c89_was_the_peak</span>
+          
+          
+          <span class="ag-comment-score">-27 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c68" title="Direct link to reply #c68">#c68</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c68" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><code>int main(int argc, char **argv)</code> worked for Dennis Ritchie, worked for Ken Thompson, and worked for fifty years of UNIX. Anyone who needs a "sender factory" to start a process shouldn't be allowed near a compiler.</p></div>
+      </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.ag-copy-btn');
+        if (!btn) return;
+        const anchor = btn.dataset.copyAnchor;
+        const base = window.location.origin + window.location.pathname;
+        const url = anchor ? base + '#' + anchor : base;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).catch(() => fallbackCopy(url));
+        } else {
+          fallbackCopy(url);
+        }
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove('copied');
+        }, 1600);
+      });
+    })();
+  </script>
+</body>
+</html>

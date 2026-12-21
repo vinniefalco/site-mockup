@@ -40,6 +40,7 @@ Site coverage runs along parallel subject tracks, each moving at the natural pac
 - Community RSS (`index.md`) - external blogs, podcasts, videos, and toolchain releases polled from public feeds.
 - Companies (`company.md`) - employer and sponsor dossiers, logos, Briefer assessments, and Staker power maps.
 - Conferences & Talks (`conference.md`) - conference announcements, event dispatches, and multi-desk presentation reviews.
+- Agora (`agora.md`) - synthetic Reddit-style paper discussions rendered in the compact Gazette Ledger layout, with threads and reply batches dripping once daily at 8:00 AM Pacific.
 - People & Synthetic Desks (`person.md`) - shared contributor and `r-*-desk` showcase directory connecting every track.
 
 **Mandatory Track Design Document (`design/<track>.md`).** Every track must have a dedicated design document in `design/` so any engineer or reviewer can audit the site against the spec and verify that no surface is orphaned. Each track design document must spell out five things:

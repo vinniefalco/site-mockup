@@ -67,9 +67,9 @@
           <a href="companies/">Companies</a>
           <a href="conferences/">Conferences</a>
           <a href="people/">People</a>
+          <a href="agora/">Agora</a>
           <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
           <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
-          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
           <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
           <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
           <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
@@ -422,6 +422,35 @@
               <button class="feedback-trigger" type="button" data-feedback-target="Conference Spotlight - Mateusz Pusz Built C++&#x27;s Gold-Standard Open-Source Repo and Still Writes 91% of It Alone" title="Report issue on this conference spotlight">Feedback</button>
             </div>
             <button class="pill-btn" id="confSpotlightCycleBtn" type="button" title="Preview daily rotation (Talk Desk Reviews &amp; Conference Dispatches)">Next View &rarr;</button>
+          </div>
+        </div>
+
+        <div class="panel" id="agora-spotlight">
+          <div>
+            <div class="panel-head red-rule">
+              <h2 class="panel-title">Agora Spotlight</h2>
+              <a class="panel-link" href="agora/">All Agora Threads &rarr;</a>
+            </div>
+            <div id="agoraSpotlightBody">
+              <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;">
+                <span class="ag-paper-code" id="agoraSpotlightDoc">P4451R2</span>
+                <span class="pill pill-wg21" id="agoraSpotlightGroup">EWG</span>
+                <span class="ag-drip-tag"><span class="ag-drip-dot"></span> 08:00 AM PT</span>
+              </div>
+              <div style="font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); margin-bottom: 6px;" id="agoraSpotlightMeta">u/dis2_tracker_2026 · ▲ 918 (74%) · 76 replies · Rotates daily at 08:00 AM PT</div>
+              <h3 class="spotlight-title"><a id="agoraSpotlightTitleLink" href="agora/P4451R2/">Early Adoption of an Always-Enforced Label</a></h3>
+              <blockquote class="ag-spot-quote">
+                <span id="agoraSpotlightQuote">&ldquo;Wake up babe, pre&lt;std::contracts::controls::enforced&gt;(ptr != nullptr) just dropped. Thirty-seven characters of namespace ceremony before you even get to the pointer check. Truly a language built by people who bill by...&rdquo;</span>
+                <cite id="agoraSpotlightCite">u/constexpr_everything_42 · ▲ 642</cite>
+              </blockquote>
+            </div>
+          </div>
+          <div class="spotlight-foot">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <a id="agoraSpotlightCta" href="agora/P4451R2/"><strong>Open Thread (76) →</strong></a>
+              <button class="feedback-trigger" type="button" data-feedback-target="Agora Spotlight" title="Report issue on this Agora spotlight">Feedback</button>
+            </div>
+            <button class="pill-btn" id="agoraSpotlightCycleBtn" type="button" title="Preview daily 08:00 AM PT Agora spotlight rotation">Next View &rarr;</button>
           </div>
         </div>
       </div>
@@ -912,6 +941,27 @@
         tl.textContent = it.title; tl.href = it.href;
         document.getElementById('confSpotlightSummary').textContent = it.summary;
         const cta = document.getElementById('confSpotlightCta');
+        cta.href = it.href;
+        cta.innerHTML = '<strong>' + it.cta + '</strong>';
+      });
+    })();
+
+    (function() {
+      const agItems = [{"doc": "P4451R2", "group": "EWG", "title": "Early Adoption of an Always-Enforced Label", "meta": "u/dis2_tracker_2026 · ▲ 918 (74%) · 76 replies · Rotates daily at 08:00 AM PT", "summary": "After the first C++26 DIS ballot failed in October and plenary in Búzios voted 41-90-20 against removing Contracts outright, WG21 spent 48 hours taking a scalpel to C++29's P3400R5 labels paper to answer France's FR03-052 ballot comment. The result is P4451R2: you can now write pre<std::contracts::controls::enforced>(x > 0) (plus post<...> and contract_assert<...>) to guarantee a terminating semantic (enforce or quick_enforce), provided you #include <contracts> or import std; first so ordinary name lookup finds the placeholder entity.", "quote": "Wake up babe, pre<std::contracts::controls::enforced>(ptr != nullptr) just dropped. Thirty-seven characters of namespace ceremony before you even get to the pointer check. Truly a language built by people who bill by...", "quoteAuthor": "u/constexpr_everything_42 · ▲ 642", "href": "agora/P4451R2/", "cta": "Open Thread (76) →"}, {"doc": "P3999R0", "group": "EWG", "title": "tail_return", "meta": "u/frame_pointer_omitted · ▲ 384 (91%) · 51 replies · Rotates daily at 08:00 AM PT", "summary": "Standard C++ has no portable way to make a function call replace the current activation instead of nesting inside it, and vendor attributes like [[clang::musttail]] and [[gnu::musttail]] reject any scope with non-trivial RAII destructors while constraining caller and callee signatures to match on caller-cleanup ABIs. P3999R0 proposes two new jump statements, tail_return and try_tail_return, paired with a [[tail_callable]] attribute that opts functions and function-pointer dispatch tables into a callee-pops, callee-destroys convention.", "quote": "Claude, acting on behalf of and under the supervision of the author, has implemented this paper in GCC's C++ front end for x86-64 (it rejects tail-callable functions on 32-bit x86 and supports no other targets). And...", "quoteAuthor": "u/ub_enjoyer_420 · ▲ 312", "href": "agora/P3999R0/", "cta": "Open Thread (51) →"}, {"doc": "P3955R3", "group": "LEWG", "title": "It's Scopes All the Way Down", "meta": "u/uring_ringmaster_26 · ▲ 342 (85%) · 56 replies · Rotates daily at 08:00 AM PT", "summary": "C++26 shipped std::execution as a sender-based model for async functions, leaving async object lifetime stuck with manual teardown - most visibly execution::simple_counting_scope and counting_scope (P3149R7), whose synchronous destructors call std::terminate unless you manually connect and run join() first. Continuing Kirk Shoop's P2849R0 exploration, Robert Leahy's P3955R3 decouples scope boundaries from storage: an enter_scope_sender is a higher-order sender whose value completion produces an infallible exit_scope_sender, composed with within(sndr, scope), enter_scopes (concurrent), and nest_scopes (LIFO).", "quote": "“It is becoming apparent that all the sender/receiver features are language features being implemented in library.” Putting that quote on page 1 and treating it like a victory lap instead of a cry for help is peak...", "quoteAuthor": "u/curly_brace_purist · ▲ 467", "href": "agora/P3955R3/", "cta": "Open Thread (56) →"}, {"doc": "P4320R2", "group": "SG1", "title": "std::execution::sequence", "meta": "u/sender_plumber_26 · ▲ 318 (84%) · 48 replies · Rotates daily at 08:00 AM PT", "summary": "C++26 shipped std::execution::when_all for parallel composition of senders, while leaving serial composition to let_value chains (which incur dynamic asynchrony on GPU/accelerator backends per P3300R0). Robert Leahy's P4320R2 proposes std::execution::sequence(sndrs...), starting each child sender only after the previous child completes with set_value, while storing active child operation states in a std::variant and lazily connecting each successor as its predecessor finishes.", "quote": "Babe wake up, WG21 just standardized the semicolon in 14 pages of consteval template metaprogramming.", "quoteAuthor": "u/semicolon_enjoyer_99 · ▲ 412", "href": "agora/P4320R2/", "cta": "Open Thread (48) →"}, {"doc": "P4333R1", "group": "EWG", "title": "Asynchronous main", "meta": "u/run_loop_plumber · ▲ 431 (84%) · 68 replies · Rotates daily at 08:00 AM PT", "summary": "Now that C++26 shipped std::execution, every async C++ program still starts in a synchronous int main() and has to manually bootstrap an execution environment with std::this_thread::sync_wait. P4333R1 proposes allowing main to be defined as a sender factory (such as std::execution::sender auto main()), constrained by a new std::execution::main_sender concept, and striking the rule in [basic.start.main] that forbids main from being a coroutine.", "quote": "Look at the Hello World example on page 8: std::execution::sender auto main(int, const char* const*) { return std::execution::just() | std::execution::then([] { std::cout << \"Hello world!\\n\"; }); } We spent ten years...", "quoteAuthor": "u/segfault_enjoyer_99 · ▲ 341", "href": "agora/P4333R1/", "cta": "Open Thread (68) →"}, {"doc": "P4329R1", "group": "LEWG", "title": "variant_sender", "meta": "u/not_a_sender_evangelist · ▲ 312 (84%) · 55 replies · Rotates daily at 08:00 AM PT", "summary": "Right now in the C++29 working draft, std::execution cannot express a general-purpose asynchronous branch inside a pipeline without type erasure or dropping into a coroutine. If you write an if/else inside let_value where one arm returns just(true) and the other arm returns a multi-step sender chain, lambda return type deduction fails because the two branches have distinct concrete sender types. P4329R1 proposes std::execution::variant_sender<Sndrs...> - a standard sum-type wrapper modeled on NVIDIA's exec::variant_sender that collapses heterogeneous sender branches into a single sender without heap allocation, unioning their operation states inside variant-or-empty<connect_result_t<Sndrs, Rcvr>...> and deduplicating their completion signatures via a consteval helper.", "quote": "Branching constructs are clearly useful [1]. [1] C. Böhm et al. Flow Diagrams, Turing Machines And Languages With Only Two Formation Rules. Communications of the ACM Volume 9 Number 5 Citing the 1966 Böhm-Jacopini...", "quoteAuthor": "u/constexpr_pain_train · ▲ 418", "href": "agora/P4329R1/", "cta": "Open Thread (55) →"}];
+      let aIdx = 0;
+      const aBtn = document.getElementById('agoraSpotlightCycleBtn');
+      if (!aBtn || !agItems.length) return;
+      aBtn.addEventListener('click', () => {
+        aIdx = (aIdx + 1) % agItems.length;
+        const it = agItems[aIdx];
+        document.getElementById('agoraSpotlightDoc').textContent = it.doc;
+        document.getElementById('agoraSpotlightGroup').textContent = it.group;
+        document.getElementById('agoraSpotlightMeta').textContent = it.meta;
+        const tl = document.getElementById('agoraSpotlightTitleLink');
+        tl.textContent = it.title; tl.href = it.href;
+        document.getElementById('agoraSpotlightQuote').textContent = '“' + it.quote + '”';
+        document.getElementById('agoraSpotlightCite').textContent = it.quoteAuthor;
+        const cta = document.getElementById('agoraSpotlightCta');
         cta.href = it.href;
         cta.innerHTML = '<strong>' + it.cta + '</strong>';
       });

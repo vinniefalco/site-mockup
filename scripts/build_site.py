@@ -658,12 +658,14 @@ def render_shell_header(
     co_cls = ' class="active"' if active_nav == "companies" else ""
     cf_cls = ' class="active"' if active_nav == "conferences" else ""
     pe_cls = ' class="active"' if active_nav == "people" else ""
+    ag_cls = ' class="active"' if active_nav == "agora" else ""
     admin_cls = "btn-nav btn-admin active" if active_nav == "admin" else "btn-nav btn-admin"
     home_href = "./" if rel_prefix == "" else rel_prefix
     ed_href = f"{rel_prefix}monitor/"
     co_href = f"{rel_prefix}companies/"
     cf_href = f"{rel_prefix}conferences/"
     pe_href = f"{rel_prefix}people/"
+    ag_href = f"{rel_prefix}agora/"
     admin_href = f"{rel_prefix}admin/review/"
 
     b_links = "\n        &nbsp;&bull;&nbsp;\n        ".join(
@@ -726,9 +728,9 @@ def render_shell_header(
           <a href="{co_href}"{co_cls}>Companies</a>
           <a href="{cf_href}"{cf_cls}>Conferences</a>
           <a href="{pe_href}"{pe_cls}>People</a>
+          <a href="{ag_href}"{ag_cls}>Agora</a>
           <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
           <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
-          <a href="https://wg21.org/a/" target="_blank" rel="noopener">Agora</a>
           <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
           <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
           <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
@@ -2410,6 +2412,7 @@ def write_front_page(
     editorials: list[dict[str, Any]],
     feed_items: list[dict[str, Any]],
     talks: list[dict[str, Any]],
+    agora_threads: list[dict[str, Any]],
     masthead_date: str,
     breaking_items: list[dict[str, Any]],
     fmt: RichTextFormatter,
@@ -2562,6 +2565,26 @@ def write_front_page(
         else f'<div class="conf-spotlight-banner"><span style="font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold);">Conference Track</span><strong style="font-family: var(--serif); font-size: 16px; margin-top: 3px;">{esc(cs_first["bannerText"])}</strong></div>'
     )
     conf_spotlight_json = json.dumps(conf_spotlight_items, ensure_ascii=False).replace("</", "<\\/")
+
+    agora_spotlight_items: list[dict[str, Any]] = []
+    for th in agora_threads[:6]:
+        tc = th.get("top_comment") or {}
+        grp = (th.get("groups") or ["Plenary"])[0]
+        agora_spotlight_items.append(
+            {
+                "doc": th["document"],
+                "group": grp,
+                "title": th["title"],
+                "meta": f"u/{th['poster']} · ▲ {th['upvotes']} ({th['upvote_pct']}%) · {th['comment_count']} replies · Rotates daily at 08:00 AM PT",
+                "summary": th.get("summary") or "",
+                "quote": tc.get("excerpt") or "",
+                "quoteAuthor": f"{tc.get('author', '')} · ▲ {tc.get('score', 0)}" if tc else "",
+                "href": f"agora/{th['document']}/",
+                "cta": f"Open Thread ({th['comment_count']}) →",
+            }
+        )
+    ag_first = agora_spotlight_items[0] if agora_spotlight_items else None
+    agora_spotlight_json = json.dumps(agora_spotlight_items, ensure_ascii=False).replace("</", "<\\/")
 
     wire_combined.sort(key=lambda pair: pair[0], reverse=True)
     wire_list_html = "\n".join(html_frag for _, html_frag in wire_combined[:13])
@@ -2916,6 +2939,35 @@ def write_front_page(
             <button class="pill-btn" id="confSpotlightCycleBtn" type="button" title="Preview daily rotation (Talk Desk Reviews &amp; Conference Dispatches)">Next View &rarr;</button>
           </div>
         </div>
+
+        <div class="panel" id="agora-spotlight">
+          <div>
+            <div class="panel-head red-rule">
+              <h2 class="panel-title">Agora Spotlight</h2>
+              <a class="panel-link" href="agora/">All Agora Threads &rarr;</a>
+            </div>
+            <div id="agoraSpotlightBody">
+              <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;">
+                <span class="ag-paper-code" id="agoraSpotlightDoc">{esc(ag_first["doc"]) if ag_first else ""}</span>
+                <span class="pill pill-wg21" id="agoraSpotlightGroup">{esc(ag_first["group"]) if ag_first else ""}</span>
+                <span class="ag-drip-tag"><span class="ag-drip-dot"></span> 08:00 AM PT</span>
+              </div>
+              <div style="font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); margin-bottom: 6px;" id="agoraSpotlightMeta">{esc(ag_first["meta"]) if ag_first else ""}</div>
+              <h3 class="spotlight-title"><a id="agoraSpotlightTitleLink" href="{esc(ag_first["href"]) if ag_first else "agora/"}">{esc(ag_first["title"]) if ag_first else ""}</a></h3>
+              <blockquote class="ag-spot-quote">
+                <span id="agoraSpotlightQuote">&ldquo;{esc(ag_first["quote"]) if ag_first else ""}&rdquo;</span>
+                <cite id="agoraSpotlightCite">{esc(ag_first["quoteAuthor"]) if ag_first else ""}</cite>
+              </blockquote>
+            </div>
+          </div>
+          <div class="spotlight-foot">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <a id="agoraSpotlightCta" href="{esc(ag_first["href"]) if ag_first else "agora/"}"><strong>{esc(ag_first["cta"]) if ag_first else "Open Agora"}</strong></a>
+              <button class="feedback-trigger" type="button" data-feedback-target="Agora Spotlight" title="Report issue on this Agora spotlight">Feedback</button>
+            </div>
+            <button class="pill-btn" id="agoraSpotlightCycleBtn" type="button" title="Preview daily 08:00 AM PT Agora spotlight rotation">Next View &rarr;</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -3083,6 +3135,27 @@ def write_front_page(
         tl.textContent = it.title; tl.href = it.href;
         document.getElementById('confSpotlightSummary').textContent = it.summary;
         const cta = document.getElementById('confSpotlightCta');
+        cta.href = it.href;
+        cta.innerHTML = '<strong>' + it.cta + '</strong>';
+      }});
+    }})();
+
+    (function() {{
+      const agItems = {agora_spotlight_json};
+      let aIdx = 0;
+      const aBtn = document.getElementById('agoraSpotlightCycleBtn');
+      if (!aBtn || !agItems.length) return;
+      aBtn.addEventListener('click', () => {{
+        aIdx = (aIdx + 1) % agItems.length;
+        const it = agItems[aIdx];
+        document.getElementById('agoraSpotlightDoc').textContent = it.doc;
+        document.getElementById('agoraSpotlightGroup').textContent = it.group;
+        document.getElementById('agoraSpotlightMeta').textContent = it.meta;
+        const tl = document.getElementById('agoraSpotlightTitleLink');
+        tl.textContent = it.title; tl.href = it.href;
+        document.getElementById('agoraSpotlightQuote').textContent = '\u201C' + it.quote + '\u201D';
+        document.getElementById('agoraSpotlightCite').textContent = it.quoteAuthor;
+        const cta = document.getElementById('agoraSpotlightCta');
         cta.href = it.href;
         cta.innerHTML = '<strong>' + it.cta + '</strong>';
       }});
@@ -5326,11 +5399,442 @@ def update_person_spec_table(people_by_slug: dict[str, dict[str, Any]], site_roo
     spec_path.write_text(updated, encoding="utf-8", newline="\n")
 
 
+def load_agora_corpus(news_root: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    agora_dir = news_root / "agora"
+    manifest_path = agora_dir / "manifest.json"
+    if not manifest_path.is_file():
+        return {}, []
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    threads: list[dict[str, Any]] = []
+    for doc_id in manifest.get("documents") or []:
+        t_path = agora_dir / f"{str(doc_id).upper()}.json"
+        if not t_path.is_file():
+            continue
+        threads.append(json.loads(t_path.read_text(encoding="utf-8")))
+    return manifest, threads
+
+
+def _agora_chip_class(group: str) -> str:
+    g = group.upper()
+    if g == "EWG":
+        return "ag-chip-ewg"
+    if g == "LEWG":
+        return "ag-chip-lewg"
+    if g == "CWG":
+        return "ag-chip-cwg"
+    if g == "LWG":
+        return "ag-chip-lwg"
+    if g.startswith("SG"):
+        return "ag-chip-sg"
+    return "ag-chip-wg21"
+
+
+def write_agora_pages(
+    *,
+    agora_manifest: dict[str, Any],
+    agora_threads: list[dict[str, Any]],
+    editorials: list[dict[str, Any]],
+    active_mailing: str,
+    masthead_date: str,
+    breaking_items: list[dict[str, Any]],
+    site_root: Path,
+) -> int:
+    if not agora_threads:
+        return 0
+    ed_ids = {e["paperId"].upper() for e in editorials}
+    agora_root = site_root / "agora"
+    agora_root.mkdir(parents=True, exist_ok=True)
+
+    # Simulate today's 08:00 AM PT monolithic drop on the top 4 threads for static mockup realism
+    index_items: list[dict[str, Any]] = []
+    today_new_count = 0
+    today_dripped_count = 0
+    today_replies_added = 0
+    for idx, th in enumerate(agora_threads):
+        doc = th["document"]
+        is_new_today = idx == 0
+        updated_today = idx < 4
+        if is_new_today:
+            added_today = sum(1 for c in th.get("comments", []) if c.get("drip_day", 1) == 1)
+            today_new_count += 1
+            today_dripped_count += 1
+            today_replies_added += added_today
+        elif updated_today:
+            added_today = max(4, sum(1 for c in th.get("comments", []) if c.get("drip_day", 1) == 2))
+            today_dripped_count += 1
+            today_replies_added += added_today
+        else:
+            added_today = 0
+
+        index_items.append(
+            {
+                "doc": doc,
+                "title": th["title"],
+                "authors": th.get("authors") or "",
+                "groups": th.get("groups") or ["Plenary"],
+                "date": th.get("date") or "",
+                "poster": th.get("poster") or "",
+                "upvotes": th.get("upvotes") or 0,
+                "pct": th.get("upvote_pct") or 80,
+                "comments": th.get("comment_count") or len(th.get("comments") or []),
+                "heat": th.get("heat") or "warm",
+                "summary": th.get("summary") or "",
+                "hasEditorial": doc in ed_ids,
+                "isNewToday": is_new_today,
+                "updatedToday": updated_today,
+                "addedToday": added_today,
+            }
+        )
+
+    rules_li = "\n".join(f"                <li>{esc(r)}</li>" for r in (agora_manifest.get("rules") or []))
+    mods_li = "\n".join(f'                <li class="ag-mod-pill">{esc(m)}</li>' for m in (agora_manifest.get("moderators") or []))
+    index_data_json = json.dumps(index_items, ensure_ascii=False).replace("</", "<\\/")
+
+    index_header = render_shell_header(
+        rel_prefix="../",
+        active_nav="agora",
+        active_mailing=active_mailing,
+        masthead_date=masthead_date,
+        breaking_items=breaking_items,
+    )
+    index_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agora - Synthetic Paper Discussions - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script>try{{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}}catch(e){{}}</script>
+</head>
+<body>
+{index_header}
+
+  <main class="container">
+    <section class="ag-head-compact">
+      <div>
+        <div class="panel-title">Synthetic Discussion Track &middot; r/wg21 Archive</div>
+        <h2>Agora</h2>
+        <p>Synthetic Reddit-style paper debates running alongside Monitor Editorials. New threads and reply batches publish once daily at 8:00 AM Pacific.</p>
+      </div>
+      <div class="ag-cadence-pill">
+        <span class="ag-drip-dot"></span>
+        <span>Updated daily at <strong>08:00 AM PT</strong> &middot; {len(agora_threads)} threads</span>
+      </div>
+    </section>
+
+    <div class="ag-toolbar">
+      <div class="ag-toolbar-group" id="sortBtns">
+        <button class="ag-sort-btn active" data-sort="hot" type="button">Hot</button>
+        <button class="ag-sort-btn" data-sort="today" type="button">Updated 8am PT</button>
+        <button class="ag-sort-btn" data-sort="new" type="button">New</button>
+        <button class="ag-sort-btn" data-sort="top" type="button">Top</button>
+      </div>
+      <div class="ag-toolbar-group" id="wgFilterBtns">
+        <button class="pill-btn active" data-wg="all" type="button">All</button>
+        <button class="pill-btn" data-wg="EWG" type="button">EWG</button>
+        <button class="pill-btn" data-wg="LEWG" type="button">LEWG</button>
+        <button class="pill-btn" data-wg="SG" type="button">SG</button>
+        <button class="pill-btn" data-wg="Plenary" type="button">Plenary</button>
+      </div>
+      <input class="ag-search" id="agSearch" type="search" placeholder="Filter paper ID, title, author, u/poster...">
+    </div>
+
+    <div class="ag-ledger-grid">
+      <div class="ag-ledger-list" id="agoraLedger" aria-live="polite"></div>
+      <aside>
+        <div class="ag-side-card">
+          <div class="ag-side-head">
+            <span>Today's 8:00 AM PT Drop</span>
+            <span class="ag-drip-tag"><span class="ag-drip-dot"></span> {esc(masthead_date)}</span>
+          </div>
+          <div class="ag-side-body">
+            One monolithic update every morning at 8:00 AM Pacific. New threads open with an initial batch of replies; follow-on replies surface on subsequent 8:00 AM PT ticks.
+            <div class="ag-stat-row">
+              <div><span class="ag-stat-num">{today_new_count}</span><span class="ag-stat-lbl">New Thread</span></div>
+              <div><span class="ag-stat-num">{today_dripped_count}</span><span class="ag-stat-lbl">Dripped</span></div>
+              <div><span class="ag-stat-num">+{today_replies_added}</span><span class="ag-stat-lbl">Replies</span></div>
+            </div>
+            <div style="font-size: 11.5px; color: var(--text-dim);">
+              Synthetic commentary modeled on technical C++ forums. Not live users or ISO delegates.
+            </div>
+          </div>
+        </div>
+
+        <div class="ag-side-card">
+          <div class="ag-side-head"><span>r/wg21 Thread Rules</span></div>
+          <div class="ag-side-body">
+            <ol class="ag-rules">
+{rules_li}
+            </ol>
+          </div>
+        </div>
+
+        <div class="ag-side-card">
+          <div class="ag-side-head"><span>Synthetic Moderators</span></div>
+          <div class="ag-side-body">
+            <ul class="ag-mod-list">
+{mods_li}
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+{FOOTER_HTML}
+  <script>
+    const AGORA_THREADS = {index_data_json};
+    const state = {{ sort: 'hot', wg: 'all', q: '' }};
+
+    function escHtml(s) {{
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }}
+    function chipClass(g) {{
+      const u = String(g || '').toUpperCase();
+      if (u === 'EWG') return 'ag-chip-ewg';
+      if (u === 'LEWG') return 'ag-chip-lewg';
+      if (u === 'CWG') return 'ag-chip-cwg';
+      if (u === 'LWG') return 'ag-chip-lwg';
+      if (u.startsWith('SG')) return 'ag-chip-sg';
+      return 'ag-chip-wg21';
+    }}
+    function renderChips(groups) {{
+      return (groups || []).slice(0, 3).map(g => '<span class="ag-chip ' + chipClass(g) + '">' + escHtml(g) + '</span>').join('');
+    }}
+
+    function renderLedger() {{
+      const q = state.q.trim().toLowerCase();
+      let items = AGORA_THREADS.filter(t => {{
+        const gs = t.groups || [];
+        if (state.wg !== 'all') {{
+          if (state.wg === 'SG') {{ if (!gs.some(g => g.startsWith('SG'))) return false; }}
+          else if (!gs.includes(state.wg)) return false;
+        }}
+        if (state.sort === 'today' && !t.updatedToday) return false;
+        if (q) {{
+          const hay = (t.doc + ' ' + t.title + ' ' + t.authors + ' ' + t.poster + ' ' + t.summary).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }}
+        return true;
+      }});
+      if (state.sort === 'top') items = [...items].sort((a, b) => b.upvotes - a.upvotes);
+      else if (state.sort === 'new') items = [...items].sort((a, b) => b.date.localeCompare(a.date));
+      else if (state.sort === 'today') items = [...items].sort((a, b) => b.addedToday - a.addedToday);
+
+      const el = document.getElementById('agoraLedger');
+      if (!items.length) {{
+        el.innerHTML = '<div class="archive-empty" style="padding:20px;">No Agora threads match the current filter.</div>';
+        return;
+      }}
+      el.innerHTML = items.map(t => `
+        <article class="ag-ledger-row ${{t.updatedToday ? 'is-today' : ''}} ${{t.heat === 'thermonuclear' ? 'is-hot' : ''}}">
+          <div class="ag-vote-well" title="${{t.pct}}% upvoted">
+            <span class="ag-vote-num"><span>&#9650;</span>${{t.upvotes}}</span>
+            <span class="ag-vote-pct">${{t.pct}}%</span>
+          </div>
+          <div class="ag-row-main">
+            <div class="ag-row-line1">
+              <a class="ag-paper-code" href="https://wg21.link/${{escHtml(t.doc)}}" target="_blank" rel="noopener">${{escHtml(t.doc)}}</a>
+              <a class="ag-row-title" href="${{escHtml(t.doc)}}/">${{escHtml(t.title)}}</a>
+              ${{renderChips(t.groups)}}
+              ${{t.isNewToday ? '<span class="ag-new-tag">New today</span>' : ''}}
+            </div>
+            <div class="ag-row-line2">
+              <button class="ag-expand-btn" type="button" data-expand="${{escHtml(t.doc)}}" aria-expanded="false">[+]</button>
+              <span>by <span class="ag-user">u/${{escHtml(t.poster)}}</span></span>
+              <span>&middot;</span>
+              <span>${{escHtml(t.authors)}}</span>
+              ${{t.hasEditorial ? '<span>&middot;</span><a class="ag-ed-link" href="../monitor/' + escHtml(t.doc) + '/">Editorial &rarr;</a>' : ''}}
+            </div>
+            <div class="ag-drawer" id="ag-drawer-${{escHtml(t.doc)}}">${{escHtml(t.summary)}}</div>
+          </div>
+          <div class="ag-row-right">
+            <a class="ag-comments-link" href="${{escHtml(t.doc)}}/">${{t.comments}} replies</a>
+            ${{t.updatedToday
+              ? '<span class="ag-drip-tag"><span class="ag-drip-dot"></span> +' + t.addedToday + ' @ 8am</span>'
+              : '<span style="font-family:var(--mono);font-size:10.5px;color:var(--text-dim);">' + escHtml(t.date) + '</span>'}}
+          </div>
+        </article>
+      `).join('');
+    }}
+
+    document.querySelectorAll('#sortBtns .ag-sort-btn').forEach(btn => {{
+      btn.addEventListener('click', () => {{
+        state.sort = btn.dataset.sort;
+        document.querySelectorAll('#sortBtns .ag-sort-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderLedger();
+      }});
+    }});
+    document.querySelectorAll('#wgFilterBtns .pill-btn').forEach(btn => {{
+      btn.addEventListener('click', () => {{
+        state.wg = btn.dataset.wg;
+        document.querySelectorAll('#wgFilterBtns .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderLedger();
+      }});
+    }});
+    document.getElementById('agSearch').addEventListener('input', e => {{
+      state.q = e.target.value;
+      renderLedger();
+    }});
+    document.getElementById('agoraLedger').addEventListener('click', e => {{
+      const btn = e.target.closest('.ag-expand-btn');
+      if (!btn) return;
+      const drawer = document.getElementById('ag-drawer-' + btn.dataset.expand);
+      if (!drawer) return;
+      const open = drawer.classList.toggle('open');
+      btn.textContent = open ? '[-]' : '[+]';
+      btn.setAttribute('aria-expanded', String(open));
+    }});
+    renderLedger();
+  </script>
+</body>
+</html>
+"""
+    (agora_root / "index.html").write_text(index_html, encoding="utf-8", newline="\n")
+
+    # Individual thread pages: agora/<DOC>/index.html
+    thread_header = render_shell_header(
+        rel_prefix="../../",
+        active_nav="agora",
+        active_mailing=active_mailing,
+        masthead_date=masthead_date,
+        breaking_items=breaking_items,
+    )
+    pages_written = 1
+    for th in agora_threads:
+        doc = th["document"]
+        groups_html = "".join(
+            f'<span class="ag-chip {_agora_chip_class(g)}">{esc(g)}</span>'
+            for g in (th.get("groups") or ["Plenary"])
+        )
+        ed_cta = (
+            f'<a class="btn-gold" href="../../monitor/{esc(doc)}/">Read Monitor Editorial &rarr;</a>'
+            if doc in ed_ids
+            else ""
+        )
+
+        comments_html_parts: list[str] = []
+        for c in th.get("comments") or []:
+            depth = min(int(c.get("depth") or 0), 6)
+            indent_px = depth * 22
+            cls = "ag-comment is-mod-pin" if c.get("is_mod_pin") or c.get("is_pinned") else "ag-comment"
+            author_cls = "ag-comment-author is-mod" if c.get("is_mod") else "ag-comment-author"
+            flair_html = f'<span class="ag-chip ag-chip-wg21">{esc(c["flair"])}</span>' if c.get("flair") else ""
+            pin_html = '<span class="ag-chip ag-chip-ewg">Pinned</span>' if c.get("is_pinned") else ""
+            comments_html_parts.append(
+                f"""      <article class="{cls}" id="{esc(c["id"])}" style="margin-left: {indent_px}px;">
+        <div class="ag-comment-head">
+          <span class="{author_cls}">{esc(c["author"])}</span>
+          {flair_html}
+          {pin_html}
+          <span class="ag-comment-score">{esc(c["score_text"])}</span>
+          <span class="ag-comment-time">&middot; {esc(c["time_label"])}</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#{esc(c["id"])}" title="Direct link to reply #{esc(c["id"])}">#{esc(c["id"])}</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="{esc(c["id"])}" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body">{c["body_html"]}</div>
+      </article>"""
+            )
+
+        thread_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{esc(doc)} - {esc(th["title"])} - Agora - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}}catch(e){{}}</script>
+</head>
+<body>
+{thread_header}
+
+  <main class="container">
+    <div class="ag-thread-wrap">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+        <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; All Agora Threads</a>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <a class="btn-nav" href="https://wg21.link/{esc(doc)}" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">Official Paper {esc(doc)} &nearr;</a>
+          {ed_cta}
+        </div>
+      </div>
+
+      <article class="ag-submission" id="post">
+        <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+          <a class="ag-paper-code" href="https://wg21.link/{esc(doc)}" target="_blank" rel="noopener">{esc(doc)}</a>
+          {groups_html}
+          <span style="font-size: 12px; color: var(--text-dim);">Posted by <span class="ag-user">u/{esc(th["poster"])}</span> &middot; Paper date {esc(th["date"])}</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#post" title="Direct link to thread post">#post</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="post" title="Copy link to this post">Copy link</button>
+          </span>
+        </div>
+        <h1>{esc(doc)} - {esc(th["title"])}</h1>
+        <div class="ag-submission-body">{th["submission_html"]}</div>
+        <div class="ag-submission-foot">
+          <span>&#9650; {th["upvotes"]} points ({th["upvote_pct"]}% upvoted) &middot; {th["comment_count"]} comments</span>
+          <span>Synthetic discussion &middot; Updated daily at 08:00 AM PT <button class="feedback-trigger" type="button" data-feedback-target="Agora Thread {esc(doc)}">Feedback</button></span>
+        </div>
+      </article>
+
+      <section class="ag-comments-list" aria-label="Thread comments">
+{chr(10).join(comments_html_parts)}
+      </section>
+    </div>
+  </main>
+
+{FOOTER_HTML}
+  <script>
+    (function() {{
+      function fallbackCopy(text) {{
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {{ document.execCommand('copy'); }} catch (e) {{}}
+        document.body.removeChild(ta);
+      }}
+      document.addEventListener('click', e => {{
+        const btn = e.target.closest('.ag-copy-btn');
+        if (!btn) return;
+        const anchor = btn.dataset.copyAnchor;
+        const base = window.location.origin + window.location.pathname;
+        const url = anchor ? base + '#' + anchor : base;
+        if (navigator.clipboard && navigator.clipboard.writeText) {{
+          navigator.clipboard.writeText(url).catch(() => fallbackCopy(url));
+        }} else {{
+          fallbackCopy(url);
+        }}
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => {{
+          btn.textContent = prev;
+          btn.classList.remove('copied');
+        }}, 1600);
+      }});
+    }})();
+  </script>
+</body>
+</html>
+"""
+        t_dir = agora_root / doc
+        t_dir.mkdir(parents=True, exist_ok=True)
+        (t_dir / "index.html").write_text(thread_html, encoding="utf-8", newline="\n")
+        pages_written += 1
+
+    return pages_written
+
+
 def build_site(news_root: Path = DEFAULT_NEWS_ROOT, site_root: Path = SITE_ROOT) -> None:
     editorials, people_by_slug, mailing_manifests, feed_items = load_news_corpus(news_root)
     if not editorials:
         raise RuntimeError(f"Zero editorials loaded from {news_root / 'output'}")
     talks = load_talks_corpus(news_root, people_by_slug)
+    agora_manifest, agora_threads = load_agora_corpus(news_root)
 
     active_mailing = sorted(mailing_manifests.keys(), reverse=True)[0]
     active_manifest = mailing_manifests[active_mailing]
@@ -5385,9 +5889,19 @@ def build_site(news_root: Path = DEFAULT_NEWS_ROOT, site_root: Path = SITE_ROOT)
         editorials=editorials,
         feed_items=feed_items,
         talks=talks,
+        agora_threads=agora_threads,
         masthead_date=masthead_date,
         breaking_items=breaking_items,
         fmt=fmt,
+        site_root=site_root,
+    )
+    agora_pages = write_agora_pages(
+        agora_manifest=agora_manifest,
+        agora_threads=agora_threads,
+        editorials=editorials,
+        active_mailing=active_mailing,
+        masthead_date=masthead_date,
+        breaking_items=breaking_items,
         site_root=site_root,
     )
     company_pages = write_company_pages(
@@ -5432,7 +5946,8 @@ def build_site(news_root: Path = DEFAULT_NEWS_ROOT, site_root: Path = SITE_ROOT)
     print(
         f"Site built cleanly: {ed_pages} editorial pages, {people_pages} contributor pages, "
         f"{company_pages} company pages, {conf_pages} conference pages, {talk_pages} talk pages, "
-        f"{art_count} artworks, {port_count} portraits, {talk_thumb_count} talk thumbnails, {len(feed_items)} RSS wire items.",
+        f"{agora_pages} agora pages, {art_count} artworks, {port_count} portraits, "
+        f"{talk_thumb_count} talk thumbnails, {len(feed_items)} RSS wire items.",
         flush=True,
     )
 

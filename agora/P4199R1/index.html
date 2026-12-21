@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4199R1 - National Body Reviewer&#x27;s Guide to C++26 Ballot and ISO Governance - Agora - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 20, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="../../conferences/">Conferences</a>
+          <a href="../../people/">People</a>
+          <a href="../../agora/" class="active">Agora</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ag-thread-wrap">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+        <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; All Agora Threads</a>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <a class="btn-nav" href="https://wg21.link/P4199R1" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">Official Paper P4199R1 &nearr;</a>
+          <a class="btn-gold" href="../../monitor/P4199R1/">Read Monitor Editorial &rarr;</a>
+        </div>
+      </div>
+
+      <article class="ag-submission" id="post">
+        <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+          <a class="ag-paper-code" href="https://wg21.link/P4199R1" target="_blank" rel="noopener">P4199R1</a>
+          <span class="ag-chip ag-chip-wg21">Plenary</span>
+          <span style="font-size: 12px; color: var(--text-dim);">Posted by <span class="ag-user">u/post_buzios_insomniac</span> &middot; Paper date 2026-12-31</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#post" title="Direct link to thread post">#post</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="post" title="Copy link to this post">Copy link</button>
+          </span>
+        </div>
+        <h1>P4199R1 - National Body Reviewer&#x27;s Guide to C++26 Ballot and ISO Governance</h1>
+        <div class="ag-submission-body"><p><strong>Document:</strong> <a href="https://isocpp.org/files/papers/P4199R1.pdf">P4199R1 (PDF)</a> (<a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4199r1.pdf">open-std archive</a>; R0 was <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4199r0.pdf">P4199R0</a>) · <strong>Author:</strong> Vinnie Falco · <strong>Date:</strong> 2026-12-31 · <strong>Audience:</strong> All · <strong>Revision:</strong> R1</p>
+      <p data-role="summary">Falco drops the master index for the 23-paper C++ Alliance December 2026 post-Búzios suite, organized as a four-track briefing book for SC 22 National Bodies preparing their second C++26 Draft International Standard ballots. Track 1 pairs ISO/IEC Directives constitutional governance (<a href="https://isocpp.org/files/papers/P4200R0.pdf">P4200R0</a>, <a href="https://isocpp.org/files/papers/P4130R1.pdf">P4130R1</a>, <a href="https://isocpp.org/files/papers/P4183R0.pdf">P4183R0</a>) with normative defect maps and subclause severability schedules targeting Búzios's 48-hour Contracts compromise (<a href="https://isocpp.org/files/papers/P4451R2.pdf">P4451R2</a>); Track 2 draws a surgical cut line keeping core <code>std::execution</code> in C++26 while deferring <code>std::execution::task</code>, <code>task_scheduler</code>, and <code>get_scheduler_allocator</code> to C++29.</p>
+      <p>Tracks 3 and 4 pivot from subtractive ballot guidance to the alternative C++29 stack: historical critiques of three decades of Bloomberg BDE binary and arena rules (<a href="https://isocpp.org/files/papers/P4420R0.pdf">P4420R0</a>, <a href="https://isocpp.org/files/papers/P4509R0.pdf">P4509R0</a>), out-of-line <code>&lt;memory_resource&gt;</code> coroutine frame allocators (<a href="https://isocpp.org/files/papers/P4506R0.pdf">P4506R0</a>), and the <code>ContextAwaitable</code> / <code>std::frame_cb</code> coroutine-native reactor model backed by Boost.Capy and Boost.Corosio. Despite reusing the <code>P4199</code> number from August's 10-paper Profiles reading guide, R1 is a completely new 23-paper roster - and closes with a disclosure of C++ Alliance funding across Clang, GCC, EDG, Boost, and cited WG21 authors, followed by: “This paper asks for nothing.”</p></div>
+        <div class="ag-submission-foot">
+          <span>&#9650; 647 points (67% upvoted) &middot; 106 comments</span>
+          <span>Synthetic discussion &middot; Updated daily at 08:00 AM PT <button class="feedback-trigger" type="button" data-feedback-target="Agora Thread P4199R1">Feedback</button></span>
+        </div>
+      </article>
+
+      <section class="ag-comments-list" aria-label="Thread comments">
+      <article class="ag-comment is-mod-pin" id="c1" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/AutoModerator</span>
+          
+          <span class="ag-chip ag-chip-ewg">Pinned</span>
+          <span class="ag-comment-score">1 point</span>
+          <span class="ag-comment-time">&middot; 20 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c1" title="Direct link to reply #c1">#c1</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c1" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><strong>Paper Metadata</strong> - <strong>Document:</strong> <a href="https://isocpp.org/files/papers/P4199R1.pdf">P4199R1</a> (<a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4199r1.pdf">open-std.org mirror</a>) · <strong>Author:</strong> Vinnie Falco · <strong>Date:</strong> 2026-12-31 · <strong>Audience:</strong> All</p>
+      <p>Note: <code>wg21.link/p4199</code> currently resolves to R0; use the direct PDF links above for R1. Reminder: Rule 2 is strictly enforced on ballot and governance threads. Paper authors and National Body delegates read this subreddit.</p></div>
+      </article>
+      <article class="ag-comment is-mod-pin" id="c2" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/standards_shepherd</span>
+          
+          <span class="ag-chip ag-chip-ewg">Pinned</span>
+          <span class="ag-comment-score">1 point</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c2" title="Direct link to reply #c2">#c2</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c2" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Before twelve more people submit individual threads for every paper in the table of contents: use this thread for meta-discussion of the 23-paper suite as a whole and SC 22 ballot strategy. Individual technical threads stay open only if you are discussing the specific technical mechanics of that paper.</p></div>
+      </article>
+      <article class="ag-comment" id="c3" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_everything_42</span>
+          <span class="ag-chip ag-chip-wg21">C++23</span>
+          
+          <span class="ag-comment-score">492 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c3" title="Direct link to reply #c3">#c3</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c3" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><blockquote><p>This paper asks for nothing.</p></blockquote>
+      <p>My brother in ISO, you dropped twenty-four papers in a single post-Búzios mailing, handed sovereign National Bodies pre-printed subclause severability schedules for Contracts and <code>std::execution::task</code>, and titled the index a <em>National Body Reviewer's Guide</em>. That sentence is doing more structural load-bearing work than <code>std::launder</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c4" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/not_a_committee_chair</span>
+          
+          
+          <span class="ag-comment-score">231 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c4" title="Direct link to reply #c4">#c4</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c4" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Technically accurate though! It asks <em>WG21</em> for zero straw polls and zero EWG floor time because the actual target audience is ANSI, BSI, DIN, AFNOR, and JISC voting at SC 22.</p></div>
+      </article>
+      <article class="ag-comment" id="c5" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/template_wizard_2019</span>
+          
+          
+          <span class="ag-comment-score">148 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c5" title="Direct link to reply #c5">#c5</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c5" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Going straight over EWG's head to the treaty bodies with an itemized receipt list and a constitutional brief is peak 2026 WG21 energy. We used to argue about bikeshedding <code>co_await</code> keywords; now we read <a href="https://www.iso.org/sites/directives/current/consolidated/">ISO/IEC Directives Part 1</a> Clauses 2.6.3 and 2.1.6.1 like Supreme Court clerks.</p></div>
+      </article>
+      <article class="ag-comment" id="c6" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/linker_error_enjoyer</span>
+          
+          
+          <span class="ag-comment-score">89 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c6" title="Direct link to reply #c6">#c6</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c6" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Honestly once <a href="https://isocpp.org/files/papers/P4454R0.pdf">P4454R0</a> floated taking C++ outside ISO after the October DIS failed, constitutional law stopped being off-topic. Somebody was going to pull the actual treaty clauses and NATO procurement rules onto the record.</p></div>
+      </article>
+      <article class="ag-comment" id="c7" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sg_minutes_reader</span>
+          <span class="ag-chip ag-chip-wg21">Standards Process</span>
+          
+          <span class="ag-comment-score">114 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c7" title="Direct link to reply #c7">#c7</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c7" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Read the Track 2 and Track 4 intros side by side with the footer and the framing tension jumps right off the page:</p>
+            <blockquote><p>This track seeks to persuade sovereign National Bodies, domestic advisory mirror committees, and SG1 and LEWG reviewers to ship core <code>std::execution</code> in C++26 while deferring <code>std::execution::task</code>, <code>task_scheduler</code>, and <code>get_scheduler_allocator</code> to C++29.</p></blockquote>
+            <p>And then Track 4:</p>
+            <blockquote><p>This track seeks to persuade SG1, LEWG, compiler teams, and National Body reviewers to standardize a minimal coroutine execution and <code>std::frame_cb</code> boundary while leaving sockets, HTTP, and SDK libraries to the open C++ ecosystem.</p></blockquote>
+            <p>To Falco's credit, the Disclosure section at the bottom is unusually explicit: he notes that he is President of The C++ Alliance, which funds Clang and GCC work, serves as fiscal sponsor for EDG and Boost, funds or contracts with cited WG21 authors, and authored or co-authored all 23 papers in this guide (plus Boost.Capy and Boost.Corosio sit in <a href="https://github.com/cppalliance/capy">github.com/cppalliance/capy</a> and <a href="https://github.com/cppalliance/corosio">github.com/cppalliance/corosio</a>). Putting all of that in plain daylight is way cleaner than unspoken employer bloc voting.</p>
+            <p>Still, National Body panels reading an <code>intent: info</code> “Reviewer's Guide” are going to treat this for what it is: a well-organized appellate brief from an active party with a competing coroutine library stack, not a neutral secretariat digest. The defect findings in <a href="https://isocpp.org/files/papers/P4510R0.pdf">P4510R0</a> and <a href="https://isocpp.org/files/papers/P4007R4.pdf">P4007R4</a> stand or fall on compiler verification, and mirror committees will want independent GCC/Clang/MSVC implementer sign-off before treating the severability asks as settled.</p></div>
+      </article>
+      <article class="ag-comment" id="c8" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/former_nb_reviewer</span>
+          
+          
+          <span class="ag-comment-score">63 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c8" title="Direct link to reply #c8">#c8</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c8" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>As someone who has sat through three days of domestic mirror-panel triage on a 150-paper mailing: honestly, we <em>wish</em> every faction wrote a 5-page executive map stating exactly what they want severed, what they want kept, and who funded the authors. Usually you get 19 interlocking papers from 14 co-authors and have to reverse-engineer the agenda at 11 PM on Sunday.</p></div>
+      </article>
+      <article class="ag-comment" id="c9" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/daily_segfault_irl</span>
+          
+          
+          <span class="ag-comment-score">318 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c9" title="Direct link to reply #c9">#c9</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c9" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>154 papers in the 2026-12 post-Búzios mailing and 24 of them (23 plus this guide) have Vinnie Falco on the author line. That is 15.6% of the entire WG21 mailing by count. Plus the document date is literally <code>2026-12-31</code> - man pre-dated his New Year's Eve reading assignment from the future.</p></div>
+      </article>
+      <article class="ag-comment" id="c10" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ub_enjoyer_69</span>
+          
+          
+          <span class="ag-comment-score">142 points</span>
+          <span class="ag-comment-time">&middot; 19 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c10" title="Direct link to reply #c10">#c10</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c10" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Look at the Disclosure:</p>
+            <blockquote><p>The author authored or co-authored the December 2026 papers summarized above and used machine-assisted drafting to verify citations and keep the prose clear for international readers.</p></blockquote>
+            <p>At least somebody admits it instead of pretending they hand-crafted 750KB of ISO constitutional history and BDE archaeology on the flight back from Brazil.</p></div>
+      </article>
+      <article class="ag-comment" id="c11" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/compiles_first_try</span>
+          
+          
+          <span class="ag-comment-score">47 points†</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c11" title="Direct link to reply #c11">#c11</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c11" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait until WG21 needs an <code>SD-11</code> policy on LLM-assisted paper amplification because three opposing camps start carpet-bombing each pre-meeting mailing with 30-paper cross-referenced briefs.</p></div>
+      </article>
+      <article class="ag-comment" id="c12" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/senior_allocator_guy</span>
+          
+          
+          <span class="ag-comment-score">96 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c12" title="Direct link to reply #c12">#c12</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c12" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Have you looked at the co-author list on the underlying papers though? John Spicer, Gabriel Dos Reis, Ville Voutilainen, Klemens Morgenstern, Nina Dinka Ranns, Krystian Stasiowski, Mungo Gill, Steve Gerbino. You don't get Spicer and GDR putting their names on <a href="https://isocpp.org/files/papers/P4184R0.pdf">P4184R0</a> or Spicer co-authoring <a href="https://isocpp.org/files/papers/P4510R0.pdf">P4510R0</a> unless the technical defect list is real. Dismissing the whole pile as “AI prose” is a great way to miss actual ODR landmines in the DIS.</p></div>
+      </article>
+      <article class="ag-comment" id="c13" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">[deleted]</span>
+          
+          
+          <span class="ag-comment-score">-19 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c13" title="Direct link to reply #c13">#c13</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c13" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>[removed by moderator]</p></div>
+      </article>
+      <article class="ag-comment" id="c14" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/paper_trail_2019</span>
+          
+          
+          <span class="ag-comment-score">18 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c14" title="Direct link to reply #c14">#c14</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c14" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Rule 2. Attack the arguments in the PDF, not personal conspiracy theories about delegates.</p></div>
+      </article>
+      <article class="ag-comment" id="c15" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/open_std_archaeologist</span>
+          
+          
+          <span class="ag-comment-score">77 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c15" title="Direct link to reply #c15">#c15</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c15" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Heads up for anyone clicking <code>wg21.link/p4199</code> without the <code>r1</code> suffix: <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4199r0.pdf">P4199R0</a> from August 2026 was titled <em>“A Reader's Guide to the August 2026 Mailing”</em> and summarized 10 completely different papers (<a href="https://wg21.link/p4317r1">P4317R1</a> <code>std::core_ub</code> Profiles prototype, P4238R0 asking for 7 No votes on the first DIS, P4308R1, P4310R1, etc.).</p>
+            <p>Only <a href="https://isocpp.org/files/papers/P4130R1.pdf">P4130</a> carried over from R0 to R1, and R1 doesn't include a Revision History explaining that the August safety/Profiles cluster was swapped out for senders, BDE arenas, and coroutine networking. I spent ten minutes wondering why everyone was talking about <code>std::frame_cb</code> when my browser tab was on <code>[[profiles::enforce(std::core_ub)]]</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c16" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/post_buzios_insomniac</span>
+          
+          
+          <span class="ag-comment-score">34 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c16" title="Direct link to reply #c16">#c16</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c16" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Yeah, <code>P4199</code> is basically being treated as a recurring serial number for “The C++ Alliance's guide to our papers in the current mailing” rather than revisions of the same text. Even the ISO archive scraper choked on the R1 header and indexed its short title as just “Governance” before the PDF was checked.</p></div>
+      </article>
+      <article class="ag-comment" id="c17" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/process_cynic_99</span>
+          
+          
+          <span class="ag-comment-score">41 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c17" title="Direct link to reply #c17">#c17</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c17" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Notice why R0's central ask disappeared though: in August, P4238R0 asked for 7 out of 26 P-members to vote No on the first C++26 DIS. Then in October, <strong>8 P-members (9 National Bodies total)</strong> actually voted No and blew past both ISO rejection thresholds (<a href="https://andreasfertig.com/blog/2026/11/cpp26-dis-failed-how-does-cpp-survive/">Andreas Fertig's breakdown</a>). R0's hypothetical became October's reality.</p></div>
+      </article>
+      <article class="ag-comment" id="c18" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/jtc1_directive_nerd</span>
+          <span class="ag-chip ag-chip-wg21">ISO / SC 22</span>
+          
+          <span class="ag-comment-score">219 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c18" title="Direct link to reply #c18">#c18</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c18" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>If you want to evaluate Track 1 (<a href="https://isocpp.org/files/papers/P4130R1.pdf">P4130R1</a>, <a href="https://isocpp.org/files/papers/P4183R0.pdf">P4183R0</a>, <a href="https://isocpp.org/files/papers/P4184R0.pdf">P4184R0</a>, <a href="https://isocpp.org/files/papers/P4200R0.pdf">P4200R0</a>, <a href="https://isocpp.org/files/papers/P4519R0.pdf">P4519R0</a>) fairly, separate what is indisputable ISO black-letter law from the two procedural premises you have to accept before the “sever Contracts and <code>std::execution::task</code> right now” conclusion follows:</p>
+      <p><strong>1. Where the suite is dead right:</strong> <a href="https://isocpp.org/files/papers/P4183R0.pdf">P4183R0</a> demolishes the post-DIS talking point that P-member abstentions somehow skewed October's failure. Counted P-members split 12 Yes / 8 No (60.0% Yes vs the 66.7% bar), and total counted National Bodies split 13 Yes / 9 No (40.9% No vs the 25.0% ceiling). Even if all 11 abstaining P-members had flipped to Yes, 23 Yes / 8 No still fails the total 25% negative-vote ceiling unless 14 extra Yes ballots materialize out of thin air. And <a href="https://isocpp.org/files/papers/P4200R0.pdf">P4200R0</a> is equally solid against <a href="https://isocpp.org/files/papers/P4454R0.pdf">P4454R0</a>'s “publish outside ISO” trial balloon - ISO holds working-draft copyright and European/NATO defense procurement explicitly mandates <code>ISO/IEC 14882</code>.</p>
+      <p><strong>2. What you have to accept for <a href="https://isocpp.org/files/papers/P4519R0.pdf">P4519R0</a>'s severability play to work:</strong> First, that SC 22 National Bodies will coordinate on identical surgical excision schedules on a second DIS ballot instead of deadlocking between countries demanding removal (<a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4446r0.pdf">P4446R0</a>) and countries whose mirror panels signed <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4433r1.pdf">P4433R1</a> (“Do not remove Contracts from C++26”) and threatened to vote No if Contracts <em>are</em> pulled. Second, that hitting a second negative DIS triggers clean surgery before Clause 2.1.6.1's 36+12 month ISO project cancellation clock threatens Static Reflection, Hardening, and <code>std::linalg</code>.</p>
+      <p>The constitutional diagnosis is rock solid. The game-theory assumption that nine No-voting NBs and twelve Yes-voting NBs converge on the exact same cut list in eight weeks is a much bigger leap.</p></div>
+      </article>
+      <article class="ag-comment" id="c19" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/plenary_floor_regular</span>
+          <span class="ag-chip ag-chip-wg21">WG21</span>
+          
+          <span class="ag-comment-score">84 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c19" title="Direct link to reply #c19">#c19</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c19" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>That second premise is the entire reason <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4478r1.pdf">P4478R1</a> (“Stopping the train as the least bad option”) and <a href="https://herbsutter.com/2026/11/21/c26-is-done-again-trip-report-november-2026-iso-c-standards-meeting-buzios-brazil/">Sutter's Búzios trip report</a> framed <a href="https://isocpp.org/files/papers/P4451R2.pdf">P4451R2</a> as the only viable off-ramp. In Búzios we literally had National Bodies on record saying they would vote Disapprove if Contracts stayed as P2900R14 <em>and</em> other National Bodies indicating they would vote Disapprove if Contracts were ripped out after five years of SG21 consensus.</p>
+            <p>Track 1 treats SC 22 as a unified appellate court correcting an unruly workshop, when in practice SC 22 is 31 sovereign delegations whose technical instructions are written by the exact same people sitting in EWG and LEWG.</p></div>
+      </article>
+      <article class="ag-comment" id="c20" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/jtc1_directive_nerd</span>
+          <span class="ag-chip ag-chip-wg21">ISO / SC 22</span>
+          
+          <span class="ag-comment-score">103 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c20" title="Direct link to reply #c20">#c20</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c20" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Except they <em>aren't</em> the exact same electorate, which is the quantitative core of <a href="https://isocpp.org/files/papers/P4183R0.pdf">P4183R0</a> and <a href="https://isocpp.org/files/papers/P4420R0.pdf">P4420R0</a>. In an EWG straw poll, 15 engineers from one US employer cast 15 individual votes while 5 European National Bodies with one delegate in the room cast 5. At SC 22, that 15-person corporate delegation collapses into a single organization vote inside INCITS, which itself collapses into one ANSI ballot alongside BSI, DIN, AFNOR, UNI, and UNE.</p>
+                  <p>And look at ISO's default baseline when two factions deadlock on a new addition: status quo wins. You need 66.7% P-member approval and ≤25% negative votes to <em>ship</em> a DIS. A faction threatening to vote No unless an unimplemented feature stays in is threatening to blow up Reflection (<code>P2996</code>), <code>std::execution</code>, and Library Hardening too. Once the statutory cancellation clock gets real, history (C++20 Contracts in Cologne, C++0x Concepts in Frankfurt) says feature sponsors blink before they let the train derail.</p></div>
+      </article>
+      <article class="ag-comment" id="c21" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/plenary_floor_regular</span>
+          <span class="ag-chip ag-chip-wg21">WG21</span>
+          
+          <span class="ag-comment-score">68 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c21" title="Direct link to reply #c21">#c21</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c21" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Cologne 2019 happened <em>before</em> the CD/DIS stage and with the paper authors themselves co-signing removal (<code>P1823</code>). Post-DIS removal over the objections of a 23-author defense paper (<a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4433r1.pdf">P4433R1</a>) has zero precedent in WG21 history. And notice that P4199R1 isn't just asking to sever Contracts - Track 2 <em>also</em> asks National Bodies to sever <code>std::execution::task</code>, <code>task_scheduler</code>, and <code>get_scheduler_allocator</code>, which weren't even the reason 8 P-members voted No in October (that was Ireland's IE-133, which Búzios answered with <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4453r1.pdf">P4453R1</a>).</p>
+                        <p>Bundling a second feature excision onto a ballot guide risks fracturing the very 9-country coalition that blocked the first DIS.</p></div>
+      </article>
+      <article class="ag-comment" id="c22" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/jtc1_directive_nerd</span>
+          <span class="ag-chip ag-chip-wg21">ISO / SC 22</span>
+          
+          <span class="ag-comment-score">79 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c22" title="Direct link to reply #c22">#c22</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c22" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Fair point on bundling risk - politically, asking NBs to open a second front on <code>[exec.task]</code> is much harder than holding the line on Contracts. Where <a href="https://isocpp.org/files/papers/P4519R0.pdf">P4519R0</a> is clever, though, is separating the two severability schedules cleanly (§3.2 vs §3.3) so an NB can attach either or both as standalone technical comments under ISO Clause 2.6.2. Whether 8+ P-members actually attach §3.3 is an open question, but giving them pre-audited subclause numbers lowers the cost of saying No to near zero.</p></div>
+      </article>
+      <article class="ag-comment" id="c23" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/eu_mirror_delegate</span>
+          
+          
+          <span class="ag-comment-score">95 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c23" title="Direct link to reply #c23">#c23</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c23" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Regardless of where anyone lands on Contracts or coroutines, <a href="https://isocpp.org/files/papers/P4518R0.pdf">P4518R0</a> (“Clear Records for National Body Ballot Comments”) in Track 1 should be uncontroversial across the entire committee.</p>
+            <blockquote><p>Locking the WG21 ballot tracker protected submitter data while confining C++26 issue links to WG21 GitHub accounts, limiting context as domestic mirror committees advise sovereign National Bodies.</p></blockquote>
+            <p>During the November triage, half of our domestic university and industry experts who sit on the national mirror panel - the people legally advising our ISO vote! - couldn't click the GitHub issue links inside public papers because they aren't on the private WG21 org roster. Anonymizing personal submitter names while keeping the technical Disposition of Comments inline in public SC 22 tables is basic hygiene.</p></div>
+      </article>
+      <article class="ag-comment" id="c24" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/build_system_victim</span>
+          
+          
+          <span class="ag-comment-score">49 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c24" title="Direct link to reply #c24">#c24</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c24" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, national mirror committee members who vote on their country's ISO position can't even read the NB ballot tracker? That sounds like an onion headline.</p></div>
+      </article>
+      <article class="ag-comment" id="c25" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/eu_mirror_delegate</span>
+          
+          
+          <span class="ag-comment-score">64 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c25" title="Direct link to reply #c25">#c25</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c25" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>If you only hold domestic mirror membership and haven't been accredited onto the international WG21 reflector/GitHub org, every <code>github.com/cplusplus/nbballot/issues/NNN</code> link in a public mailing paper 404s. Someone had to manually export PDFs for our panel before Búzios.</p></div>
+      </article>
+      <article class="ag-comment" id="c26" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/borrow_checker_evangelist</span>
+          
+          
+          <span class="ag-comment-score">-31 points</span>
+          <span class="ag-comment-time">&middot; 18 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c26" title="Direct link to reply #c26">#c26</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c26" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wild how C++ needs 23 constitutional law papers about “sovereign treaty bodies” and “defense procurement contracts” just to stop shipping broken features, while Rust writes an RFC on GitHub, tests it on nightly with Crater across 150,000 crates, and ships an edition without diplomatic incidents in Brazil.</p></div>
+      </article>
+      <article class="ag-comment" id="c27" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/embedded_for_20_years</span>
+          <span class="ag-chip ag-chip-wg21">Avionics / DO-178C</span>
+          
+          <span class="ag-comment-score">127 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c27" title="Direct link to reply #c27">#c27</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c27" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Tell me you've never qualified a compiler toolchain for a 30-year defense or rail contract without telling me. Why do you think Ferrocene spent years paying to write a formal specification and chasing ISO/IEC PAS status? Multi-vendor treaty standards exist precisely so no single foundation or corporation owns the language spec when the contractor goes bankrupt in 2041.</p></div>
+      </article>
+      <article class="ag-comment" id="c28" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ada_spark_survivor</span>
+          
+          
+          <span class="ag-comment-score">58 points</span>
+          <span class="ag-comment-time">&middot; 17 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c28" title="Direct link to reply #c28">#c28</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c28" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait until the Rust Foundation tries to pass an ISO JTC 1/SC 22 ballot in 2032 and discovers Luxembourg, Finland, and Spain each get the exact same vote weight as the United States.</p></div>
+      </article>
+      <article class="ag-comment" id="c29" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/definitely_knows_volatile</span>
+          
+          
+          <span class="ag-comment-score">39 points</span>
+          <span class="ag-comment-time">&middot; 16 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c29" title="Direct link to reply #c29">#c29</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c29" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Ironically Track 4's <a href="https://isocpp.org/files/papers/P4034R0.pdf">P4034R0</a> literally cites Cargo and crates.io as the reason Rust's ecosystem built Tokio and Hyper without needing <code>std::net</code> in the language standard. Even the pro-ISO papers admit Crater + Cargo solved library composition better than WG21.</p></div>
+      </article>
+      <article class="ag-comment" id="c30" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/middle_end_plumber</span>
+          <span class="ag-chip ag-chip-wg21">Compiler Dev</span>
+          
+          <span class="ag-comment-score">176 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c30" title="Direct link to reply #c30">#c30</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c30" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>For folks skipping straight to the drama and ignoring the Track 1 technical summaries: the summary of <a href="https://isocpp.org/files/papers/P4510R0.pdf">P4510R0</a> (Falco &amp; John Spicer) on Búzios's <a href="https://isocpp.org/files/papers/P4451R2.pdf">P4451R2</a> compromise is brutal and deserves a close read from anyone maintaining multi-library shared-object builds.</p>
+      <blockquote><p>WG21 revised C++26 Contracts in P4451R2 under simultaneous constraints preserving continuing <code>observe</code> checks, throwing violation handlers, C++29 label syntax, and ordinary name lookup. P4510R0 traces how that compromise removes whole-program flag overrides while coupling <code>enforced</code> declarations to <code>&lt;contracts&gt;</code>, binding <code>pre&lt;...&gt;</code> to non-dependent specifiers, and duplicating passing checks across composed libraries.</p></blockquote>
+      <p>Let that sink in for a second. Because Búzios bolted on an early-adopted “label” syntax in 48 hours without actual C++29 labels (<code>P3400</code>), writing an always-enforced contract looks like:</p>
+<pre><code>#include &lt;contracts&gt; // mandatory even for core-language syntax!
+
+template &lt;typename T&gt;
+void process(T* p) pre&lt;std::contracts::enforced&gt;(p != nullptr);
+// ^ specifier inside pre&lt;...&gt; cannot be dependent on T!</code></pre>
+      <p>Worse: in P2900R14, a safety-critical binary could pass <code>-fcontracts-ignore</code> or <code>-fcontracts-enforce</code> across a whole build. Under P4451R2, <code>enforced</code> removes build-wide flag overrides while still routing through a replaceable global <code>::handle_contract_violation</code> that is allowed to <em>throw</em> before terminating if the function isn't <code>noexcept</code>. So across <code>.o</code> boundaries, caller-side check elision and callee-side check emission still have unsettled ABI coupling, and as P4510R0 §4 points out, <code>__cpp_contracts</code> wasn't even cleanly version-split for libraries that had already begun prototyping P2900R14 semantics vs P4451R2's header-coupled <code>pre&lt;...&gt;</code> grammar - yet P4199R1 omits the feature-test macro breakage from its own one-paragraph summary! Having John Spicer (EDG, former SG21 chair) on P4510R0 tells you everything about how ready this grammar is to freeze forever.</p></div>
+      </article>
+      <article class="ag-comment" id="c31" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/static_analyzer_dev</span>
+          <span class="ag-chip ag-chip-wg21">Safety / Tooling</span>
+          
+          <span class="ag-comment-score">91 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c31" title="Direct link to reply #c31">#c31</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c31" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait - writing core-language <code>pre&lt;enforced&gt;(...)</code> requires <code>#include &lt;contracts&gt;</code> because <code>enforced</code> is resolved by ordinary name lookup instead of being a contextual keyword?! We spent a decade doing <code>#include &lt;initializer_list&gt;</code> and <code>#include &lt;compare&gt;</code> penance for core syntax coupled to standard library headers, and EWG just invented a third one in 48 hours at a resort in Brazil?</p></div>
+      </article>
+      <article class="ag-comment" id="c32" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/middle_end_plumber</span>
+          <span class="ag-chip ag-chip-wg21">Compiler Dev</span>
+          
+          <span class="ag-comment-score">108 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c32" title="Direct link to reply #c32">#c32</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c32" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Yep. Because P3400 wants user-defined labels in C++29 to be ordinary constexpr objects/types in namespaces, P4451R2 put <code>enforced</code> in <code>&lt;contracts&gt;</code> via ordinary lookup while simultaneously forbidding the specifier inside <code>pre&lt;...&gt;</code> from being template-dependent in C++26 so compilers wouldn't have to implement full instantiation-dependent label semantics overnight. Worst of both worlds.</p></div>
+      </article>
+      <article class="ag-comment" id="c33" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/template_wizard_2019</span>
+          
+          
+          <span class="ag-comment-score">64 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c33" title="Direct link to reply #c33">#c33</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c33" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Non-dependent angle brackets on a function declaration specifier. Every library author who wanted <code>pre&lt;Policy::contract_mode&gt;(idx &lt; size())</code> in a container template just felt a cold chill down their spine. Check <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4502r0.html">P4502R0</a> and <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4521r0.html">P4521R0</a> in the same mailing too - even Ville was still writing emergency ODR patches for inline functions with contracts while the plane was boarding.</p></div>
+      </article>
+      <article class="ag-comment" id="c34" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/async_skeptic_2020</span>
+          <span class="ag-chip ag-chip-wg21">SG1 / Concurrency</span>
+          
+          <span class="ag-comment-score">244 points</span>
+          <span class="ag-comment-time">&middot; 15 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c34" title="Direct link to reply #c34">#c34</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c34" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Can we talk about Track 2? Because unlike the Contracts nuclear war, the architectural split Falco draws in Section 2 is shockingly surgical:</p>
+      <blockquote><p>This track seeks to persuade sovereign National Bodies, domestic advisory mirror committees, and SG1 and LEWG reviewers to ship core <code>std::execution</code> in C++26 while deferring <code>std::execution::task</code>, <code>task_scheduler</code>, and <code>get_scheduler_allocator</code> to C++29. Tracing draft dependencies shows that <code>parallel_scheduler</code>, <code>counting_scope</code>, and the sender algorithm library operate independently of the coroutine task wrapper.</p></blockquote>
+      <p>Anyone who watched <a href="https://www.youtube.com/watch?v=xLboNIf7BTg">Eric Niebler's CppCon talks on Structured Concurrency</a> or shipped <a href="https://github.com/NVIDIA/stdexec">NVIDIA/stdexec</a> or <a href="https://github.com/facebookexperimental/libunifex">libunifex</a> knows core P2300 sender/receiver pipelines are at their strongest when composing static DAGs of heterogeneous/parallel work where <code>connect(sndr, rcvr)</code> fuses operation states without heap allocation. Conversely, <code>std::execution::task</code> (<code>P3552</code>) arrived late, got patched in Búzios via <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4453r1.html">P4453R1</a> to answer Ireland's IE-133 allocator objection, and according to <a href="https://isocpp.org/files/papers/P4007R4.pdf">P4007R4</a> <em>still</em> falls back to <code>std::allocator</code> in <code>sync_wait</code>, calls <code>std::terminate()</code> if allocation inside <code>start()</code> fails, rejects <code>parallel_scheduler</code> because of infallible forward-progress mismatch, and lacks normative symmetric transfer so awaiting 100,000 cached completions blows the C call stack.</p>
+      <p>Even Robert Leahy - who is definitely not in the anti-senders camp - has <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4282r3.pdf">P4282R3</a> (“Away From co_yield For std::execution::task”) in this very same mailing trying to undo <code>co_yield with_error</code> before it calcifies! Keeping core <code>std::execution</code> in C++26 and deferring <code>[exec.task]</code> to C++29 is the first compromise I've seen that doesn't torch five years of SG1 work.</p></div>
+      </article>
+      <article class="ag-comment" id="c35" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/heterogeneous_dag_builder</span>
+          <span class="ag-chip ag-chip-wg21">GPU / HPC</span>
+          
+          <span class="ag-comment-score">73 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c35" title="Direct link to reply #c35">#c35</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c35" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hold on - shipping C++26 <code>std::execution</code> <em>without</em> any standard coroutine <code>task</code> type means telling 95% of application developers “congratulations, async is finally in C++26, now write nested <code>let_value</code> lambdas by hand or bring your own third-party task promise.”</p>
+            <p>The whole reason LEWG pushed <code>P3552</code> into C++26 despite rough edges is that <code>co_await</code> is the ergonomic front-end for sender algorithms. If you sever <code>std::execution::task</code>, every tutorial on day one of C++26 looks like continuation-passing spaghetti unless you pull in Boost.Capy, <a href="https://github.com/lewissbaker/cppcoro">cppcoro</a>, or <a href="https://github.com/NVIDIA/stdexec">stdexec</a>'s <code>exec::task</code> anyway.</p></div>
+      </article>
+      <article class="ag-comment" id="c36" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/api_ergonomics_hawk</span>
+          <span class="ag-chip ag-chip-wg21">Library Design</span>
+          
+          <span class="ag-comment-score">112 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c36" title="Direct link to reply #c36">#c36</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c36" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Shipping <em>no</em> <code>std::execution::task</code> for three years is recoverable; freezing a broken <code>promise_type</code> ABI and a bifurcated <code>task&lt;T, Environment&gt;</code> vocabulary type in <code>std::</code> is forever (ask <code>std::regex</code>). Look at what <a href="https://isocpp.org/files/papers/P4089R2.pdf">P4089R2</a> and <a href="https://isocpp.org/files/papers/P4045R0.pdf">P4045R0</a> demonstrate on signature viral infection:</p>
+<pre><code>// Library A customizes allocator or stop token in Environment:
+std::execution::task&lt; UserRow, db_env &gt; fetch_user(int id);
+
+// Library B uses default Environment:
+std::execution::task&lt; HttpResponse &gt; handle_request(int id);
+// Return types split! And env&lt;&gt; erases custom queries across boundaries.</code></pre>
+                  <p>And because C++20 runs <code>promise_type::operator new</code> at the call site <em>before</em> <code>connect()</code> ever provides the receiver's environment, <code>std::execution::task</code> literally cannot use the receiver's allocator to allocate its own coroutine frame without <code>std::allocator_arg_t</code> polluting every function signature in your program! That is why <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4453r1.html">P4453R1</a> ended up leaving <code>sync_wait</code> on <code>std::allocator</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c37" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/heterogeneous_dag_builder</span>
+          <span class="ag-chip ag-chip-wg21">GPU / HPC</span>
+          
+          <span class="ag-comment-score">64 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c37" title="Direct link to reply #c37">#c37</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c37" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>That <code>operator new</code> before <code>connect()</code> timing gap isn't a bug in <code>std::execution::task</code> - it is baked into C++20 <code>[dcl.fct.def.coroutine]</code>! A C++20 coroutine allocates its frame when called, whereas a sender doesn't know its receiver until <code>connect()</code>. Ian Petersen's deferred-start exploration (which <a href="https://isocpp.org/files/papers/P4506R0.pdf">P4506R0</a> §4.3 itself cites) requires core language changes or returning a factory closure instead of a coroutine frame. Deferring <code>task</code> to C++29 doesn't magically make <code>promise_type::operator new</code> see into the future unless EWG changes coroutine lowering.</p></div>
+      </article>
+      <article class="ag-comment" id="c38" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/api_ergonomics_hawk</span>
+          <span class="ag-chip ag-chip-wg21">Library Design</span>
+          
+          <span class="ag-comment-score">97 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c38" title="Direct link to reply #c38">#c38</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c38" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Exactly - which proves why coupling coroutine frame allocation to <em>receiver environments</em> was a category mistake! If you don't pretend a coroutine is a cold sender graph node, you have two clean choices in C++29: either propagate a thread-local <code>pmr::memory_resource*</code> at call time (<a href="https://isocpp.org/files/papers/P4506R0.pdf">P4506R0</a>) so plain <code>task&lt;T&gt;</code> recycles frames across TUs with zero signature noise, or adopt a language-level deferred coroutine / <code>tail_return</code> (<a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3999r0.pdf">P3999R0</a>). Locking <code>task_scheduler</code>'s type-erased virtual ABI and <code>co_yield with_error</code> into C++26 forecloses both before a single shipping STL has field experience with P4453R1.</p></div>
+      </article>
+      <article class="ag-comment" id="c39" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/grad_systems_lecturer</span>
+          <span class="ag-chip ag-chip-wg21">Pedagogy</span>
+          
+          <span class="ag-comment-score">134 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c39" title="Direct link to reply #c39">#c39</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c39" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Side note from someone updating a graduate concurrency syllabus for 2027: <a href="https://isocpp.org/files/papers/P4014R3.pdf">P4014R3</a> (“The Sender Sub-Language For Beginners”) is genuinely the best pedagogical Rosetta Stone for <code>std::execution</code> in any WG21 mailing to date. Mapping every C++26 sender adaptor (<code>then</code>, <code>let_value</code>, <code>let_error</code>, <code>upon_stopped</code>, <code>when_all</code>, <code>split</code>, <code>into_variant</code>) onto plain C++ continuation-passing style and delimited algebraic effect handlers finally gives students a mental model before they hit a 90-line concept diagnostic.</p>
+            <p>What cracked me up is how a 90KB tutorial starts out looking like purely charitable documentation and then around halfway through quietly demonstrates that things taking two lines of <code>try</code>/<code>catch</code> and a <code>for</code> loop in ordinary C++20 coroutines require four nested <code>let_value</code> closures and manual lifetime anchoring in pure sender-land. Effective pedagogy as architectural critique.</p></div>
+      </article>
+      <article class="ag-comment" id="c40" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/application_crud_plumber</span>
+          
+          
+          <span class="ag-comment-score">69 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c40" title="Direct link to reply #c40">#c40</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c40" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>I just want to read a length-prefixed protobuf off a TLS socket, query Postgres, and return JSON without learning what a completion-signature-dependent algebraic effect monad is. <a href="https://isocpp.org/files/papers/P4045R0.pdf">P4045R0</a> showing the exact same length-prefixed socket read across 14 languages vs nested C++26 senders felt like group therapy.</p></div>
+      </article>
+      <article class="ag-comment" id="c41" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/frame_budget_16ms</span>
+          <span class="ag-chip ag-chip-wg21">Engine / Tools</span>
+          
+          <span class="ag-comment-score">82 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c41" title="Direct link to reply #c41">#c41</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c41" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><a href="https://isocpp.org/files/papers/P4286R0.pdf">P4286R0</a> (Falco &amp; Ville Voutilainen) hits a nasty bug we actually hit in our engine's asset/UI job system:</p>
+            <blockquote><p>C++26 <code>std::execution::task</code> exposed a scheduling conflict when preserving strand and GUI affinity caused <code>task_scheduler</code> to reject <code>parallel_scheduler</code>. P4286R0 shows that resuming a suspended coroutine on a fallback thread - even with <code>std::error_code</code> - runs error handlers and destructors on that worker thread.</p></blockquote>
+            <p>If your coroutine holds RAII handles bound to the main render/UI thread (or an Asio strand) and <code>parallel_scheduler</code> fails to enqueue the resumption so it completes with an error inline on the background worker thread, <code>coroutine_handle::destroy()</code> or stack-unwinding runs all your local destructors on the wrong thread! That's an instant data race or Win32/Qt thread-affinity assert. Separating infallible intrusive continuation queues on the home event loop from fallible compute offloads is 100% the right physical boundary.</p></div>
+      </article>
+      <article class="ag-comment" id="c42" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/embedded_for_20_years</span>
+          <span class="ag-chip ag-chip-wg21">Avionics / DO-178C</span>
+          
+          <span class="ag-comment-score">53 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c42" title="Direct link to reply #c42">#c42</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c42" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>And on bare-metal / bounded-memory embedded (<a href="https://en.cppreference.com/w/cpp/coroutine/coroutine_handle"><code>std::coroutine_handle</code></a> + intrusive list), the intrusive node lives <em>inside</em> the coroutine promise or operation state that already exists! An intrusive <code>push_back</code> onto a home queue literally cannot fail to allocate, whereas <code>parallel_scheduler</code> has to marshal across OS/kernel/GPU queues that can reject work. Mixing those two failure models into one <code>task_scheduler</code> type-erased wrapper broke both.</p></div>
+      </article>
+      <article class="ag-comment" id="c43" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cmake_victim_support</span>
+          
+          
+          <span class="ag-comment-score">164 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c43" title="Direct link to reply #c43">#c43</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c43" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><blockquote><p>C++ teams still compile third-party dependencies by hand while curated package catalogs slow down and networking libraries expose separate async types across headers.</p></blockquote>
+      <p><a href="https://isocpp.org/files/papers/P4034R0.pdf">P4034R0</a> casually dropping “paired with low-friction manifest tooling” in Track 4 like we haven't spent fifteen years fighting a four-way cage match between CMake <code>FetchContent</code>, <a href="https://vcpkg.io">vcpkg</a>, <a href="https://conan.io">Conan</a>, and Bazel while SG15 debates CPS JSON schemas.</p></div>
+      </article>
+      <article class="ag-comment" id="c44" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/lord_linker_script</span>
+          
+          
+          <span class="ag-comment-score">93 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c44" title="Direct link to reply #c44">#c44</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c44" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>“Leave networking to the open C++ ecosystem once we have low-friction manifest tooling” is the software engineering equivalent of “assume a spherical cow in a frictionless vacuum.”</p></div>
+      </article>
+      <article class="ag-comment" id="c45" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/application_crud_plumber</span>
+          
+          
+          <span class="ag-comment-score">54 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c45" title="Direct link to reply #c45">#c45</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c45" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, aren't we ALSO supposed to leave TLS/OpenSSL/wolfSSL to the ecosystem anyway? Even if WG21 standardized <code>std::net</code> sockets tomorrow, nobody can talk to an HTTPS endpoint in 2027 without a package manager pulling in a TLS library that gets CVE patches faster than an ISO 3-year train.</p></div>
+      </article>
+      <article class="ag-comment" id="c46" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/not_a_committee_chair</span>
+          
+          
+          <span class="ag-comment-score">71 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c46" title="Direct link to reply #c46">#c46</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c46" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>That is literally P4034R0's thesis (and remember Voutilainen and Ranns co-authored it): standardizing sockets/HTTP in <code>std::</code> freezes ABI and lags RFCs/CVEs, whereas standardizing just the 3-piece glue (<code>task&lt;T&gt;</code>, <code>ContextAwaitable</code>, <code>std::frame_cb</code>) lets Boost.Beast, <a href="https://github.com/cppalliance/corosio">Corosio</a>, curl wrappers, and gRPC compose without knowing about each other. You still have to suffer through vcpkg or Conan, though. Nobody can save us from CMake.</p></div>
+      </article>
+      <article class="ag-comment" id="c47" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/quant_ai_bootcamp_2027</span>
+          
+          
+          <span class="ag-comment-score">-14 points</span>
+          <span class="ag-comment-time">&middot; (1 child)</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c47" title="Direct link to reply #c47">#c47</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c47" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Struggling to keep up with C++26 coroutines and senders for HFT interviews? Master lock-free C++26 pipelines in 14 days with our AI-accelerated Systems Prep Cohort! Use code WG21BALLOT for 40% off.</p></div>
+      </article>
+      <article class="ag-comment" id="c48" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/daily_segfault_irl</span>
+          
+          
+          <span class="ag-comment-score">11 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c48" title="Direct link to reply #c48">#c48</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c48" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Bot spam. Report and move on.</p></div>
+      </article>
+      <article class="ag-comment" id="c49" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/pmr_monotonic_enjoyer</span>
+          <span class="ag-chip ag-chip-wg21">Finance / C++20</span>
+          
+          <span class="ag-comment-score">287 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c49" title="Direct link to reply #c49">#c49</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c49" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Track 3 (<a href="https://isocpp.org/files/papers/P4420R0.pdf">P4420R0</a>, <a href="https://isocpp.org/files/papers/P4435R0.pdf">P4435R0</a>, <a href="https://isocpp.org/files/papers/P4506R0.pdf">P4506R0</a>, <a href="https://isocpp.org/files/papers/P4509R0.pdf">P4509R0</a>) naming Bloomberg <a href="https://github.com/bloomberg/bde">BDE</a> explicitly across thirty years of WG21 history instead of dancing around “a certain large financial codebase” is wild:</p>
+      <blockquote><p>C++26 disputes over trivial relocation, <code>std::execution::task</code> allocators, and narrow-contract <code>noexcept</code> policy descend from C++98 BDE arena and test-macro compatibility rules.</p></blockquote>
+      <p>And then instead of just dunking on BDE, <a href="https://isocpp.org/files/papers/P4435R0.pdf">P4435R0</a> actually compiles Boost.Capy and <code>ContextAwaitable</code> directly against precompiled C++17 BDE packages, <code>bsl::function</code>, and <code>bslma::Allocator</code> arenas to show you can bridge legacy C++03/17 enterprise estates in a library adapter without putting <code>std::allocator_arg_t</code> on every coroutine in ISO C++ or killing P1144 trivial relocation (<a href="https://www.youtube.com/watch?v=SGdfPextuAU">Arthur O'Dwyer's CppCon trivial relocation talk</a> still haunts me after the P2786 fallout). That pairing - historical critique plus working BDE adapter code - is smart.</p></div>
+      </article>
+      <article class="ag-comment" id="c50" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/lakos_rule_victim</span>
+          
+          
+          <span class="ag-comment-score">141 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c50" title="Direct link to reply #c50">#c50</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c50" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Notice John Lakos also has <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4384r0.pdf">P4384R0</a> (“An Open Letter to the Creator of C++”) and <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4385r0.pdf">P4385R0</a> (“Hearing Each Other's Needs in WG21”) in the exact same 2026-12 mailing. The December mailing is basically the Federalist and Anti-Federalist Papers of C++ architecture.</p></div>
+      </article>
+      <article class="ag-comment" id="c51" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/fiber_migration_hazard</span>
+          <span class="ag-chip ag-chip-wg21">Low-Latency / Runtime</span>
+          
+          <span class="ag-comment-score">163 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c51" title="Direct link to reply #c51">#c51</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c51" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>I read both <a href="https://isocpp.org/files/papers/P4199R1.pdf">P4199R1</a> and the underlying Track 3/4 papers (<a href="https://isocpp.org/files/papers/P4506R0.pdf">P4506R0</a>, <a href="https://isocpp.org/files/papers/P4509R0.pdf">P4509R0</a>, <a href="https://isocpp.org/files/papers/P4172R2.pdf">P4172R2</a>) back to back, and there is a deep architectural self-contradiction right across the seam between Track 1/3's critique of global/ambient hooks and Track 3/4's replacement mechanism that WG21 members should pause on.</p>
+                  <p>In Track 1 (<a href="https://isocpp.org/files/papers/P4510R0.pdf">P4510R0</a>) and Track 3 (<a href="https://isocpp.org/files/papers/P4509R0.pdf">P4509R0</a>), the suite rightly hammers BDE-style ambient global/default state (<code>bslma::Default</code>, replaceable global <code>::handle_contract_violation</code>) because when you compose independent libraries across <code>.so</code> / DLL boundaries, ambient state creates invisible action-at-a-distance coupling that static types cannot see. Then turn two pages to Track 3's <a href="https://isocpp.org/files/papers/P4506R0.pdf">P4506R0</a> and Track 2's <a href="https://isocpp.org/files/papers/P4045R0.pdf">P4045R0</a>:</p>
+                  <blockquote><p>P4506R0 evaluates <code>get_current_frame_allocator()</code>, <code>set_current_frame_allocator()</code>, and <code>frame_allocator_guard</code> in <code>&lt;memory_resource&gt;</code> to supply a <code>std::pmr::memory_resource*</code> at call time while preserving uniform coroutine signatures.</p></blockquote>
+                  <p>Look at what happens the moment you combine TLS-backed <code>frame_allocator_guard</code> with Track 4's own <code>ContextAwaitable</code> protocol across a suspension point or an M:N work-stealing / user-space fiber runtime (<a href="https://github.com/facebook/folly">Folly</a> fibers, Seastar, Boost.Fiber, or Win32 fibers where <code>FlsAlloc</code> follows the fiber but POSIX TLS follows the kernel <code>pthread</code>):</p>
+<pre><code>pmr::monotonic_buffer_resource arena(64 * 1024);
+{
+    pmr::frame_allocator_guard g(&amp;arena); // sets OS-thread TLS pointer
+    auto t = handle_session(sock);        // outer frame uses &amp;arena
+    // If handle_session suspends immediately (initial_suspend = suspend_always)
+    // and starts later on an executor worker, TLS on that worker is NOT &amp;arena!
+}
+// Even if await_suspend re-installs ctx.frame_allocator into TLS before resume(),
+// ANY synchronous callback inside child_coro() that spawns an unrelated detached
+// coroutine on the same OS thread silently steals handle_session's scoped arena!</code></pre>
+                  <p>That is the exact re-entrancy trap <code>bslma::Default::setDefaultAllocator</code> suffered in 2004, resurrected inside <code>thread_local</code>! Track 4's <code>ContextAwaitable</code> has to actively re-bind TLS on every <code>resume()</code> hop so nested <code>co_await child()</code> calls see the parent's <code>await_context</code> allocator during <code>promise_type::operator new</code>. The moment <code>child()</code> synchronously invokes third-party library code (say, logging, telemetry, or a BDE callback bridge from <a href="https://isocpp.org/files/papers/P4435R0.pdf">P4435R0</a>) that launches a background <code>task&lt;void&gt;</code> whose lifetime outlives the request arena, that background coroutine's <code>operator new</code> reads the ambient TLS pointer and allocates its long-lived frame inside a short-lived request <code>monotonic_buffer_resource</code>. Boom: use-after-free when the request finishes.</p>
+                  <p><code>std::allocator_arg_t</code> is ugly parameter pollution, no argument. Saying TLS <code>set_current_frame_allocator()</code> gives you clean signatures for free hides the real trade-off: you traded lexical signature pollution for dynamic-extent allocator capture across every synchronous call boundary.</p>
+                  <p class="edit">Edit: Yes, P4506R0 §5 acknowledges “synchronous windows” and suspension guards inside its own 40KB text - my point is that P4199R1 pitches TLS propagation to National Bodies as a clean drop-in win over BDE rules when it literally is <code>bslma::Default</code> scoped to a thread/resumption tick.</p></div>
+      </article>
+      <article class="ag-comment" id="c52" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/senior_allocator_guy</span>
+          
+          
+          <span class="ag-comment-score">88 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c52" title="Direct link to reply #c52">#c52</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c52" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hold up - comparing <code>set_current_frame_allocator()</code> to <code>bslma::Default</code> misses two critical differences in <a href="https://isocpp.org/files/papers/P4506R0.pdf">P4506R0</a> and <a href="https://isocpp.org/files/papers/P4172R2.pdf">P4172R2</a>:</p>
+                        <p>1. <code>bslma::Default</code> was a process-wide atomic global (<code>setDefaultAllocatorRaw</code>) that affected <em>every</em> <code>bsl::vector</code> and <code>bsl::string</code> heap allocation until someone remembered to reset it. <code>current_frame_allocator</code> is strictly read by coroutine <code>promise_type::operator new</code> during the ~5 nanoseconds between entering the ramp function and reaching <code>initial_suspend</code>.</p>
+                        <p>2. In a lazy <code>task&lt;T&gt;</code> (<code>initial_suspend() == suspend_always</code>), the ramp function executes <em>zero user body code</em> before suspending! So when <code>co_await child()</code> runs: the parent's <code>await_transform</code> sets TLS right before calling <code>child()</code>, <code>child()</code>'s ramp allocates its frame and immediately suspends, and the guard restores TLS before <code>child()</code>'s body ever runs a single line of logging or third-party callback code.</p></div>
+      </article>
+      <article class="ag-comment" id="c53" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/fiber_migration_hazard</span>
+          <span class="ag-chip ag-chip-wg21">Low-Latency / Runtime</span>
+          
+          <span class="ag-comment-score">94 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c53" title="Direct link to reply #c53">#c53</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c53" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Look closely at step 2 of what you just wrote: in C++20 evaluation order, the expression <code>co_await child(make_arg())</code> evaluates <code>child(make_arg())</code> <strong>before</strong> <code>await_transform</code> is ever invoked! Look at <code>[expr.await]</code>:</p>
+<pre><code>// What you wrote:
+co_await child(expensive_sync_helper());
+
+// What C++20 actually executes:
+auto __tmp = child(expensive_sync_helper()); // 1. Ramp + operator new runs HERE!
+auto&amp;&amp; __awaiter = promise.await_transform(std::move(__tmp)); // 2. TOO LATE!</code></pre>
+                              <p><code>await_transform</code> cannot set TLS for <code>child()</code>'s <code>operator new</code> because <code>child()</code> has already been called and its coroutine frame is already allocated before <code>await_transform</code> sees the returned <code>task</code>! That means TLS has to stay set across the <em>entire</em> active resumption slice of the parent coroutine body (<code>resume()</code> through the next <code>suspend</code>), which puts <code>expensive_sync_helper()</code> - and every synchronous third-party callback the parent calls while awake - squarely inside the live TLS arena window.</p></div>
+      </article>
+      <article class="ag-comment" id="c54" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/senior_allocator_guy</span>
+          
+          
+          <span class="ag-comment-score">119 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c54" title="Direct link to reply #c54">#c54</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c54" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>...Okay, touché on <code>[expr.await]</code> sequencing. <code>child()</code>'s ramp definitely runs before the parent's <code>await_transform</code>, so the executor/trampoline has to hold <code>frame_allocator_guard</code> across the active resumption turn, and a detached <code>co_spawn</code> inside synchronous helper code has to explicitly reset or override the frame allocator at its launch boundary (<code>co_spawn(ex, ...)</code>).</p>
+                                    <p>I still take “<code>co_spawn</code> resets/binds its own root allocator” ten times out of ten over threading <code>std::allocator_arg_t, Alloc</code> into 4,000 interface functions, because detached spawns go through an explicit launch API anyway (<code>counting_scope::spawn</code> or <code>capy::run_async</code>). You're right though that calling an eager coroutine directly without going through a launch API during an active turn would inherit the caller's TLS resource unless that eager coroutine opts out in its own <code>promise_type::operator new</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c55" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/nanosecond_book_builder</span>
+          <span class="ag-chip ag-chip-wg21">HFT / Market Data</span>
+          
+          <span class="ag-comment-score">52 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c55" title="Direct link to reply #c55">#c55</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c55" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Also notice the subtle OS asymmetry in P4199R1's summary of <a href="https://isocpp.org/files/papers/P4506R0.pdf">P4506R0</a>: on Windows <code>/MD</code> it uses <code>FlsAlloc</code> (which is fiber-local, so <code>SwitchToFiber</code> swaps it automatically), whereas on Unix (<code>libstdc++</code> prototype) it uses out-of-line <code>thread_local</code> (which is pinned to the kernel thread, plus GCC <code>-mno-tls-direct-seg-refs</code> / <code>__tls_get_addr</code> across <code>.so</code> boundaries if anyone ever forgets <code>-ftls-model=initial-exec</code>). Still only ~2-4ns per out-of-line call vs a heap <code>malloc</code>, which for us is huge, as long as nobody mixes stackful <code>ucontext</code> fibers with C++20 stackless coroutines on Linux.</p></div>
+      </article>
+      <article class="ag-comment" id="c56" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/enterprise_abi_maintainer</span>
+          
+          
+          <span class="ag-comment-score">-47 points†</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c56" title="Direct link to reply #c56">#c56</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c56" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Unpopular reality check for this sub: <code>std::pmr</code> exists in C++17 <em>because</em> BDE proved polymorphic allocators without template-type explosion work at 100M-LOC scale, and <code>bslma</code> cross-arena copy-on-move stops subtle lifetime corruption when objects escape a local <code>monotonic_buffer_resource</code> into a longer-lived container. People dunking on Track 3's BDE history have never debugged a dangling arena pointer in a 400-team monorepo at 3 AM.</p></div>
+      </article>
+      <article class="ag-comment" id="c57" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/pmr_monotonic_enjoyer</span>
+          <span class="ag-chip ag-chip-wg21">Finance / C++20</span>
+          
+          <span class="ag-comment-score">94 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c57" title="Direct link to reply #c57">#c57</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c57" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Not sure why you're at -47 when <a href="https://isocpp.org/files/papers/P4509R0.pdf">P4509R0</a> itself praises <code>std::pmr::memory_resource</code> and builds <code>boost::json::storage_ptr</code> and <code>P4506R0</code> right on top of it! The complaint in <a href="https://isocpp.org/files/papers/P4420R0.pdf">P4420R0</a> isn't “<code>pmr</code> is bad” - it's letting <code>pmr::polymorphic_allocator</code>'s non-propagating move semantics veto trivial relocation and infect <code>std::execution::task</code> and <code>noexcept</code> narrow contracts for everybody else who doesn't use <code>pmr</code> containers.</p></div>
+      </article>
+      <article class="ag-comment" id="c58" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/io_uring_completion_reaper</span>
+          <span class="ag-chip ag-chip-wg21">Networking / Linux</span>
+          
+          <span class="ag-comment-score">198 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c58" title="Direct link to reply #c58">#c58</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c58" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Whatever happens to the C++26 DIS ballot, if EWG and CWG ignore <a href="https://isocpp.org/files/papers/P4126R2.pdf">P4126R2</a> (“Consuming Awaitables Without a Coroutine Frame”) in Track 4 for C++29, they are leaving real performance on the floor. Look at the problem statement:</p>
+      <blockquote><p>Awaitable I/O reactors resume a <code>std::coroutine_handle&lt;&gt;</code> on completion, so callbacks and <code>std::execution</code> senders must heap-allocate a helper coroutine frame or hardcode compiler offsets. P4126R2 describes an opaque <code>std::frame_cb</code> base class that lets a caller-declared object synthesize a <code>std::coroutine_handle&lt;&gt;</code> in inline storage. Compile-time binding through <code>std::frame_cb_target</code> keeps calling conventions, pointer signing, and pre-frame tail-call storage under compiler control.</p></blockquote>
+      <p>Right now, if you build an <code>io_uring</code> or IOCP reactor whose <code>user_data</code> completion token is a <code>coroutine_handle&lt;&gt;</code> (or if you try to consume a coroutine library's awaitable from a zero-allocation sender operation state), you either eat a mandatory dummy coroutine heap allocation when HALO fails across TUs, or you commit UB by forging a fake <code>{resume_fn, destroy_fn}</code> two-pointer ABI struct (<a href="https://godbolt.org">everyone has written that cursed 16-byte struct on Godbolt</a> and watched it explode under Apple arm64e pointer authentication (<code>ptrauth</code>) or Clang pre-frame tail-call ABI).</p>
+      <p>Having Morgenstern, Voutilainen, and Stasiowski on P4126R2 with a working <code>libstdc++</code> / compiler builtin prototype (<code>std::frame_cb</code>) is legitimately exciting. It bridges sender operation states to <code>coroutine_handle&lt;&gt;</code> reactors in inline storage with zero UB.</p></div>
+      </article>
+      <article class="ag-comment" id="c59" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/arm64e_pac_survivor</span>
+          <span class="ag-chip ag-chip-wg21">macOS / iOS Kernel</span>
+          
+          <span class="ag-comment-score">116 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c59" title="Direct link to reply #c59">#c59</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c59" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>100% this on <code>arm64e</code> PAC. We caught a production crash last year where a clever networking library forged a fake coroutine frame <code>{&amp;thunk_resume, &amp;thunk_destroy}</code> in C++20 so callbacks and coroutines could share a single 8-byte reactor slot. Worked great on x86_64 Linux, instantaneously tripped a pointer-authentication fault on Apple Silicon under <code>-arch arm64e</code> because Clang signs the resume function pointer inside real coroutine frames with a discriminator tied to the frame address! Only a compiler-blessed <code>std::frame_cb</code> can sign that pointer legally.</p></div>
+      </article>
+      <article class="ag-comment" id="c60" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/btree_wal_flusher</span>
+          <span class="ag-chip ag-chip-wg21">Storage Engines</span>
+          
+          <span class="ag-comment-score">87 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c60" title="Direct link to reply #c60">#c60</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c60" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Agreed on <code>std::frame_cb</code> in P4126R2, though I have one pushback on <a href="https://isocpp.org/files/papers/P4513R0.pdf">P4513R0</a> (“One Continuation Handle at the Reactor Boundary”) right next to it in Track 4:</p>
+                  <blockquote><p>Host completion queues erase pending continuations to an opaque token, forcing networking stacks to choose between coroutine handles and receivers at the reactor boundary.</p></blockquote>
+                  <p>In storage and high-packet-rate networking on modern Linux (<code>io_uring</code> <code>IORING_OP_RECV_MULTISHOT</code> with provided buffer rings, or <code>IORING_OP_ACCEPT_MULTISHOT</code>), a <em>single</em> SQE submission produces <em>dozens</em> of CQE completions (<code>IORING_CQE_F_MORE</code>) carrying buffer IDs and byte lengths! A raw <code>std::coroutine_handle&lt;&gt;</code> has signature <code>void()</code>, so it is strictly a one-shot, zero-argument resumption token.</p>
+                  <p>To use <code>coroutine_handle&lt;&gt;</code> at the <code>io_uring</code> CQE boundary, your reactor <em>still</em> has to point <code>cqe-&gt;user_data</code> at an intermediate per-operation state struct that stores <code>res</code> / <code>flags</code> / <code>bid</code> first and only then invokes <code>handle.resume()</code> (or re-arms for the next multishot CQE). Once you already have that intermediate reactor-op struct in <code>user_data</code> anyway, the difference between storing a <code>{vtable_or_fn_ptr, op_state*}</code> vs a <code>coroutine_handle&lt;&gt;</code> inside that struct is 8 bytes, not an extra heap allocation - unless you naively erase the sender across a TU boundary without pre-sizing the op slot.</p></div>
+      </article>
+      <article class="ag-comment" id="c61" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/io_uring_completion_reaper</span>
+          <span class="ag-chip ag-chip-wg21">Networking / Linux</span>
+          
+          <span class="ag-comment-score">74 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c61" title="Direct link to reply #c61">#c61</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c61" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Look at why P4513R0 specifically specifies “compiled across translation units” though! If your socket implementation (<code>corosio::tcp_socket::read_some</code>) is separately compiled in a <code>.cpp</code> file (not a giant header-only Boost.Asio template monster), <code>read_some</code> cannot know the size of an arbitrary caller's templated <code>Receiver</code> operation state at compile time! With a receiver, crossing a <code>.cpp</code> TU boundary forces type-erasing the receiver (which overflows SBO as soon as the downstream sender chain captures state). With <code>coroutine_handle&lt;&gt;</code> + <code>std::frame_cb</code>, the reactor's fixed-size op slot only ever stores a single pointer-sized handle while the caller's arbitrary state lives in the caller's frame or inline <code>frame_cb</code> object.</p></div>
+      </article>
+      <article class="ag-comment" id="c62" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/btree_wal_flusher</span>
+          <span class="ag-chip ag-chip-wg21">Storage Engines</span>
+          
+          <span class="ag-comment-score">61 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c62" title="Direct link to reply #c62">#c62</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c62" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Ah, separately compiled <code>.cpp</code> socket methods without SBO overflow - fair, that actually makes total sense! Because in a receiver bridge over a separately compiled reactor you can still store a single <code>{void(*complete)(void*, int res, uint32_t flags), void* self}</code> pair in the reactor op slot (16 bytes vs 8 bytes, zero SBO overflow), <em>except</em> you lose symmetric transfer (<code>await_suspend</code> returning <code>coroutine_handle&lt;&gt;</code>) when the caller actually is a coroutine. <code>std::frame_cb</code> gives symmetric tail-call transfer to coroutines and zero-alloc inline callback to senders through the same 8-byte slot. Clean.</p></div>
+      </article>
+      <article class="ag-comment" id="c63" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_compile_timer</span>
+          <span class="ag-chip ag-chip-wg21">TMP / Build Perf</span>
+          
+          <span class="ag-comment-score">109 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c63" title="Direct link to reply #c63">#c63</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c63" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Speaking of header-only template monsters: as someone whose team spends 42% of our CI wall-clock time instantiating <a href="https://github.com/chriskohlhoff/asio">Boost.Asio</a> + Boost.Beast completion-token Universal Async Model templates across 300 TUs, seeing the author of Boost.Beast pivot to separately compiled coroutine-only sockets in <a href="https://github.com/cppalliance/corosio">Boost.Corosio</a> (<a href="https://isocpp.org/files/papers/P4240R0.pdf">P4240R0</a>) and then bridge <code>std::execution</code> on top via <code>frame_cb</code> in a single header is the ultimate redemption arc.</p>
+            <p>Has anyone benchmarked TU compile-time ratios between Asio <code>async_read_some(use_awaitable)</code> and Corosio + Capy yet? Because if separately compiled <code>work_node</code> + <code>ContextAwaitable</code> cuts networking TU compile times by 4-5x while still interoperating with <code>std::execution::bulk</code> compute graphs, Track 4 wins on build-farm bills alone.</p></div>
+      </article>
+      <article class="ag-comment" id="c64" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/former_boost_contributor_88</span>
+          
+          
+          <span class="ag-comment-score">66 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c64" title="Direct link to reply #c64">#c64</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c64" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>We pulled <a href="https://github.com/cppalliance/capy">cppalliance/capy</a> and <a href="https://github.com/cppalliance/corosio">cppalliance/corosio</a> into a side-branch microservice prototype last month after that <a href="https://news.ycombinator.com/item?id=50712143">HN thread</a>. Compile time per socket TU dropped from ~6.8s (Asio + Beast TLS) to ~1.1s on Clang 19 because the reactor, epoll/IOCP backend, and OpenSSL stream state live in compiled <code>.cpp</code> files instead of re-instantiating <code>asio::detail::reactive_socket_recv_op</code> in every translation unit.</p></div>
+      </article>
+      <article class="ag-comment" id="c65" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ship_cpp26_already</span>
+          
+          
+          <span class="ag-comment-score">58 points†</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c65" title="Direct link to reply #c65">#c65</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c65" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Genuine question: if National Bodies listen to P4199R1 and vote Disapprove a <em>second</em> time on the C++26 DIS, doesn't that delay Static Reflection (<code>P2996</code>), <code>std::linalg</code>, <code>std::simd</code>, Contracts, AND <code>std::execution</code> into 2027 or risk ISO cancelling C++26 outright? At some point perfectionism becomes sabotage of everyone else's finished work.</p></div>
+      </article>
+      <article class="ag-comment" id="c66" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/reflection_waiting_room</span>
+          
+          
+          <span class="ag-comment-score">139 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c66" title="Direct link to reply #c66">#c66</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c66" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>You have the hostage situation completely backwards! Static Reflection (<code>P2996</code>), Library Hardening, <code>std::simd</code>, and core <code>std::execution</code> had <strong>zero</strong> DIS-blocking National Body objections. Literally the only reason C++26 failed its October DIS ballot - breaking an unbroken streak of unanimous approvals across C++11, C++14, C++17, C++20, and C++23 - is that EWG refused to put Contracts in a TS (<a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4465r0.pdf">Bjarne's P4465R0</a> “The DIS Failed - Now what?” and <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4476r0.pdf">Vandevoorde/McKenney/Orr/Stroustrup/Wong's P4476R0</a> both say this plainly).</p>
+            <p>Blaming the NBs who point out 7 normative defects in a 48-hour Búzios rewrite instead of the people stapling an unimplemented feature onto Reflection's release train is wild.</p></div>
+      </article>
+      <article class="ag-comment" id="c67" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ship_cpp26_already</span>
+          
+          
+          <span class="ag-comment-score">-18 points†</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c67" title="Direct link to reply #c67">#c67</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c67" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>“Put it in a TS” is WG21 code for “take it behind the barn and shoot it like Networking TS and Concepts TS.” SG21 worked for five years in public and won every plenary poll!</p></div>
+      </article>
+      <article class="ag-comment" id="c68" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/c_purist_1989</span>
+          
+          
+          <span class="ag-comment-score">72 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c68" title="Direct link to reply #c68">#c68</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c68" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>If a feature dies when users are allowed to test it voluntarily in a TS before every compiler on Earth is legally forced to carry its ABI until the heat death of the universe, maybe the feature wasn't ready?</p></div>
+      </article>
+      <article class="ag-comment" id="c69" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">[removed]</span>
+          
+          
+          <span class="ag-comment-score">-29 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c69" title="Direct link to reply #c69">#c69</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c69" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>[removed by moderator]</p></div>
+      </article>
+      <article class="ag-comment" id="c70" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/not_on_the_committee</span>
+          
+          
+          <span class="ag-comment-score">24 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c70" title="Direct link to reply #c70">#c70</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c70" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Locking this branch. Re-litigating who “sabotaged” Búzios by name-calling SG21 or NB delegates violates Rule 2.</p></div>
+      </article>
+      <article class="ag-comment" id="c71" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/clang_frontend_triage</span>
+          <span class="ag-chip ag-chip-wg21">LLVM / Frontend</span>
+          
+          <span class="ag-comment-score">132 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c71" title="Direct link to reply #c71">#c71</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c71" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Compiler engineer perspective on two quieter papers in Track 1 - <a href="https://isocpp.org/files/papers/P4130R1.pdf">P4130R1</a> and <a href="https://isocpp.org/files/papers/P4517R0.pdf">P4517R0</a>:</p>
+      <blockquote><p>Parallel WG21 tracks and heavy mailings strain compiler bandwidth and narrow review time for domestic advisory mirror committees that advise sovereign National Bodies.</p></blockquote>
+      <p>People outside compiler teams seriously underestimate how thin frontend/libstdc++/libc++/MSVC STL implementation bandwidth is right now. In the same cycle we are implementing Static Reflection (<code>P2996</code>), <code>std::execution</code> (<code>P2300</code>), <code>pack indexing</code>, <code>expansion statements</code>, <code>constexpr</code> exceptions/placement-new, AND trying to stabilize C++20 modules bugs that still bite users daily. Every time EWG waves a large feature through without two independent shipping prototypes and real user field-testing (<a href="https://isocpp.org/files/papers/P4517R0.pdf">P4517R0</a>'s toolchain capacity comparisons), we discover the grammar/ODR interaction bugs two years <em>after</em> ISO freezes the text.</p>
+      <p>One caveat on P4199R1's summary of P4517R0 though: calling pre-freeze Q&amp;A appendices and toolchain capacity tables “voluntary WG21 practices” means the exact high-velocity proposals that need them most will politely decline to write them unless EWG chairs or National Bodies treat missing implementation evidence as an automatic ballot hold.</p></div>
+      </article>
+      <article class="ag-comment" id="c72" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/jtc1_directive_nerd</span>
+          <span class="ag-chip ag-chip-wg21">ISO / SC 22</span>
+          
+          <span class="ag-comment-score">67 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c72" title="Direct link to reply #c72">#c72</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c72" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>That's why P4517R0 pairs with <a href="https://isocpp.org/files/papers/P4519R0.pdf">P4519R0</a> §3.4 (“Standing Guidance Promises Culture Change Only When Sovereign Ballots Enforce It”). Under ISO rules, a working group cannot legally bind sovereign National Bodies, and nobody needs plenary permission to attach a Voluntary Stability Appendix to their own paper tomorrow morning - if three NB mirror panels announce “we vote Disapprove on major features without two independent compiler prototypes,” the voluntary appendix stops being optional overnight.</p></div>
+      </article>
+      <article class="ag-comment" id="c73" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/clang_frontend_triage</span>
+          <span class="ag-chip ag-chip-wg21">LLVM / Frontend</span>
+          
+          <span class="ag-comment-score">54 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c73" title="Direct link to reply #c73">#c73</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c73" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Honestly, TC39 Stage 3/Stage 4 rules (two independent shipping implementations + test262 conformance suite before final advancement) saved JavaScript from itself ten years ago. Watching WG21 argue over whether <em>one</em> partial experimental branch counts as “implementation experience” for a core grammar feature is painful.</p></div>
+      </article>
+      <article class="ag-comment" id="c74" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/modules_still_broken</span>
+          
+          
+          <span class="ag-comment-score">83 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c74" title="Direct link to reply #c74">#c74</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c74" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><em>cries in C++20 <code>import std;</code> ICEing on PCH mix in 2026</em></p></div>
+      </article>
+      <article class="ag-comment" id="c75" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/turbo_llama_9000</span>
+          
+          
+          <span class="ag-comment-score">154 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c75" title="Direct link to reply #c75">#c75</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c75" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><blockquote><p>Readers gain a clear reference on lawful Approve, Disapprove, and Abstain votes, SC 22 safeguards, and the illustrated guide <em>WG21, In Pictures</em>.</p></blockquote>
+      <p>Hold everything. The summary of <a href="https://isocpp.org/files/papers/P4200R0.pdf">P4200R0</a> just casually slips “and the illustrated guide <em>WG21, In Pictures</em>” into the end of a sentence about defense procurement treaties like that's a normal clause in an ISO paper. I clicked the PDF expecting a UML flowchart and got a 24-page storybook with watercolor crowns and handbells.</p></div>
+      </article>
+      <article class="ag-comment" id="c76" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_a_lurker_cpp</span>
+          
+          
+          <span class="ag-comment-score">91 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c76" title="Direct link to reply #c76">#c76</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c76" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Say what you will, 90% of C++ devs on Reddit had no idea WG21 straw polls aren't ISO votes until October, and now I will never forget the difference between the open workshop and the sovereign council of crowns.</p></div>
+      </article>
+      <article class="ag-comment" id="c77" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/coro_frame_elider</span>
+          
+          
+          <span class="ag-comment-score">46 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c77" title="Direct link to reply #c77">#c77</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c77" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Next mailing: <em><code>promise_type::operator new</code>, A Pop-Up Book for LEWG</em>.</p></div>
+      </article>
+      <article class="ag-comment" id="c78" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/structured_teardown</span>
+          <span class="ag-chip ag-chip-wg21">Async Systems</span>
+          
+          <span class="ag-comment-score">89 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c78" title="Direct link to reply #c78">#c78</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c78" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Has anyone dug into the ABI/evolution implications of Track 4's <code>ContextAwaitable</code> (<a href="https://isocpp.org/files/papers/P4003R4.pdf">P4003R4</a> / <a href="https://isocpp.org/files/papers/P4172R2.pdf">P4172R2</a>) vs <code>std::execution</code> environments? Look at how P4199R1 summarizes P4003R4:</p>
+      <blockquote><p>P4003R4 specifies the <code>ContextAwaitable</code> protocol to forward an <code>await_context</code> bundle of executor, <code>std::stop_token</code>, and frame allocator across <code>co_await</code> for composable <code>task&lt;T&gt;</code> types.</p></blockquote>
+      <p>Here is the genuine engineering tension between <code>await_context</code> and <code>std::execution::get_env</code>: <code>std::execution</code> uses open tag-invoke / member query customization points (<code>get_scheduler</code>, <code>get_allocator</code>, <code>get_stop_token</code>, plus domain-specific queries like <code>db_transaction</code> or <code>tracing_span</code>), which caused the return-type/template-bloat problem <a href="https://isocpp.org/files/papers/P4089R2.pdf">P4089R2</a> criticizes when erased across <code>task&lt;T, Environment&gt;</code>.</p>
+      <p>Conversely, if <code>await_context</code> fixes a borrowed bundle of <code>{executor_ref, stop_token, memory_resource*}</code> across compiled header boundaries, what happens in C++32 when two libraries want to forward a fourth ambient item (say, a distributed OpenTelemetry trace context or priority deadline) without recompiling intermediate <code>task&lt;T&gt;</code> frames? Does <code>await_context</code> carry a type-erased query chain pointer alongside the three fixed slots, or is it strictly closed to those three?</p></div>
+      </article>
+      <article class="ag-comment" id="c79" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/api_ergonomics_hawk</span>
+          <span class="ag-chip ag-chip-wg21">Library Design</span>
+          
+          <span class="ag-comment-score">62 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c79" title="Direct link to reply #c79">#c79</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c79" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Checked <a href="https://isocpp.org/files/papers/P4089R2.pdf">P4089R2</a> and <a href="https://isocpp.org/files/papers/P4172R2.pdf">P4172R2</a> on exactly that! In P4089R2's compiling example (<code>db_task</code> composing with <code>result_task</code>), <code>await_context</code> has a lightweight extensible context/userdata chain (similar to Go's immutable <code>context.Context</code> linked parent pointers on the stack of suspended frames, which costs zero heap allocations because parent coroutine frames outlive their awaited children in structured concurrency!). Because the parent frame stays suspended while the child runs, a borrowed pointer back up the <code>coro_chain</code> gives O(depth) lookup for rare things like OpenTelemetry spans while keeping executor, <code>stop_token</code> (<code>std::inplace_stop_token</code>), and <code>memory_resource*</code> as direct registers/fields.</p></div>
+      </article>
+      <article class="ag-comment" id="c80" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/structured_teardown</span>
+          <span class="ag-chip ag-chip-wg21">Async Systems</span>
+          
+          <span class="ag-comment-score">48 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c80" title="Direct link to reply #c80">#c80</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c80" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait - walking parent coroutine frames as an intrusive stack-allocated <code>context.Context</code> linked list because structured <code>co_await</code> guarantees parent-outlives-child lifetime? Okay, that is actually pretty slick. No template-parameter viral infection on <code>task&lt;T&gt;</code> and zero heap allocation for the context node.</p></div>
+      </article>
+      <article class="ag-comment" id="c81" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/polyglot_socket_monkey</span>
+          
+          
+          <span class="ag-comment-score">74 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c81" title="Direct link to reply #c81">#c81</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c81" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Curious which 14 peer languages <a href="https://isocpp.org/files/papers/P4045R0.pdf">P4045R0</a> (“Fourteen Languages, One Task Shape”) tested for length-prefixed socket reads. Obviously Rust (<code>Future</code>), C# (<code>Task&lt;T&gt;</code> / <code>ValueTask&lt;T&gt;</code>), Python (<code>Coroutine</code>), JS/TS (<code>Promise</code>), Go (colorless goroutines), Kotlin (<code>suspend</code>), Swift (<code>async throws</code>), Zig... what are the other six?</p></div>
+      </article>
+      <article class="ag-comment" id="c82" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/open_std_archaeologist</span>
+          
+          
+          <span class="ag-comment-score">59 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c82" title="Direct link to reply #c82">#c82</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c82" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Java (Project Loom virtual threads), Erlang/Elixir, OCaml 5 (Eio algebraic effects), Scala (Cats Effect / ZIO), Dart, and F# (<code>async {}</code>). Actually a super fair cross-section because Scala ZIO / Cats Effect is the closest thing in the wild to C++26's typed value/error/cancel three-channel <code>std::execution</code> model, and even ZIO gives you uniform <code>ZIO[R, E, A]</code> monadic <code>for</code>-comprehensions without <code>promise_type::operator new</code> vs <code>connect()</code> split-brain.</p></div>
+      </article>
+      <article class="ag-comment" id="c83" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/monad_burrito_chef</span>
+          
+          
+          <span class="ag-comment-score">43 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c83" title="Direct link to reply #c83">#c83</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c83" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>And notice <code>ValueTask&lt;T&gt;</code> + <code>IValueTaskSource</code> in .NET! C# solved zero-alloc async socket reads in 2018 by pooling reusable state-machine/completion objects behind an opaque token interface - which is remarkably close in spirit to Corosio's pre-sized reactor op slots + <code>std::frame_cb</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c84" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/can_we_get_networking_pls</span>
+          
+          
+          <span class="ag-comment-score">115 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c84" title="Direct link to reply #c84">#c84</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c84" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>2005: “Boost.Asio will be in C++0x TR2!”<br>
+      2017: “Networking TS is practically done for C++20!”<br>
+      2021: “Wait, stop everything, <code>std::execution</code> has to replace Networking TS first!”<br>
+      2026: “Actually leave sockets out of <code>std::</code> forever and standardize <code>std::frame_cb</code> for C++29!”<br>
+      At least Track 4 admits I'll retire before <code>#include &lt;socket&gt;</code> exists.</p></div>
+      </article>
+      <article class="ag-comment" id="c85" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/senior_c_socket_greybeard</span>
+          
+          
+          <span class="ag-comment-score">64 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c85" title="Direct link to reply #c85">#c85</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c85" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><code>#include &lt;sys/socket.h&gt;</code> has been rock solid since 4.2BSD in 1983 and hasn't failed a single DIS ballot. Skill issue.</p></div>
+      </article>
+      <article class="ag-comment" id="c86" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/iocp_completion_port</span>
+          
+          
+          <span class="ag-comment-score">38 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c86" title="Direct link to reply #c86">#c86</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c86" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Cool, let me just <code>#include &lt;sys/socket.h&gt;</code> on Windows IOCP without <code>WSAStartup</code> and <code>WSARecv</code> Readiness-vs-Completion impedance mismatch.</p></div>
+      </article>
+      <article class="ag-comment" id="c87" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/recruiter_brain_cpp26</span>
+          
+          
+          <span class="ag-comment-score">29 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c87" title="Direct link to reply #c87">#c87</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c87" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Job postings in January 2027: “Required: 5+ years production experience in C++26 <code>pre&lt;std::contracts::enforced&gt;</code> severability schedules and SC 22 Clause 2.6.3 treaty arbitration.”</p></div>
+      </article>
+      <article class="ag-comment" id="c88" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ub_enjoyer_69</span>
+          
+          
+          <span class="ag-comment-score">21 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c88" title="Direct link to reply #c88">#c88</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c88" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Best I can do is 12 years of C++14 and an unresolved <code>boost::asio::strand</code> lifetime bug from 2019.</p></div>
+      </article>
+      <article class="ag-comment" id="c89" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/calendar_confused_dev</span>
+          
+          
+          <span class="ag-comment-score">44 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c89" title="Direct link to reply #c89">#c89</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c89" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Can someone who actually understands the ISO calendar explain what happens next? I saw <code>N5067</code> (“December 2026 virtual plenary calling notice”) and <code>N5070</code> working draft in the same mailing. When does the second C++26 DIS ballot open and close?</p></div>
+      </article>
+      <article class="ag-comment" id="c90" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/eu_mirror_delegate</span>
+          
+          
+          <span class="ag-comment-score">68 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c90" title="Direct link to reply #c90">#c90</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c90" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Under ISO/IEC Directives Part 1 Clause 2.6.4, when a first DIS fails (like October's C++26 DIS did), the committee can submit a revised DIS for a shorter 8-week (two-month) second DIS ballot at SC 22. Búzios approved the revised text (<a href="https://isocpp.org/files/papers/P4451R2.pdf">P4451R2</a> for Contracts, <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4453r1.html">P4453R1</a> for sender/task allocators, <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4466r2.html">P4466R2</a> for reflection <code>using</code>-declarators) to go into that second DIS.</p>
+            <p>Domestic mirror committees meet in January/February 2027 to instruct their National Bodies how to vote on DIS-2. That is why P4199R1 dropped in the December mailing: it is timed directly for the January national mirror-panel meetings.</p></div>
+      </article>
+      <article class="ag-comment" id="c91" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/calendar_confused_dev</span>
+          
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c91" title="Direct link to reply #c91">#c91</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c91" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Got it - thank you! And if DIS-2 passes, C++26 goes straight to FDIS / publication in 2027; if DIS-2 <em>also</em> fails, WG21 has to either strip the contested subclauses (<a href="https://isocpp.org/files/papers/P4519R0.pdf">P4519R0</a>'s severability tables) or ask JTC 1 for the single 12-month limit-date extension. Grabbing extra popcorn for February.</p></div>
+      </article>
+      <article class="ag-comment" id="c92" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/middle_end_plumber</span>
+          <span class="ag-chip ag-chip-wg21">Compiler Dev</span>
+          
+          <span class="ag-comment-score">61 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c92" title="Direct link to reply #c92">#c92</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c92" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Came back after reading <a href="https://isocpp.org/files/papers/P4184R0.pdf">P4184R0</a> in full alongside <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4483r0.pdf">Jason Merrill's P4483R0</a> (“The Contracts Discourse, and What Now?”) from the same mailing. One detail I missed on first pass: P4184R0's matrix comparing Uniform Whole-Program Builds vs Composed Multi-Library Programs actually concedes that P2900R14 made internal sense <em>inside a single-binary monorepo</em> where one build engineer controls every TU's <code>-fcontracts-*</code> flags and links one global violation handler.</p>
+      <p>The entire fracture happens when Linux distros, Conan/vcpkg prebuilt <code>.so</code>s, or vendor SDKs link TUs compiled by mutually unaware organizations. Framing it as an architectural mismatch between single-estate builds and multi-vendor shared libraries rather than “SG21 forgot how C++ works” makes it way easier to see how smart people talked past each other for five years.</p></div>
+      </article>
+      <article class="ag-comment" id="c93" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/distro_packager_rpm</span>
+          <span class="ag-chip ag-chip-wg21">Linux Distro / ABI</span>
+          
+          <span class="ag-comment-score">47 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c93" title="Direct link to reply #c93">#c93</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c93" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Thank you! Try packaging 4,200 C++ shared libraries in Fedora or Debian when <code>libfoo.so</code> assumes throwing <code>observe</code> contracts and <code>libbar.so</code> in the same process assumes <code>enforced</code> traps without unwinding across C callbacks. Single-monorepo assumptions have burned ELF distro packagers on almost every standard since C++11 dual-ABI <code>std::string</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c94" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/code_only_minimalist</span>
+          
+          
+          <span class="ag-comment-score">37 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c94" title="Direct link to reply #c94">#c94</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c94" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Current state of C++26 <code>pre&lt;...&gt;</code> vs templates in <a href="https://isocpp.org/files/papers/P4451R2.pdf">P4451R2</a>:</p>
+<pre><code>#include &lt;contracts&gt;
+
+template &lt;class Policy&gt;
+void f(int x) pre&lt;Policy::mode&gt;(x &gt; 0); // ill-formed in P4451R2: dependent label disallowed
+
+void g(int x) pre&lt;std::contracts::enforced&gt;(x &gt; 0); // OK, until someone omits &lt;contracts&gt;</code></pre>
+      <p>Prototype comparison on trunk branches: <a href="https://godbolt.org">godbolt.org</a></p></div>
+      </article>
+      <article class="ag-comment" id="c95" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/yet_another_cpp17_shop</span>
+          
+          
+          <span class="ag-comment-score">26 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c95" title="Direct link to reply #c95">#c95</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c95" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Meanwhile my company just approved upgrading from GCC 9 to GCC 13 last Tuesday. Wake me up when C++26 settles in 2031.</p></div>
+      </article>
+      <article class="ag-comment" id="c96" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/embedded_for_20_years</span>
+          <span class="ag-chip ag-chip-wg21">Avionics / DO-178C</span>
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c96" title="Direct link to reply #c96">#c96</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c96" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Look at Mr. Bleeding Edge over here on GCC 13 while our certified vendor compiler still treats <code>constexpr</code> <code>if</code> like witchcraft.</p></div>
+      </article>
+      <article class="ag-comment" id="c97" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/old_guard_plenary_watcher</span>
+          
+          
+          <span class="ag-comment-score">33 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c97" title="Direct link to reply #c97">#c97</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c97" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wildest stat of the whole 2026-12 post-Búzios drop: between <a href="https://isocpp.org/files/papers/P4199R1.pdf">P4199R1</a>'s 23-paper suite, Ville's 9 contracts papers, Lakos's open letters, Bjarne's <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p1962r1.pdf">P1962R1</a> / <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4464r0.pdf">P4464R0</a> / <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4465r0.pdf">P4465R0</a>, and Sutter's <a href="https://isocpp.org/files/papers/P4454R0.pdf">P4454R0</a>, over a third of the entire December mailing is constitutional crisis + post-DIS triage.</p></div>
+      </article>
+      <article class="ag-comment" id="c98" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/octal_literal_fan</span>
+          
+          
+          <span class="ag-comment-score">42 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c98" title="Direct link to reply #c98">#c98</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c98" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hey, put some respect on <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p0085r5.html">P0085R5</a> (<code>0o</code> octal literals) quietly getting adopted in Búzios while the building was on fire around it!</p></div>
+      </article>
+      <article class="ag-comment" id="c99" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_everything_42</span>
+          <span class="ag-chip ag-chip-wg21">C++23</span>
+          
+          <span class="ag-comment-score">51 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c99" title="Direct link to reply #c99">#c99</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c99" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>And <code>break label;</code> / <code>continue label;</code> (<code>P3568R4</code>) and <code>std::clmul</code> (<code>P3642R8</code>)! Proof that small CWG/LWG papers with zero architectural drama still sail right through plenary.</p></div>
+      </article>
+      <article class="ag-comment" id="c100" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/skimmed_the_abstract</span>
+          
+          
+          <span class="ag-comment-score">14 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c100" title="Direct link to reply #c100">#c100</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c100" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>TL;DR for people on mobile?</p></div>
+      </article>
+      <article class="ag-comment" id="c101" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/not_a_committee_chair</span>
+          
+          
+          <span class="ag-comment-score">49 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c101" title="Direct link to reply #c101">#c101</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c101" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>1. Stay in ISO (treaties + copyright + 1-country-1-vote good).<br>
+            2. Ship C++26 Reflection, Hardening, <code>linalg</code>, and core <code>std::execution</code> on time.<br>
+            3. Defer Contracts (<code>P4451R2</code>) and <code>std::execution::task</code> (<code>P3552</code> / <code>P4453R1</code>) to a TS or C++29 via NB DIS-2 ballot severability.<br>
+            4. Standardize a tiny C++29 coroutine glue layer (<code>ContextAwaitable</code> + TLS <code>pmr</code> frame allocator + <code>std::frame_cb</code>) and keep sockets/HTTP in open-source libraries.<br>
+            5. “This paper asks for nothing.”</p></div>
+      </article>
+      <article class="ag-comment" id="c102" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/skimmed_the_abstract</span>
+          
+          
+          <span class="ag-comment-score">18 points</span>
+          <span class="ag-comment-time">&middot; 1 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c102" title="Direct link to reply #c102">#c102</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c102" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, P4199R1 itself ALREADY was the TL;DR for 23 papers, and now I needed a 5-bullet TL;DR of the TL;DR. We have achieved peak meta-standardization.</p></div>
+      </article>
+      <article class="ag-comment" id="c103" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/boost_beast_veteran</span>
+          
+          
+          <span class="ag-comment-score">22 points</span>
+          <span class="ag-comment-time">&middot; 1 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c103" title="Direct link to reply #c103">#c103</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c103" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Honestly, whether National Bodies sever <code>std::execution::task</code> on DIS-2 or let it ship and deprecate half of it in C++29, <a href="https://isocpp.org/files/papers/P4014R3.pdf">P4014R3</a> and <a href="https://isocpp.org/files/papers/P4126R2.pdf">P4126R2</a> (<code>std::frame_cb</code>) are going into my team's internal reading folder Monday morning. Those two alone justify clicking through the index.</p></div>
+      </article>
+      <article class="ag-comment" id="c104" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/std_regex_trauma_ward</span>
+          
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 54 min. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c104" title="Direct link to reply #c104">#c104</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c104" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Every time someone says “let's just ship it in C++26 and fix the ABI/lookup warts in C++29,” an angel is forced to maintain <code>std::regex</code> and <code>std::vector&lt;bool&gt;</code> for another decade.</p></div>
+      </article>
+      <article class="ag-comment" id="c105" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/linker_error_enjoyer</span>
+          
+          
+          <span class="ag-comment-score">17 points</span>
+          <span class="ag-comment-time">&middot; 39 min. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c105" title="Direct link to reply #c105">#c105</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c105" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Don't forget <code>export template</code>! Only took CWG five years of EDG heroic suffering to bury that one.</p></div>
+      </article>
+      <article class="ag-comment" id="c106" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/midnight_iso_reader</span>
+          
+          
+          <span class="ag-comment-score">9 points</span>
+          <span class="ag-comment-time">&middot; 22 min. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c106" title="Direct link to reply #c106">#c106</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c106" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Bookmarking this thread just so I have all 23 <code>isocpp.org</code> PDF links in one place when the January NB ballot fireworks start. Happy New Year from <code>2026-12-31</code>, r/wg21.</p></div>
+      </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.ag-copy-btn');
+        if (!btn) return;
+        const anchor = btn.dataset.copyAnchor;
+        const base = window.location.origin + window.location.pathname;
+        const url = anchor ? base + '#' + anchor : base;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).catch(() => fallbackCopy(url));
+        } else {
+          fallbackCopy(url);
+        }
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove('copied');
+        }, 1600);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4286R1 - Scoping Continuation Executors to Hosted Coroutine Event Loops - Agora - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 20, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="../../conferences/">Conferences</a>
+          <a href="../../people/">People</a>
+          <a href="../../agora/" class="active">Agora</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ag-thread-wrap">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+        <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; All Agora Threads</a>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <a class="btn-nav" href="https://wg21.link/P4286R1" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">Official Paper P4286R1 &nearr;</a>
+          
+        </div>
+      </div>
+
+      <article class="ag-submission" id="post">
+        <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+          <a class="ag-paper-code" href="https://wg21.link/P4286R1" target="_blank" rel="noopener">P4286R1</a>
+          <span class="ag-chip ag-chip-sg">SG1</span><span class="ag-chip ag-chip-lewg">LEWG</span>
+          <span style="font-size: 12px; color: var(--text-dim);">Posted by <span class="ag-user">u/strand_affinity_nerd</span> &middot; Paper date 2026-12-17</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#post" title="Direct link to thread post">#post</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="post" title="Copy link to this post">Copy link</button>
+          </span>
+        </div>
+        <h1>P4286R1 - Scoping Continuation Executors to Hosted Coroutine Event Loops</h1>
+        <div class="ag-submission-body"><p><strong>Document:</strong> P4286R1 (January 2027 mailing draft; updates December's <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4286r0.pdf">P4286R0 (PDF)</a>, also on <a href="https://isocpp.org/files/papers/P4286R0.pdf">isocpp.org</a>) · <strong>Authors:</strong> Vinnie Falco, Ville Voutilainen · <strong>Date:</strong> 2026-12-17 · <strong>Audience:</strong> SG1, LEWG · <strong>Revision:</strong> R1 · <strong>Verification Suite:</strong> <a href="https://github.com/cppalliance/wg21-paper-supplements/blob/master/2026-12-december/p4286r0-infallible-scheduling.cpp">p4286r0-infallible-scheduling.cpp</a></p>
+      <p data-role="summary">Five years after Ville Voutilainen's <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2021/p2464r0.html">P2464R0</a> helped halt the Networking TS over infallible executors and Vinnie Falco co-authored <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2021/p2469r0.pdf">P2469R0</a> six days later on the opposite side, the two team up to draw an explicit architectural boundary between general work submission in <code>std::execution</code> and coroutine continuation resumption in <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4003r4.pdf">P4003R4</a>. Their core point: when a suspended coroutine holds unsynchronized strand-owned or UI-affine state across <code>co_await</code>, delivering even a stack-resident <code>std::error_code</code> on a fallback thread requires calling <code>resume()</code> first, which runs both sequential <code>if (ec)</code> handlers and local RAII destructors off-context - the exact data race that forced C++26's <code>std::execution::task</code> to adopt <code>infallible-scheduler</code> (<a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3941r4.html">P3941R4</a>) and reject <code>parallel_scheduler</code>.</p>
+      <p>R1 tightens December's R0 for SG1/LEWG triage and reorganizes Section 5 around four pieces: intrusive in-process home loops (<code>io_context</code>, strands, GUI threads) linking preallocated <code>work_node</code> pointers without post-suspension allocation, pre-launch admission gates for capacity control, awaited offloads to fallible pools/senders returning <code>std::error_code</code> back onto the home loop, and the open design question of requiring <code>post(work_item&amp;&amp;) noexcept</code> versus sharing a potentially throwing <code>executor_ref</code> with <code>run_sync</code> and foreign-pool bridges. Ends with: “This paper asks for nothing.”</p></div>
+        <div class="ag-submission-foot">
+          <span>&#9650; 489 points (81% upvoted) &middot; 76 comments</span>
+          <span>Synthetic discussion &middot; Updated daily at 08:00 AM PT <button class="feedback-trigger" type="button" data-feedback-target="Agora Thread P4286R1">Feedback</button></span>
+        </div>
+      </article>
+
+      <section class="ag-comments-list" aria-label="Thread comments">
+      <article class="ag-comment is-mod-pin" id="c1" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/AutoModerator</span>
+          
+          <span class="ag-chip ag-chip-ewg">Pinned</span>
+          <span class="ag-comment-score">1 point</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c1" title="Direct link to reply #c1">#c1</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c1" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><strong>Paper Metadata</strong> · <strong>Document:</strong> P4286R1 (updates <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4286r0.pdf">P4286R0</a>) · <strong>Authors:</strong> Vinnie Falco, Ville Voutilainen · <strong>Date:</strong> 2026-12-17 · <strong>Audience:</strong> SG1, LEWG · <strong>Related:</strong> <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4003r4.pdf">P4003R4</a>, <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2021/p2464r0.html">P2464R0</a>, <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3941r4.html">P3941R4</a></p>
+      <p>Reminder: Be civil (Rule 2). Paper authors and SG1/LEWG members read these threads. Argue the failure contracts and coroutine mechanics, not ancient 2021 grudges.</p></div>
+      </article>
+      <article class="ag-comment" id="c2" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/daily_template_wizard_2019</span>
+          
+          
+          <span class="ag-comment-score">342 points</span>
+          <span class="ag-comment-time">&middot; 14 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c2" title="Direct link to reply #c2">#c2</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c2" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Had to clean my glasses and check the author line twice. Vinnie Falco AND Ville Voutilainen co-authoring a paper justifying <code>void post(work_item&amp;&amp;)</code> after 2021's P2464 / P2469 war is the WG21 equivalent of the Molotov-Ribbentrop pact, except with intrusive linked lists.</p></div>
+      </article>
+      <article class="ag-comment" id="c3" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_everything_42</span>
+          
+          
+          <span class="ag-comment-score">128 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c3" title="Direct link to reply #c3">#c3</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c3" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Nature is healing. Next mailing we're getting a joint Bjarne-Timur paper titled “Actually Undefined Behavior Is Good Sometimes” and the timeline will officially fold in on itself.</p></div>
+      </article>
+      <article class="ag-comment" id="c4" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/former_boost_contributor</span>
+          <span class="ag-chip ag-chip-wg21">SG1 lurker</span>
+          
+          <span class="ag-comment-score">89 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c4" title="Direct link to reply #c4">#c4</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c4" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Jokes aside, if you actually read <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2021/p2464r0.html">P2464R0</a> back in 2021, Ville's objection was specifically about standardizing an untyped P0443 executor as the universal work-submission concept for all of C++:</p>
+                  <blockquote><p>but if we standardize an executor abstraction, that's what programmers will use, beyond their limited use in the Networking model and its APIs.</p></blockquote>
+                  <p>Once <code>std::execution</code> claimed the general fallible scheduler space for GPUs, bounded thread pools, and remote queues, carving out in-process unbounded home loops for coroutine continuations doesn't contradict P2464 at all. Both sides got the half of the problem they were actually talking about five years ago.</p></div>
+      </article>
+      <article class="ag-comment" id="c5" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/process_archaeologist</span>
+          
+          
+          <span class="ag-comment-score">54 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c5" title="Direct link to reply #c5">#c5</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c5" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>True on the technical scoping, though it's worth keeping the broader December/January mailing picture in mind when reading how this lands in SG1 and LEWG. The Disclosure section is admirably up-front about it: Falco leads The C++ Alliance, which funds <a href="https://github.com/cppalliance/capy">Boost.Capy</a> and <a href="https://github.com/cppalliance/corosio">Boost.Corosio</a>, co-authored the entire companion stack (<a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4003r4.pdf">P4003R4</a>, <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4007r4.pdf">P4007R4</a>, <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4172r2.pdf">P4172R2</a>, <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4240r0.pdf">P4240R0</a>, <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4435r0.pdf">P4435R0</a>), and contracts with Voutilainen.</p>
+                        <p>None of that invalidates the coroutine machine-boundary proof in Section 2 - <code>resume()</code> running sequential code before <code>if (ec)</code> is a plain fact of C++20 coroutines, and Dietmar Kühl independently hit the same wall in <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2025/p3796r0.html">P3796R0</a>. Still, P4286R1 is explicitly defending P4003R4's design choices from an advocacy-informed vantage point. Before LEWG treats the two-model split as settled architecture rather than Capy's rationale document, the room is going to want independent review from <code>std::execution</code> and GUI/networking maintainers outside the Capy effort.</p></div>
+      </article>
+      <article class="ag-comment" id="c6" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/not_a_real_cpp_dev</span>
+          
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c6" title="Direct link to reply #c6">#c6</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c6" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Honestly I wish every WG21 paper had a Disclosure section half that transparent instead of pretending giant vendor priorities materialized out of pure platonic type theory. And “This paper asks for nothing” at the bottom of a 12-paper coordinated blitz is top-tier deadpan comedy.</p></div>
+      </article>
+      <article class="ag-comment" id="c7" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/segfault_enjoyer_99</span>
+          
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c7" title="Direct link to reply #c7">#c7</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c7" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, didn't R0 drop like literally three days ago in the December mailing? R1 already?</p></div>
+      </article>
+      <article class="ag-comment" id="c8" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/strand_affinity_nerd</span>
+          
+          
+          <span class="ag-comment-score">27 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c8" title="Direct link to reply #c8">#c8</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c8" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Yeah, R0 was dated 2026-12-14 in the post-Búzios mailing with some weird table-of-contents and link formatting artifacts. R1 cleans up the section structure into 5.1-5.4, swaps the temporary <code>isocpp.org</code> links for canonical <code>open-std.org</code> URLs, and adds a explicit third bullet in 5.4 on <code>try</code>/<code>catch</code> rollback in dynamic coroutine scopes.</p></div>
+      </article>
+      <article class="ag-comment" id="c9" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/coro_frame_plumber</span>
+          <span class="ag-chip ag-chip-wg21">Library Implementer</span>
+          
+          <span class="ag-comment-score">164 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c9" title="Direct link to reply #c9">#c9</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c9" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Sections 1 through 5.3 build one of the cleanest mechanical cases for <code>post(work_item&amp;&amp;) noexcept</code> I've read in a WG21 paper, which makes Section 5.4 feel like watching someone build a watertight bulkhead and then drill a hole in the middle so the test harness can pass a hose through it.</p>
+      <p>Look at the <code>Executor</code> concept in Section 5 alongside Section 5.4:</p>
+      <blockquote><p>Native unbounded intrusive loops implement <code>post(work_item&amp;&amp;) noexcept</code>, yet <code>Executor</code> and two-pointer <code>executor_ref</code> in P4003R4 leave <code>post(work_item&amp;&amp;)</code> potentially throwing. That signature lets two kinds of adapters share one <code>executor_ref</code> wrapper: inline-only drivers such as <code>run_sync</code> that reject deferred suspension, and foreign-pool bridges that allocate per <code>post</code> (Section 2 of P4435R0).</p></blockquote>
+      <p>And then read what happens the moment you actually erase one of those adapters behind <code>executor_ref</code> inside a real coroutine:</p>
+      <blockquote><p>Second, <code>executor_ref</code> accepts throwing or bounded bridges whose failure inside a <code>noexcept</code> suspension or reactor callback invokes <code>std::terminate()</code> (Section 4.3 of P4003R4; Section 5.2 of P4096R1).</p></blockquote>
+      <p>Think about what Option 1 in Section 5.4 actually does to the thesis of the paper. In P4003R4, every coroutine stores a type-erased <code>executor_ref</code> inside <code>await_context</code>, and <code>context_awaiter::await_suspend</code> is <code>noexcept</code>. When an OS reactor thread finishes a socket read on Thread B and calls <code>env-&gt;executor.post(std::move(chain))</code>, or when <code>chain_state::abandon()</code> posts root-downward teardown during cancellation, there is no caller stack left to catch anything. If someone constructed that <code>executor_ref</code> from the BDE <code>bdlmt::ThreadPool</code> bridge in <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4435r0.pdf">P4435R0</a> (which calls <code>std::allocate_shared</code> inside <code>post</code>!) or from <code>run_sync</code>, the static type system waves it right through <code>concept Executor</code>, erases the difference in <code>executor_ref</code>, and blows up with <code>std::terminate()</code> at runtime.</p>
+      <p>You cannot spend four sections criticizing P0443 because a single concept hid incompatible failure semantics behind a semantic gentlemen's agreement, and then leave <code>Executor::post</code> non-<code>noexcept</code> so <code>run_sync</code> and allocating bridges can masquerade as infallible home loops behind the exact same <code>executor_ref</code>! Option 2 isn't a nice-to-have trade-off - Option 1 actively subverts the guarantee the paper is named after.</p></div>
+      </article>
+      <article class="ag-comment" id="c10" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/bde_arena_veteran</span>
+          
+          
+          <span class="ag-comment-score">67 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c10" title="Direct link to reply #c10">#c10</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c10" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Having dealt with legacy thread pools that look exactly like <code>bdlmt::ThreadPool</code> (copyable <code>bsl::function&lt;void()&gt;</code> job queues with internal bounded capacity), I see why they were tempted by Option 1. In <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4435r0.pdf">P4435R0</a> Demo 1b, they want an existing C++20 <code>capy::task&lt;T&gt;</code> compiled in a separate TU to run directly on a legacy pool without recompiling the task against a second executor type.</p>
+            <p>Because <code>await_context</code> hardcodes a single concrete <code>executor_ref</code> member (that's how they keep <code>task&lt;T&gt;</code> to one template parameter), the moment you split “foreign allocating pool” out of <code>executor_ref</code>, a coroutine can't use that foreign pool as its home executor anymore - it can only <code>co_await</code> offloads onto it from a real intrusive home loop.</p></div>
+      </article>
+      <article class="ag-comment" id="c11" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/coro_frame_plumber</span>
+          <span class="ag-chip ag-chip-wg21">Library Implementer</span>
+          
+          <span class="ag-comment-score">93 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c11" title="Direct link to reply #c11">#c11</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c11" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait - why would an allocating bridge ever need to throw out of <code>post</code> to wrap a legacy <code>bsl::function</code> pool as a home executor? If each admitted coroutine chain already preallocates one <code>chain_state</code> at launch (Section 5.2), a legacy-pool adapter can preallocate its copyable trampoline block or reference-counted slot in the launch gate (<code>run_async</code>) before the coroutine ever suspends!</p>
+                  <p>And for <code>run_sync</code>, throwing inside <code>post</code> to detect an unexpected async suspension is a unit-test convenience hack. You can get the exact same behavior with a <code>noexcept</code> <code>post</code> that sets a <code>deferred_ = true</code> flag on the driver and parks or abandons the handle cleanly once <code>resume()</code> returns to <code>run_sync</code>:</p>
+<pre><code>struct sync_driver_executor {
+    sync_state* st;
+    void post(work_item&amp;&amp; w) const noexcept {
+        st-&gt;deferred_item = std::move(w); // keep intact, don't throw inside noexcept!
+        st-&gt;rejected_async = true;
+    }
+};</code></pre>
+                  <p>Then <code>run_sync</code> checks <code>st-&gt;rejected_async</code> on its own stack frame outside <code>await_suspend</code> and returns an <code>expected</code> or throws there if exceptions are enabled. Zero exceptions across the executor vtable, works cleanly under <code>-fno-exceptions</code>, and <code>Executor::post</code> gets to be unconditionally <code>noexcept</code>.</p>
+                  <p class="edit">Edit: checked P4003R4 Section 4.3 - <code>context_awaiter::await_suspend</code> really is unconditionally <code>noexcept</code>, so throwing from <code>run_sync</code>'s <code>post</code> during a real suspension wouldn't even reach the <code>run_sync</code> caller today! It would just call <code>std::terminate()</code> inside <code>await_suspend</code>. That makes Option 1 even harder to defend.</p></div>
+      </article>
+      <article class="ag-comment" id="c12" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/no_exceptions_embedded</span>
+          <span class="ag-chip ag-chip-wg21">-fno-exceptions</span>
+          
+          <span class="ag-comment-score">48 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c12" title="Direct link to reply #c12">#c12</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c12" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Thank you. I build high-rate telemetry daemons on Linux with <code>-fno-exceptions</code> enabled across the whole binary, and reading Section 5.2 get so close to zero-exception coroutine I/O only for Section 5.4 and the Disclosure to say “Potentially throwing submission in P4003R4 targets hosted toolchains with C++ exceptions enabled” gave me whiplash. Slapping <code>noexcept</code> on <code>post</code> and <code>dispatch</code> in the <code>Executor</code> concept fixes both the reactor <code>std::terminate</code> landmine and <code>-fno-exceptions</code> in one stroke.</p></div>
+      </article>
+      <article class="ag-comment" id="c13" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/type_erasure_enjoyer</span>
+          
+          
+          <span class="ag-comment-score">29 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c13" title="Direct link to reply #c13">#c13</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c13" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>If someone genuinely reads these threads before the January SG1 telecon: please steal that <code>st-&gt;deferred_item</code> pattern for <code>run_sync</code> and pick Option 2 for P4003R5. Having <code>infallible-scheduler</code> in <code>std::execution</code> on one side and <code>post(work_item&amp;&amp;) noexcept</code> on continuation executors on the other makes the static boundary completely crisp.</p></div>
+      </article>
+      <article class="ag-comment" id="c14" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_ship_sockets_already</span>
+          
+          
+          <span class="ag-comment-score">215 points</span>
+          <span class="ag-comment-time">&middot; 13 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c14" title="Direct link to reply #c14">#c14</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c14" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait so let me make sure my scorecard is up to date for 2026:</p>
+      <p>1. In 2021 we killed the Networking TS because executors couldn't fail.<br>
+      2. In 2024 we put <code>std::execution</code> in C++26 so all schedulers could fail.<br>
+      3. In March 2026 we passed <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3941r4.html">P3941R4</a> so <code>std::execution::task</code> requires an <code>infallible-scheduler</code> that cannot fail, breaking <code>parallel_scheduler</code>.<br>
+      4. Now in December 2026 the guy who wrote the 2021 paper killing infallible executors writes a paper explaining why coroutine event loops have to be infallible.</p>
+      <p>Can we please just get a TCP socket before my mortgage is paid off.</p></div>
+      </article>
+      <article class="ag-comment" id="c15" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sender_pipeline_dev</span>
+          <span class="ag-chip ag-chip-wg21">std::execution</span>
+          
+          <span class="ag-comment-score">58 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c15" title="Direct link to reply #c15">#c15</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c15" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hold on - step 3 is precisely why I don't understand why we need a whole separate <code>P4003R4</code> <code>Executor</code> concept instead of just using C++26 <code>infallible-scheduler</code> from <a href="https://eel.is/c++draft/exec.sched">[exec.sched]</a>! Look at Section 3 of this very paper: LWG already fixed <code>run_loop</code> (<a href="https://cplusplus.github.io/LWG/issue4476">LWG 4476</a>), added <code>infallible-scheduler</code> in P3941R4, and renamed <code>affine_on</code> to <code>affine</code> (<a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4151r1.pdf">P4151R1</a>). An <code>io_context</code> or strand scheduler in <code>std::execution</code> can simply omit <code>set_error_t</code> from its <code>schedule()</code> sender, satisfy <code>infallible-scheduler&lt;env&lt;&gt;&gt;</code>, and give coroutines the exact same home-loop affinity guarantee inside one unified sender ecosystem.</p>
+            <p>Even Section 5.3's hybrid offload claim glosses over what happens when you actually bridge a C++26 sender back into a coroutine. Look at line 212:</p>
+            <blockquote><p>The same boundary holds when a coroutine awaits a fallible <code>std::execution</code> sender through <code>await_sender</code> (P4092R1; Section 5 of P4240R0). That adapter surfaces <code>set_error(std::error_code)</code> as a stack-resident value result and posts resumption onto the coroutine's home loop.</p></blockquote>
+            <p>Notice which scheduler they named two sentences earlier: <code>parallel_scheduler</code>! In C++26, <code>parallel_scheduler</code> does <em>not</em> complete with <code>set_error_t(std::error_code)</code> - Section 3 explicitly notes it completes with <code>set_error_t(std::exception_ptr)</code>! If you check Appendix A of <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4092r1.pdf">P4092R1</a>, <code>await_sender</code> only returns a stack-resident <code>io_result&lt;T&gt;</code> when the sender's error list contains <code>std::error_code</code>; for <code>parallel_scheduler</code>, it stores the <code>exception_ptr</code> in a <code>std::variant</code> and calls <code>std::rethrow_exception</code> inside <code>await_resume()</code>! (R0 at least mentioned mapping errors via <code>upon_error</code> first; R1 trimmed that clause out and made it sound automatic.)</p></div>
+      </article>
+      <article class="ag-comment" id="c16" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/epoll_ring_maintainer</span>
+          <span class="ag-chip ag-chip-wg21">Async I/O</span>
+          
+          <span class="ag-comment-score">74 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c16" title="Direct link to reply #c16">#c16</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c16" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Good catch on the R0 -&gt; R1 trim in Section 5.3 - if you <code>co_await await_sender(starts_on(par_sched, ...))</code> without an <code>upon_error</code> adapter turning <code>exception_ptr</code> into an <code>error_code</code>, <code>await_resume()</code> is definitely rethrowing on the home strand rather than returning <code>auto [ec, rows]</code>, and a <code>-fno-exceptions</code> build is dead in the water.</p>
+                  <p>Where I disagree with you is on “just use C++26 <code>infallible-scheduler</code> instead of <code>P4003R4::Executor</code>.” Have you tried type-erasing an <code>infallible-scheduler</code> across a compiled <code>.cpp</code> boundary without heap-allocating on every single <code>co_await</code>? In <code>std::execution</code>, <code>schedule(sch)</code> returns a typed sender whose <code>connect(rcvr)</code> produces a receiver-specific <code>operation_state</code>. Once you erase the scheduler behind <code>task_scheduler</code> so <code>task&lt;T&gt;</code> doesn't template-explode on every scheduler type, <code>connect</code> has to type-erase the operation state. Look at P4003R4's <code>Executor</code>:</p>
+<pre><code>std::coroutine_handle&lt;&gt; dispatch(coro_chain&amp;&amp; c) const;
+void post(work_item&amp;&amp; w) const;</code></pre>
+                  <p>Because <code>chain_state</code> already inherits from the 3-pointer <code>work_node</code> once per coroutine chain, <code>executor_ref</code> is two pointers (<code>void const*</code> + static vtable) and <code>dispatch</code> returns a <code>std::coroutine_handle&lt;&gt;</code> directly for symmetric transfer. How do you get zero-allocation type-erased symmetric transfer out of <code>schedule(task_scheduler)</code>?</p></div>
+      </article>
+      <article class="ag-comment" id="c17" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sender_pipeline_dev</span>
+          <span class="ag-chip ag-chip-wg21">std::execution</span>
+          
+          <span class="ag-comment-score">41 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c17" title="Direct link to reply #c17">#c17</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c17" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>In <a href="https://github.com/NVIDIA/stdexec">stdexec</a> and Dietmar's P3941R4 design, <code>task_scheduler</code> uses a small-buffer optimization or preallocates the scheduling operation state inside <code>affine</code> using the coroutine frame's allocator, so steady-state <code>schedule</code> hops on an inline-fitting node don't hit global <code>::operator new</code>.</p>
+                        <p>Meanwhile, what you lose by dropping down to <code>void post(work_item&amp;&amp;)</code> is completion-signature introspection. Take my <code>await_sender</code> point one step further: suppose a sender pipeline can fail with <em>both</em> <code>set_error_t(std::error_code)</code> (say from a socket or channel) and <code>set_error_t(my_pool_rejected_t)</code> or <code>exception_ptr</code> (from the compute pool). In P4092R1's <code>sender_awaitable</code>, <code>has_error_code_v</code> turns on <code>io_result&lt;T&gt;</code> return mode, silently boxes every non-<code>error_code</code> error via <code>std::make_exception_ptr</code>, and rethrows inside <code>await_resume_ec()</code> even though the caller wrote <code>auto [ec, val] = co_await ...</code> thinking exceptions were off the table! Three-channel senders track exact error sets in the type system; <code>work_node</code> erases everything down to two <code>void(*)(work_node*)</code> function pointers.</p></div>
+      </article>
+      <article class="ag-comment" id="c18" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/epoll_ring_maintainer</span>
+          <span class="ag-chip ag-chip-wg21">Async I/O</span>
+          
+          <span class="ag-comment-score">62 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c18" title="Direct link to reply #c18">#c18</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c18" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Two separate layers though! On the <em>offload</em> boundary (<code>await_sender</code>), you still have the full sender type before <code>await_suspend</code> erases anything - if <code>await_sender</code> implicitly calls <code>std::make_exception_ptr</code> on custom error types instead of forcing an explicit <code>upon_error</code> fold when <code>has_error_code_v</code> is true, that's a library bug in P4092R1's <code>bridge_receiver</code>, not a limitation of <code>work_node</code>.</p>
+                              <p>On the <em>home-loop continuation</em> boundary, there is no error set to track! That's the entire lesson of P3796R0 + P3941R4. And <code>task_scheduler</code> still cannot return a <code>std::coroutine_handle&lt;&gt;</code> through <code>set_value() &amp;&amp; noexcept</code> across a type-erased receiver boundary without burning stack frames on synchronous completions (<a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2025/p3801r0.html">P3801R0</a>). Look at P4003R4's <code>dispatch(coro_chain&amp;&amp;) -&gt; coroutine_handle&lt;&gt;</code> - when you're already on the strand, symmetric transfer is literally a register return, zero <code>connect</code>, zero SBO copy, and compiles in a C++17 TU (<a href="https://godbolt.org/z/c4Md98K4x">Godbolt prototype</a>).</p></div>
+      </article>
+      <article class="ag-comment" id="c19" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sender_pipeline_dev</span>
+          <span class="ag-chip ag-chip-wg21">std::execution</span>
+          
+          <span class="ag-comment-score">49 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c19" title="Direct link to reply #c19">#c19</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c19" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Fair - the <code>set_value() -&gt; void</code> symmetric transfer ceiling in <code>std::execution::task</code> (P3801R0) is a real structural gap when <code>task_scheduler</code> is involved, I won't pretend we solved that cleanly for C++26. If you view <code>Executor</code> strictly as the low-level runtime vtable for symmetric-transferring <code>coroutine_handle&lt;&gt;</code> onto an already-infallible loop, and keep typed error routing on the sender side before <code>await_sender</code> folds it, I can live with that split - provided Section 5.3 stops implying <code>parallel_scheduler</code> hands back an <code>error_code</code> out of the box.</p></div>
+      </article>
+      <article class="ag-comment" id="c20" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/mortgage_backed_asio</span>
+          
+          
+          <span class="ag-comment-score">84 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c20" title="Direct link to reply #c20">#c20</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c20" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Bold of you to assume you only have a 30-year fixed mortgage. Standard networking is on a 50-year adjustable rate.</p></div>
+      </article>
+      <article class="ag-comment" id="c21" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/qt_widget_archaeologist</span>
+          <span class="ag-chip ag-chip-wg21">GUI / Desktop</span>
+          
+          <span class="ag-comment-score">112 points</span>
+          <span class="ag-comment-time">&middot; 12 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c21" title="Direct link to reply #c21">#c21</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c21" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Desktop / Qt developer here (we use <a href="https://github.com/danvratil/qcoro">QCoro</a> heavily in production and played with Ville's <a href="https://git.qt.io/vivoutil/libunifex-with-qt">libunifex-with-qt</a> experiment a couple years back). Section 2 nails why off-thread fallback error delivery is instant death in a GUI app: if a coroutine holds a local guard touching a <code>QWidget</code> or <code>QQuickItem</code> and <code>co_await</code>s a background network reply, resuming <code>if (ec)</code> on the network worker thread triggers <code>QObject</code> thread-affinity assertions or corrupts the scene graph immediately.</p>
+      <p><strong>However</strong>, look closely at the single sentence buried at the very end of Section 5.2:</p>
+      <blockquote><p>Final <code>execution_context</code> shutdown then invokes <code>work_node::destroy</code> after worker threads join, matching Section 3.4 of P1525R0 and N4771 <code>[async.reqmts.executioncontext]</code>. Because shutdown destroys unresumed items directly, queued UI-affine guards require tearing down a GUI <code>execution_context</code> on its owning thread.</p></blockquote>
+      <p>Wait a minute! That works for the singleton main GUI <code>QApplication</code> thread if you carefully order <code>execution_context</code> destruction before <code>QApplication::~QApplication()</code> on <code>main()</code>. What about secondary <code>QThread</code> event loops (<code>QThread::run()</code> -&gt; <code>exec()</code> returns when <code>quit()</code> is called, and then the main thread joins the <code>QThread</code> and destroys the controller object on <code>main</code>), or strand-serialized <code>session_state</code> on a multi-threaded <code>io_context</code>? And even on the GUI thread, what happens when a <code>QEventLoop</code> exits early while a background OS or compute operation is <em>still in flight</em>?</p></div>
+      </article>
+      <article class="ag-comment" id="c22" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/strand_plumber_io</span>
+          
+          
+          <span class="ag-comment-score">46 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c22" title="Direct link to reply #c22">#c22</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c22" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>For multi-threaded <code>io_context</code> strands, post-join <code>work_node::destroy</code> is actually completely race-free! Remember why a strand exists: it serializes access to <code>session_state</code> so two handlers don't touch it concurrently on different worker threads. Once all <code>io_context</code> worker threads have joined prior to <code>execution_context::shutdown()</code>, there is only one thread left touching the context, with a full <code>thread::join()</code> happens-before edge. Running <code>~strand_guard()</code> single-threaded during <code>shutdown()</code> has zero data races on <code>session_state</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c23" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/qt_widget_archaeologist</span>
+          <span class="ag-chip ag-chip-wg21">GUI / Desktop</span>
+          
+          <span class="ag-comment-score">68 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c23" title="Direct link to reply #c23">#c23</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c23" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Strand serialization and OS thread affinity (<code>pthread_self()</code> / Win32 HWND thread ownership / TLS-backed <code>QThreadData</code>) are two fundamentally different invariants! A strand only cares about mutual exclusion + happens-before. Win32 <code>DestroyWindow</code> or Qt's <code>QObject::~QObject</code> timer deregistration checks <code>QThread::currentThread() == thread()</code>. Joining a worker <code>QThread</code> from <code>main()</code> gives you happens-before, and then <code>~execution_context()</code> running on <code>main()</code> still fails the thread-ID check or leaks Win32 handles bound to the dead thread's message queue.</p>
+                  <p>And you didn't answer the in-flight race: suppose my coroutine on the GUI loop <code>co_await</code>s <code>pool.submit(...)</code> (Section 5.3). User clicks Close Window. GUI loop exits <code>exec()</code>. Meanwhile <code>pool</code> is still crunching on Thread 3, so the <code>coro_chain</code> isn't even in the GUI queue yet! When do you destroy the GUI <code>execution_context</code> without either blocking the UI thread on Thread 3 or letting Thread 3 call <code>home_ex.post(...)</code> onto a dead GUI loop and <code>destroy</code> the <code>QWidget</code> guard on Thread 3?</p></div>
+      </article>
+      <article class="ag-comment" id="c24" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/strand_plumber_io</span>
+          
+          
+          <span class="ag-comment-score">53 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c24" title="Direct link to reply #c24">#c24</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c24" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Okay, you're completely right on Win32 HWND / <code>QThreadData</code> TLS vs strand happens-before - for a secondary <code>QThread</code>, the <code>execution_context</code> (or its <code>shutdown()</code> phase) literally has to live inside <code>QThread::run()</code> right after <code>exec()</code> returns, before the OS thread exits, not in the <code>QThread</code> wrapper destructor on <code>main()</code>.</p>
+                        <p>And on the in-flight offload point: look at <code>on_work_started()</code> / <code>on_work_finished()</code> in the <code>Executor</code> concept (line 182). Any <code>await_sender</code> or <code>pool.submit</code> offload holds a <code>work_guard</code> on the home executor while the child operation is out on Thread 3. You <em>cannot</em> legally enter <code>execution_context</code> shutdown while outstanding <code>on_work_started()</code> guards are live on Thread 3 anyway - you have to signal <code>stop_token</code>, pump/drain the GUI loop until <code>work_count == 0</code> (so Thread 3 posts the cancelled chain back onto the GUI thread and unwinds it there), and only <em>then</em> exit. Honestly P4286R1 should state that explicitly in 5.2 instead of making <code>shutdown()</code> <code>destroy</code> sound like it substitutes for draining in-flight offloads.</p></div>
+      </article>
+      <article class="ag-comment" id="c25" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/qt_widget_archaeologist</span>
+          <span class="ag-chip ag-chip-wg21">GUI / Desktop</span>
+          
+          <span class="ag-comment-score">39 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c25" title="Direct link to reply #c25">#c25</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c25" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>100% agreed. In Qt terms, <code>QCoreApplication::aboutToQuit</code> requests stop on the root <code>counting_scope</code> and spins a local drain until <code>work_count == 0</code> while <code>QThread::currentThread()</code> is still alive. Putting that two-step drain rule right next to the GUI sentence in Section 5.2 would save every framework integrator from learning it the hard way via a <code>QSocketNotifier</code> crash on exit.</p></div>
+      </article>
+      <article class="ag-comment" id="c26" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/hft_ringbuffer_goblin</span>
+          <span class="ag-chip ag-chip-wg21">Low Latency / HFT</span>
+          
+          <span class="ag-comment-score">79 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c26" title="Direct link to reply #c26">#c26</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c26" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Let's kick the tires on two claims in Sections 5.1 and 5.2 that sound great in isolation until you build a real server around them:</p>
+      <blockquote><p>Each admitted coroutine chain reuses one preallocated <code>work_node</code> across every <code>co_await</code>, so explicit pre-launch admission gates returning <code>bool</code> or <code>std::error_code</code> bound queue depth to one node per admitted chain.</p></blockquote>
+      <p>First: that 1-to-1 bound holds only while a coroutine executes purely sequential <code>co_await</code> steps! The moment an admitted coroutine hits internal structured concurrency - <code>co_await when_all(read_a(), read_b(), timer())</code> or spawns dynamic child branches into a <code>counting_scope</code> on the same strand - every concurrent branch has its own <code>chain_state</code> / <code>work_node</code> that can complete simultaneously and enqueue onto the home loop. Your queue depth is bounded by total leaf fan-out, not top-level admitted sessions, unless child fan-out also passes through an admission gate (which brings fallible submission right back inside the coroutine!).</p>
+      <p>Second: Section 5.1 lumps <code>io_context</code>, strands, and “GUI event queues” together as intrusive zero-allocation pointer links in process memory. In <a href="https://github.com/boostorg/asio">Boost.Asio</a> or Capy's own <code>work_queue</code>, sure, you control the intrusive <code>work_node* next</code> pointer. How do you wake a Win32 UI thread or Qt's <code>QCoreApplication::postEvent</code> or macOS <code>CFRunLoop</code> from a background worker thread? <code>QCoreApplication::postEvent</code> requires a heap-allocated <code>QEvent*</code> owned by Qt, and Win32 <code>PostMessageW</code> hits the kernel's fixed-limit 10,000-message queue (<code>ERROR_NOT_ENOUGH_QUOTA</code>)! You only avoid per-<code>post</code> heap allocation and bounded OS queue overflow on a GUI loop if you maintain your own intrusive user-space MPSC queue and coalesce wakeups behind a single pre-armed <code>std::atomic_flag</code> edge trigger.</p></div>
+      </article>
+      <article class="ag-comment" id="c27" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/epoll_ring_maintainer</span>
+          <span class="ag-chip ag-chip-wg21">Async I/O</span>
+          
+          <span class="ag-comment-score">52 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c27" title="Direct link to reply #c27">#c27</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c27" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>On the second point: coalescing an intrusive MPSC queue behind one pre-allocated <code>QSocketNotifier</code> / <code>eventfd</code> / Win32 auto-reset event or pre-allocated custom <code>QEvent</code> that only fires on the empty-to-non-empty transition is literally how serious Asio-in-Qt integrations have worked for a decade. If someone calls raw <code>PostMessage</code> per coroutine continuation they deserve every <code>ERROR_NOT_ENOUGH_QUOTA</code> they get, though I agree Section 5.1 makes it sound like <code>QApplication</code> natively speaks <code>work_node*</code>.</p>
+            <p>Your first point about <code>when_all</code> / <code>counting_scope</code> fan-out vs top-level admission gates is dead-on though. Static <code>when_all(a, b, c)</code> has a compile-time fixed branch count <code>K</code> (all living inside the caller's coroutine frame), so at least memory is still bounded per admitted session, whereas dynamic <code>counting_scope::spawn</code> inside an already-admitted session definitely multiplies <code>work_node</code> count unless the scope itself enforces a slot budget at <code>spawn()</code> time.</p></div>
+      </article>
+      <article class="ag-comment" id="c28" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/hft_ringbuffer_goblin</span>
+          <span class="ag-chip ag-chip-wg21">Low Latency / HFT</span>
+          
+          <span class="ag-comment-score">34 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c28" title="Direct link to reply #c28">#c28</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c28" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Right, and notice that enforcing a slot budget at <code>scope.spawn()</code> time fits their pre-launch gate rule cleanly <em>only</em> if <code>try_spawn</code> returns <code>bool</code> rather than throwing out of <code>Executor::post</code> - another vote for Option 2 in Section 5.4.</p></div>
+      </article>
+      <article class="ag-comment" id="c29" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/win32_message_pump_pts</span>
+          
+          
+          <span class="ag-comment-score">23 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c29" title="Direct link to reply #c29">#c29</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c29" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Triggered a repressed memory of a trading desktop frontend freezing in 2017 because market-open tick bursts blew past the 10,000 <code>PostMessage</code> ceiling while a modal File Save dialog was open. Intrusive queue + 1 coalesced wakeup atomics-flag or bust.</p></div>
+      </article>
+      <article class="ag-comment" id="c30" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/functional_pipeline_purist</span>
+          
+          
+          <span class="ag-comment-score">44 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c30" title="Direct link to reply #c30">#c30</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c30" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Before everyone nods along with Section 2, notice what premise you have to buy into before the entire argument gets off the ground: that holding unsynchronized references to mutable session or UI objects across <code>co_await</code> suspension points is a pattern the standard library should bend its execution model around, rather than a code smell that coroutines inherited from stateful callback spaghetti.</p>
+      <p>Even the paper admits on line 76:</p>
+      <blockquote><p>By contrast, coroutines that hold only frame-local values and thread-safe handles (such as raw file descriptors) tolerate fallback-thread resumption cleanly. That pattern matches the value-oriented pipeline style encouraged in <code>std::execution</code>.</p></blockquote>
+      <p>And the second premise you have to accept is that “hosted” means an unbounded queue backed by virtual memory overcommit where heap allocation at admission time + unbounded intrusive linking is always acceptable. On safety-critical RTOS or 64 KB Cortex-M targets (which still use C++20 coroutines!), queues have hard static ring-buffer bounds and there is no “unbounded hosted home loop.” Scoping P4003R4 to “hosted coroutine event loops” is honest labeling, sure, and it also means you're bifurcating C++ async along a hosted-vs-freestanding line that <code>std::execution</code>'s inline <code>operation_state</code> explicitly avoided.</p></div>
+      </article>
+      <article class="ag-comment" id="c31" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ship_real_servers</span>
+          
+          
+          <span class="ag-comment-score">91 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c31" title="Direct link to reply #c31">#c31</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c31" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>“Holding mutable session state across <code>co_await</code> is a code smell” is a take that survives approximately 15 minutes of contact with an HTTP/2 multiplexer, a TLS state machine, a WebSocket session with per-connection compression dictionaries, or literally any GUI framework written since 1992.</p>
+            <p>The whole reason millions of lines of <a href="https://github.com/boostorg/asio">Boost.Asio</a> use strands - and the whole reason people wanted C++20 coroutines for I/O in the first place - is so a session loop can read like ordinary sequential code touching <code>session_state</code> without wrapping every counter and parser state in a <code>std::mutex</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c32" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cortex_m_baremetal</span>
+          <span class="ag-chip ag-chip-wg21">Embedded / Firmware</span>
+          
+          <span class="ag-comment-score">57 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c32" title="Direct link to reply #c32">#c32</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c32" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, on the embedded half of GP's comment: intrusive <code>work_node</code> queues are <em>more</em> friendly to 64 KB STM32 firmware than ring-buffered queues, not less! Think about why a ring buffer overflows: because you sized the array to <code>M</code> slots while <code>N &gt; M</code> tasks exist. With an intrusive singly-linked list (<code>work_node* next</code> inside each statically allocated coroutine frame or preallocated task pool), the queue literally cannot overflow at runtime because every live task embeds its own link pointer! “Unbounded queue” in intrusive terms just means the queue itself imposes no artificial capacity cap smaller than the number of live nodes.</p></div>
+      </article>
+      <article class="ag-comment" id="c33" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/functional_pipeline_purist</span>
+          
+          
+          <span class="ag-comment-score">24 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c33" title="Direct link to reply #c33">#c33</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c33" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Okay, fair point on intrusive links inside a fixed pool of static frames - “unbounded” in the paper's prose reads like “infinite heap,” when what actually guarantees infallibility is “intrusive node pre-allocated per admitted task.” If P4003R4 didn't rely on <code>&lt;memory_resource&gt;</code> TLS and exceptions on <code>post</code>, that C++17 <code>work_queue</code> layer would actually run fine on freestanding firmware.</p></div>
+      </article>
+      <article class="ag-comment" id="c34" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/borrow_checker_evangelist</span>
+          
+          
+          <span class="ag-comment-score">14 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c34" title="Direct link to reply #c34">#c34</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c34" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Reading 240 lines of C++ committee archaeology trying to prevent a coroutine holding a non-thread-safe pointer from being resumed on the wrong worker thread when Rust solved this in 2018 with <code>Send</code> / <code>!Send</code> auto-traits and <code>tokio::task::LocalSet</code> is genuinely surreal. If your future holds a <code>Rc&lt;RefCell&lt;SessionState&gt;&gt;</code> or a GUI widget handle, it's <code>!Send</code> and the compiler physically refuses to let a multi-threaded work-stealing scheduler touch it.</p></div>
+      </article>
+      <article class="ag-comment" id="c35" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/async_rust_battle_scars</span>
+          
+          
+          <span class="ag-comment-score">63 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c35" title="Direct link to reply #c35">#c35</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c35" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Tell me you've never shut down a <code>tokio::task::LocalSet</code> with a <code>spawn_blocking</code> offload in flight without telling me. First, a strand on a multi-threaded <code>io_context</code> hops OS threads between <code>co_await</code>s (so it NEEDS to be <code>Send</code> across threads, just serialized in time, which Rust's <code>!Send</code> cannot express without an <code>Arc&lt;Mutex&lt;...&gt;&gt;</code> or actor channel!). Second, how do you think <code>LocalSet</code> wakes up when an I/O reactor completes? An unbounded MPSC intrusive task list that drops tasks in place when the <code>LocalSet</code> drops - literally the exact infallible home-loop contract in Section 5 of this paper.</p></div>
+      </article>
+      <article class="ag-comment" id="c36" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">[deleted]</span>
+          
+          
+          <span class="ag-comment-score">-19 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c36" title="Direct link to reply #c36">#c36</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c36" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>[removed by moderator]</p></div>
+      </article>
+      <article class="ag-comment" id="c37" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/paper_trail_2019</span>
+          
+          
+          <span class="ag-comment-score">16 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c37" title="Direct link to reply #c37">#c37</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c37" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Rule 2 and Rule 3. Compare language mechanics all day if it's relevant to affinity, leave the personal insults on r/programmingcirclejerk.</p></div>
+      </article>
+      <article class="ag-comment" id="c38" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/turbo_llama_9000</span>
+          
+          
+          <span class="ag-comment-score">8 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c38" title="Direct link to reply #c38">#c38</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c38" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Reset the “days without a <code>Send + 'static</code> flamewar in an r/wg21 executor thread” counter back to zero.</p></div>
+      </article>
+      <article class="ag-comment" id="c39" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/frame_budget_16ms</span>
+          <span class="ag-chip ag-chip-wg21">Game Engine</span>
+          
+          <span class="ag-comment-score">61 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c39" title="Direct link to reply #c39">#c39</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c39" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Point 4 under Section 4's <code>worker_loop</code> experiment deserves way more attention from anyone running frame-budgeted main-thread queues (game engines, audio control loops, UI):</p>
+      <blockquote><p>Both <code>worker_loop</code> and P4003R4's continuation queues keep linked nodes in singly-linked FIFO order behind earlier items even when cancellation precedes pop. Skipping the queue on <code>stop_requested()</code> would unwind an affine coroutine off-context.</p></blockquote>
+      <p>Think through the latency tradeoff here. Suppose a player unloads a level and cancels 400 in-flight asset-streaming coroutines affine to the main game thread. Because they use singly-linked <code>work_node* next</code> pointers and cannot unwind off-thread, you cannot unlink them in O(1) when cancelled, and you cannot destroy their frames on the I/O worker threads. All 400 cancelled continuations have to sit behind whatever is currently in the FIFO queue and then run their root-downward <code>destroy</code> / unwind sequentially on the main thread!</p>
+      <p>In our engine job system we ended up splitting coroutine locals into “purely thread-safe asset buffers” vs “scene-graph mutators” specifically so cancelled asset loads could drop immediately on worker threads without waiting for the next main-thread tick.</p></div>
+      </article>
+      <article class="ag-comment" id="c40" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/coro_frame_plumber</span>
+          <span class="ag-chip ag-chip-wg21">Library Implementer</span>
+          
+          <span class="ag-comment-score">43 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c40" title="Direct link to reply #c40">#c40</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c40" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Even if you used a doubly-linked intrusive node (<code>prev</code> + <code>next</code>) so you could unlink in O(1) under a queue lock, you <em>still</em> couldn't destroy the coroutine frame from <code>stop_callback</code> on the cancelling thread if its locals are main-thread-affine! All doubly-linking would buy you is jumping ahead of non-cancelled items (priority-inverting cleanup ahead of active frame work), which still eats main-thread budget.</p>
+            <p>Your split is actually the exact architecture Section 2 recommends: keep heavy asset decode + buffer ownership in a non-affine child job/sender that drops on worker threads, and only hold the tiny scene-graph insertion step on the main-thread coroutine.</p></div>
+      </article>
+      <article class="ag-comment" id="c41" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/frame_budget_16ms</span>
+          <span class="ag-chip ag-chip-wg21">Game Engine</span>
+          
+          <span class="ag-comment-score">28 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c41" title="Direct link to reply #c41">#c41</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c41" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>True, doubly-linking wouldn't let you run <code>destroy()</code> off-thread anyway. We actually time-slice our main-thread continuation pump (2 ms max per frame) so a burst of 400 cancelled level-unload unwinds drains across 2-3 frames instead of spiking a 16.6 ms hitch.</p></div>
+      </article>
+      <article class="ag-comment" id="c42" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cache_miss_enjoyer</span>
+          
+          
+          <span class="ag-comment-score">17 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c42" title="Direct link to reply #c42">#c42</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c42" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Also worth noting: <code>sizeof(work_node)</code> being 3 pointers (24 bytes on x64: <code>resume</code>, <code>destroy</code>, <code>next</code>) instead of a C++ virtual base saves you a vptr indirection on cold instruction cache when draining heterogeneous callbacks + coroutines, though two function pointers vs one vptr is +8 bytes per chain.</p></div>
+      </article>
+      <article class="ag-comment" id="c43" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/bde_arena_veteran</span>
+          
+          
+          <span class="ag-comment-score">35 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c43" title="Direct link to reply #c43">#c43</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c43" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>The two function pointers instead of a <code>virtual</code> table in <code>work_node</code> isn't just for cache - check <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4435r0.pdf">P4435R0</a> Section 2. Making <code>work_node</code> <code>standard_layout</code> with plain C-style <code>void(*)(work_node*)</code> hooks mimics <code>coroutine_handle</code>'s <code>{resume, destroy}</code> ABI layout directly and avoids emitting key-function typeinfo/vtables across mixed C++17 / C++20 shared libraries.</p></div>
+      </article>
+      <article class="ag-comment" id="c44" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/llvm_coro_splitter</span>
+          <span class="ag-chip ag-chip-wg21">Compiler / Codegen</span>
+          
+          <span class="ag-comment-score">53 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c44" title="Direct link to reply #c44">#c44</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c44" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Compiler engineer perspective on Section 5.1's symmetric transfer claim:</p>
+      <blockquote><p>Enqueuing and popping <code>work_node*</code> update only pointers in process memory, while <code>dispatch</code> returns <code>std::coroutine_handle&lt;&gt;</code> for constant-stack C++20 symmetric transfer (P3801R0, P2583R4).</p></blockquote>
+      <p>Two things people ought to know before banking on “constant-stack symmetric transfer through <code>executor_ref::dispatch</code>” across all platforms:</p>
+      <p>1. Because <code>executor_ref</code> erases the executor behind a two-pointer indirect call (<code>vt_-&gt;dispatch(ex_, std::move(c))</code>), returning <code>std::coroutine_handle&lt;&gt;</code> back to <code>await_suspend</code> and tail-calling <code>resume()</code> works in Clang/GCC <code>-O2</code> (and one vtable call per suspension is noise next to syscalls, cf. Shachar Shemesh's <a href="https://www.youtube.com/watch?v=i5MAXAxp_Tw">CppCon 2023 talk on coroutine overhead</a>), <em>except</em> on <code>-O0</code> debug builds and on MSVC ARM64 / older toolsets where P4003R4 itself admits Capy has to fall back to nested <code>resume()</code> calls because of backend tail-call miscompiles (<a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p2583r4.pdf">P2583R4</a>).</p>
+      <p>2. Notice that when <code>dispatch</code> runs on-context and returns <code>c.release_handle()</code> directly, you bypass the FIFO <code>work_queue</code> completely! That's standard <code>asio::dispatch</code> semantics (inline execution if already on strand), which gives you constant stack and great throughput, with one classic footgun: a tight loop of ready-on-strand <code>dispatch</code> hops can starve other sibling coroutines already sitting in the strand's <code>post</code> queue unless the awaitable yields periodically.</p></div>
+      </article>
+      <article class="ag-comment" id="c45" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/asio_scar_tissue</span>
+          
+          
+          <span class="ag-comment-score">37 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c45" title="Direct link to reply #c45">#c45</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c45" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Point 2 bit us in production with Boost.Asio TLS handshakes over loopback sockets in 2023 - <code>async_read_some</code> kept completing synchronously from the kernel socket buffer and <code>dispatch</code>ing inline for 50,000 iterations while heartbeat timers on the same <code>io_context</code> starved and tripped our watchdog. Bounded inline <code>dispatch</code> budget (say 32 inline hops before forcing <code>post</code>) belongs in every event-loop implementation.</p></div>
+      </article>
+      <article class="ag-comment" id="c46" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/llvm_coro_splitter</span>
+          <span class="ag-chip ag-chip-wg21">Compiler / Codegen</span>
+          
+          <span class="ag-comment-score">22 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c46" title="Direct link to reply #c46">#c46</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c46" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Yep, Tokio's cooperative budget (<code>coop</code> 128 polls per tick) and Go's scheduler preemption ticks exist for that exact reason. And notice how clean a coop counter is when <code>post(work_item&amp;&amp;)</code> is <code>noexcept</code> - when the inline budget hits 0 inside <code>dispatch()</code>, falling back to <code>post(std::move(c))</code> and returning <code>noop_coroutine()</code> literally cannot fail!</p></div>
+      </article>
+      <article class="ag-comment" id="c47" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/teaches_undergrad_cpp</span>
+          <span class="ag-chip ag-chip-wg21">Pedagogy</span>
+          
+          <span class="ag-comment-score">47 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c47" title="Direct link to reply #c47">#c47</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c47" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Let me put on my “onboarding junior engineers who just want to query Postgres and return JSON” hat. The Section 5 comparison table is genuinely the clearest explanation I've seen of why <code>std::execution</code> and Asio/Capy look nothing alike. Every cell makes engineering sense.</p>
+      <p>And yet it also terrifies me for C++29 pedagogy. Because if WG21 goes down this road, we aren't teaching one async model anymore - we're telling every C++ programmer:</p>
+      <p>- Use <code>std::execution</code> <code>scheduler</code> + 3-channel senders (<code>set_value</code>, <code>set_error</code>, <code>set_stopped</code>) for CPU/GPU work, fan-out, and bounded queues.<br>
+      - Unless you're in <code>std::execution::task</code>, which needs an <code>infallible-scheduler</code>.<br>
+      - And use <code>Executor</code> + <code>ContextAwaitable</code> + <code>work_item</code> + <code>std::stop_token</code> + value <code>std::error_code</code> for socket/GUI event loops.<br>
+      - And glue them together with <code>await_sender</code> and <code>upon_error</code> when crossing the border.</p>
+      <p>Even if the domain boundary is 100% physically real (and Section 2 convinced me it is), that's four mental models and two cancellation mechanisms (<code>set_stopped</code> vs <code>stop_token</code> -&gt; <code>ec == errc::operation_canceled</code>) in one <code>run_query</code> function.</p></div>
+      </article>
+      <article class="ag-comment" id="c48" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/pragmatic_backend_lead</span>
+          
+          
+          <span class="ag-comment-score">64 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c48" title="Direct link to reply #c48">#c48</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c48" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Counterpoint from someone actually training new hires on a C++20 service codebase: right now we teach Boost.Asio <code>awaitable&lt;T&gt;</code> for sockets and a thread pool for CPU crunching, and juniors pick up</p>
+<pre><code>auto [ec, rows] = co_await pool.submit([] { return crunch(); });
+if (ec) co_return;</code></pre>
+            <p>in about twenty minutes because it looks like normal sequential C++! What melts their brains is trying to read a 40-line <code>let_value</code> / <code>upon_error</code> / <code>continues_on</code> sender pipeline just to read a HTTP header on a socket. If <code>std::execution</code> stays under the hood of parallel compute libraries and <code>task&lt;T&gt;</code> stays dead-simple for I/O, most app devs only ever write the 6-line coroutine in Section 5.3.</p></div>
+      </article>
+      <article class="ag-comment" id="c49" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/libunifex_survivor</span>
+          
+          
+          <span class="ag-comment-score">29 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c49" title="Direct link to reply #c49">#c49</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c49" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Having maintained <a href="https://github.com/facebookexperimental/libunifex">libunifex</a> pipelines in production: nobody wants to write byte-stream protocol state machines in raw combinators, and nobody wants to write 16-way GPU scatter-gather reductions in single-threaded coroutines. Pretending one hammer had to hit both nails is why we lost five years between 2021 and 2026.</p></div>
+      </article>
+      <article class="ag-comment" id="c50" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/yet_another_cpp_dev_irl</span>
+          
+          
+          <span class="ag-comment-score">18 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c50" title="Direct link to reply #c50">#c50</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c50" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, Falco's Disclosure literally says networking belongs in the library ecosystem (Boost.Capy / Boost.Corosio), not the standard library, right? So is P4003R4 even asking to standardize <code>Executor</code>, or just trying to stop WG21 from claiming <code>std::execution::task</code> solves hosted I/O?</p></div>
+      </article>
+      <article class="ag-comment" id="c51" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/former_boost_contributor</span>
+          <span class="ag-chip ag-chip-wg21">SG1 lurker</span>
+          
+          <span class="ag-comment-score">36 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c51" title="Direct link to reply #c51">#c51</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c51" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Read <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4003r4.pdf">P4003R4</a> + P4034: the thesis is “put the tiny 3-layer coroutine execution vocabulary (<code>work_node</code>, <code>executor_ref</code>, <code>await_context</code>, <code>ContextAwaitable</code>) in a shared place so independent libraries can interoperate across <code>.cpp</code> headers, and keep actual sockets/HTTP/TLS in Boost/vcpkg/Conan.” P4286R1 is preemptively answering the inevitable SG1 question: “Why does your tiny coroutine vocabulary have <code>void post(work_item&amp;&amp;)</code> when we rejected P0443 in 2021?”</p></div>
+      </article>
+      <article class="ag-comment" id="c52" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/compiles_first_try</span>
+          
+          
+          <span class="ag-comment-score">42 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c52" title="Direct link to reply #c52">#c52</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c52" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Credit where due: clicking through to <a href="https://github.com/cppalliance/wg21-paper-supplements/blob/master/2026-12-december/p4286r0-infallible-scheduling.cpp">p4286r0-infallible-scheduling.cpp</a> and finding a standalone zero-dependency <code>.cpp</code> file that actually compiles clean under <code>-Wall -Wextra -Werror</code> on GCC, Clang, and MSVC and asserts every claim in Sections 2, 4, and 5 (including <code>N5054</code>'s exposition-only <code>infallible-scheduler</code> concept!) is a breath of fresh air after the uncompiled wording bugs we've seen in C++26 lately.</p></div>
+      </article>
+      <article class="ag-comment" id="c53" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ub_sanitizer_bot</span>
+          
+          
+          <span class="ag-comment-score">26 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c53" title="Direct link to reply #c53">#c53</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c53" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>I pulled down <code>p4286r0-infallible-scheduling.cpp</code> and ran it under <code>-fsanitize=address,undefined,thread</code> too - zero warnings, zero TSAN races on the real-thread <code>worker_loop</code> in <code>sec_4::verify()</code>. Funny detail in <code>sec_4</code>: they even included a <code>static_assert(!infallible_scheduler&lt;fixed_stopped_scheduler, env&lt;&gt;&gt;)</code> proving that advertising an unconditional <code>set_stopped_t()</code> under an unstoppable <code>env&lt;&gt;</code> <em>also</em> disqualifies a scheduler from <code>infallible-scheduler</code> in C++26 unless <code>get_completion_signatures</code> templates on <code>Env</code> like <code>run_loop</code> does (<a href="https://eel.is/c++draft/exec.run.loop.types">[exec.run.loop.types]</a>). That's a nasty little C++26 concept trap for anyone writing custom schedulers.</p></div>
+      </article>
+      <article class="ag-comment" id="c54" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/template_diagnostic_victim</span>
+          
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c54" title="Direct link to reply #c54">#c54</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c54" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait WHAT? If my custom scheduler's <code>get_completion_signatures()</code> is environment-independent and lists <code>set_value_t(), set_stopped_t()</code> (no <code>set_error_t</code> at all!), C++26 <code>task_scheduler</code> rejects it as “not an <code>infallible-scheduler</code>”?! Because <code>env&lt;&gt;</code> defaults to <code>never_stop_token</code> where <code>stop_possible()</code> is false?! Oh man, RIP every third-party scheduler author in 2027.</p></div>
+      </article>
+      <article class="ag-comment" id="c55" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/markdown_linter_420</span>
+          
+          
+          <span class="ag-comment-score">33 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c55" title="Direct link to reply #c55">#c55</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c55" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><blockquote><p>The authors used machine-assisted drafting to verify citations and keep the prose clear for international readers.</p></blockquote>
+      <p>Say what you will, if machine-assisted citation checking means WG21 papers actually link exact section numbers, LWG poll numbers, and working draft paragraph tags that resolve on the first click instead of citing “[N3xxx, probably 2014]”, make it mandatory for every study group.</p></div>
+      </article>
+      <article class="ag-comment" id="c56" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cwg_footnote_reader</span>
+          
+          
+          <span class="ag-comment-score">51 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c56" title="Direct link to reply #c56">#c56</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c56" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Careful what you wish for - the December mailing had 154 papers and half of them felt like a DDoS attack on human reading bandwidth. Though I'll admit P4286R1 is way tighter and easier to skim than R0 was.</p></div>
+      </article>
+      <article class="ag-comment" id="c57" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/segfault_enjoyer_99</span>
+          
+          
+          <span class="ag-comment-score">21 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c57" title="Direct link to reply #c57">#c57</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c57" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>At this rate the 2028 pre-meeting mailing is going to be two LLMs arguing about <code>noexcept</code> across 400 P-numbers while LWG eats hotel croissants.</p></div>
+      </article>
+      <article class="ag-comment" id="c58" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/nvme_btree_plumber</span>
+          <span class="ag-chip ag-chip-wg21">Storage Engines</span>
+          
+          <span class="ag-comment-score">38 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c58" title="Direct link to reply #c58">#c58</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c58" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>From a storage engine / Seastar-style thread-per-core perspective (<code>io_uring</code> + pinned shard queues, zero cross-core locks on B-tree page cache latches): the “home loop” invariant in Section 2 isn't even about strands for us, it's about shard-local memory pools and non-atomic refcounts!</p>
+      <p>Every buffer page handle in a shard-pinned coroutine uses plain <code>uint32_t</code> reference counting and returns pages to that core's slab freelist in its destructor. If an NVMe completion or cross-shard RPC refusal ever ran <code>~page_guard()</code> inline on the remote shard's thread, you wouldn't just race a <code>session_state</code> int - you'd corrupt the remote core's lock-free slab allocator immediately. Pre-allocating the return-channel MPSC link at RPC launch time so the home-shard continuation post is unconditionally <code>noexcept</code> is the only way shared-nothing engines stay sane.</p></div>
+      </article>
+      <article class="ag-comment" id="c59" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/epoll_ring_maintainer</span>
+          <span class="ag-chip ag-chip-wg21">Async I/O</span>
+          
+          <span class="ag-comment-score">24 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c59" title="Direct link to reply #c59">#c59</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c59" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Exactly - and notice that Seastar's cross-shard <code>smp::submit_to</code> uses bounded SPSC queues with backpressure <em>at submission</em>, while the return path that resolves the caller's promise on the originating shard uses pre-reserved response slots so returning back home cannot fail. Same exact asymmetry as Section 5.2 + 5.3.</p></div>
+      </article>
+      <article class="ag-comment" id="c60" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/concept_clause_nitpicker</span>
+          
+          
+          <span class="ag-comment-score">25 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c60" title="Direct link to reply #c60">#c60</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c60" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Tiny API design question on the <code>Executor</code> concept in Section 5 (lines 172-186):</p>
+<pre><code>{ ce.on_work_started() } noexcept;
+{ ce.on_work_finished() } noexcept;
+{ ce.dispatch(std::move(c)) } -&gt; std::same_as&lt;std::coroutine_handle&lt;&gt;&gt;;
+{ ce.post(std::move(w)) };</code></pre>
+      <p>Why are raw <code>on_work_started()</code> / <code>on_work_finished()</code> basis operations on every <code>Executor</code> instead of an RAII <code>work_guard</code> factory, when right below them <code>post</code> takes an RAII <code>work_item&amp;&amp;</code> and <code>dispatch</code> takes an RAII <code>coro_chain&amp;&amp;</code>? In Networking TS (<code>N4771</code>), manual <code>on_work_started</code> / <code>on_work_finished</code> pairs were one of the easiest ways to leak an <code>io_context::run()</code> hang forever if an intermediate setup step threw before constructing <code>executor_work_guard</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c61" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/coro_frame_plumber</span>
+          <span class="ag-chip ag-chip-wg21">Library Implementer</span>
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c61" title="Direct link to reply #c61">#c61</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c61" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Because <code>executor_ref</code> has to type-erase them across a fixed C vtable! You can't return an arbitrary executor-specific RAII guard type through a two-pointer <code>executor_ref</code> vtable without either heap-allocating the guard or standardizing a single concrete <code>work_guard&lt;Executor&gt;</code> template that calls two <code>noexcept</code> vtable slots (<code>on_work_started</code> in ctor, <code>on_work_finished</code> in dtor). End users still use <code>capy::work_guard</code> (you can see it mentioned in P4240R0 Section 5); the concept just exposes the two hooks <code>executor_ref</code> needs.</p></div>
+      </article>
+      <article class="ag-comment" id="c62" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/concept_clause_nitpicker</span>
+          
+          
+          <span class="ag-comment-score">14 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c62" title="Direct link to reply #c62">#c62</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c62" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Ah, because <code>executor_ref</code> itself models <code>Executor</code>! Okay, that actually makes total sense - a generic <code>work_guard&lt;E&gt;</code> wraps any <code>E</code> including <code>executor_ref</code> with zero extra erasure.</p></div>
+      </article>
+      <article class="ag-comment" id="c63" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/strictly_conforming_pedantic</span>
+          
+          
+          <span class="ag-comment-score">-47 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c63" title="Direct link to reply #c63">#c63</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c63" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Everyone dunking on P3552R3's original <code>affine_on</code> fallback error completion in Section 3 is ignoring that <code>std::coroutine_handle&lt;&gt;::destroy()</code> without <code>resume()</code> is <em>completely valid</em> on any thread when the coroutine's local variables satisfy <code>Send</code>-equivalent thread-independent destruction! The real bug isn't fallback error delivery - it's C++ conflating thread-bound RAII handles (<code>QWidget</code>, <code>strand_guard</code>) with ordinary value types because the language lacks destructive move and thread-affinity type traits. Making every continuation scheduler infallible penalizes distributed/RPC coroutines whose frames could have been cleanly serialized or destroyed anywhere just to babysit thread-local globals hidden inside destructors.</p>
+      <p class="edit">Edit: Downvoting me doesn't make hidden <code>pthread_getspecific()</code> reads inside destructors good architecture.</p></div>
+      </article>
+      <article class="ag-comment" id="c64" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/qt_widget_archaeologist</span>
+          <span class="ag-chip ag-chip-wg21">GUI / Desktop</span>
+          
+          <span class="ag-comment-score">38 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c64" title="Direct link to reply #c64">#c64</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c64" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>You're technically right about why C++ destructors can't distinguish thread-safe values from thread-affine guards in the type system, and you're getting dogpiled because “just redesign all of Win32, Cocoa, Qt, OpenGL contexts, and Boost.Asio strands around a hypothetical C++35 thread-affinity trait” isn't an actionable answer for code shipping in 2027.</p></div>
+      </article>
+      <article class="ag-comment" id="c65" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/not_a_real_cpp_dev</span>
+          
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c65" title="Direct link to reply #c65">#c65</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c65" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>“Distributed/RPC coroutines whose frames get serialized across machines” bro what compiler are you using that pickles an x86_64 coroutine frame pointer onto a NIC.</p></div>
+      </article>
+      <article class="ag-comment" id="c66" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/definitely_knows_volatile</span>
+          
+          
+          <span class="ag-comment-score">29 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c66" title="Direct link to reply #c66">#c66</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c66" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>“This paper asks for nothing.”</p>
+      <p>Me submitting a 10-page design doc to my staff engineer review board explaining why my PR is right and theirs has a data race.</p></div>
+      </article>
+      <article class="ag-comment" id="c67" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/senior_linker_error</span>
+          
+          
+          <span class="ag-comment-score">15 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c67" title="Direct link to reply #c67">#c67</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c67" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Gonna start ending all my Jira postmortems with “The authors provide information and serve at the pleasure of the VP of Infrastructure. This ticket asks for nothing.”</p></div>
+      </article>
+      <article class="ag-comment" id="c68" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sender_pipeline_dev</span>
+          <span class="ag-chip ag-chip-wg21">std::execution</span>
+          
+          <span class="ag-comment-score">22 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c68" title="Direct link to reply #c68">#c68</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c68" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Came back after re-reading Section 4's <code>worker_loop</code> code more carefully: one thing I actually really respect in this paper is that they didn't strawman <code>std::execution</code> with <code>std::exception_ptr</code> allocation overhead. Giving <code>worker_loop::sender</code> a stack-resident <code>set_error_t(std::error_code)</code> and <code>inline_scheduler</code> completion scheduler isolates the pure execution-agent problem cleanly without muddying the waters with heap-exception benchmarks.</p></div>
+      </article>
+      <article class="ag-comment" id="c69" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/strand_affinity_nerd</span>
+          
+          
+          <span class="ag-comment-score">14 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c69" title="Direct link to reply #c69">#c69</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c69" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Yeah, that's what stood out to me too when comparing it against the 2021 P2464 / P2469 threads where everyone talked past each other about <code>exception_ptr</code> vs <code>error_code</code>. Even when <code>error_code</code> is 16 bytes on the stack, <code>coroutine_handle::resume()</code> only has one entry point back into the suspended frame.</p></div>
+      </article>
+      <article class="ag-comment" id="c70" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/kohlhoff_was_right_2015</span>
+          
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c70" title="Direct link to reply #c70">#c70</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c70" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Chris Kohlhoff wrote <code>P0113R0</code> in 2015 and shipped <code>asio::io_context</code> + strands + <code>post</code> in production across half the financial system on Earth, and it only took WG21 eleven years and 4,286 paper numbers to rediscover why <code>io_context::executor_type::post</code> returns <code>void</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c71" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/process_archaeologist</span>
+          
+          
+          <span class="ag-comment-score">24 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c71" title="Direct link to reply #c71">#c71</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c71" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>To be fair, Asio's <code>post</code> took an arbitrary templated completion handler <code>F&amp;&amp;</code> that had to be allocator-rebound or heap-allocated if you type-erased the executor (<code>any_io_executor</code>), whereas <code>P4003R4</code> passes a pre-linked intrusive <code>work_item</code> so type-erased <code>executor_ref::post</code> doesn't allocate per suspension. Both sides genuinely learned something since 2015.</p></div>
+      </article>
+      <article class="ag-comment" id="c72" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/grad_student_cmake_hell</span>
+          
+          
+          <span class="ag-comment-score">9 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c72" title="Direct link to reply #c72">#c72</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c72" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Dumb question: if C++26 <code>std::execution::task</code> can't even run on C++26's own <code>parallel_scheduler</code> because of <code>P3941R4</code> (Section 3), what scheduler <em>does</em> default <code>std::execution::task&lt;int&gt;</code> run on in C++26?</p></div>
+      </article>
+      <article class="ag-comment" id="c73" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ub_sanitizer_bot</span>
+          
+          
+          <span class="ag-comment-score">18 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c73" title="Direct link to reply #c73">#c73</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c73" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><code>run_loop::scheduler</code> and <code>inline_scheduler</code> (and <code>task_scheduler</code> wrapping either of those). If you want <code>parallel_scheduler</code> with <code>std::execution::task</code>, you have to wrap it in an error-swallowing/terminating scheduler adapter or customize the <code>Environment</code> parameter - see the <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4007r4.pdf">P4007R4</a> / P4007R5 fireworks in the sibling thread.</p></div>
+      </article>
+      <article class="ag-comment" id="c74" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/c89_was_peak_computing</span>
+          
+          
+          <span class="ag-comment-score">-14 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c74" title="Direct link to reply #c74">#c74</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c74" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Or you could just call <code>poll()</code> in a <code>while(1)</code> loop with a struct array of state machines in 200 lines of C and never read a single paper about <code>UNSTOPPABLE-SCHEDULER</code> or <code>ContextAwaitable</code> in your life. Skill issue.</p></div>
+      </article>
+      <article class="ag-comment" id="c75" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/daily_template_wizard_2019</span>
+          
+          
+          <span class="ag-comment-score">11 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c75" title="Direct link to reply #c75">#c75</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c75" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Sir, this is r/wg21, we don't ship state machines unless they involve at least three exposition-only concepts in <code>ALL-CAPS-KEBAB-CASE</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c76" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/async_skeptic_2022</span>
+          
+          
+          <span class="ag-comment-score">12 points</span>
+          <span class="ag-comment-time">&middot; 1 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c76" title="Direct link to reply #c76">#c76</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c76" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Honestly, whether P4003 ever lands in <code>std::</code> or lives purely as a Boost ecosystem convention, Section 2 + Section 4 of this paper should be required reading for anyone designing a C++ coroutine library. Once you see why <code>if (ec)</code> already lost the thread-affinity race the instant <code>resume()</code> started executing on the fallback worker, you can't unsee it.</p></div>
+      </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.ag-copy-btn');
+        if (!btn) return;
+        const anchor = btn.dataset.copyAnchor;
+        const base = window.location.origin + window.location.pathname;
+        const url = anchor ? base + '#' + anchor : base;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).catch(() => fallbackCopy(url));
+        } else {
+          fallbackCopy(url);
+        }
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove('copied');
+        }, 1600);
+      });
+    })();
+  </script>
+</body>
+</html>

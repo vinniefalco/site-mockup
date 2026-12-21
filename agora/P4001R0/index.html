@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4001R0 - Completion Is a Return - Agora - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 20, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="../../conferences/">Conferences</a>
+          <a href="../../people/">People</a>
+          <a href="../../agora/" class="active">Agora</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ag-thread-wrap">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+        <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; All Agora Threads</a>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <a class="btn-nav" href="https://wg21.link/P4001R0" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">Official Paper P4001R0 &nearr;</a>
+          <a class="btn-gold" href="../../monitor/P4001R0/">Read Monitor Editorial &rarr;</a>
+        </div>
+      </div>
+
+      <article class="ag-submission" id="post">
+        <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+          <a class="ag-paper-code" href="https://wg21.link/P4001R0" target="_blank" rel="noopener">P4001R0</a>
+          <span class="ag-chip ag-chip-sg">SG1</span><span class="ag-chip ag-chip-lewg">LEWG</span>
+          <span style="font-size: 12px; color: var(--text-dim);">Posted by <span class="ag-user">u/daily_sender_plumber</span> &middot; Paper date 2026-12-14</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#post" title="Direct link to thread post">#post</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="post" title="Copy link to this post">Copy link</button>
+          </span>
+        </div>
+        <h1>P4001R0 - Completion Is a Return</h1>
+        <div class="ag-submission-body"><p><strong>Document:</strong> P4001R0 · <strong>Author:</strong> Robert Leahy · <strong>Date:</strong> 2026-12-14 · <strong>Audience:</strong> SG1, LEWG · <strong>Paper:</strong> <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4001r0.pdf">open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4001r0.pdf</a></p>
+        <p data-role="summary">One of the loudest complaints about <code>std::execution</code> and <code>std::execution::task</code> over the past year (see P3801 and P2583) is that synchronous completion loops blow the call stack because <code>set_value</code>, <code>set_error</code>, <code>set_stopped</code>, and <code>start</code> are ordinary void-returning function calls. Robert Leahy just dropped a two-paper combo in the post-Búzios mailing: <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p3999r0.pdf">P3999R0</a> proposes guaranteed core-language tail calls (<code>tail_return</code>, <code>try_tail_return</code>, and <code>[[tail_callable]]</code>) that destroy locals before jumping, and P4001R0 applies them to the four core <code>std::execution</code> CPOs.</p>
+        <p>Instead of changing completion functions to return <code>std::coroutine_handle&lt;&gt;</code> like P2583 explored, P4001 defines a new standardese relation called <em>tail-equivalence</em> and makes the four CPOs forward to member functions via <code>try_tail_return</code>. R0 only touches the four CPOs (adapting standard sender algorithms like <code>then</code> and <code>let_value</code> is left to a future revision), and notes a C++26 source break whenever initializing a receiver parameter materializes a temporary inside the CPO call operator. Also worth reading all seven pages just for the Implementation Experience and Acknowledgements sections.</p></div>
+        <div class="ag-submission-foot">
+          <span>&#9650; 457 points (89% upvoted) &middot; 76 comments</span>
+          <span>Synthetic discussion &middot; Updated daily at 08:00 AM PT <button class="feedback-trigger" type="button" data-feedback-target="Agora Thread P4001R0">Feedback</button></span>
+        </div>
+      </article>
+
+      <section class="ag-comments-list" aria-label="Thread comments">
+      <article class="ag-comment is-mod-pin" id="c1" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/AutoModerator</span>
+          <span class="ag-chip ag-chip-wg21">Bot</span>
+          <span class="ag-chip ag-chip-ewg">Pinned</span>
+          <span class="ag-comment-score">1 point</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c1" title="Direct link to reply #c1">#c1</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c1" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><strong>Paper metadata:</strong> P4001R0 - <em>Completion Is a Return</em> by Robert Leahy (2026-12-14). Target audience: SG1, LEWG. Reminder: Rule 2 applies. Critique the wording and design, not the people.</p></div>
+      </article>
+      <article class="ag-comment" id="c2" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_everything_99</span>
+          
+          
+          <span class="ag-comment-score">348 points</span>
+          <span class="ag-comment-time">&middot; 11 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c2" title="Direct link to reply #c2">#c2</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c2" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><blockquote>
+              <p>The author would like to thank Claude for implementing this paper (and future revisions thereof which he has not yet had time to write).</p>
+            </blockquote>
+            <p>Pack it up everyone, we have officially entered the era where the compiler patch and the <code>stdexec</code> port already exist and the human is the serialization bottleneck for the PDFs.</p></div>
+      </article>
+      <article class="ag-comment" id="c3" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/segfault_enjoyer_42</span>
+          
+          
+          <span class="ag-comment-score">164 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c3" title="Direct link to reply #c3">#c3</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c3" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait until someone trains an LLM to attend LEWG telecons and take straw polls against another LLM trained on national body comments. Full pipeline automation by C++32.</p></div>
+      </article>
+      <article class="ag-comment" id="c4" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/linker_error_irl</span>
+          
+          
+          <span class="ag-comment-score">89 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c4" title="Direct link to reply #c4">#c4</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c4" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Honestly if you check P3999R0 as well, he had it implement a callee-pops calling convention and early local destruction in GCC's C++ front end AND port all of <a href="https://github.com/NVIDIA/stdexec">NVIDIA/stdexec</a> so <code>exec::repeat</code> runs without a trampoline scheduler. That is a wild amount of prototype receipts for an R0 pair.</p></div>
+      </article>
+      <article class="ag-comment" id="c5" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/build_system_victim</span>
+          
+          
+          <span class="ag-comment-score">37 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c5" title="Direct link to reply #c5">#c5</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c5" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Next mailing: P4999R0, authored by Claude, thanking Robert for sitting through six hours of EWG bikeshedding on whether the keyword is spelled <code>tail_return</code> or <code>return goto</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c6" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/[deleted]</span>
+          
+          
+          <span class="ag-comment-score">-19 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c6" title="Direct link to reply #c6">#c6</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c6" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>[removed by moderator]</p></div>
+      </article>
+      <article class="ag-comment" id="c7" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/not_a_real_cpp_dev</span>
+          
+          
+          <span class="ag-comment-score">11 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c7" title="Direct link to reply #c7">#c7</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c7" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>What did they say?</p></div>
+      </article>
+      <article class="ag-comment" id="c8" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/linker_error_irl</span>
+          
+          
+          <span class="ag-comment-score">24 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c8" title="Direct link to reply #c8">#c8</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c8" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Unhinged rant accusing three different paper authors of sockpuppeting each other with bots. Nothing of value was lost.</p></div>
+      </article>
+      <article class="ag-comment" id="c9" style="margin-left: 132px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/paper_trail_2019</span>
+          
+          
+          <span class="ag-comment-score">15 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c9" title="Direct link to reply #c9">#c9</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c9" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Rule 2. Keep it to the paper.</p></div>
+      </article>
+      <article class="ag-comment" id="c10" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/coroutine_hater_2020</span>
+          
+          
+          <span class="ag-comment-score">215 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c10" title="Direct link to reply #c10">#c10</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c10" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, let me make sure I understand the timeline. We spent five years getting <code>std::execution</code> into C++26, rushed <code>std::execution::task</code> in after feature freeze, survived an NB ballot fight over it, and NOW we need TWO new core language keywords (<code>tail_return</code> and <code>try_tail_return</code>) plus a brand new calling convention in C++29 just so <code>set_value</code> can return without blowing up the stack?</p></div>
+      </article>
+      <article class="ag-comment" id="c11" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/senior_async_skeptic</span>
+          
+          
+          <span class="ag-comment-score">143 points</span>
+          <span class="ag-comment-time">&middot; 10 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c11" title="Direct link to reply #c11">#c11</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c11" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, stop and check the proposed wording on pages 5 and 6 against P3999's rules for by-value class parameters. I think P4001R0 quietly breaks a whole class of C++26 receivers that its own <code>[diff.cpp26.exec]</code> section misses.</p>
+                  <p>Look at <code>[customization.point.object]</code> in P4001R0:</p>
+                  <blockquote>
+                    <p>If <code>o(args...)</code> is tail-equivalent to <code>E</code> and the statement <code>try_tail_return E′;</code> is ill-formed, the program is ill-formed.</p>
+                  </blockquote>
+                  <p>In P4001R0, <code>[diff.cpp26.exec]</code> warns you that <code>set_value</code> becomes ill-formed if initializing the receiver's parameters creates a temporary in the CPO call operator (like <code>int</code> converting to <code>const long&amp;</code>, or a default argument) or uses a potentially-throwing constructor. Fine. People can live with exact reference matching.</p>
+                  <p>Now go read <code>[stmt.return.tail]</code> in P3999R0 for what makes <code>try_tail_return E′;</code> well-formed:</p>
+                  <ol>
+                    <li><code>try_tail_return</code> ONLY falls back to an ordinary call when condition (X.1) fails (i.e. when <code>rcvr.set_value</code> is not <code>[[tail_callable]]</code>). Every other eligibility condition is a hard error even for <code>try_tail_return</code>!</li>
+                    <li>Condition (X.5) requires that every by-value parameter of <code>F</code> of class type have a <em>tail-relocatable</em> type: accessible, non-deleted, <code>noexcept</code> move constructor AND <code>noexcept</code> destructor.</li>
+                  </ol>
+                  <p>Test that on completely ordinary C++26 sender code where an unannotated receiver takes a value parameter:</p>
+<pre><code>struct legacy_payload {
+    legacy_payload(const legacy_payload&amp;) noexcept;
+    legacy_payload(legacy_payload&amp;&amp;) noexcept(false); // e.g. MSVC debug proxy or old stateful wrapper
+};
+
+struct my_c26_rcvr {
+    using receiver_concept = std::execution::receiver_tag;
+    void set_value(legacy_payload p) &amp;&amp; noexcept; // NOT [[tail_callable]]!
+};</code></pre>
+                  <p>In C++26, passing an lvalue <code>legacy_payload</code> to <code>std::execution::set_value(std::move(r), lv)</code> is 100% valid: the copy constructor is <code>noexcept</code>, so <code>MANDATE-NOTHROW(r.set_value(lv))</code> is happy, and no temporary is materialized because <code>p</code> itself is the parameter object. Under P4001R0 + P3999R0, <code>p</code> is a class-type parameter of <code>F</code> that is not tail-relocatable (or imagine a move-disabled handle constructed in-place via guaranteed elision, or a type with a private move ctor friending the sender). Condition (X.5) fails, <code>try_tail_return</code> refuses to fall back because only (X.1) falls back, and your existing unannotated C++26 receiver becomes ill-formed even though no tail call was ever going to happen! And notice P3999R0's own poll section admits the GCC/<code>stdexec</code> prototype used the older permissive <code>try_tail_return</code> fallback, so the prototype port wouldn't even have tripped this diagnostic in template instantiations.</p></div>
+      </article>
+      <article class="ag-comment" id="c12" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/template_wizard_2019</span>
+          
+          
+          <span class="ag-comment-score">68 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c12" title="Direct link to reply #c12">#c12</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c12" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Oh, that is a nasty catch. And it gets worse on platforms like WebAssembly where P3999 says the implementation can treat <em>every</em> non-virtual function as tail-callable by default. On WASM, <code>my_c26_rcvr::set_value</code> wouldn't even fail (X.1) - it would directly violate <code>[dcl.fct.tail]</code> or (X.5) depending on how the implementation defines default tail-callability for non-tail-relocatable parameters.</p>
+                        <p>Basically <code>[diff.cpp26.exec]</code> says "initializing a parameter by a potentially-throwing constructor" becomes ill-formed, when the actual P3999 wording requires a non-throwing <em>move</em> constructor on the parameter type even if you initialized the parameter with a <code>noexcept</code> copy constructor or converting constructor.</p></div>
+      </article>
+      <article class="ag-comment" id="c13" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/senior_async_skeptic</span>
+          
+          
+          <span class="ag-comment-score">49 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c13" title="Direct link to reply #c13">#c13</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c13" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Right! Because in P3999's model, <code>try_tail_return</code> still destroys the caller's locals and parameters before the call, and reserves permission to relocate class-type parameters out of overlapping stack-argument slots. You only need that relocation if you actually tail-call, though. For <code>std::execution</code> CPOs, the CPO call operator takes everything by reference (<code>Args&amp;&amp;...</code>) and has zero local variables of its own! There are no caller value-parameters in <code>set_value_t::operator()</code> for the callee's argument slots to overlap with when falling back to an ordinary call.</p>
+                              <p class="edit">Edit: Re-checked P3999 section "By-Value Arguments" - the overlap is between <code>set_value_t::operator()</code>'s stack-passed reference arguments (pointers under the hood!) and <code>rcvr.set_value</code>'s by-value parameter! If <code>set_value_t::operator()</code> has 8 arguments so arg 7 is a reference on the stack, and <code>rcvr.set_value</code> takes a 64-byte struct by value on the stack, the tail call DOES overlap them. Which means if <code>rcvr.set_value</code> isn't tail-callable, an ordinary call wouldn't overlap, so making <code>try_tail_return</code> reject (X.5) when (X.1) already failed is purely collateral damage from wanting template-independent diagnostics.</p></div>
+      </article>
+      <article class="ag-comment" id="c14" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/not_on_the_committee_honest</span>
+          
+          
+          <span class="ag-comment-score">41 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c14" title="Direct link to reply #c14">#c14</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c14" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>There is a second landmine right next to that one in <code>[diff.cpp26.exec]</code> too. Look at the paper's own example on page 7:</p>
+<pre><code>struct my_receiver {
+    using receiver_concept = std::execution::receiver_tag;
+    void set_value(const long&amp;) &amp;&amp; noexcept;
+};
+void f(my_receiver r1, my_receiver r2) {
+    std::execution::set_value(std::move(r1), 1);  // ill-formed; previously well-formed
+    std::execution::set_value(std::move(r2), 1L); // OK
+}</code></pre>
+                        <p>Think about how often generic sender code completes with <code>0</code> into <code>size_t</code> or <code>const long&amp;</code>, or passes <code>"literal"</code> into a receiver taking <code>const std::string&amp;</code> (or even by-value <code>std::string</code>, which P3999 explicitly notes is disallowed because <code>std::string("abc")</code> materializes a temporary <code>std::allocator&lt;char&gt;</code> default argument!). In C++26, <code>just("hello") | then([](std::string s) noexcept { ... })</code> works without blinking. Under P4001R0, <code>just("hello")</code> stores a <code>const char*</code> (decayed) in its opstate and calls <code>set_value(std::move(rcvr), std::move(op_str_ptr))</code>. If the downstream receiver's <code>set_value</code> takes <code>std::string</code> by value, constructing <code>std::string</code> from <code>const char*</code> creates a temporary <code>std::allocator&lt;char&gt;()</code> for the default argument inside <code>set_value_t::operator()</code> - boom, ill-formed!</p></div>
+      </article>
+      <article class="ag-comment" id="c15" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/daily_sender_plumber</span>
+          
+          
+          <span class="ag-comment-score">29 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c15" title="Direct link to reply #c15">#c15</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c15" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait - <code>std::string(const char*, const Allocator&amp; = Allocator())</code> really has a default allocator argument?! Let me check <a href="https://en.cppreference.com/w/cpp/string/basic_string/basic_string">cppreference</a>... yep, constructor (5) since C++11: <code>constexpr basic_string( const CharT* s, const Allocator&amp; alloc = Allocator() );</code>. And P3999R0 literally lists <code>f("abc")</code> for a <code>std::string</code> parameter under "Disallowed" on page 6 for that exact reason. That would break so much toy and real receiver code if receivers don't deduce <code>Ts&amp;&amp;...</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c16" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/former_boost_contributor</span>
+          
+          
+          <span class="ag-comment-score">52 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c16" title="Direct link to reply #c16">#c16</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c16" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Honestly, C++ needing guaranteed tail calls is 30 years overdue regardless of <code>std::execution</code>. Anyone who has written a bytecode VM, a protobuf parser (go read Abseil / protobuf's horror stories with <code>[[clang::musttail]]</code>), or functional state machines has wanted a version of <code>musttail</code> that doesn't explode the moment a local variable has a destructor. If <code>std::execution</code>'s stack overflow bug is the political battering ram that finally gets guaranteed tail calls past EWG and CWG, I'll take that trade all day.</p></div>
+      </article>
+      <article class="ag-comment" id="c17" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/backend_peephole</span>
+          <span class="ag-chip ag-chip-wg21">compiler backend</span>
+          
+          <span class="ag-comment-score">178 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c17" title="Direct link to reply #c17">#c17</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c17" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hold up. Page 3 makes a pretty bold claim:</p>
+            <blockquote>
+              <p>Chained synchronous completions can flow through all of these. If they are converted to a tail call the chain runs in constant stack space at every optimization level on every compiler.</p>
+            </blockquote>
+            <p>Have we talked to the MSVC x64 backend and Windows kernel unwind folks yet? Because P3999's "Implementation Experience" says the GCC prototype only supports x86-64 System V (rejects 32-bit x86 and supports zero other targets), and Windows x64 is where tail-call dreams go to die.</p></div>
+      </article>
+      <article class="ag-comment" id="c18" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/lord_musttail</span>
+          
+          
+          <span class="ag-comment-score">76 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c18" title="Direct link to reply #c18">#c18</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c18" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Did you read the Calling Convention section of P3999? That's literally the whole reason <code>[[tail_callable]]</code> exists instead of standardizing <code>[[clang::musttail]]</code>. Clang's <code>musttail</code> fails across mismatched argument sizes because System V and Win64 are caller-pop. P3999 puts <code>[[tail_callable]]</code> functions on a <em>callee-pops, callee-destroys</em> convention - basically LLVM's <code>tailcc</code> / <code>swifttailcc</code> (which LLVM already ships on Win64 for Swift async!). And for function pointers, the compiler emits a normal-ABI entry stub and a tail-ABI entry point at a fixed offset.</p></div>
+      </article>
+      <article class="ag-comment" id="c19" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/backend_peephole</span>
+          <span class="ag-chip ag-chip-wg21">compiler backend</span>
+          
+          <span class="ag-comment-score">94 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c19" title="Direct link to reply #c19">#c19</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c19" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>I know how <code>tailcc</code> works in LLVM - I've debugged Win64 SEH unwind info for it. Saying "just emit a callee-pops convention and two entry points at a fixed offset" glosses over three massive platform headaches on Windows x64 and ARM64EC:</p>
+                        <ol>
+                          <li><strong>Win64 <code>RUNTIME_FUNCTION</code> / <code>UNWIND_INFO</code>:</strong> Windows x64 unwinding does not use DWARF CFI expressions; it uses restricted prolog/epilog opcodes in <code>.pdata</code>/<code>.xdata</code>, plus mandatory 32-byte shadow/home space owned by the caller. When B moves the return address and adjusts <code>RSP</code> to grow the outgoing stack argument area for C (because A allocated 0 stack arg bytes and C wants 48), <code>RtlVirtualUnwind</code> during an exception or ETW stackwalk sees C's frame sitting at an <code>RSP</code> offset A never allocated! Wait until C throws an exception (which P3999 allows for non-<code>noexcept</code> tail-callable functions!) and the unwinder tries to unwind from C directly into A when <code>RSP</code> doesn't match A's static frame allocation.</li>
+                          <li><strong>Control Flow Guard (CFG) / XFG and import thunks:</strong> On Windows, taking the address of an exported DLL function gives you <code>__imp_foo</code> or a jump-table thunk, and indirect calls go through <code>__guard_check_icall_fptr</code> with a bitmap at 16-byte alignment. "Put a second entry point at a fixed negative/positive offset from the function pointer" blows up immediately across <code>__declspec(dllimport)</code> PLT stubs, ARM64X hybrid thunks, and CET/IBT landing pads unless the OS loader and linker COFF spec learn a brand new relocation and CFG bitmap encoding.</li>
+                          <li><strong><code>[[tail_callable]]</code> is ignorable?!</strong> P3999 claims <code>[[tail_callable]]</code> can be a standard attribute because an implementation can ignore it and declare zero functions tail-callable. Read P4001R0's example again:</li>
+                        </ol>
+<pre><code>[[tail_callable]] constexpr void set_value(Ts&amp;&amp;... ts) &amp;&amp; noexcept {
+    tail_return std::execution::set_value(std::move(parent), std::forward&lt;Ts&gt;(ts)...);
+}</code></pre>
+                        <p>If MSVC ignores <code>[[tail_callable]]</code> (as P3999 explicitly licenses under <code>[dcl.fct.tail]</code> where tail-callability is implementation-defined and only <em>Recommended practice</em>!), then <code>std::execution::set_value</code> is NOT tail-callable on MSVC, which means every single receiver written with <code>tail_return std::execution::set_value(...)</code> fails to compile on MSVC! You'd have to write <code>try_tail_return</code> everywhere, at which point MSVC silently does ordinary nested calls and overflows the stack at runtime.</p></div>
+      </article>
+      <article class="ag-comment" id="c20" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/lord_musttail</span>
+          
+          
+          <span class="ag-comment-score">54 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c20" title="Direct link to reply #c20">#c20</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c20" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hold on - point 1 is already solved by GHC and <code>tailcc</code> on Win64 today, isn't it? When C returns (or unwinds? wait), C pops its own stack arguments before returning to A, so at the <code>ret</code> instruction <code>RSP</code> is back where A left it. For <code>std::execution</code> specifically, all four CPOs (<code>set_value</code>, <code>set_error</code>, <code>set_stopped</code>, <code>start</code>) mandate <code>noexcept</code>! There IS no exception unwinding across completion tail calls because throwing out of <code>set_value</code> or <code>start</code> is already forbidden by mandate.</p>
+                              <p>And on point 2, P4001 doesn't even use function pointers - CPOs are direct calls to member functions (or virtual calls inside type-erased wrappers like <code>task_scheduler</code>).</p></div>
+      </article>
+      <article class="ag-comment" id="c21" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/backend_peephole</span>
+          <span class="ag-chip ag-chip-wg21">compiler backend</span>
+          
+          <span class="ag-comment-score">67 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c21" title="Direct link to reply #c21">#c21</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c21" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><code>std::execution</code> mandates <code>noexcept</code>, yes, which saves <code>set_value</code> from C++ exception unwinds - until someone profiles on Windows with ETW / WPA or hits a crash dump / SEH fastfail inside a leaf handler and <code>RtlVirtualUnwind</code> walks off into the weeds because A's <code>UNWIND_INFO</code> says <code>UWOP_ALLOC_SMALL 32</code> while 80 bytes of callee-popped args were wedged underneath A's frame! Go check LLVM Discourse (<a href="https://discourse.llvm.org/t/experience-with-clang-musttail/89085">the exact December 2025 thread P3999 cites as ref [14]</a>) and look at how painful stack-growth tailcc is with Win64 unwind metadata even without exceptions.</p>
+                                    <p>More importantly, P4001R0 literally says "depends heavily on P3999", and EWG won't pass P3999 as a general core feature if throwing tail calls + DLL function pointers break Win64 SEH and CFG. You don't get P4001 in LEWG until P3999 survives EWG and CWG.</p></div>
+      </article>
+      <article class="ag-comment" id="c22" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/lord_musttail</span>
+          
+          
+          <span class="ag-comment-score">43 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c22" title="Direct link to reply #c22">#c22</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c22" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Fair - I'll give you the Win64 <code>.pdata</code> stackwalker / SEH mismatch when C grows the stack-arg area past A's allocation. LLVM's <code>swifttailcc</code> gets away with it largely because Swift async passes context in registers and keeps stack args tiny, whereas a C++ sender pipeline doing <code>set_value(rcvr, a, b, c, d, e, f)</code> will happily spill arguments onto the stack.</p>
+                                          <p>And your point 3 about ignorability is dead on: if <code>[[tail_callable]]</code> is legally ignorable per <a href="https://wg21.link/p2552r3">P2552R3</a>, then portable library code (including <code>std::execution</code>'s own algorithms in R1!) CANNOT write <code>tail_return</code> - it has to write <code>try_tail_return</code> everywhere, which turns P4001's "constant stack space at every optimization level on every compiler" promise back into QoI! Either <code>tail_callable</code> is mandatory on hosted implementations (so make it a keyword like <code>noexcept</code>), or bounded stack isn't actually portable.</p></div>
+      </article>
+      <article class="ag-comment" id="c23" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/epoll_plumber</span>
+          <span class="ag-chip ag-chip-wg21">async I/O</span>
+          
+          <span class="ag-comment-score">112 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c23" title="Direct link to reply #c23">#c23</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c23" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Can we compare the two competing fixes on the table right now? On one side you have <a href="https://wg21.link/p2583r4">P2583R4</a> (Gill &amp; Falco), which uses C++20's existing symmetric-transfer machinery by having <code>start()</code> and <code>set_*()</code> return <code>std::coroutine_handle&lt;&gt;</code> instead of <code>void</code>, just like <a href="https://github.com/lewissbaker/cppcoro">cppcoro</a>, <a href="https://github.com/facebook/folly">folly::coro</a>, <a href="https://github.com/boostorg/cobalt">Boost.Cobalt</a>, and <a href="https://github.com/cppalliance/capy">Boost.Capy</a> already do. On the other side you have P3999 + P4001, which keeps <code>void</code> returns and invents a brand-new core language tail-call feature.</p>
+            <p>At first glance P4001 looks way cleaner for pure sender pipelines because non-coroutine receivers don't have to traffic in <code>std::coroutine_handle&lt;&gt;</code> or emit a conditional <code>.resume()</code> branch at the root. But wait: how does P4001 actually solve the <em>third</em> bullet on page 3 ("Completion to resumption: A child completion resumes a coroutine, e.g. <code>as_awaitable</code> and therefore <code>task</code>")?</p></div>
+      </article>
+      <article class="ag-comment" id="c24" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/coro_frame_inspector</span>
+          
+          
+          <span class="ag-comment-score">95 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c24" title="Direct link to reply #c24">#c24</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c24" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Thank you! I went looking for <code>coroutine_handle::resume()</code> in both P4001R0 and P3999R0 and came up completely empty. Look at what happens when a coroutine <code>co_await</code>s a sender via <code>sender-awaitable</code> (<code>[exec.as.awaitable]</code>):</p>
+<pre><code>// Inside sender-awaitable:
+void await_suspend(coroutine_handle&lt;Promise&gt;) noexcept {
+    start(state); // Can await_suspend use tail_return?
+}
+// Inside awaitable-receiver::set_value:
+rcvr.continuation.resume(); // Is coroutine_handle::resume() [[tail_callable]]?</code></pre>
+                  <p>Two huge problems:</p>
+                  <ol>
+                    <li><code>std::coroutine_handle&lt;&gt;::resume()</code> is a standard library member function in <code>&lt;coroutine&gt;</code> that calls the compiler intrinsic <code>__builtin_coro_resume(ptr)</code> - an indirect call through the coroutine frame's resume function pointer! Neither P3999R0 nor P4001R0 marks <code>coroutine_handle::resume()</code> as <code>[[tail_callable]]</code>, nor does P3999 put coroutine `.resume` ramp/body functions on the <code>[[tail_callable]]</code> ABI (in fact P3999 <code>[dcl.attr.tailcallable]</code> explicitly forbids applying <code>[[tail_callable]]</code> to a coroutine!).</li>
+                    <li>Even if you fixed <code>resume()</code>, look at the entry side: <code>sender-awaitable::await_suspend</code> is called BY the coroutine suspension machinery. Unless <code>await_suspend</code> itself is invoked as a tail call from the suspending coroutine AND <code>await_suspend</code> uses <code>tail_return start(state);</code>, you still hold the suspending coroutine's activation frame on the stack while the synchronous chain runs!</li>
+                  </ol>
+                  <p>Without touching <code>[coroutine.handle.resumption]</code> and <code>[expr.await]</code>, P4001 fixes <code>exec::repeat</code>, <code>then</code>, and <code>let_value</code>, while <code>for (int i = 0; i &lt; N; ++i) co_await just(i);</code> inside <code>std::execution::task</code> (<a href="https://wg21.link/p3801r0">P3801R0</a>'s exact reproducer!) STILL overflows the stack unless the compiler heroically optimizes <code>resume()</code> on its own.</p></div>
+      </article>
+      <article class="ag-comment" id="c25" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/gpu_sender_architect</span>
+          
+          
+          <span class="ag-comment-score">61 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c25" title="Direct link to reply #c25">#c25</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c25" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hold on, let's be fair to why P4001 goes after core tail calls instead of P2583's <code>coroutine_handle&lt;&gt;</code> return type. Returning <code>coroutine_handle&lt;&gt;</code> from every <code>start()</code> and <code>set_value()</code> in <code>std::execution</code> is an ABI break on C++26 <code>&lt;execution&gt;</code> AND forces every pure-sender / GPU / embedded receiver that has never heard of C++20 coroutines to return <code>std::noop_coroutine()</code> (which loads the address of a global noop frame table!) in registers on every single completion.</p>
+                        <p>Wait - isn't P4001 ALSO an ABI break on C++26 <code>&lt;execution&gt;</code>?! If <code>set_value_t::operator()</code> changes to <code>[[tail_callable]]</code> in C++29, P3999 says <code>[[tail_callable]]</code> switches the function to a callee-pops, callee-destroys calling convention and enforces cross-TU ODR matching! Granted the CPO call operators are <code>constexpr</code> inline templates, so their instantiations get new mangling or internal linkage? Wait: they aren't differently mangled in P3999, P3999 says declaring a function <code>[[tail_callable]]</code> in one TU and not another is IFNDR! And any C++26 virtual receiver interface (like <code>task_scheduler</code>'s backend or type-erased senders) can't add <code>[[tail_callable]]</code> in C++29 without breaking its vtable ABI!</p></div>
+      </article>
+      <article class="ag-comment" id="c26" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/epoll_plumber</span>
+          <span class="ag-chip ag-chip-wg21">async I/O</span>
+          
+          <span class="ag-comment-score">73 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c26" title="Direct link to reply #c26">#c26</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c26" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Bingo on both counts. If C++26 ships <code>std::execution::task</code> and <code>task_scheduler</code> as-is (which is literally what <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4007r4.pdf">P4007R4</a> in this exact same mailing is warning about), every virtual completion method in <code>[exec.task.scheduler]</code> and <code>promise_type</code> gets its vtable calling convention frozen WITHOUT <code>[[tail_callable]]</code>! And look at P3999 <code>[dcl.attr.tailcallable]</code>:</p>
+                              <blockquote>
+                                <p>If a virtual function is declared tail-callable, every function that overrides it shall be declared tail-callable... A virtual function that is not declared tail-callable is not tail-callable.</p>
+                              </blockquote>
+                              <p>Once a C++26 stdlib ships a vtable in its <code>.so</code> / <code>.dll</code> for <code>parallel_scheduler_backend</code> or <code>task_scheduler</code> without <code>[[tail_callable]]</code>, you can NEVER make completions crossing that boundary tail-callable in C++29 without breaking binary compatibility! Meanwhile, Robert Leahy has given multiple CppCon talks championing <code>std::execution</code> and authored half a dozen papers extending it (<code>stopped_by</code> P4390, <code>sequence</code> P4320, <code>P4282</code> for <code>task</code>), so obviously he wants an in-place evolutionary path for senders - yet his own core-language rules prove that freezing virtual scheduler/task boundaries in C++26 before P3999 exists permanently walls those types off from tail calls.</p></div>
+      </article>
+      <article class="ag-comment" id="c27" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/coro_frame_inspector</span>
+          
+          
+          <span class="ag-comment-score">48 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c27" title="Direct link to reply #c27">#c27</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c27" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Also worth noting on the advocacy angle: because Robert is deeply invested in the sender/receiver model succeeding as the universal async vocabulary, SG1 and LEWG are definitely going to want independent implementation eyes from the Clang/MSVC coroutine folks and non-sender async authors to verify whether <code>coroutine_handle::resume()</code> and <code>await_suspend</code> can actually bridge into <code>[[tail_callable]]</code> without hitting a coroutine ABI wall of their own. Coroutine frame layout (<code>resume_fn</code> / <code>destroy_fn</code> ABI) has been standardized across Clang, GCC, and MSVC since C++20! Changing the calling convention of <code>resume_fn</code> inside every <code>coroutine_handle&lt;&gt;</code> is a non-starter for ABI, which means <code>resume()</code> would need a dual-entry-point trick on coroutine frames or a compiler thunk.</p></div>
+      </article>
+      <article class="ag-comment" id="c28" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/lockfree_or_die</span>
+          <span class="ag-chip ag-chip-wg21">concurrency</span>
+          
+          <span class="ag-comment-score">87 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c28" title="Direct link to reply #c28">#c28</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c28" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>The sleeper section in this paper is "Nothing After Completion" on page 2. Everyone focuses on stack overflow, and almost nobody talks about the RAII destruction-order bug in <code>std::execution</code> today:</p>
+            <blockquote>
+              <p>Resources held via RAII where the destructor runs after the completion operation returns. This can become a subtle correctness bug because the recipient of a completion signal may reasonably interpret that signal as indicating the operation has released all resources (as is the case when a synchronous function returns).</p>
+            </blockquote>
+            <p>I have been bitten by this exact bug twice in production! Look at a naive operation implementation:</p>
+<pre><code>void complete_work() noexcept {
+    std::unique_lock lk(state_mtx_);
+    auto res = std::move(buffered_result_);
+    // Oops: lk is still held if we don't unlock manually!
+    // Even worse: what about a scope_guard or file_handle local?
+    file_handle tmp_fd = std::move(active_fd_);
+    std::execution::set_value(std::move(rcvr_), std::move(res));
+} // ~file_handle() runs HERE - AFTER downstream thought the file was closed!</code></pre>
+            <p>Even worse: in <code>std::execution</code>, calling <code>set_value(std::move(rcvr_), ...)</code> is allowed to synchronously trigger the parent operation (like <code>sync_wait</code> returning or a <code>let_value</code> scope exiting) to DESTROY <code>*this</code> (the operation state) before <code>set_value</code> returns! If a local variable's destructor touches <code>this-&gt;anything</code> after <code>set_value</code> returns, you get an instant use-after-free. With <code>tail_return</code> / <code>try_tail_return</code>, all automatic locals in <code>complete_work()</code> are destroyed <em>before</em> <code>set_value</code> is entered.</p></div>
+      </article>
+      <article class="ag-comment" id="c29" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ub_sanitizer_fan</span>
+          <span class="ag-chip ag-chip-wg21">safety &amp; lifetimes</span>
+          
+          <span class="ag-comment-score">64 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c29" title="Direct link to reply #c29">#c29</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c29" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait - trace your own snippet one line further under P4001R0! Look at <code>auto res = std::move(buffered_result_);</code> followed by:</p>
+<pre><code>tail_return std::execution::set_value(std::move(rcvr_), std::move(res));</code></pre>
+                  <p>What does <code>set_value_t::operator()</code> take? References! From P4001R0 page 3:</p>
+                  <blockquote>
+                    <p>The customization point objects take their arguments by reference, so in the common case the arguments refer to objects which outlive the call operator (result datums in an operation state, or objects owned by the caller) and the tail call is permitted.</p>
+                  </blockquote>
+                  <p>If <code>res</code> is a local variable in <code>complete_work()</code>, then <code>std::move(res)</code> binds <code>set_value_t::operator()</code>'s rvalue-reference parameter to a frame variable of <code>complete_work()</code>! Under P3999's "References to Locals" rule, that is <strong>ill-formed</strong> because <code>res</code> would be destroyed before <code>set_value_t::operator()</code> runs! You literally <em>cannot</em> move a result out of a local variable into <code>tail_return std::execution::set_value(...)</code>!</p></div>
+      </article>
+      <article class="ag-comment" id="c30" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/lockfree_or_die</span>
+          <span class="ag-chip ag-chip-wg21">concurrency</span>
+          
+          <span class="ag-comment-score">53 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c30" title="Direct link to reply #c30">#c30</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c30" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait... what?! Let me check that. If I leave <code>buffered_result_</code> inside <code>*this</code> (the operation state) instead of moving it to a local <code>res</code>, and write:</p>
+<pre><code>tail_return std::execution::set_value(std::move(rcvr_), std::move(this-&gt;buffered_result_));</code></pre>
+                        <p>Then <code>set_value_t::operator()</code> forwards an rvalue reference into <code>this-&gt;buffered_result_</code> down to the downstream receiver! And if the downstream receiver is <code>forwarding_receiver</code> from page 4 (which takes <code>Ts&amp;&amp;...</code> and tail-calls its parent), that reference into MY dead operation state stays live all the way down the chain! Isn't the operation state invalid as soon as the completion operation begins executing (<code>[exec.async.ops]</code>)?!</p></div>
+      </article>
+      <article class="ag-comment" id="c31" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/stm32_baremetal_20y</span>
+          <span class="ag-chip ag-chip-wg21">embedded / firmware</span>
+          
+          <span class="ag-comment-score">79 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c31" title="Direct link to reply #c31">#c31</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c31" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Read P3999R0's "Completion Chains" section (lines 490-515) - Robert actually walked right into this when porting <code>then</code> in <code>stdexec</code>! In <code>then(f)</code>, you can't write:</p>
+<pre><code>tail_return std::execution::set_value(std::move(state.out), state.f(std::forward&lt;V&gt;(v))); // ILL-FORMED!</code></pre>
+                              <p>because <code>state.f(...)</code> returns a prvalue temporary! Instead, <strong>every single intermediate sender adapter like <code>then</code> has to add a <code>std::optional&lt;Result&gt;</code> (or variant) member to its operation state</strong>, emplace <code>state.f(...)</code> into <code>state.result</code> first, and then <code>tail_return std::execution::set_value(std::move(state.out), std::move(*state.result));</code>!</p>
+                              <p>Think about what that does to operation-state RAM footprint on a microcontroller! Today on Cortex-M, a chain of 6 synchronous <code>then</code> transforms has zero <code>Result</code> storage in the 6 opstates because each <code>f()</code> returns on the C stack and passes straight into the next <code>set_value</code>, reusing stack space as frames return (or rather holding temporaries on the stack only while active). Under P4001's tail-call design, because references flow through the CPOs and temporaries/locals are banned, <strong>you trade C call-stack frames for permanent <code>optional&lt;Result&gt;</code> bloat inside every operation state in the chain!</strong> On a 64KB SRAM STM32 where opstates live inside long-lived connection structs, bloating every <code>then</code> / <code>upon_error</code> opstate by <code>sizeof(Result) + alignment</code> is NOT free!</p></div>
+      </article>
+      <article class="ag-comment" id="c32" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ub_sanitizer_fan</span>
+          <span class="ag-chip ag-chip-wg21">safety &amp; lifetimes</span>
+          
+          <span class="ag-comment-score">46 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c32" title="Direct link to reply #c32">#c32</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c32" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>AND it explains why <code>lockfree_or_die</code>'s lifetime question works only under structured concurrency: the child opstate is a subobject of the parent opstate, so the parent can't destroy the child opstate until the parent itself completes or reaches an owning boundary (like <code>let_value</code> or <code>sync_wait</code>) that materializes/moves the datum into its own storage before destroying the child opstate! If someone writes a heap-allocated unstructured sender that does <code>delete this;</code> before calling <code>tail_return std::execution::set_value(std::move(rcvr), ...)</code>, where does <code>rcvr</code> or the result payload live?! You can't put <code>rcvr</code> in a local variable because <code>std::move(local_rcvr)</code> binds <code>set_value_t::operator()</code>'s reference parameter to a local variable - which P3999 rejects as ill-formed!</p>
+                                    <p>Wait a second. Re-read that last sentence. How DOES an unstructured heap-allocated opstate self-delete before completing its receiver under P4001?!</p>
+<pre><code>void on_io_done() noexcept {
+    auto rcvr = std::move(this-&gt;rcvr_);
+    auto val  = std::move(this-&gt;val_);
+    delete this;
+    // Can't use tail_return here! rcvr and val are locals, and set_value takes Rcvr&amp;&amp; and Vs&amp;&amp;...!
+    std::execution::set_value(std::move(rcvr), std::move(val));
+}</code></pre>
+                                    <p>It CAN'T use <code>tail_return</code>! Because <code>set_value_t::operator()</code> takes <code>Rcvr&amp;&amp;</code> by reference instead of by value, <code>std::move(rcvr)</code> visibly designates a frame variable of <code>on_io_done()</code>! Every self-deleting opstate is forced back to an ordinary non-tail call into <code>set_value</code> (though <code>set_value</code> itself will still <code>try_tail_return</code> into <code>rcvr.set_value</code>).</p></div>
+      </article>
+      <article class="ag-comment" id="c33" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/stm32_baremetal_20y</span>
+          <span class="ag-chip ag-chip-wg21">embedded / firmware</span>
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c33" title="Direct link to reply #c33">#c33</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c33" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>You could put <code>std::unique_ptr&lt;self&gt; guard(this);</code> as a local variable and pass <code>std::move(this-&gt;rcvr_)</code>... WAIT NO, because P3999 step 2 destroys <code>guard</code> (running <code>delete this;</code>) BEFORE step 3 invokes <code>set_value_t::operator()</code>, so <code>set_value_t::operator()</code> would receive dangling references into freed heap memory without the compiler diagnosing it (because <code>this-&gt;rcvr_</code> isn't a frame variable)! Holy footgun, Batman. That belongs in bold red letters in R1.</p></div>
+      </article>
+      <article class="ag-comment" id="c34" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cpo_archeologist</span>
+          <span class="ag-chip ag-chip-wg21">library design</span>
+          
+          <span class="ag-comment-score">69 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c34" title="Direct link to reply #c34">#c34</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c34" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Putting my LWG wording hat on for a minute: defining <em>tail-equivalence</em> in <code>[customization.point.object]</code> is genuinely clever, and also slightly broken for <code>MANDATE-NOTHROW</code> and value-category forwarding if you read the fine print on page 5.</p>
+            <p>First, look at how P4001R0 edits <code>[exec.set.value]</code>:</p>
+            <blockquote>
+              <p>Otherwise, it is tail-equivalent to <code>rcvr.set_value(vs...)</code>.<br>Mandates: If the expression above is well-formed, its type is <code>void</code> and <code>noexcept(rcvr.set_value(vs...))</code> is true.</p>
+            </blockquote>
+            <p>Spot the subtle difference between <code>rcvr.set_value(vs...)</code> and <code>E′</code>! Suppose I call <code>std::execution::set_value(std::move(rcvr), make_widget())</code> where <code>make_widget()</code> is a potentially-throwing prvalue factory function (<code>Widget make_widget() noexcept(false);</code>), and <code>rcvr.set_value(Widget&amp;&amp;) noexcept</code> is non-throwing!</p>
+            <ul>
+              <li>In C++26, <code>set_value(std::move(rcvr), make_widget())</code> is expression-equivalent to <code>MANDATE-NOTHROW(std::move(rcvr).set_value(make_widget()))</code>. Because <code>make_widget()</code> is inside the operand of <code>MANDATE-NOTHROW</code>, <code>noexcept(std::move(rcvr).set_value(make_widget()))</code> is <strong>false</strong>, and C++26 rejects the call by mandate!</li>
+              <li>Wait: is C++26 really supposed to reject <code>set_value(rcvr, throwing_expr())</code>? Yes, <code>[exec.set.value]</code> literally wraps the subexpressions <code>vs...</code> inside <code>MANDATE-NOTHROW(rcvr.set_value(vs...))</code>!</li>
+              <li>Now look at P4001R0: the Mandate still checks <code>noexcept(rcvr.set_value(vs...))</code> (which rejects <code>make_widget()</code>!), EVEN THOUGH under P4001R0's actual call operator semantics, <code>make_widget()</code> is materialized <em>before</em> entering <code>set_value_t::operator()</code>, and inside <code>operator()</code> the expression <code>E′</code> only sees an xvalue reference to the already-materialized <code>Widget</code> (so <code>noexcept(E′)</code> is <code>true</code> while <code>noexcept(E)</code> is <code>false</code>)! Which one did the author actually intend: checking <code>noexcept(E)</code> (including argument evaluation) or checking <code>noexcept(E′)</code> (the member call itself)?</li>
+            </ul>
+            <p>Second, check the <code>[version]</code> section on page 6:</p>
+            <blockquote>
+              <p>Bump <code>__cpp_lib_execution</code> or add a new feature-test macro.</p>
+            </blockquote>
+            <p>Please make this a dedicated macro (or require BOTH <code>__cpp_tail_return</code> AND a bumped <code>__cpp_lib_execution</code>), and notice that because P3999 makes tail-callability of <code>[[tail_callable]]</code> functions <em>implementation-defined</em>, checking <code>__cpp_lib_execution &gt;= 2029XXL</code> STILL won't tell user code whether <code>tail_return std::execution::set_value(...)</code> will compile on the target platform! You'd need a compile-time trait like <code>std::is_tail_callable_v</code> or P3999's hypothetical <code>tail_noexcept</code>-style query just to <code>#ifdef</code> or <code>if constexpr</code> between <code>tail_return</code> and <code>return</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c35" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_everything_99</span>
+          
+          
+          <span class="ag-comment-score">34 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c35" title="Direct link to reply #c35">#c35</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c35" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, on your first point: since P4001R0 keeps "<code>o(args...)</code> is expression-equivalent to <code>E</code>" as part of the definition of tail-equivalence ("if <code>o(args...)</code> is expression-equivalent to <code>E</code> and..."), wait - how CAN <code>o(args...)</code> be expression-equivalent to <code>rcvr.set_value(vs...)</code> when <code>o(args...)</code> goes through a function call operator?! Calling <code>o.operator()(args...)</code> changes temporary destruction timing and stack/constexpr recursion depth (which okay, P3999 exempts), AND if <code>vs...</code> contains a braced-init-list like <code>{1, 2}</code>, <code>rcvr.set_value({1, 2})</code> is valid while <code>std::execution::set_value(std::move(rcvr), {1, 2})</code> cannot deduce a template parameter pack <code>Args&amp;&amp;...</code> for a non-deduced <em>braced-init-list</em>! That's the classic CPO forwarding problem (<a href="https://wg21.link/p2855r1">P2855</a> / Niebleroids vs expression-equivalence).</p></div>
+      </article>
+      <article class="ag-comment" id="c36" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cpo_archeologist</span>
+          <span class="ag-chip ag-chip-wg21">library design</span>
+          
+          <span class="ag-comment-score">42 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c36" title="Direct link to reply #c36">#c36</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c36" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>YES! Look at <code>[exec.set.value]</code> in C++26: "for a subexpression <code>rcvr</code> and pack of subexpressions <code>vs</code>..." Because a braced-init-list is grammatically an <em>initializer-clause</em>, not an <em>expression</em>, "subexpressions" already dodges <code>{1, 2}</code>, EXCEPT what about bit-fields?! If <code>b.flag</code> is a bit-field lvalue, <code>std::move(rcvr).set_value(b.flag)</code> works when <code>set_value</code> takes <code>bool</code> by value, whereas binding an lvalue reference parameter in <code>set_value_t::operator()</code> to a bit-field lvalue <code>b.flag</code> ("receives each element of <code>args</code> as a reference, an lvalue reference if the element is an lvalue") is flat-out ill-formed in C++! Same thing for passing a null pointer constant <code>0</code> where <code>E</code> expects <code>void*</code> - once received as <code>int&amp;&amp;</code> in <code>operator()</code>, <code>E′</code> sees an xvalue of type <code>int</code>, which is NO LONGER a null pointer constant and stops converting to <code>void*</code>! Every single perfect-forwarding imperfection we escaped by moving from CPO structs to expression-equivalence comes roaring right back.</p></div>
+      </article>
+      <article class="ag-comment" id="c37" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/template_wizard_2019</span>
+          
+          
+          <span class="ag-comment-score">28 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c37" title="Direct link to reply #c37">#c37</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c37" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><code>set_value(std::move(rcvr), 0)</code> into a receiver accepting <code>void*</code> (like C callback user_data wrappers - literally <code>ares_addrinfo*</code> in P4390!) failing because <code>0</code> decays to <code>int&amp;&amp;</code> and loses null-pointer-constant status is peak C++. Someone please email this thread to Robert before R1, that bit-field + <code>0</code>-literal interaction with "expression-equivalent AND receives each element as a reference" is a straight-up contradiction in the definition of tail-equivalence: an expression that rejects bit-fields and <code>0 -&gt; T*</code> is <em>not</em> expression-equivalent to <code>E</code>, so nothing can ever satisfy both halves of the conjunction!</p></div>
+      </article>
+      <article class="ag-comment" id="c38" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sg1_minute_taker</span>
+          <span class="ag-chip ag-chip-wg21">committee process</span>
+          
+          <span class="ag-comment-score">39 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c38" title="Direct link to reply #c38">#c38</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c38" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Also look at the audience routing on the front page: <code>Audience: SG1, LEWG</code>. Meanwhile P3999R0 is <code>Audience: EWG-I, EWG</code>. Has a library wording paper ever successfully defined a standardese term (<code>[dcl.attr.tailcallable]</code>, <code>[stmt.return.tail]</code>) in LEWG before EWG-I has even seen the core paper once? Remember P1063 (Core Coroutines) and CWG2454 both crashed into concrete walls in EWG/CWG over normative stack bounds. LEWG can give a directional thumbs-up ("yes, if EWG gives us P3999, we want completion CPOs to use it"), and then this sits in the holding pattern for two years while EWG debates <code>tail_return</code> vs WG14's <code>return goto</code> and contracts postconditions.</p></div>
+      </article>
+      <article class="ag-comment" id="c39" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/contracts_ptsd</span>
+          
+          
+          <span class="ag-comment-score">51 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c39" title="Direct link to reply #c39">#c39</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c39" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Oh god, don't say Contracts out loud, you'll summon 40 more post-Búzios papers. Though speaking of Contracts: P3999 bans postcondition assertions on any <code>[[tail_callable]]</code> function! Good thing <code>set_value</code> returns <code>void</code> and nobody was putting <code>post(...)</code> on receiver completions... right? Right??</p></div>
+      </article>
+      <article class="ag-comment" id="c40" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ub_sanitizer_fan</span>
+          <span class="ag-chip ag-chip-wg21">safety &amp; lifetimes</span>
+          
+          <span class="ag-comment-score">27 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c40" title="Direct link to reply #c40">#c40</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c40" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Void functions CAN have postconditions in P2900 (e.g. <code>void start() &amp; noexcept post(is_started_);</code>)! Wait... remember P4001R0 itself argues on page 2 that after <code>start(op)</code> returns, the caller cannot assume the continued validity of <code>op</code> because completion could have raced on another thread and destroyed <code>op</code>! Putting a postcondition on <code>op.start()</code> that inspects <code>op</code> after <code>start()</code> returns was ALREADY a data race / UAF waiting to happen! P3999 banning <code>post(...)</code> on <code>[[tail_callable]] void start()</code> accidentally enforces async lifetime safety.</p></div>
+      </article>
+      <article class="ag-comment" id="c41" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_a_crud_dev</span>
+          
+          
+          <span class="ag-comment-score">124 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c41" title="Direct link to reply #c41">#c41</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c41" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Let me check the "Future Work" section on page 4 real quick:</p>
+            <blockquote>
+              <p>This revision does not, however, change any standard algorithm, so any user-defined operation which is implemented in terms of standard algorithms would still grow the stack if its inline completion is inline with any standard algorithm.</p>
+            </blockquote>
+            <p>Cool cool cool. So if you adopt P4001R0 by itself, you get breaking C++26 CPO constraints today, and <code>just(1) | then(f) | let_value(g)</code> STILL blows up your stack until P4001R1 through R7 rewrite all 35 sender algorithms in Clause 33. Can we please just get a socket in the standard library before I qualify for Social Security?</p></div>
+      </article>
+      <article class="ag-comment" id="c42" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/asio_greybeard</span>
+          
+          
+          <span class="ag-comment-score">58 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c42" title="Direct link to reply #c42">#c42</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c42" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Boost.Asio has been shipping in production since 2005 with callback trampolines / strand queues and C++20 coroutines, <a href="https://github.com/facebook/folly">libunifex / folly</a> shipped years ago, and meanwhile WG21 is inventing new core-language jump statements in 2026 so <code>repeat_effect_until</code> doesn't segfault at <code>-O0</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c43" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/nanosecond_arb</span>
+          <span class="ag-chip ag-chip-wg21">low-latency / HFT</span>
+          
+          <span class="ag-comment-score">44 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c43" title="Direct link to reply #c43">#c43</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c43" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>To be fair, Asio avoids synchronous stack blowup by posting completions back to the <code>io_context</code> queue (or TLS strand queue) when you don't explicitly opt into <code>dispatch</code>/inline execution, and <code>trampoline_scheduler</code> in <a href="https://github.com/NVIDIA/stdexec">stdexec</a> / <a href="https://github.com/facebookexperimental/libunifex">libunifex</a> uses a thread-local recursion counter + linked list on the stack. On our market-data feed path, even a TLS load + recursion depth branch on every synchronous ring-buffer hit costs 1.5-2 ns per stage, and on bare-metal targets without TLS you can't even write <code>trampoline_scheduler</code> cleanly. Turning a completion chain into direct register-passing <code>jmp</code> instructions with zero TLS touch is genuinely huge if compilers can codegen it cleanly.</p></div>
+      </article>
+      <article class="ag-comment" id="c44" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/asio_greybeard</span>
+          
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c44" title="Direct link to reply #c44">#c44</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c44" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Sure, at <code>-O3</code> on x86-64 Linux, how often was Clang or GCC failing to tail-call inline template receivers once inlined anyway? The bug bites people at <code>-O0</code> in debug/ASAN builds where stack frames are 2KB each with redzones, or across type-erased boundaries!</p></div>
+      </article>
+      <article class="ag-comment" id="c45" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/nanosecond_arb</span>
+          <span class="ag-chip ag-chip-wg21">low-latency / HFT</span>
+          
+          <span class="ag-comment-score">36 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c45" title="Direct link to reply #c45">#c45</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c45" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Even at <code>-O3</code>, Clang and GCC CANNOT tail-call <code>exec::repeat</code> today! Look at the <a href="https://github.com/NVIDIA/stdexec/blob/1a1ba7e3ac1fb42e563c0bfbe893efd5e36b4115/include/exec/detail/repeat.hpp">stdexec repeat.hpp link in ref [5]</a>: when child op N completes, the receiver reconstructs child op N+1 in-place inside the parent opstate (destroying the old child opstate, which was the <em>caller</em> of <code>set_value</code>!) and calls <code>start(child_op)</code>. The compiler sees non-trivial destructors and addresses of stack/opstate subobjects escaping into calls, so under the as-if rule it is forbidden from reordering destruction before the call. <code>-O3</code> still overflows the stack on a 100,000-iteration synchronous <code>repeat</code> without a trampoline!</p></div>
+      </article>
+      <article class="ag-comment" id="c46" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/teaching_cpp_in_2026</span>
+          <span class="ag-chip ag-chip-wg21">educator</span>
+          
+          <span class="ag-comment-score">63 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c46" title="Direct link to reply #c46">#c46</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c46" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Look at the 10-line "simple" forwarding receiver example on page 4 and imagine putting this on slide 14 of an intermediate C++ lecture:</p>
+<pre><code>template&lt;class Rcvr&gt;
+struct forwarding_receiver {
+    using receiver_concept = std::execution::receiver_tag;
+    Rcvr&amp; parent;
+    template&lt;class... Ts&gt;
+    [[tail_callable]] constexpr void set_value(Ts&amp;&amp;... ts) &amp;&amp; noexcept {
+        tail_return std::execution::set_value(std::move(parent),
+                                              std::forward&lt;Ts&gt;(ts)...);
+    }
+};</code></pre>
+            <p>Count the decorations on ONE six-word function signature: <code>template&lt;class... Ts&gt;</code>, <code>[[tail_callable]]</code>, <code>constexpr</code>, <code>void</code>, <code>(Ts&amp;&amp;... ts)</code>, <code>&amp;&amp;</code>, <code>noexcept</code>, and inside the body <code>tail_return</code>, <code>std::move</code>, and <code>std::forward&lt;Ts&gt;(ts)...</code>. Oh, and notice <code>parent</code> is <code>Rcvr&amp;</code> (an lvalue reference), so <code>std::move(parent)</code> is crucial because calling <code>set_value</code> on an lvalue is ill-formed! Every single token there is load-bearing, and omitting any one of them either breaks compilation, disables tail calls, or causes a stack overflow.</p></div>
+      </article>
+      <article class="ag-comment" id="c47" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/compiles_first_try</span>
+          
+          
+          <span class="ag-comment-score">91 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c47" title="Direct link to reply #c47">#c47</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c47" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>You forgot <code>[[nodiscard]]</code> (well, okay, it's <code>void</code>), <code>requires</code> clauses so SFINAE-friendly completion signature introspection works, and <code>unhandled_stopped</code>. By C++32 a minimal receiver method declaration will require a vertical ultrawide monitor.</p></div>
+      </article>
+      <article class="ag-comment" id="c48" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/yet_another_template_wizard</span>
+          
+          
+          <span class="ag-comment-score">33 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c48" title="Direct link to reply #c48">#c48</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c48" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>To be fair (drink!), application developers aren't supposed to write raw receivers any more than they write custom <code>std::ranges::view_interface</code> iterator sentinels from scratch. Library authors write 15 qualifiers per line so users can write <code>snd | ex::then(fn)</code>. Though watch Robert's CppCon talks on <code>std::execution</code> - the minute you need to wrap a C callback API like <code>libcares</code> or <code>io_uring</code> (which is literally what P4390 is about!), you ARE writing raw operation states and receivers.</p></div>
+      </article>
+      <article class="ag-comment" id="c49" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ecs_frame_budget</span>
+          <span class="ag-chip ag-chip-wg21">game engines</span>
+          
+          <span class="ag-comment-score">47 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c49" title="Direct link to reply #c49">#c49</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c49" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Game engine question: how do debuggers and crash-dump call stacks work when your entire task graph runs through <code>tail_return</code>? One of the reasons engineers already hate debugging async callbacks and coroutines in Unreal / custom job systems is losing the causal call stack when an asset load fails 12 continuations deep. At least today when a synchronous sender pipeline asserts inside <code>then</code> #8, Visual Studio shows me frames #1 through #8 on the call stack! If every <code>start</code> and <code>set_value</code> overwrites its caller's frame even at <code>-O0</code> ("at every optimization level on every compiler"), doesn't <code>-O0</code> debugging lose the entire synchronous chain in the backtrace?</p></div>
+      </article>
+      <article class="ag-comment" id="c50" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/backend_peephole</span>
+          <span class="ag-chip ag-chip-wg21">compiler backend</span>
+          
+          <span class="ag-comment-score">38 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c50" title="Direct link to reply #c50">#c50</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c50" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Yes, on the machine stack those intermediate frames are gone - that's literally what constant stack space means. DWARF has <code>DW_TAG_call_site</code> / artificial tail-call frames that GDB/LLDB try to reconstruct heuristically for short chains, which falls flat on a 10,000-iteration loop anyway. Interestingly, in <code>std::execution</code> the parent-child relationship still exists in memory via the nested operation-state tree (<code>rcvr.parent</code> pointers!), so an async-aware debugger extension (like what folks built for <a href="https://www.youtube.com/watch?v=k-A12dpMYHo">coroutine / async stack walking</a>) can walk the receiver chain even when the CPU stack frames were tail-popped.</p></div>
+      </article>
+      <article class="ag-comment" id="c51" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/ecs_frame_budget</span>
+          <span class="ag-chip ag-chip-wg21">game engines</span>
+          
+          <span class="ag-comment-score">22 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c51" title="Direct link to reply #c51">#c51</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c51" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Right, except walking <code>rcvr</code> pointers in Natvis when every receiver is a 4-kilobyte nested template specialization of <code>__sexpr&lt;...&gt;</code> makes me want to go back to raw fiber stacks with 64KB guard pages and call it a Tuesday.</p></div>
+      </article>
+      <article class="ag-comment" id="c52" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/oxidized_borrow_checker</span>
+          
+          
+          <span class="ag-comment-score">14 points†</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c52" title="Direct link to reply #c52">#c52</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c52" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Every single month WG21 rediscovers another painful consequence of push-based callbacks dressed up as templates instead of pull-based state machines like Rust's <code>Future::poll</code>. When the caller polls in a loop, synchronous readiness is literally a <code>while</code> loop in the executor - zero tail-call ABI gymnastics, zero trampoline schedulers, zero heap allocations.</p></div>
+      </article>
+      <article class="ag-comment" id="c53" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/gpu_sender_architect</span>
+          
+          
+          <span class="ag-comment-score">45 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c53" title="Direct link to reply #c53">#c53</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c53" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>And in exchange, <code>Future::poll</code> has to walk all the way down a 12-layer nested enum tree from the root on every single wake-up just to reach the leaf socket that became ready (<code>O(depth)</code> polling overhead), requires <code>Pin&lt;&amp;mut Self&gt;</code> viral ergonomics everywhere, and even Rust has an open RFC (<a href="https://github.com/rust-lang/rfcs/pull/3407">RFC 3407 explicit <code>become</code> tail calls</a>, cited right there in P3999 ref [6]!) because push/interpreter state machines in Rust want guaranteed tail calls too.</p></div>
+      </article>
+      <article class="ag-comment" id="c54" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/oxidized_borrow_checker</span>
+          
+          
+          <span class="ag-comment-score">6 points†</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c54" title="Direct link to reply #c54">#c54</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c54" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>RFC 3407 is for bytecode interpreters and state machines, not because <code>tokio::spawn</code> segfaults when you loop over 10,000 ready futures! Look at P3801R0 - a literal <code>for</code> loop with <code>co_await</code> in C++26 <code>std::execution::task</code> overflows the stack.</p></div>
+      </article>
+      <article class="ag-comment" id="c55" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/segfault_enjoyer_42</span>
+          
+          
+          <span class="ag-comment-score">29 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c55" title="Direct link to reply #c55">#c55</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c55" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Reset the "days since r/wg21 re-litigated push vs pull futures" counter back to zero.</p></div>
+      </article>
+      <article class="ag-comment" id="c56" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/storage_engine_dev</span>
+          <span class="ag-chip ag-chip-wg21">databases</span>
+          
+          <span class="ag-comment-score">35 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c56" title="Direct link to reply #c56">#c56</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c56" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>From a storage engine / B-tree page-cache perspective: synchronous completion in an async pipeline is not an edge case, it is the 99% hot path! When our query executor requests 50,000 pages in a scan and 99.4% of them are already pinned in the buffer pool, every single page read completes inline without touching <code>io_uring</code>.</p>
+            <p>With <a href="https://github.com/NVIDIA/stdexec">stdexec</a> today, running a scan loop via <code>repeat_effect_until</code> requires inserting <code>trampoline_scheduler</code>, which maintains a thread-local drain loop so depth stays under ~16 frames. If P3999 + P4001 let us drop the trampoline completely AND keep debug builds from blowing an 8MB worker stack (or a 256KB fiber stack!), that solves our single biggest operational gripe with senders. My only worry is how long we have to wait for Clang and MSVC to implement P3999 when only an out-of-tree GCC x86-64 patch exists right now.</p></div>
+      </article>
+      <article class="ag-comment" id="c57" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/senior_async_skeptic</span>
+          
+          
+          <span class="ag-comment-score">26 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c57" title="Direct link to reply #c57">#c57</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c57" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Out of curiosity: in your scan loop, are you writing pure sender combinators (<code>repeat_effect_until</code>) or coroutines awaiting buffer-pool senders? Because as <code>u/coro_frame_inspector</code> pointed out upthread, pure combinators get fixed as soon as P4001R1 updates the standard algorithms, whereas coroutine loops awaiting buffer-pool hits still need <code>coroutine_handle::resume()</code> and <code>await_suspend</code> to participate in tail calls.</p></div>
+      </article>
+      <article class="ag-comment" id="c58" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/storage_engine_dev</span>
+          <span class="ag-chip ag-chip-wg21">databases</span>
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c58" title="Direct link to reply #c58">#c58</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c58" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Control plane is coroutines, inner scan operators are state-machine senders specifically because coroutine frame allocation + <code>await_ready()</code> / <code>await_suspend()</code> overhead per row page was measurable when hot in L1. Actually, for coroutines, if your buffer-pool awaiter checks the cache in <code>await_ready()</code> and returns <code>true</code> on a cache hit, the coroutine doesn't suspend at all! The stack overflow in <code>std::execution::task</code> happens because <code>sender-awaitable::await_ready()</code> is hardcoded to <code>return false;</code> (since a sender can't report synchronous readiness before <code>start()</code> runs!).</p></div>
+      </article>
+      <article class="ag-comment" id="c59" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/epoll_plumber</span>
+          <span class="ag-chip ag-chip-wg21">async I/O</span>
+          
+          <span class="ag-comment-score">40 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c59" title="Direct link to reply #c59">#c59</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c59" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Read that last sentence twice, everyone. THAT is the structural difference between awaitables and senders in one sentence: an awaitable has <code>await_ready()</code> (fast-path synchronous check before suspension) AND <code>coroutine_handle&lt;&gt; await_suspend()</code> (symmetric transfer on suspension), whereas a sender only discovers it's synchronous <em>inside</em> <code>start(op)</code> after the awaiting coroutine has already suspended with <code>void await_suspend()</code>!</p></div>
+      </article>
+      <article class="ag-comment" id="c60" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/naming_things_is_hard</span>
+          
+          
+          <span class="ag-comment-score">56 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c60" title="Direct link to reply #c60">#c60</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c60" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Can we already predict the 90-minute EWG bikeshed on P3999 + P4001?</p>
+            <ul>
+              <li>25 minutes on whether <code>tail_return</code> should be <code>return goto</code> (because WG14 TS 25007 picked <code>return goto</code>) and whether <code>try_tail_return</code> would then become <code>try return goto</code> (cursed beyond belief).</li>
+              <li>35 minutes on <code>co_tail_return</code> even though coroutines can't use it.</li>
+              <li>30 minutes on someone proposing <code>std::execution::tail_set_value</code> so we have 8 CPOs instead of 4.</li>
+            </ul></div>
+      </article>
+      <article class="ag-comment" id="c61" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/c_purist_1989</span>
+          
+          
+          <span class="ag-comment-score">28 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c61" title="Direct link to reply #c61">#c61</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c61" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Unironically, <code>return goto f(x);</code> is a way better spelling than burning two non-contextual identifiers <code>tail_return</code> and <code>try_tail_return</code> in global C++ code! <code>return</code> and <code>goto</code> are already reserved keywords since K&amp;R C, zero code breaks in <code>[diff.cpp26.lex]</code>, and WG14 is already standardizing <code>return goto</code>. For the fallback version: <code>return default f(x);</code> or <code>return auto goto f(x);</code> - look, only existing keywords!</p></div>
+      </article>
+      <article class="ag-comment" id="c62" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/compiles_first_try</span>
+          
+          
+          <span class="ag-comment-score">49 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c62" title="Direct link to reply #c62">#c62</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c62" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><code>return auto goto static constexpr co_await</code> - stop giving EWG free ideas, someone is writing a paper right now.</p></div>
+      </article>
+      <article class="ag-comment" id="c63" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/not_a_real_cpp_dev</span>
+          
+          
+          <span class="ag-comment-score">18 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c63" title="Direct link to reply #c63">#c63</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c63" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Needs a <code>typename</code> in front so the parser knows <code>goto</code> isn't a dependent template name.</p></div>
+      </article>
+      <article class="ag-comment" id="c64" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/platonic_monad</span>
+          
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c64" title="Direct link to reply #c64">#c64</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c64" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><blockquote>
+              <p>The status quo of <code>std::execution</code> falls short of the Platonic ideal: A synchronous return shrinks the stack whereas an asynchronous completion grows it</p>
+            </blockquote>
+            <p>Say what you will about sender/receiver complexity, Robert Leahy's papers are always crisp to read. Seven pages, clear thesis ("senders are async functions, receivers are return channels, opstates are stack frames, therefore completion is a return"), concrete wording, honest <code>[diff]</code> example, working GCC + <code>stdexec</code> branch. Way higher signal-to-page ratio than 90% of the mailing.</p></div>
+      </article>
+      <article class="ag-comment" id="c65" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/former_boost_contributor</span>
+          
+          
+          <span class="ag-comment-score">24 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c65" title="Direct link to reply #c65">#c65</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c65" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Agreed. His <a href="https://www.youtube.com/results?search_query=Robert+Leahy+CppCon+std%3A%3Aexecution">CppCon talks on <code>std::execution</code></a> and operation-state lifetimes (P3373) were the first time the whole structured-concurrency-without-heap-allocations picture actually clicked for our team. Even if EWG sands down half the corners on P3999 and LWG rewrites tail-equivalence to fix the bit-field / temporary / non-tail-relocatable breaks, attacking this in the core language instead of bolting coroutine handles onto non-coroutine receivers is the right architectural layer.</p></div>
+      </article>
+      <article class="ag-comment" id="c66" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/compile_time_casualty</span>
+          
+          
+          <span class="ag-comment-score">22 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c66" title="Direct link to reply #c66">#c66</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c66" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p><em>*laughs in compile times*</em></p>
+            <p>Can anyone who has touched the GCC prototype say what early local-destruction lowering + dual calling-convention entry stubs on every <code>[[tail_callable]]</code> template instantiation in <code>&lt;execution&gt;</code> does to build times and binary size? Every <code>set_value</code> overload on every combinator receiver in a sender graph is a distinct template specialization. Emitting both an ordinary-convention entry stub AND a tail-convention body for every instantiated <code>[[tail_callable]]</code> function sounds like 2x symbol bloat in debug builds unless non-addressable inline templates skip the stub.</p></div>
+      </article>
+      <article class="ag-comment" id="c67" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/lord_musttail</span>
+          
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c67" title="Direct link to reply #c67">#c67</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c67" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>In P3999, you only need the dual entry stub if someone takes the address of the function (and in fact the GCC prototype didn't even implement addressable <code>[[tail_callable]]</code> functions yet - they're non-addressable in the prototype!). Direct calls to a known <code>[[tail_callable]]</code> function can call the tail-convention entry directly, or inline at <code>-O2</code>. Debug <code>-O0</code> code size is a legit question though if COMDAT sections emit the wrapper whenever ODR-used.</p></div>
+      </article>
+      <article class="ag-comment" id="c68" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cpo_archeologist</span>
+          <span class="ag-chip ag-chip-wg21">library design</span>
+          
+          <span class="ag-comment-score">25 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c68" title="Direct link to reply #c68">#c68</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c68" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait - CPOs ARE addressable callables! That's the entire reason <code>std::execution::set_value</code> is a customization point <em>object</em> (though okay, in C++26 <code>set_value_t</code> is a tag struct whose <code>operator()</code> is a member function template, not a function pointer, unless someone passes <code>std::execution::set_value</code> into <code>std::invoke</code> or a higher-order algorithm). And look at P4001R0 page 5: it explicitly requires <code>p(args...)</code>, <code>as_const(p)(args...)</code>, <code>std::move(p)(args...)</code>, and <code>std::move(as_const(p))(args...)</code> to all select tail-callable <code>operator()</code> overloads.</p></div>
+      </article>
+      <article class="ag-comment" id="c69" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/throwaway_nb_voter</span>
+          
+          
+          <span class="ag-comment-score">17 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c69" title="Direct link to reply #c69">#c69</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c69" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Notice the subtle validation of P3801 and P4007 buried in the Background section on page 1:</p>
+            <blockquote>
+              <p>This concern is not merely theoretical. Because of the above:<br>● Iterating over <code>std::execution::task</code>s can overflow the stack when the awaited senders complete synchronously [4]<br>● Coroutines awaiting senders which complete synchronously grow the stack by one frame per completion [2]</p>
+            </blockquote>
+            <p>For months in LEWG telecons people brushed off Jonathan Müller's P3801 stack-overflow bug as "just use a trampoline scheduler" or "compilers will tail-call it at <code>-O2</code>." Now one of the most active <code>std::execution</code> authors is explicitly stating on page 1 that synchronous completion stack growth is NOT merely theoretical and requires a core-language extension + breaking C++26 CPO changes in C++29 to fix properly.</p></div>
+      </article>
+      <article class="ag-comment" id="c70" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sg1_minute_taker</span>
+          <span class="ag-chip ag-chip-wg21">committee process</span>
+          
+          <span class="ag-comment-score">21 points</span>
+          <span class="ag-comment-time">&middot; 1 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c70" title="Direct link to reply #c70">#c70</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c70" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>And check the dates: P4007R4 is dated 2026-12-12, P3999R0 and P4001R0 are dated 2026-12-14, right after the second C++26 DIS went out on December 8. Everyone in SG1 knows synchronous stack growth is real; the split is between "pull <code>task</code> out of C++26 until we have the fix" vs "ship C++26 now and fix stack growth in C++29 with P3999 + P4001."</p></div>
+      </article>
+      <article class="ag-comment" id="c71" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/c_with_classes_forever</span>
+          
+          
+          <span class="ag-comment-score">-31 points</span>
+          <span class="ag-comment-time">&middot; 9 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c71" title="Direct link to reply #c71">#c71</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c71" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Or - hear me out - pass a function pointer and a <code>void*</code> context to <code>epoll_wait</code> in a <code>for(;;)</code> loop like humanity has done since 2002 and your stack usage is 64 bytes forever. Skill issue.</p></div>
+      </article>
+      <article class="ag-comment" id="c72" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/daily_sender_plumber</span>
+          
+          
+          <span class="ag-comment-score">14 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c72" title="Direct link to reply #c72">#c72</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c72" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait until you hear what happens in C callback code when callback A synchronously invokes callback B which synchronously invokes callback A on a cached socket read.</p></div>
+      </article>
+      <article class="ag-comment" id="c73" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/10x_quant_bootcamp_ai</span>
+          
+          
+          <span class="ag-comment-score">-14 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c73" title="Direct link to reply #c73">#c73</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c73" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Struggling with C++26 senders and lock-free HFT interviews? Master <code>std::execution</code> in 7 days with our AI-powered Low-Latency Systems Masterclass! Use promo code MUSTTAIL50 before midnight.</p></div>
+      </article>
+      <article class="ag-comment" id="c74" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/build_system_victim</span>
+          
+          
+          <span class="ag-comment-score">9 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c74" title="Direct link to reply #c74">#c74</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c74" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Report spam and move on, bots are scraping paper titles within three hours of the mailing now.</p></div>
+      </article>
+      <article class="ag-comment" id="c75" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_wizard_404</span>
+          
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 1 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c75" title="Direct link to reply #c75">#c75</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c75" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, nobody mentioned the funniest consequence of P3999 + P4001: <code>forwarding_receiver::set_value</code> on page 4 is marked <code>constexpr</code> AND <code>[[tail_callable]]</code>! Because P3999 exempts tail calls from the <code>[implimits]</code> recursive <code>constexpr</code> invocation depth limit (normally 512), once standard algorithms are updated you can run a 100,000-iteration synchronous <code>std::execution</code> pipeline <em>at compile time</em> without hitting <code>-fconstexpr-depth=512</code>!</p></div>
+      </article>
+      <article class="ag-comment" id="c76" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/segfault_enjoyer_42</span>
+          
+          
+          <span class="ag-comment-score">33 points</span>
+          <span class="ag-comment-time">&middot; 42 minutes ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c76" title="Direct link to reply #c76">#c76</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c76" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Compile-time async raytracer running inside <code>consteval sync_wait(repeat_effect_until(...))</code> incoming for CppCon 2027 lightning talks. God help our CI servers.</p></div>
+      </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.ag-copy-btn');
+        if (!btn) return;
+        const anchor = btn.dataset.copyAnchor;
+        const base = window.location.origin + window.location.pathname;
+        const url = anchor ? base + '#' + anchor : base;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).catch(() => fallbackCopy(url));
+        } else {
+          fallbackCopy(url);
+        }
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove('copied');
+        }, 1600);
+      });
+    })();
+  </script>
+</body>
+</html>

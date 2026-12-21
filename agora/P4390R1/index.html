@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4390R1 - stopped_by - Agora - The WG21 Monitor</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script>try{if(localStorage.getItem('wg21-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-badge"><span class="pulse-dot"></span> 2026-12 Mailing</span>
+      <div class="breaking-text">
+        <strong>LATEST:</strong>
+        <a href="../../monitor/P3097R4/">P3097R4 Leaves Virtual Function Contracts in C++29 After Lopsided Búzios EWG Vote</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P2688R7/">P2688R7 Pattern Matching Reset Wins EWG Consensus but Faces Library and Wording Hurdles</a>
+        &nbsp;&bull;&nbsp;
+        <a href="../../monitor/P1000R9/">WG21 Schedule P1000R9 Splices In C++26 Rescue Vote While Squeezing C++29 Design Window</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="masthead-wrap">
+      <div class="masthead-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="masthead-row">
+          <div class="brand">
+            <img src="../../assets/wg21-gold-logo.svg" alt="The WG21 Monitor">
+            <div>
+              <div class="brand-line">
+                <h1 class="brand-name">The <span>WG21</span> Monitor:</h1>
+                <span class="brand-tag">machine-assisted analysis of C++ standardization</span>
+              </div>
+              <div class="brand-disclosure"><strong>Independent of ISO &amp; the Committee</strong><span class="disclosure-pub"> &middot; Published by <a href="https://cppalliance.org" target="_blank" rel="noopener">The C++ Alliance</a></span><span class="disclosure-end"> &middot; No Endorsement, No Control</span></div>
+            </div>
+          </div>
+          <div class="masthead-meta">
+            <span>DEC 20, 2026</span>
+            <span>&bull;</span>
+            <span>DRAFT: C++29</span>
+            <span>&bull;</span>
+            <span>JAN 14 CUTOFF (25D 19H)</span>
+            <button class="btn-nav btn-icon" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+            </button>
+            <a class="btn-nav btn-admin" href="../../admin/review/" title="Human Review Console (requires review permission)">Admin</a>
+            <button class="btn-nav btn-signin" type="button">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="nav-row" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="../../">Home</a>
+          <a href="../../monitor/">Editorials</a>
+          <a href="../../companies/">Companies</a>
+          <a href="../../conferences/">Conferences</a>
+          <a href="../../people/">People</a>
+          <a href="../../agora/" class="active">Agora</a>
+          <a href="https://wg21.org/mailing/" target="_blank" rel="noopener">Papers</a>
+          <a href="https://lists.wg21.org" target="_blank" rel="noopener">Discussion</a>
+          <a href="https://wg21.org/books/" target="_blank" rel="noopener">Books</a>
+          <a href="https://wg21.org/community/" target="_blank" rel="noopener">Community</a>
+          <a href="https://wg21.org/about/" target="_blank" rel="noopener">About</a>
+        </div>
+        <a class="btn-gold" href="https://wg21.org/mailing/" target="_blank" rel="noopener">Enhanced Mailings &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ag-thread-wrap">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+        <a class="btn-nav" href="../" style="color: var(--text); border-color: var(--border);">&larr; All Agora Threads</a>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <a class="btn-nav" href="https://wg21.link/P4390R1" target="_blank" rel="noopener" style="color: var(--text); border-color: var(--border);">Official Paper P4390R1 &nearr;</a>
+          <a class="btn-gold" href="../../monitor/P4390R1/">Read Monitor Editorial &rarr;</a>
+        </div>
+      </div>
+
+      <article class="ag-submission" id="post">
+        <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+          <a class="ag-paper-code" href="https://wg21.link/P4390R1" target="_blank" rel="noopener">P4390R1</a>
+          <span class="ag-chip ag-chip-lewg">LEWG</span>
+          <span style="font-size: 12px; color: var(--text-dim);">Posted by <span class="ag-user">u/daily_sender_plumber</span> &middot; Paper date 2026-11-19</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#post" title="Direct link to thread post">#post</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="post" title="Copy link to this post">Copy link</button>
+          </span>
+        </div>
+        <h1>P4390R1 - stopped_by</h1>
+        <div class="ag-submission-body"><p><strong>Document:</strong> P4390R1 · <strong>Author:</strong> Robert Leahy · <strong>Date:</strong> 2026-11-19 · <strong>Audience:</strong> LEWG · <strong>Link:</strong> <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4390r1.pdf">open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4390r1.pdf</a></p>
+        <p data-role="summary">Wrapping a C-style async operation (<code>io_uring</code>, <code>OVERLAPPED*</code>, <code>uv_req_t</code>, <code>c-ares</code>) into a C++26 <code>std::execution</code> sender without heap allocation is fairly mechanical when you ignore stop tokens, because the operation state gives you a pinned closure pointer for free. Adding cooperative stop support is where everyone writes subtle races: you have to coordinate <code>execution::start</code>, constructing the stop callback on the receiver's token, and an external cancellation step that might itself be asynchronous, such as submitting an <code>IORING_OP_ASYNC_CANCEL</code> SQE.</p>
+        <p>P4390R1 proposes <code>std::execution::stopped_by(sndr, request_stop, [classifier])</code>, the second half of splitting Leahy's <code>externally_completed</code> pattern (paired with <code>started_by</code> in P4394R0). You pass a child sender, a factory taking a mutable lvalue reference to the child's operation state and returning a <code>set_value_t()</code> sender that triggers cancellation, and an optional predicate to coalesce C-level cancellation errors like <code>ARES_ECANCELLED</code> or <code>-ECANCELED</code> into <code>set_stopped_t()</code>. When the receiver's environment supplies an <code>unstoppable_token</code>, <code>connect</code> compiles straight down to connecting the child sender directly.</p>
+        <p>SG1 reviewed R0 in Armação dos Búzios on 2026-11-19 and forwarded it unanimously (4 SF / 5 F / 0 N / 0 A / 0 SA) with a request to clarify how its <code>atomic_thread_fence(memory_order_acquire)</code> calls pair with the refcount atomics. R1 adds those pairing comments plus a note to LWG, and ships alongside a reference implementation against NVIDIA's <code>stdexec</code>.</p></div>
+        <div class="ag-submission-foot">
+          <span>&#9650; 218 points (89% upvoted) &middot; 54 comments</span>
+          <span>Synthetic discussion &middot; Updated daily at 08:00 AM PT <button class="feedback-trigger" type="button" data-feedback-target="Agora Thread P4390R1">Feedback</button></span>
+        </div>
+      </article>
+
+      <section class="ag-comments-list" aria-label="Thread comments">
+      <article class="ag-comment" id="c1" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/constexpr_everything_42</span>
+          <span class="ag-chip ag-chip-wg21">C++23</span>
+          
+          <span class="ag-comment-score">143 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c1" title="Direct link to reply #c1">#c1</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c1" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>C++26 isn't even dry on the press yet and we already have a cinematic universe of C++29 DLC packs just to cancel a DNS lookup without Undefined Behavior.</p></div>
+      </article>
+      <article class="ag-comment" id="c2" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/segfault_enjoyer_99</span>
+          
+          
+          <span class="ag-comment-score">64 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c2" title="Direct link to reply #c2">#c2</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c2" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait until you see the dependency list in <code>[exec.stopped_by]</code>: P4191, P4288, P4354, plus P4394 for <code>started_by</code>, and P4490 showed up the very next day for the fences. Man is assembling Exodia one five-page paper at a time.</p></div>
+      </article>
+      <article class="ag-comment" id="c3" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/former_boost_contributor</span>
+          <span class="ag-chip ag-chip-wg21">library dev</span>
+          
+          <span class="ag-comment-score">38 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c3" title="Direct link to reply #c3">#c3</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c3" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Unironically though, small orthogonal papers that actually ship through SG1 9-0 are infinitely better than a 140-page omnibus that stalls in LEWG for four years. Have you ever audited hand-rolled <code>OVERLAPPED</code> + <code>stop_callback</code> glue in production? Half of them have a use-after-free the moment the stop request races completion on another thread.</p></div>
+      </article>
+      <article class="ag-comment" id="c4" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/borrow_checker_evangelist</span>
+          
+          
+          <span class="ag-comment-score">-29 points</span>
+          <span class="ag-comment-time">&middot; 8 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c4" title="Direct link to reply #c4">#c4</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c4" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Meanwhile in Rust you just drop the <code>Future</code> at the next <code>.await</code> point and move on with your life. Zero sender factories, zero <code>archetype-receiver</code> boilerplate.</p></div>
+      </article>
+      <article class="ag-comment" id="c5" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/sqe_ring_janitor</span>
+          <span class="ag-chip ag-chip-wg21">io_uring</span>
+          
+          <span class="ag-comment-score">79 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c5" title="Direct link to reply #c5">#c5</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c5" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Tell me you have never touched completion-based I/O in Rust without telling me. Go drop a Rust future while the kernel holds a pointer to your buffer inside an in-flight <code>io_uring</code> SQE and let us know what happens to your stack memory when DMA finishes. There is a reason <code>tokio-uring</code> has to take ownership of buffers and wait for the CQE anyway.</p></div>
+      </article>
+      <article class="ag-comment" id="c6" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/async_drop_enjoyer</span>
+          
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c6" title="Direct link to reply #c6">#c6</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c6" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Yep, synchronous <code>Drop</code> vs completion I/O is literally Rust's biggest open async pain point right now. Structured concurrency waiting for the kernel to hand back the CQE before destroying the operation state is the one thing <code>std::execution</code> unambiguously got right from day one.</p></div>
+      </article>
+      <article class="ag-comment" id="c7" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/predicate_value_cat</span>
+          <span class="ag-chip ag-chip-wg21">standardese</span>
+          
+          <span class="ag-comment-score">94 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c7" title="Direct link to reply #c7">#c7</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c7" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Read the whole PDF and the core state machine is clean, but there is a real contradiction between the prose, the motivating example, and <code>check-types()</code> in the wording around the classifier's value category.</p>
+            <p>In the Design / Classification section (p. 12), the paper explicitly argues that the classifier is one-shot and therefore rvalue-only:</p>
+            <blockquote><p>Above it is said that the classifier ought to be "rvalue invocable." Given that its job is simply classification of completion signatures this might initially seem odd. [...] As such the classifier will be invoked exactly once. As such invocation thereof is consumptive and it should proceed against an rvalue.</p></blockquote>
+            <p>And sure enough, the motivating <code>ares_getaddrinfo</code> example on page 6 writes ref-qualified <code>operator()(...) &amp;&amp; noexcept</code>, and <code>stopped-by-state::complete</code> on page 24 calls it via <code>INVOKE&lt;bool&gt;(std::move(classifier), Tag{}, as_const(datums)...)</code>.</p>
+            <p>Now look at <code>impls-for&lt;stopped_by_t&gt;::check-types()</code> on page 21:</p>
+<pre><code>if (!is_nothrow_invocable_r_type(^^bool,
+                                 ^^const classifier_type&amp;,
+                                 args))
+{
+  throw unspecified-exception{};
+}</code></pre>
+            <p><code>check-types()</code> tests invocability on <code>^^const classifier_type&amp;</code>, not rvalue <code>classifier_type</code>! The paper's own page-6 <code>struct classifier</code> with <code>operator()(...) &amp;&amp; noexcept</code> fails <code>check-types()</code> and makes <code>get_completion_signatures</code> ill-formed. Conversely, a weird type with <code>operator()(...) const &amp; noexcept</code> and <code>operator()(...) &amp;&amp; = delete</code> passes <code>check-types()</code> and then explodes inside <code>stopped-by-state::complete</code>.</p>
+            <p>And while LWG is looking at page 24: in the prose ("Destruction of Stop Operation State", p. 17-18), the paper spends two pages proving that because <code>stop-op</code> is destroyed inside <code>stop-receiver::set_value()</code>, "the overhead (i.e. a boolean and check in the destructor) of <code>std::optional</code> is unnecessary" per P3373's principled lifetime reduction. Then page 24 specifies <code>optional&lt;stop-op-t&gt; stop-op;</code> anyway instead of raw manual-lifetime union storage. Exposition-only lets an implementer optimize under as-if if the destructor has no observable side effects, sure, but if <code>stop-op-t</code> has a non-trivial destructor, standardizing it as <code>optional&lt;stop-op-t&gt;</code> vs uninitialized storage is the exact thing P3373 fought over.</p></div>
+      </article>
+      <article class="ag-comment" id="c8" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/meta_info_plumber</span>
+          <span class="ag-chip ag-chip-wg21">SG7 / LEWG</span>
+          
+          <span class="ag-comment-score">41 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c8" title="Direct link to reply #c8">#c8</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c8" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Great catch on <code>^^const classifier_type&amp;</code>. That reflection loop on p. 21 is wild to read in general - casually dropping C++26 <code>template for</code>, <code>^^decltype(signatures)</code>, and <code>ranges::transform(args, args.begin(), meta::add_const)</code> inside <code>&lt;execution&gt;</code> specification wording. We really live in the reflection era now.</p>
+                  <p>One more subtle piece in <code>check-types()</code> right below that: when <code>sizeof...(Env) == 1</code>, it unconditionally validates <code>stop-factory&lt;factory_type, operation_state_type, Env...&gt;</code> without gating on <code>!unstoppable_token&lt;stop_token_of_t&lt;Env...&gt;&gt;</code>, whereas <code>connect</code>'s requires-clause on p. 26 specifically checks <code>unstoppable_token&lt;stop_token_of_t&lt;Env&gt;&gt; || stop-factory&lt;Factory, Op, Env&gt;</code>. If your stop factory depends on an environment query (say, getting an <code>io_uring</code> ring handle from the env) that isn't present in a bare synchronous <code>sync_wait</code> env with <code>never_stop_token</code>, <code>connect</code> tries to skip the factory check, yet <code>get_completion_signatures</code> blows up instantiating <code>archetype-receiver&lt;Env&gt;</code> and <code>stop-factory</code> anyway.</p></div>
+      </article>
+      <article class="ag-comment" id="c9" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/predicate_value_cat</span>
+          <span class="ag-chip ag-chip-wg21">standardese</span>
+          
+          <span class="ag-comment-score">24 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c9" title="Direct link to reply #c9">#c9</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c9" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Ooh, I missed the mismatch between <code>check-types()</code> and <code>connect</code>'s requires-clause on <code>unstoppable_token</code>. Even worse: look at <code>stopped-completion-signatures-t</code> on p. 25. When <code>Classifier</code> is provided, <code>stopped-by-state</code> adds <code>set_stopped_t()</code>, and when <code>unstoppable_token</code> holds, <code>connect</code> bypasses <code>stopped-by-state</code> and connects <code>child</code> directly. Where is <code>impls-for&lt;stopped_by_t&gt;::get_completion_signatures</code> specialized? <code>default-impls</code> derives completion signatures by inspecting <code>basic-operation</code> unless overridden, and P4354's custom <code>connect</code> bypasses <code>basic-operation</code>! If <code>get_completion_signatures</code> isn't explicitly specialized to drop <code>set_stopped_t()</code> when <code>unstoppable_token&lt;stop_token_of_t&lt;Env&gt;&gt;</code> is satisfied, then the page-7 claim ("including advertisement of <code>std::execution::set_stopped_t()</code> when <code>std::unstoppable_token</code> is satisfied") isn't actually backed by <code>[exec.stopped_by]</code> wording yet.</p>
+                        <p class="edit">Edit: Double-checked <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4354r0.pdf">P4354R0</a> - under blanket wording in <code>[exec.snd.expos]</code>, completion signatures come from potentially evaluated completion operations of <code>op.start()</code> where <code>op</code> is the result of <code>connect(sndr, rcvr)</code>! Clever, though only when <code>Env</code> is known (<code>sizeof...(Env) == 1</code>). Still needs <code>check-types()</code> to gate the <code>stop-factory</code> check on <code>!unstoppable_token</code> so it doesn't reject valid unstoppable environments.</p></div>
+      </article>
+      <article class="ag-comment" id="c10" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/daily_sender_plumber</span>
+          
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c10" title="Direct link to reply #c10">#c10</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c10" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>If anyone wants to compare the wording against actual compiling code, the reference implementation PR is up at <a href="https://github.com/NVIDIA/stdexec/pull/2346">github.com/NVIDIA/stdexec/pull/2346</a>. In C++20/23 <code>stdexec</code> obviously can't use <code>^^const classifier_type&amp;</code> reflection, so the port to C++26 standardese is probably right where <code>const classifier_type&amp;</code> vs <code>classifier_type</code> crept in.</p></div>
+      </article>
+      <article class="ag-comment" id="c11" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/tsan_suppressions_txt</span>
+          <span class="ag-chip ag-chip-wg21">SG1 lurker</span>
+          
+          <span class="ag-comment-score">68 points</span>
+          <span class="ag-comment-time">&middot; 7 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c11" title="Direct link to reply #c11">#c11</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c11" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hold on. Look at the R1 diff in <code>stopped-by-state::complete</code> on page 24-25:</p>
+<pre><code>if (outstanding.load(memory_order_relaxed) == 1) {
+  // Only pairs with outstanding.load(memory_order_relaxed)
+  atomic_thread_fence(memory_order_acquire);
+  stop-callback.reset();
+  if (outstanding.load(memory_order_acquire) == 1) {
+    tag(std::move(rcvr), std::forward&lt;ResultDatums&gt;(datums)...);
+    return;
+  }
+}</code></pre>
+            <p>Read that comment again: <code>// Only pairs with outstanding.load(memory_order_relaxed)</code>. And then read the Note to LWG on page 26:</p>
+            <blockquote><p>SG1 suggested the two comments above attached to atomic_thread_fence calls to indicate that these fences should only establish happens-before relationships through the corresponding atomic operations. It's unclear this is the ideal wording strategy and the correct wording strategy is left to LWG.</p></blockquote>
+            <p>First off, an acquire fence does not "pair with" a relaxed load on the same thread - in <code>[atomics.fences]</code> p4, an acquire fence <em>B</em> synchronizes with a release operation <em>A</em> on another thread if a relaxed load <em>X</em> sequenced before <em>B</em> reads the value written by <em>A</em> (here, <code>start()</code>'s <code>fetch_sub(1, memory_order_release)</code> in <code>maybe-complete()</code>). Writing a comment that says the fence "only pairs with" the load right above it is going to give the poor LWG wordsmith an aneurysm.</p>
+            <p>Second, we literally cannot specify "narrow fence that only synchronizes through one atomic object" using a code comment in exposition-only C++! In standard C++, <code>atomic_thread_fence(memory_order_acquire)</code> has global thread-level semantics across <em>all</em> prior atomic loads. If SG1 doesn't want user receivers accidentally relying on side-channel synchronization from <code>stopped_by</code>'s internal fence, you need an actual language/library primitive - which I notice is suspiciously proposed in <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4490r0.pdf">P4490R0</a> (<em>Member Fences</em>, <code>outstanding.fence(memory_order_acquire)</code>) dated one day after this paper.</p></div>
+      </article>
+      <article class="ag-comment" id="c12" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/weak_memory_enjoyer</span>
+          <span class="ag-chip ag-chip-wg21">ARM64</span>
+          
+          <span class="ag-comment-score">47 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c12" title="Direct link to reply #c12">#c12</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c12" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait, before we even get to P4490 member fences, walk me through why that second load in the fast path is safe at all! Suppose <code>start()</code> ran, emplaced <code>stop-callback</code>, called <code>maybe-complete()</code> which decremented <code>outstanding</code> from 2 to 1 with <code>memory_order_release</code>. Now on the I/O completion thread, <code>complete()</code> sees <code>outstanding.load(relaxed) == 1</code>, issues the acquire fence (so <code>stop-callback.emplace</code> happens-before <code>stop-callback.reset()</code>, great), and calls <code>stop-callback.reset()</code>.</p>
+                  <p>What if a third thread called <code>stop_source.request_stop()</code> concurrently with <code>stop-callback.reset()</code>?</p>
+                  <p>1. Thread 3 enters <code>on-stop-request::operator()</code> and executes <code>outstanding.fetch_add(1, memory_order_relaxed)</code>, bumping <code>outstanding</code> from 1 to 2.<br>
+                  2. Thread 2's <code>stop-callback.reset()</code> blocks inside <code>inplace_stop_callback</code>'s destructor until <code>on-stop-request::operator()</code> finishes connecting and starting <code>stop-op</code> and returns.<br>
+                  3. Now Thread 2 runs <code>if (outstanding.load(memory_order_acquire) == 1)</code>.</p>
+                  <p>If <code>stop-op</code> completed synchronously inside <code>execution::start(op)</code> on Thread 3, <code>stop-receiver::set_value()</code> already ran <code>maybe-complete()</code>, which did <code>outstanding.fetch_sub(1, memory_order_release)</code>, dropping <code>outstanding</code> <em>back from 2 to 1</em>! Doesn't Thread 2 then see <code>outstanding == 1</code>, take the fast-path <code>tag(std::move(rcvr), ...)</code>, and return, leaving <code>outstanding == 1</code> forever (which is fine because nobody else touches it)... wait, OR what if <code>stop-op</code> has NOT completed yet, so <code>outstanding == 2</code>, Thread 2 falls through to <code>storage.arrive(...)</code> and <code>maybe-complete()</code>, decrementing 2 to 1, and later <code>stop-op</code> decrements 1 to 0 and delivers from <code>storage</code>?</p>
+                  <p>Hold on. Actually trace both branches! In the synchronous <code>stop-op</code> case: Thread 3 incremented 1 -&gt; 2, then <code>stop-op</code> completed synchronously and called <code>maybe-complete()</code>, which decremented 2 -&gt; 1 (not == 1 prior to sub, it returned 2, so <code>maybe-complete()</code> did NOT complete!). Then <code>on-stop-request</code> returns, unblocking <code>stop-callback.reset()</code> on Thread 2. Thread 2 loads <code>outstanding</code>, sees <code>1</code>, and fires <code>tag(std::move(rcvr), ...)</code> inline without touching <code>storage</code>! Holy crap, that fast path actually works.</p></div>
+      </article>
+      <article class="ag-comment" id="c13" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/tsan_suppressions_txt</span>
+          <span class="ag-chip ag-chip-wg21">SG1 lurker</span>
+          
+          <span class="ag-comment-score">52 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c13" title="Direct link to reply #c13">#c13</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c13" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Yeah, Leahy gave a whole talk at CppCon 2026 (<em>What Are We Synchronizing?</em>) dissecting this exact refcount dance. Watching someone trace that state machine live for the first time and go from "this is broken" to "wait, 1 -&gt; 2 -&gt; 1 lands back on the fast path safely" is a rite of passage. Which is the strongest possible argument for putting <code>stopped_by</code> in <code>&lt;execution&gt;</code> instead of telling application devs to write it themselves.</p></div>
+      </article>
+      <article class="ag-comment" id="c14" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/epoll_wart_remover</span>
+          <span class="ag-chip ag-chip-wg21">networking</span>
+          
+          <span class="ag-comment-score">29 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c14" title="Direct link to reply #c14">#c14</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c14" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>The state machine is slick, agreed. Where I start getting heartburn is not the refcount - it is the paper's claim that the stop operation itself can always be constrained to <code>completion_signatures&lt;set_value_t()&gt;</code> and <code>is_nothrow_connectable_in_v</code> when you try to use this on an actual Linux <code>io_uring</code> reactor under backpressure.</p></div>
+      </article>
+      <article class="ag-comment" id="c15" style="margin-left: 88px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/zero_alloc_or_bust</span>
+          <span class="ag-chip ag-chip-wg21">systems</span>
+          
+          <span class="ag-comment-score">21 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c15" title="Direct link to reply #c15">#c15</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c15" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Why would an <code>IORING_OP_ASYNC_CANCEL</code> sender ever complete with anything other than <code>set_value_t()</code>? The paper explicitly addresses <code>-ENOENT</code> and <code>-EALREADY</code> on page 10: both mean the target operation already completed or is in the middle of completing, so the stop sender absorbs the CQE result and completes with <code>set_value()</code>. As for SQ ring exhaustion, any sane <code>io_uring</code> execution context queues pending submissions into an intrusive MPSC list embedded right inside the <code>stop-op</code> operation state until SQ space opens up. Zero allocation, nothrow connect, infallible completion.</p></div>
+      </article>
+      <article class="ag-comment" id="c16" style="margin-left: 110px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/epoll_wart_remover</span>
+          <span class="ag-chip ag-chip-wg21">networking</span>
+          
+          <span class="ag-comment-score">34 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c16" title="Direct link to reply #c16">#c16</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c16" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Intrusive queuing solves SQ saturation, sure. Now look at what happens when the <code>stop_token</code> handed to <code>stopped_by</code> is the <em>same</em> token driving shutdown or cancellation in <code>stop-receiver</code>'s environment! Look at lines 846-848 (p. 23):</p>
+<pre><code>struct stop-receiver {
+  ...
+  constexpr env_of_t&lt;Rcvr&gt; get_env() const noexcept {
+    return execution::get_env(state.rcvr);
+  }
+};</code></pre>
+                                          <p><code>stop-receiver</code> forwards <code>state.rcvr</code>'s environment unchanged! When <code>on-stop-request</code> fires, <code>get_stop_token(get_env(state.rcvr))</code> is <em>guaranteed to already have a stop requested</em>! If my <code>request_stop</code> factory returns a general sender - say, scheduling onto the ring's submission strand via <code>starts_on(ring_sched, submit_cancel(&amp;op))</code> or an RPC cancel over a channel - any stop-aware algorithm inside that cancel pipeline reads <code>get_stop_token(get_env(stop_rcvr))</code>, sees <code>stop_requested() == true</code> immediately, and wants to short-circuit with <code>set_stopped_t()</code>! Except <code>stop-factory</code> makes <code>set_stopped_t()</code> ill-formed unless the user remembers to wrap every cancel sender in <code>std::execution::unstoppable(...)</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c17" style="margin-left: 132px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/zero_alloc_or_bust</span>
+          <span class="ag-chip ag-chip-wg21">systems</span>
+          
+          <span class="ag-comment-score">28 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c17" title="Direct link to reply #c17">#c17</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c17" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>...Okay, that is actually a sharp catch. Forwarding an already-tripped stop token into the stop-request operation itself is a huge footgun unless <code>stop-receiver::get_env()</code> overrides <code>get_stop_token</code> to return <code>never_stop_token{}</code> (exactly like cleanup scopes / async destructors in P3955 do). Even if someone wraps their cancel sender in <code>upon_stopped</code>, you never want the cancel SQE itself to abort just because the parent scope's stop token is in the stopped state - that token being stopped is the entire reason the cancel SQE is running! Honestly <code>FWD-ENV</code> with <code>never_stop_token</code> on <code>stop-receiver</code> fixes 95% of that without changing the external signature.</p></div>
+      </article>
+      <article class="ag-comment" id="c18" style="margin-left: 132px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/epoll_wart_remover</span>
+          <span class="ag-chip ag-chip-wg21">networking</span>
+          
+          <span class="ag-comment-score">22 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c18" title="Direct link to reply #c18">#c18</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c18" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Agreed on masking <code>get_stop_token</code> to <code>never_stop_token</code> in <code>stop-receiver::get_env()</code> - that eliminates the self-cancellation trap cleanly, and then your intrusive MPSC queue argument holds up for kernel rings. Still leaves distributed/userspace RPC cancel where transport errors happen and have to be swallowed with <code>upon_error([](auto) noexcept {})</code>, though I buy the paper's page-10 proof that <code>stopped_by</code> itself couldn't safely propagate that error while <code>child</code> still owns the subobject anyway.</p></div>
+      </article>
+      <article class="ag-comment" id="c19" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/iocp_veteran_2008</span>
+          <span class="ag-chip ag-chip-wg21">Win32 / IOCP</span>
+          
+          <span class="ag-comment-score">53 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c19" title="Direct link to reply #c19">#c19</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c19" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Has anyone tried writing the <code>CancelIoEx</code> + <code>started_by</code> + <code>stopped_by</code> version on Windows yet? Because there is an ergonomics trap in the API shape when you combine P4394 and P4390.</p>
+            <p>In the <code>ares_getaddrinfo</code> example on page 6-7, <code>ares_cancel_by_arg(channel, std::addressof(op))</code> only works because <code>started_by</code> passed <code>std::addressof(op)</code> as the <code>void* arg</code> closure pointer in the first place. On Windows IOCP, <code>ReadFile</code> / <code>WSARecv</code> don't take a <code>void*</code> - they take an <code>OVERLAPPED*</code>. With P4394's optional <code>Base</code> parameter (<code>started_by&lt;Sigs, OVERLAPPED_wrapper&gt;</code>), <code>op</code> publicly derives from <code>OVERLAPPED</code>, so <code>request_stop</code> receiving <code>Op&amp; op</code> can static_cast to <code>OVERLAPPED*</code> and pass both the <code>HANDLE</code> and <code>&amp;op</code> to <code>CancelIoEx(handle, &amp;op)</code>. That part is actually really neat!</p>
+            <p>Where it breaks down is as soon as you put <em>any</em> sender adaptor between <code>started_by</code> and <code>stopped_by</code>:</p>
+<pre><code>auto read_some(HANDLE h, span&lt;char&gt; buf) {
+  return started_by&lt;sigs, overlapped_base&gt;(...)
+       | then(decode_bytes) // oops!
+       | stopped_by([h](auto&amp; op) noexcept {
+           // op is now then's basic-operation, NOT started_by's operation state!
+         });
+}</code></pre>
+            <p>Because <code>request_stop</code> receives <code>op-t&amp;</code> (the operation state of the immediate child sender), <code>stopped_by</code> is not really a general-purpose pipeable adaptor you slap onto arbitrary senders - it is tightly coupled to the exact concrete operation state layout of its immediate child.</p></div>
+      </article>
+      <article class="ag-comment" id="c20" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/api_surface_minimalist</span>
+          <span class="ag-chip ag-chip-wg21">library design</span>
+          
+          <span class="ag-comment-score">27 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c20" title="Direct link to reply #c20">#c20</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c20" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Exactly this. Look at footnote [10] on page 11 - the paper literally cites Uncle Bob's 2014 Single Responsibility Principle blog post (<a href="https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html">blog.cleancoder.com</a>) to justify splitting <code>externally_completed</code> into <code>started_by</code> and <code>stopped_by</code>. I spilled my coffee seeing Uncle Bob cited in a lock-free WG21 paper.</p>
+                  <p>In practice, 99% of callers are wrapping a C leaf operation where initiation and cancellation share a handle and an operation-state subobject, and you immediately wrap the pair in a helper function before exposing it to users. Making <code>stopped_by</code> look like a general pipeable algorithm invites someone to stick <code>upon_error</code> in the middle and get 180 lines of concept constraint backtrace when <code>Op&amp;</code> stops converting to <code>overlapped_base&amp;</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c21" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/former_boost_contributor</span>
+          <span class="ag-chip ag-chip-wg21">library dev</span>
+          
+          <span class="ag-comment-score">33 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c21" title="Direct link to reply #c21">#c21</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c21" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Counterpoint from having wrapped <code>libuv</code> and <code>c-ares</code> by hand: the split pays for itself the second a C library has 25 async entry points (<code>ares_getaddrinfo</code>, <code>ares_getnameinfo</code>, <code>ares_query</code>, ...) that all initiate differently, return different types, and yet cancel identically via <code>ares_cancel_by_arg(channel, &amp;op)</code> and <code>status == ARES_ECANCELLED</code>. With <code>stopped_by</code> as a pipeable closure, you write <code>with_ares_cancel(channel)</code> once and pipe every <code>started_by</code> leaf into it. With a monolithic <code>externally_completed</code>, you pass the cancel lambda and classifier to all 25 call sites.</p>
+                        <p>Also worth comparing how <a href="https://github.com/bemanproject/net">github.com/bemanproject/net</a> and <code>libunifex</code> implement socket cancellation right now - every I/O op repeats ~70 lines of <code>stop_callback</code> + atomic state flags per operation type.</p></div>
+      </article>
+      <article class="ag-comment" id="c22" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/iocp_veteran_2008</span>
+          <span class="ag-chip ag-chip-wg21">Win32 / IOCP</span>
+          
+          <span class="ag-comment-score">16 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c22" title="Direct link to reply #c22">#c22</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c22" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Fair point on 25 operations sharing one <code>with_ares_cancel(channel)</code> adaptor closure - on IOCP the equivalent is <code>with_iocp_cancel(handle)</code> expecting <code>overlapped_base&amp;</code> as the parameter type of the stop factory lambda, which at least gives a clean single-constraint failure if someone pipes the wrong sender into it.</p></div>
+      </article>
+      <article class="ag-comment" id="c23" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/dns_packet_dropper</span>
+          
+          
+          <span class="ag-comment-score">25 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c23" title="Direct link to reply #c23">#c23</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c23" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Side note since you mentioned <code>ares_cancel_by_arg</code>: it cracked me up that the motivating C API on page 2 doesn't even exist in upstream <code>c-ares</code> yet:</p>
+                  <blockquote><p>As such this example supposes the existence of: <code>void ares_cancel_by_arg(ares_channel_t *channel, void *arg);</code> Which the author of this paper has implemented [4] but which has not yet been merged because it is blocked on the adoption of another pending merge [9].</p></blockquote>
+                  <p>Check <a href="https://github.com/c-ares/c-ares/issues/639">c-ares#639</a> and <a href="https://github.com/c-ares/c-ares/pull/1154">c-ares#1154</a> - the C ecosystem's own per-request cancellation story is so patchy that WG21 authors have to go patch upstream C libraries just to have a clean motivating slide.</p></div>
+      </article>
+      <article class="ag-comment" id="c24" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/fd_leak_detective</span>
+          <span class="ag-chip ag-chip-wg21">Linux kernel / FS</span>
+          
+          <span class="ag-comment-score">46 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c24" title="Direct link to reply #c24">#c24</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c24" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>There is an interesting tension between two halves of the Discussion section that people wrapping OS calls should read very carefully.</p>
+            <p>On page 7-8 ("Stop Requests vs. Cancellation"), the paper rightly points out that blindly coalescing completions after a stop request leaks resources:</p>
+            <blockquote><p>Imagine stopped_by did attempt the coalescing rejected above, and imagine one was attempting to enrich IORING_OP_OPENAT with stop support. There would then exist the possibility that IORING_OP_OPENAT succeeds (and creates a file description which ought to be closed), and that stopped_by coalesces that successful completion to std::execution::set_stopped_t(). This would leak a file descriptor [3] and is therefore plainly undesirable.</p></blockquote>
+            <p>100% spot on. Then five pages later ("Classification of Stopped", p. 12-13), the paper decides to invoke <code>classifier</code> <em>unconditionally on every non-stopped completion</em>, even when no stop was ever requested, to avoid establishing a happens-before edge from <code>on-stop-request</code> to <code>complete</code>!</p>
+            <p>Look at how <code>complete</code> works when <code>classifier</code> returns <code>true</code> (lines 900-908, p. 25):</p>
+<pre><code>if (INVOKE&lt;bool&gt;(std::move(classifier), Tag{}, as_const(datums)...)) {
+  storage.arrive(set_stopped);
+  maybe-complete();
+  return;
+}</code></pre>
+            <p>Notice two things here:</p>
+            <p>1. <code>classifier</code> receives <code>as_const(datums)...</code>, returns <code>true</code>, and <code>stopped_by</code> immediately drops <code>datums...</code> on the floor (letting them go out of scope or stay in the child frame) and stores <code>set_stopped</code>. If a C API ever returns a partial buffer or handle alongside a cancel status struct on <code>set_value</code>, <code>classifier</code> only got <code>const&amp;</code> so it cannot move-from or clean up the datum cleanly, and discarding it leaks unless the datum is already an RAII wrapper.<br>
+            2. Because <code>classifier</code> runs even when <code>stop_requested()</code> is <code>false</code>, if the underlying C library can return <code>ECANCELED</code> / <code>ERROR_OPERATION_ABORTED</code> for an <em>external</em> reason (say, Windows closing a socket handle on another thread, or a peer/driver reset mapped to <code>ARES_ECANCELLED</code> when somebody else called <code>ares_cancel(channel)</code> globally!), <code>stopped_by</code> silently turns a genuine environmental error into cooperative <code>set_stopped()</code> even though your caller's <code>stop_token</code> was never tripped! Downstream code using <code>let_stopped</code> or <code>stopped_as_optional</code> will assume <em>its own</em> cancellation scope asked to stop, when in reality a third party killed the channel.</p></div>
+      </article>
+      <article class="ag-comment" id="c25" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/cortex_m_no_heap</span>
+          <span class="ag-chip ag-chip-wg21">embedded / bare-metal</span>
+          
+          <span class="ag-comment-score">18 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c25" title="Direct link to reply #c25">#c25</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c25" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Point 2 bites hard on bare-metal DMA / UART drivers too. On STM32 HAL, aborting a DMA channel on timeout vs hardware framing abort can hit the same abort callback code path if you aren't careful. Checking <code>get_stop_token(get_env(rcvr)).stop_requested()</code> inside <code>complete</code> before running <code>classifier</code> wouldn't even need synchronization on <code>stopped_by</code>'s own atomic - <code>inplace_stop_token::stop_requested()</code> is already an acquire load on the stop source's state! Though I guess arbitrary user-defined stop tokens don't guarantee how cheap <code>stop_requested()</code> is.</p>
+                  <p>That said, from an embedded perspective I really appreciate the <code>unstoppable_token</code> specialization on p. 25. Half our firmware pipelines run with <code>never_stop_token</code>, and having <code>stopped_by</code> evaporate completely at <code>connect</code> time - zero extra bytes in the operation state, zero <code>std::atomic&lt;unsigned&gt;</code>, zero <code>storage_for_completion_signatures</code> union overhead - means driver authors can ship one sender definition that works both in cancellable host tests and zero-overhead firmware.</p></div>
+      </article>
+      <article class="ag-comment" id="c26" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/fd_leak_detective</span>
+          <span class="ag-chip ag-chip-wg21">Linux kernel / FS</span>
+          
+          <span class="ag-comment-score">15 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c26" title="Direct link to reply #c26">#c26</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c26" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Wait - think about what happens when you combine your <code>unstoppable_token</code> point with point 2! When <code>stop_token_of_t&lt;env_of_t&lt;Rcvr&gt;&gt;</code> is <code>never_stop_token</code>, <code>stopped_by</code> bypasses <code>classifier</code> completely and emits <code>set_error(ARES_ECANCELLED)</code> if someone calls <code>ares_cancel(channel)</code> externally. Swap the receiver to one carrying an <code>inplace_stop_token</code> that nobody ever triggers, and suddenly the exact same external <code>ares_cancel(channel)</code> gets intercepted by <code>classifier</code> and turns into <code>set_stopped()</code>! Gating <code>classifier</code> on <code>get_stop_token(get_env(state.rcvr)).stop_requested()</code> (or checking whether <code>on-stop-request</code> actually ran via a flag bit in <code>outstanding</code>) would make both cases behave identically, and packing a flag bit into <code>outstanding</code> costs zero extra atomics on the fast path since <code>complete</code> already loads <code>outstanding</code>!</p></div>
+      </article>
+      <article class="ag-comment" id="c27" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/tsan_suppressions_txt</span>
+          <span class="ag-chip ag-chip-wg21">SG1 lurker</span>
+          
+          <span class="ag-comment-score">21 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c27" title="Direct link to reply #c27">#c27</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c27" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hold on - packing a <code>stop_requested</code> high bit into <code>outstanding</code> when <code>on-stop-request</code> does its <code>fetch_add</code>... wait: if <code>on-stop-request</code> hasn't run yet when <code>complete</code> enters, <code>on-stop-request</code> logically could NOT have caused the C operation's completion (because <code>request_stop</code> hasn't even been invoked yet!). Causal ordering is automatic: <code>on-stop-request</code> writes the bit BEFORE calling <code>factory(op)</code> which calls <code>ares_cancel_by_arg</code> which causes the C callback on <code>complete()</code>! So the happens-before chain <em>through the C library/kernel itself</em> already orders <code>on-stop-request</code>'s <code>fetch_add</code> before <code>complete()</code> whenever the completion was genuinely caused by <code>request_stop</code>! Did the paper just talk itself out of a free causal check on page 13?</p></div>
+      </article>
+      <article class="ag-comment" id="c28" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/build_system_victim_2021</span>
+          
+          
+          <span class="ag-comment-score">35 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c28" title="Direct link to reply #c28">#c28</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c28" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Genuine question: how am I supposed to feature-detect any of these post-C++26 <code>&lt;execution&gt;</code> additions? Every single paper in this series adds new CPOs or traits to <code>namespace std::execution</code> and none of them touch <code>&lt;version&gt;</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c29" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/version_header_police</span>
+          <span class="ag-chip ag-chip-wg21">LWG</span>
+          
+          <span class="ag-comment-score">26 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c29" title="Direct link to reply #c29">#c29</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c29" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Yep, classic LEWG checklist miss. P4390R1 adds <code>std::execution::stopped_by_t</code> and <code>std::execution::stopped_by</code> to <code>[execution.syn]</code> with zero <code>[version.syn]</code> wording - neither a standalone <code>__cpp_lib_execution_stopped_by</code> macro nor a bump to <code>__cpp_lib_senders</code>. You cannot even cleanly detect CPOs in <code>std::execution</code> with <code>requires</code> unless you already have a concrete sender and stop-factory ready to test an expression, because ADL/namespace-scope variable templates cannot be SFINAE-probed by name alone without full call arguments. LEWG will definitely ask for a feature-test macro before forwarding to LWG.</p></div>
+      </article>
+      <article class="ag-comment" id="c30" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/p2300_skeptic</span>
+          <span class="ag-chip ag-chip-wg21">coroutines</span>
+          
+          <span class="ag-comment-score">29 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c30" title="Direct link to reply #c30">#c30</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c30" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Look at the dependency graph required just to standardize this one adaptor:</p>
+            <p>- <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4394r0.pdf">P4394R0</a> (<code>started_by</code>) for the other half of <code>externally_completed</code><br>
+            - <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4191r1.pdf">P4191R1</a> (<code>is_nothrow_connectable_in</code>) for concept checking<br>
+            - <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4288r3.pdf">P4288R3</a> (<em>Stop the Decay</em> / <code>storage_for_completion_signatures</code>) for storing non-decayed completions<br>
+            - <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4354r0.pdf">P4354R0</a> (<code>impls-for::connect</code>) to escape <code>basic-operation</code><br>
+            - Plus an "Expanded Proposal" waiting on <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2025/p3206r0.pdf">P3206R0</a> (<code>get_completion_behaviour</code>) and an LWG note pointing straight toward <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4490r0.pdf">P4490R0</a> (<em>Member Fences</em>).</p>
+            <p>I respect the hustle, truly, yet how is LEWG supposed to review six interlocking papers from the same author in parallel without accidentally locking in an architectural vision ("Senders as the Lowest Layer") before independent implementers outside <code>stdexec</code> have kicked the tires?</p></div>
+      </article>
+      <article class="ag-comment" id="c31" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/committee_historian</span>
+          
+          
+          <span class="ag-comment-score">37 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c31" title="Direct link to reply #c31">#c31</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c31" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>That context matters for how LEWG schedules this. Robert Leahy has been explicitly building and presenting the "Towards Async Everything: Senders as the Lowest Layer" thesis across C++ on Sea 2025, C++Now 2026, ACCU on Sea 2026, and <a href="https://www.youtube.com/@CppCon">CppCon 2026</a> (<em>What Are We Synchronizing?</em>), alongside <a href="https://wg21.link/p3955r2">P3955</a> (<em>It's Scopes All the Way Down</em>) and <a href="https://wg21.link/p3373r4">P3373</a>. The technical engineering in P4390 stands on its own merits - nobody disputes that C-API stop callbacks are error-prone - and at the same time the decomposition choices (making <code>request_stop</code> itself a full sender factory rather than a synchronous callback, routing storage through P4288's reference-preserving machinery, designing around async scopes/destructors) are very much advocacy-aligned with that all-senders-at-the-bottom architecture.</p>
+                  <p>LEWG will probably want corroborating implementation experience from Boost.Asio / Corosio or standard library maintainers implementing <code>&lt;execution&gt;</code> in libstdc++ and libc++ to verify whether <code>started_by</code> + <code>stopped_by</code> is the right lowest-level C interop boundary, or whether reactor backends prefer fused operation states without nested <code>stop-op</code> senders.</p></div>
+      </article>
+      <article class="ag-comment" id="c32" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/hft_nanosecond_counter</span>
+          <span class="ag-chip ag-chip-wg21">low latency</span>
+          
+          <span class="ag-comment-score">23 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c32" title="Direct link to reply #c32">#c32</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c32" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Speaking of P3206 in the Expanded Proposal on page 27: look closely at what that diff actually does when <code>get_completion_behaviour(sndr, get_env(rcvr))</code> returns <code>synchronous</code> or <code>inline_completion</code>:</p>
+<pre><code>constexpr void start() &amp; noexcept {
+  const auto synchronous = outstanding.load(memory_order_relaxed) == 1;
+  execution::start(op);
+  if (synchronous) {
+    return;
+  }
+  stop-callback.emplace(...);
+  maybe-complete();
+}</code></pre>
+                        <p>If <code>op</code> completes synchronously inside <code>execution::start(op)</code>, <code>state.complete(...)</code> runs while <code>outstanding == 1</code>. Inside <code>complete()</code>, it STILL executes:</p>
+                        <p>1. <code>outstanding.load(memory_order_relaxed) == 1</code><br>
+                        2. <code>atomic_thread_fence(memory_order_acquire)</code><br>
+                        3. <code>stop-callback.reset()</code> (on a disengaged <code>optional</code>)<br>
+                        4. <code>outstanding.load(memory_order_acquire) == 1</code></p>
+                        <p>And the struct still pays the full memory footprint of <code>optional&lt;stop-op-t&gt;</code>, <code>storage-t</code>, <code>optional&lt;stop-callback-t&gt;</code>, and <code>atomic&lt;unsigned&gt;</code>! All the runtime P3206 diff saves is emplacing and immediately destroying <code>stop-callback</code> after <code>start(op)</code> returns. On x86 that saves one <code>lock</code>-ed/CAS registration on the stop source, which is nice, yet on ARMv8 you are still eating unnecessary acquire barriers and carrying dead operation-state bloat unless P3206 becomes <code>consteval</code>-queryable from types so <code>connect</code> can bypass <code>stopped-by-state</code> the same way <code>unstoppable_token</code> does.</p></div>
+      </article>
+      <article class="ag-comment" id="c33" style="margin-left: 66px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/p2300_skeptic</span>
+          <span class="ag-chip ag-chip-wg21">coroutines</span>
+          
+          <span class="ag-comment-score">14 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c33" title="Direct link to reply #c33">#c33</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c33" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>To be fair to the author, page 16 openly complains that P3206 takes values instead of types and wishes it were compile-time so <code>stopped_by</code> could evaporate completely. Still funny seeing how tiny the runtime-only P3206 win ends up being once you trace <code>complete()</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c34" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/epoll_ctl_del_victim</span>
+          
+          
+          <span class="ag-comment-score">31 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c34" title="Direct link to reply #c34">#c34</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c34" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>The "Completing vs. Suppressing" section on page 11 is quietly the best 30 lines in the paper and should be mandatory reading for anyone writing a custom reactor:</p>
+            <blockquote><p>Consider the above example of EPOLL_CTL_DEL: A successful call thereto does indeed remove interest, thereby suppressing further reports through epoll_wait. However it does nothing to claw back interest reports which may have been yielded by epoll_wait, but which the servicing thread has not yet processed. Consequently simply withdrawing interest (via EPOLL_CTL_DEL) is insufficient to render it safe to destroy the operation state.</p></blockquote>
+            <p>I spent three weeks in 2022 chasing a production segfault caused by this exact bug in a homegrown epoll thread pool: Thread A called <code>epoll_ctl(..., EPOLL_CTL_DEL, ...)</code>, checked return == 0, and freed the connection struct while Thread B was sitting right after <code>epoll_wait</code> with a batch of 64 events containing a stale <code>epoll_event::data.ptr</code> to that exact struct. Waiting for the reactor thread to actually drain or acknowledge before completing the operation state is the only way to stay sane.</p></div>
+      </article>
+      <article class="ag-comment" id="c35" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/kqueue_forgotten_again</span>
+          <span class="ag-chip ag-chip-wg21">BSD / macOS</span>
+          
+          <span class="ag-comment-score">17 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c35" title="Direct link to reply #c35">#c35</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c35" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Same story on BSD/macOS <code>kqueue</code> with <code>EV_DELETE</code> when multiple worker threads pull from one kq, or even single-threaded if you cancel Event B while iterating Event A from the same <code>kevent()</code> batch! That is why Boost.Asio's reactor keeps descriptor state alive via deferred cleanup queues or per-op locks until the event loop tick finishes.</p></div>
+      </article>
+      <article class="ag-comment" id="c36" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/naming_things_is_hard_cpp</span>
+          
+          
+          <span class="ag-comment-score">42 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c36" title="Direct link to reply #c36">#c36</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c36" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Bikeshed time since this is headed to LEWG: does <code>stopped_by</code> read backwards in a pipe to anyone else?</p>
+<pre><code>ares_getaddrinfo_impl(...)
+  | std::execution::stopped_by(cancel_factory, classifier{})</code></pre>
+            <p>We already have <code>stopped_as_optional</code>, <code>stopped_as_error</code>, <code>upon_stopped</code>, and <code>let_stopped</code>. All four of those handle an <em>incoming</em> <code>set_stopped()</code> signal emitted by the upstream child sender! <code>stopped_by</code> sounds like it belongs to the exact same family ("when upstream stops, handle it by..."), except it does the complete opposite: it intercepts a downstream receiver's stop token, runs a side-car sender to cancel the upstream child, and turns upstream's error <em>into</em> <code>set_stopped()</code>!</p></div>
+      </article>
+      <article class="ag-comment" id="c37" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/template_wizard_2019</span>
+          
+          
+          <span class="ag-comment-score">58 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c37" title="Direct link to reply #c37">#c37</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c37" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Congrats, you just guaranteed two full 90-minute LEWG telecons debating <code>stopped_by</code> vs <code>stop_with</code> vs <code>on_stop_request</code> vs <code>cancellable_via</code> before anyone even scrolls down to page 20.</p></div>
+      </article>
+      <article class="ag-comment" id="c38" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/naming_things_is_hard_cpp</span>
+          
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c38" title="Direct link to reply #c38">#c38</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c38" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Hey, <code>started_by</code> + <code>stopped_by</code> is cute symmetry on a conference slide, I get why he picked it. Still, when a junior dev sees <code>upon_stopped(f)</code> next to <code>stopped_by(f)</code> in autocomplete, 10 out of 10 will guess wrong on what <code>stopped_by</code> passes to <code>f</code>.</p></div>
+      </article>
+      <article class="ag-comment" id="c39" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/adjunct_lecturer_cpp</span>
+          <span class="ag-chip ag-chip-wg21">teaching</span>
+          
+          <span class="ag-comment-score">12 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c39" title="Direct link to reply #c39">#c39</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c39" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>From a teaching / onboarding standpoint, <code>with_stop_request</code> or <code>stop_using</code> would save so much confusion. Teaching <code>std::execution</code> directionality is already tough because data flows down the pipe (<code>then</code>, <code>let_value</code>, <code>upon_stopped</code>) while environments and stop tokens flow <em>up</em> the pipe from receiver to sender. Naming an environment-stop-token hook with the same <code>stopped_*</code> prefix as value/channel adaptors blurs the one mental model students manage to hold onto.</p></div>
+      </article>
+      <article class="ag-comment" id="c40" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/british_spelling_sic</span>
+          
+          
+          <span class="ag-comment-score">81 points</span>
+          <span class="ag-comment-time">&middot; 4 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c40" title="Direct link to reply #c40">#c40</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c40" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><blockquote><p>However a proposal was made to add this [12] which refers to the above-described property as "completion behaviour [sic]" (note that P3206 uses the British spelling of "behavior," this paper will hereafter use the American spelling except in code examples).</p></blockquote>
+            <p>Dropping a <code>[sic]</code> on a fellow committee author's Commonwealth spelling from Canada is peak WG21 passive-aggressive comedy. Give this paper an SF purely for the footnote energy.</p></div>
+      </article>
+      <article class="ag-comment" id="c41" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/canuck_constexpr</span>
+          
+          
+          <span class="ag-comment-score">49 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c41" title="Direct link to reply #c41">#c41</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c41" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Look at the reply-to address: <code>rleahy@rleahy.ca</code>! A Canadian <code>[sic]</code>-ing British spelling to appease ISO/ANSI standardese conventions - truly torn between King and standard library.</p></div>
+      </article>
+      <article class="ag-comment" id="c42" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/segfault_enjoyer_99</span>
+          
+          
+          <span class="ag-comment-score">34 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c42" title="Direct link to reply #c42">#c42</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c42" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>If you haven't read the Acknowledgements section of his companion paper <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4191r1.pdf">P4191R1</a> yet, go open it right now: he literally thanks Ian Petersen and Dietmar Kühl for suggesting spelling <code>is_nothrow_connectable_in</code> (-able) and <code>is_nothrow_connectible_to</code> (-ible) inconsistently "to see if anyone in LEWG notices."</p></div>
+      </article>
+      <article class="ag-comment" id="c43" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/compile_time_casualty</span>
+          <span class="ag-chip ag-chip-wg21">game engine</span>
+          
+          <span class="ag-comment-score">22 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c43" title="Direct link to reply #c43">#c43</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c43" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Honest question from game engine land: every leaf I/O call wrapped this way instantiates <code>started_by</code>'s sender + operation state, <code>stopped_by</code>'s sender + <code>stopped-by-state</code>, <code>storage_for_completion_signatures</code> (which wraps a <code>std::variant&lt;monostate, storage_for_completion_signature&lt;Sigs&gt;...&gt;</code>), two <code>std::optional</code>s, <code>inplace_stop_callback</code>, plus <code>just() | then(...)</code> for the stop sender. Has anyone measured <code>-ftime-trace</code> on 500 translation units using this vs a plain virtual <code>io_operation_base</code> pointer?</p></div>
+      </article>
+      <article class="ag-comment" id="c44" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/clang_frontend_janitor</span>
+          <span class="ag-chip ag-chip-wg21">compiler dev</span>
+          
+          <span class="ag-comment-score">27 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c44" title="Direct link to reply #c44">#c44</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c44" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Two things help more than you'd expect, and one hurts:</p>
+                  <p>1. Notice <code>check-types()</code> uses C++26 <code>std::meta::info</code> reflection loops instead of recursive class template instantiations to validate completion signatures - in Clang's constant interpreter, iterating a <code>std::vector&lt;meta::info&gt;</code> is drastically cheaper in AST memory than instantiating 14 nested trait structs per signature.<br>
+                  2. If your game job system passes <code>never_stop_token</code> in the receiver env, <code>stopped_by</code> short-circuits in <code>if constexpr</code> inside <code>connect</code> and never instantiates <code>stopped-by-state</code> at all.<br>
+                  3. What <em>does</em> hurt compile time in the paper's page-6 example is writing <code>std::execution::just() | std::execution::then(...)</code> inside the stop factory lambda instead of a tiny bespoke synchronous-cancel sender, because <code>just | then</code> drags in two more <code>basic-sender</code> / <code>basic-operation</code> instantiations per leaf op.</p></div>
+      </article>
+      <article class="ag-comment" id="c45" style="margin-left: 44px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/compile_time_casualty</span>
+          <span class="ag-chip ag-chip-wg21">game engine</span>
+          
+          <span class="ag-comment-score">11 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c45" title="Direct link to reply #c45">#c45</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c45" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Good point on #3 - if <code>started_by</code> ships too, you could write a 6-line <code>synchronous_stop([&amp;]{ ares_cancel_by_arg(...); })</code> helper once and skip <code>just() | then(...)</code> completely.</p></div>
+      </article>
+      <article class="ag-comment" id="c46" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">[deleted]</span>
+          
+          
+          <span class="ag-comment-score">-14 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c46" title="Direct link to reply #c46">#c46</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c46" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>[deleted]</p></div>
+      </article>
+      <article class="ag-comment" id="c47" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/just_a_socket_guy</span>
+          
+          
+          <span class="ag-comment-score">15 points</span>
+          <span class="ag-comment-time">&middot; 3 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c47" title="Direct link to reply #c47">#c47</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c47" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>For anyone wondering, they claimed <code>std::jthread</code> already cancels <code>getaddrinfo</code> automatically if you pass a <code>stop_token</code> to the thread lambda. I wish POSIX worked like that, buddy.</p></div>
+      </article>
+      <article class="ag-comment" id="c48" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/networking_ts_ghost</span>
+          
+          
+          <span class="ag-comment-score">19 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c48" title="Direct link to reply #c48">#c48</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c48" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Can we please just get standard sockets before I collect my pension? At this rate C++32 will have 47 composable sender adaptors for cancelling C libraries and still require <code>#ifdef _WIN32</code> to open a TCP connection.</p></div>
+      </article>
+      <article class="ag-comment" id="c49" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/asio_in_prod_since_2012</span>
+          
+          
+          <span class="ag-comment-score">13 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c49" title="Direct link to reply #c49">#c49</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c49" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Honestly, having <code>started_by</code> and <code>stopped_by</code> in <code>std::execution</code> is probably more useful to me next year than waiting on <code>std::net</code>, because our codebase wraps <code>libpq</code>, <code>libcurl</code>, <code>rdma_cm</code>, and <code>io_uring</code> directly anyway.</p></div>
+      </article>
+      <article class="ag-comment" id="c50" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/uzbek_isp_survivor</span>
+          
+          
+          <span class="ag-comment-score">9 points</span>
+          <span class="ag-comment-time">&middot; 1 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c50" title="Direct link to reply #c50">#c50</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c50" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Unrelated to the wording, "Presented to SG1 in Armação dos Búzios 2026-11-19" with <code>Attendance: ?? IP, ?? online</code> is hilarious. Everyone was clearly rushing out to hit Praia de Geribá before sunset and forgot to count heads.</p></div>
+      </article>
+      <article class="ag-comment" id="c51" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/pthread_cancel_truther</span>
+          
+          
+          <span class="ag-comment-score">-38 points</span>
+          <span class="ag-comment-time">&middot; 6 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c51" title="Direct link to reply #c51">#c51</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c51" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>30 pages of templates when POSIX gave us <code>pthread_cancel(PTHREAD_CANCEL_ASYNCHRONOUS)</code> thirty years ago. Modern C++ developers are terrified of signals and real systems programming.</p></div>
+      </article>
+      <article class="ag-comment" id="c52" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/mutex_deadlock_detector</span>
+          
+          
+          <span class="ag-comment-score">24 points</span>
+          <span class="ag-comment-time">&middot; 5 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c52" title="Direct link to reply #c52">#c52</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c52" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Bait used to be believable. Have fun async-cancelling a thread mid-<code>malloc</code> while it holds the arena lock.</p></div>
+      </article>
+      <article class="ag-comment" id="c53" style="margin-left: 0px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author">u/10x_cpp_crypto_bot</span>
+          
+          
+          <span class="ag-comment-score">-11 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c53" title="Direct link to reply #c53">#c53</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c53" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>[removed by moderator]</p></div>
+      </article>
+      <article class="ag-comment" id="c54" style="margin-left: 22px;">
+        <div class="ag-comment-head">
+          <span class="ag-comment-author is-mod">u/paper_trail_2019</span>
+          
+          
+          <span class="ag-comment-score">6 points</span>
+          <span class="ag-comment-time">&middot; 2 hr. ago</span>
+          <span class="ag-anchor-actions">
+            <a class="ag-anchor-link" href="#c54" title="Direct link to reply #c54">#c54</a>
+            <button class="ag-copy-btn" type="button" data-copy-anchor="c54" title="Copy link to this reply">Copy link</button>
+          </span>
+        </div>
+        <div class="ag-comment-body"><p>Spam bot nuke. Rule 3.</p></div>
+      </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>This site is not affiliated with ISO or the C++ Standards Committee. This site is an independent project by the C++ Alliance. &copy; 2026 All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://wg21.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>
+        <a href="https://wg21.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://wg21.org/terms-of-service/#attributions" target="_blank" rel="noopener">Attributions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="feedback-modal-backdrop" id="feedbackModal" aria-hidden="true">
+    <div class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="feedback-modal-head">
+        <h3 id="fbModalTitle">Report Inference Issue</h3>
+        <button class="btn-nav" id="fbCloseBtn" type="button" style="color: var(--text); border-color: var(--border);">Close</button>
+      </div>
+      <div class="feedback-meta-box">
+        <div><strong>Signed in as:</strong> <span id="fbUserDisplay">@vinnie</span></div>
+        <div><strong>Page:</strong> <span id="fbPageDisplay"></span></div>
+        <div><strong>Element:</strong> <span id="fbTargetDisplay"></span></div>
+      </div>
+      <label for="fbTextInput" style="display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px;">Feedback for Review Queue</label>
+      <textarea id="fbTextInput" placeholder="Describe what looks inaccurate, missing, or misattributed in this inference-generated item..."></textarea>
+      <div class="feedback-modal-foot">
+        <span id="fbStatusMsg" style="font-family: var(--mono); font-size: 11px; color: var(--gold);"></span>
+        <button class="rv-btn-orange" id="fbSubmitBtn" type="button" style="height: 36px; font-size: 11px;">Submit to Review Queue</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('.ag-copy-btn');
+        if (!btn) return;
+        const anchor = btn.dataset.copyAnchor;
+        const base = window.location.origin + window.location.pathname;
+        const url = anchor ? base + '#' + anchor : base;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).catch(() => fallbackCopy(url));
+        } else {
+          fallbackCopy(url);
+        }
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove('copied');
+        }, 1600);
+      });
+    })();
+  </script>
+</body>
+</html>
