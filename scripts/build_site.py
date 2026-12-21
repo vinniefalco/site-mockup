@@ -5601,6 +5601,13 @@ def write_agora_pages(
     function renderChips(groups) {{
       return (groups || []).slice(0, 3).map(g => '<span class="ag-chip ' + chipClass(g) + '">' + escHtml(g) + '</span>').join('');
     }}
+    function formatAuthors(authorsStr) {{
+      const list = String(authorsStr || '').split(',').map(s => s.trim()).filter(Boolean);
+      if (list.length <= 3) return escHtml(list.join(', '));
+      const shown = list.slice(0, 3).join(', ');
+      const rest = list.length - 3;
+      return '<span title="' + escHtml(list.join(', ')) + '">' + escHtml(shown) + ' + ' + rest + ' others</span>';
+    }}
 
     function renderLedger() {{
       const q = state.q.trim().toLowerCase();
@@ -5643,7 +5650,7 @@ def write_agora_pages(
               <button class="ag-expand-btn" type="button" data-expand="${{escHtml(t.doc)}}" aria-expanded="false">[+]</button>
               <span>by <span class="ag-user">u/${{escHtml(t.poster)}}</span></span>
               <span>&middot;</span>
-              <span>${{escHtml(t.authors)}}</span>
+              <span>${{formatAuthors(t.authors)}}</span>
               ${{t.hasEditorial ? '<span>&middot;</span><a class="ag-ed-link" href="../monitor/' + escHtml(t.doc) + '/">Editorial &rarr;</a>' : ''}}
             </div>
             <div class="ag-drawer" id="ag-drawer-${{escHtml(t.doc)}}">${{escHtml(t.summary)}}</div>
